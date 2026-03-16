@@ -1,0 +1,7 @@
+Totale righe sorgente: 5
+Fase 1 Contact - Successi insert: 5
+Fase 1 Contact - Rejects: 0
+Fase 2 ACR - Successi insert: 0
+Fase 2 ACR - Rejects: 0
+Fase 3 User - Successi insert: 0
+Fase 3 User - Rejects: 0
