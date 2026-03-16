@@ -36,7 +36,7 @@ LOCALE = "it_IT"
 EMAIL_ENCODING = "UTF-8"
 LANGUAGE = "it"
 IS_ACTIVE = False
-AQP_ID_CODAQ = "Migrato da AQPFacile"
+AQP_INIZIALI_OPERATORE = "Migrato da AQPFacile"
 CONTACT_RECORD_TYPE_ID = "0129Q00000BOYQTQA5"
 ACR_ROLE = "Titolare del contratto domestico"
 TEST_LIMIT = 5
@@ -117,8 +117,8 @@ def get_value(row: SourceRow, *names: str) -> str:
 
 def build_alias(first_name: str, last_name: str, row_index: int) -> str:
     alias_base = f"{(first_name[:1])}{last_name}".replace(" ", "").replace("'", "").lower()
-    suffix = str((row_index - 1) % 100).zfill(2)
-    return f"{alias_base[:6]}{suffix}"[:8]
+    suffix = str(row_index - 1).zfill(5)
+    return f"{alias_base[:3]}{suffix}"[:8]
 
 
 def build_reject_row(source_headers: List[str], source_row: SourceRow, motivo: str, dettaglio: str = "") -> Dict[str, str]:
@@ -438,7 +438,7 @@ def prepare_users(source_headers: List[str], source_by_row: Dict[str, SourceRow]
                 "EmailEncodingKey": EMAIL_ENCODING,
                 "LanguageLocaleKey": LANGUAGE,
                 "IsActive": "false",
-                "AQP_Id_CodaQ__c": AQP_ID_CODAQ,
+                "AQP_Iniziali_Operatore__c": AQP_INIZIALI_OPERATORE,
             }
         )
     return users, rejects
@@ -466,7 +466,7 @@ def test_insert_users(credentials: Dict[str, str], user_rows: List[Dict[str, str
                 "EmailEncodingKey": row["EmailEncodingKey"],
                 "LanguageLocaleKey": row["LanguageLocaleKey"],
                 "IsActive": IS_ACTIVE,
-                "AQP_Id_CodaQ__c": row["AQP_Id_CodaQ__c"],
+                "AQP_Iniziali_Operatore__c": row["AQP_Iniziali_Operatore__c"],
             },
         )
         created.append(
@@ -565,14 +565,14 @@ def phase2_full(credentials: Dict[str, str], source_headers: List[str], source_r
 def phase3_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
     user_rows, rejects_pre = prepare_users(source_headers, source_by_row, contact_rows, contact_map)
-    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Id_CodaQ__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Id_CodaQ__c"]} for row in user_rows])
+    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
     source_by_username = {row["Username"]: source_by_row[row["ROW_INDEX"]] for row in user_rows if row["ROW_INDEX"] in source_by_row}
     created_test, rejects_test = test_insert_users(credentials, user_rows[:TEST_LIMIT], source_by_row, source_headers)
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
     remaining_rows = user_rows[TEST_LIMIT:]
     bulk_source_path = OUTPUT_DIR / "_users_bulk_source.csv"
-    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Id_CodaQ__c"])
+    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"])
     if remaining_rows:
         bulk_result = bulk_insert(credentials, "User", bulk_source_path)
         for row in parse_csv_text(bulk_result["successfulResults"]):
@@ -622,7 +622,7 @@ def phase3_test_only(credentials: Dict[str, str], source_headers: List[str], sou
     contact_map = load_contact_map_from_created_contacts()
     user_rows, rejects_pre = prepare_users(source_headers, source_by_row, contact_rows, contact_map)
     user_rows = user_rows[:limit]
-    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Id_CodaQ__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Id_CodaQ__c"]} for row in user_rows])
+    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
     created, rejects_insert = test_insert_users(credentials, user_rows, source_by_row, source_headers)
     rejects = rejects_pre + rejects_insert
     write_csv(CREATED_USERS_FILE, ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
