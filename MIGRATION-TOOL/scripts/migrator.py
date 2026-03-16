@@ -38,6 +38,7 @@ LANGUAGE = "it"
 IS_ACTIVE = False
 AQP_INIZIALI_OPERATORE = "Migrato da AQPFacile"
 CONTACT_RECORD_TYPE_ID = "0129Q00000BOYQTQA5"
+AQP_NAZIONALITA = "IT"
 ACR_ROLE = "Titolare del contratto domestico"
 TEST_LIMIT = 5
 POLL_SECONDS = 5
@@ -240,42 +241,63 @@ def create_record(credentials: Dict[str, str], sobject: str, fields: Dict[str, o
         return "", str(error)
 
 
-def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Dict[str, str]:
+def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str]]:
     bp_values = sorted({get_value(row, "ACCOUNTID", "ACCOUNID") for row in source_rows if get_value(row, "ACCOUNTID", "ACCOUNID")})
     account_map: Dict[str, str] = {}
+    account_cf_by_id: Dict[str, str] = {}
+    bp_status_map: Dict[str, str] = {bp: "BP_NOT_FOUND_IN_ORG" for bp in bp_values}
     records_found = 0
     for start in range(0, len(bp_values), 200):
         chunk = bp_values[start : start + 200]
         escaped_chunk = [value.replace("'", "\\'") for value in chunk]
         quoted = ",".join(f"'{value}'" for value in escaped_chunk)
         query = (
-            "SELECT Id, AQP_Business_Partner__c "
+            "SELECT Id, AQP_Business_Partner__c, AQP_Codice_Fiscale__c, AQP_Partita_IVA__c, Account_RecordType_DevName__c "
             "FROM Account "
-            "WHERE Account_RecordType_DevName__c = 'AQP_Privato' "
-            "AND (AQP_Codice_Fiscale__c != null OR AQP_Partita_IVA__c != null) "
-            f"AND AQP_Business_Partner__c IN ({quoted})"
+            f"WHERE AQP_Business_Partner__c IN ({quoted})"
         )
         response = sf_json(["data", "query", "--target-org", target_org, "--query", query])
         records = response.get("result", {}).get("records", [])
         records_found += len(records)
         for record in records:
             bp = (record.get("AQP_Business_Partner__c") or "").strip()
-            if bp:
-                account_map[bp] = (record.get("Id") or "").strip()
+            account_id = (record.get("Id") or "").strip()
+            account_cf = (record.get("AQP_Codice_Fiscale__c") or "").strip()
+            account_piva = (record.get("AQP_Partita_IVA__c") or "").strip()
+            record_type = (record.get("Account_RecordType_DevName__c") or "").strip()
+            if not bp:
+                continue
+            if record_type != "AQP_Privato":
+                bp_status_map[bp] = "BP_FOUND_WRONG_RECORDTYPE"
+                continue
+            if not account_cf and not account_piva:
+                bp_status_map[bp] = "BP_FOUND_EXCLUDED_BY_FILTERS"
+                continue
+            if account_id:
+                account_map[bp] = account_id
+                bp_status_map[bp] = "BP_OK"
+            if account_id and account_cf:
+                account_cf_by_id[account_id] = account_cf
     print(f"Phase 0 - Source BP keys: {len(bp_values)}")
     print(f"Phase 0 - Accounts found: {records_found}")
     print(f"Phase 0 - Account map entries: {len(account_map)}")
-    return account_map
+    print(f"Phase 0 - Account CF map entries: {len(account_cf_by_id)}")
+    print(f"Phase 0 - BP not found in org: {sum(1 for status in bp_status_map.values() if status == 'BP_NOT_FOUND_IN_ORG')}")
+    print(f"Phase 0 - BP wrong record type: {sum(1 for status in bp_status_map.values() if status == 'BP_FOUND_WRONG_RECORDTYPE')}")
+    print(f"Phase 0 - BP excluded by filters: {sum(1 for status in bp_status_map.values() if status == 'BP_FOUND_EXCLUDED_BY_FILTERS')}")
+    return account_map, account_cf_by_id, bp_status_map
 
 
-def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     contacts: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
     for source_row in source_rows:
         account_lookup_key = get_value(source_row, "ACCOUNTID", "ACCOUNID")
         account_id = account_map.get(account_lookup_key)
+        account_cf = account_cf_by_id.get(account_id, "")
         if not account_lookup_key or not account_id:
-            rejects.append(build_reject_row(source_headers, source_row, "ACCOUNT_NOT_FOUND", f"ACCOUNTID={account_lookup_key}"))
+            motivo = bp_status_map.get(account_lookup_key, "BP_NOT_FOUND_IN_ORG") if account_lookup_key else "BP_NOT_FOUND_IN_ORG"
+            rejects.append(build_reject_row(source_headers, source_row, motivo, f"ACCOUNTID={account_lookup_key}"))
             continue
         contacts.append(
             {
@@ -285,7 +307,9 @@ def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], ac
                 "AQP_Codice_Fiscale__c": get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C"),
                 "AQP_CF_dell_account__c": get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C"),
                 "AccountId": account_id,
+                "AccountCF": account_cf,
                 "Email": get_value(source_row, "Email", "EMAIL"),
+                "AQP_Nazionalita__c": AQP_NAZIONALITA,
                 "Phone": get_value(source_row, "MobilePhone", "MOBILEPHONE"),
                 "MobilePhone": get_value(source_row, "MobilePhone", "MOBILEPHONE"),
                 "RecordTypeId": CONTACT_RECORD_TYPE_ID,
@@ -294,10 +318,11 @@ def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], ac
     return contacts, rejects
 
 
-def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str]]:
+def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
     created: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
-    contact_map: Dict[str, str] = {}
+    contact_map_by_email: Dict[str, str] = {}
+    contact_map_by_account_cf: Dict[str, str] = {}
     for row in contact_rows:
         record_id, error = create_record(
             credentials,
@@ -309,6 +334,7 @@ def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[st
                 "AQP_CF_dell_account__c": row["AQP_CF_dell_account__c"],
                 "AccountId": row["AccountId"],
                 "Email": row["Email"],
+                "AQP_Nazionalita__c": row["AQP_Nazionalita__c"],
                 "Phone": row["Phone"],
                 "MobilePhone": row["MobilePhone"],
                 "RecordTypeId": row["RecordTypeId"],
@@ -320,6 +346,8 @@ def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[st
                 "FirstName": row["FirstName"],
                 "LastName": row["LastName"],
                 "AQP_Codice_Fiscale__c": row["AQP_Codice_Fiscale__c"],
+                "AQP_CF_dell_account__c": row["AQP_CF_dell_account__c"],
+                "AccountId": row["AccountId"],
                 "Email": row["Email"],
                 "__Status": "Succeeded" if record_id else "Failed",
                 "__Id": record_id,
@@ -328,28 +356,36 @@ def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[st
             }
         )
         if record_id:
-            contact_map[row["Email"]] = record_id
+            contact_map_by_email[row["Email"]] = record_id
+            if row["AQP_CF_dell_account__c"]:
+                contact_map_by_account_cf[row["AQP_CF_dell_account__c"]] = record_id
         else:
             rejects.append(build_reject_row(source_headers, source_by_row[row["ROW_INDEX"]], "INSERT_FAILED", error))
-    return created, rejects, contact_map
+    return created, rejects, contact_map_by_email, contact_map_by_account_cf
 
 
 def merge_contact_bulk_results(
     source_headers: List[str],
-    source_by_email: Dict[str, SourceRow],
+    source_by_row: Dict[str, SourceRow],
+    prepared_by_email: Dict[str, Dict[str, str]],
     successful_rows: List[Dict[str, str]],
     failed_rows: List[Dict[str, str]],
     unprocessed_rows: List[Dict[str, str]],
-) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str]]:
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
     created: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
-    contact_map: Dict[str, str] = {}
+    contact_map_by_email: Dict[str, str] = {}
+    contact_map_by_account_cf: Dict[str, str] = {}
     for row in successful_rows:
+        prepared_row = prepared_by_email.get(row.get("Email", ""), {})
         created.append(
             {
+                "ROW_INDEX": prepared_row.get("ROW_INDEX", ""),
                 "FirstName": row.get("FirstName", ""),
                 "LastName": row.get("LastName", ""),
                 "AQP_Codice_Fiscale__c": row.get("AQP_Codice_Fiscale__c", ""),
+                "AQP_CF_dell_account__c": row.get("AQP_CF_dell_account__c", ""),
+                "AccountId": row.get("AccountId", prepared_row.get("AccountId", "")),
                 "Email": row.get("Email", ""),
                 "__Status": "Succeeded",
                 "__Id": row.get("sf__Id", ""),
@@ -358,16 +394,22 @@ def merge_contact_bulk_results(
             }
         )
         if row.get("Email") and row.get("sf__Id"):
-            contact_map[row["Email"]] = row["sf__Id"]
+            contact_map_by_email[row["Email"]] = row["sf__Id"]
+        if row.get("AQP_CF_dell_account__c") and row.get("sf__Id"):
+            contact_map_by_account_cf[row["AQP_CF_dell_account__c"]] = row["sf__Id"]
     for row in failed_rows + unprocessed_rows:
-        source_row = source_by_email.get(row.get("Email", ""))
+        prepared_row = prepared_by_email.get(row.get("Email", ""), {})
+        source_row = source_by_row.get(prepared_row.get("ROW_INDEX", ""))
         if source_row:
             rejects.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
         created.append(
             {
+                "ROW_INDEX": prepared_row.get("ROW_INDEX", ""),
                 "FirstName": row.get("FirstName", ""),
                 "LastName": row.get("LastName", ""),
                 "AQP_Codice_Fiscale__c": row.get("AQP_Codice_Fiscale__c", ""),
+                "AQP_CF_dell_account__c": row.get("AQP_CF_dell_account__c", ""),
+                "AccountId": row.get("AccountId", prepared_row.get("AccountId", "")),
                 "Email": row.get("Email", ""),
                 "__Status": "Failed",
                 "__Id": "",
@@ -375,20 +417,17 @@ def merge_contact_bulk_results(
                 "__Errors": row.get("sf__Error", ""),
             }
         )
-    return created, rejects, contact_map
+    return created, rejects, contact_map_by_email, contact_map_by_account_cf
 
 
-def prepare_acr(contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> List[Dict[str, str]]:
+def prepare_acr(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
     acr_rows: List[Dict[str, str]] = []
-    for row in contact_rows:
-        contact_id = contact_map.get(row["Email"])
-        if not contact_id:
-            continue
+    for row in created_contact_rows:
         acr_rows.append(
             {
                 "ROW_INDEX": row["ROW_INDEX"],
                 "AccountId": row["AccountId"],
-                "ContactId": contact_id,
+                "ContactId": row["__Id"],
                 "AQP_As__c": ACR_ROLE,
             }
         )
@@ -408,27 +447,22 @@ def test_insert_acr(credentials: Dict[str, str], acr_rows: List[Dict[str, str]],
     return rejects
 
 
-def prepare_users(source_headers: List[str], source_by_row: Dict[str, SourceRow], contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+def prepare_users(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
     users: List[Dict[str, str]] = []
-    rejects: List[Dict[str, str]] = []
-    for contact_row in contact_rows:
-        source_row = source_by_row[contact_row["ROW_INDEX"]]
-        email = contact_row["Email"]
-        contact_id = contact_map.get(email)
-        if not contact_id:
-            rejects.append(build_reject_row(source_headers, source_row, "CONTACT_NOT_FOUND", f"EMAIL={email}"))
-            continue
+    for contact_row in created_contact_rows:
+        row_index = int(contact_row["ROW_INDEX"])
         first_name = contact_row["FirstName"]
         last_name = contact_row["LastName"]
-        alias = build_alias(first_name, last_name, source_row.row_index)
+        email = contact_row["Email"]
+        alias = build_alias(first_name, last_name, row_index)
         users.append(
             {
-                "ROW_INDEX": str(source_row.row_index),
+                "ROW_INDEX": contact_row["ROW_INDEX"],
                 "FirstName": first_name,
                 "LastName": last_name,
                 "Email": email,
                 "Username": f"{email}{USERNAME_SUFFIX}",
-                "ContactId": contact_id,
+                "ContactId": contact_row["__Id"],
                 "ProfileId": PROFILE_ID,
                 "Alias": alias,
                 "CommunityNickname": f"{alias}{COMMUNITY_NICKNAME_SUFFIX}",
@@ -441,7 +475,7 @@ def prepare_users(source_headers: List[str], source_by_row: Dict[str, SourceRow]
                 "AQP_Iniziali_Operatore__c": AQP_INIZIALI_OPERATORE,
             }
         )
-    return users, rejects
+    return users
 
 
 def test_insert_users(credentials: Dict[str, str], user_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
@@ -510,41 +544,45 @@ def load_contact_map_from_created_contacts() -> Dict[str, str]:
     return contact_map
 
 
-def load_contact_rows_from_insert_file() -> List[Dict[str, str]]:
-    if not CONTACT_INSERT_FILE.exists():
-        raise RuntimeError(f"Missing file: {CONTACT_INSERT_FILE}")
-    return parse_csv_text(CONTACT_INSERT_FILE.read_text(encoding="utf-8"), ";")
+def load_created_contacts_succeeded() -> List[Dict[str, str]]:
+    if not CREATED_CONTACTS_FILE.exists():
+        raise RuntimeError(f"Missing file: {CREATED_CONTACTS_FILE}")
+    rows = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
+    return [row for row in rows if row.get("__Status") == "Succeeded" and row.get("__Id")]
 
 
-def phase1_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str]]:
-    contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map)
-    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
+def phase1_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
+    contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
+    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
     source_by_row = build_source_by_row(source_rows)
-    source_by_email = {get_value(row, "Email", "EMAIL"): row for row in source_rows}
+    prepared_by_email = {row["Email"]: row for row in contact_rows if row.get("Email")}
 
-    created_test, rejects_test, contact_map_test = test_insert_contacts(credentials, contact_rows[:TEST_LIMIT], source_by_row, source_headers)
+    created_test, rejects_test, contact_map_test, contact_map_by_account_cf_test = test_insert_contacts(credentials, contact_rows[:TEST_LIMIT], source_by_row, source_headers)
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
     contact_map_bulk: Dict[str, str] = {}
+    contact_map_by_account_cf_bulk: Dict[str, str] = {}
     remaining_rows = contact_rows[TEST_LIMIT:]
     bulk_source_path = OUTPUT_DIR / "_contacts_bulk_source.csv"
-    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "Phone", "MobilePhone", "RecordTypeId"])
+    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"])
     if remaining_rows:
         bulk_result = bulk_insert(credentials, "Contact", bulk_source_path)
-        created_bulk, rejects_bulk, contact_map_bulk = merge_contact_bulk_results(source_headers, source_by_email, parse_csv_text(bulk_result["successfulResults"]), parse_csv_text(bulk_result["failedResults"]), parse_csv_text(bulk_result["unprocessedRecords"]))
+        created_bulk, rejects_bulk, contact_map_bulk, contact_map_by_account_cf_bulk = merge_contact_bulk_results(source_headers, source_by_row, prepared_by_email, parse_csv_text(bulk_result["successfulResults"]), parse_csv_text(bulk_result["failedResults"]), parse_csv_text(bulk_result["unprocessedRecords"]))
 
     created_contacts = created_test + created_bulk
     rejects_contact = rejects_phase0 + rejects_test + rejects_bulk
     contact_map = {**contact_map_test, **contact_map_bulk}
-    write_csv(CREATED_CONTACTS_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created_contacts])
+    contact_map_by_account_cf = {**contact_map_by_account_cf_test, **contact_map_by_account_cf_bulk}
+    write_csv(CREATED_CONTACTS_FILE, ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created_contacts])
     write_csv(REJECTS_CONTACT_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects_contact)
-    return contact_rows, rejects_contact, contact_map
+    return contact_rows, rejects_contact, contact_map, contact_map_by_account_cf
 
 
-def phase2_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
-    acr_rows = prepare_acr(contact_rows, contact_map)
-    write_csv(ACR_INSERT_FILE, ["AccountId", "ContactId", "AQP_As__c"], [{k: row[k] for k in ["AccountId", "ContactId", "AQP_As__c"]} for row in acr_rows])
+def phase2_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map_by_account_cf: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
+    created_contact_rows = load_created_contacts_succeeded()
+    acr_rows = prepare_acr(created_contact_rows)
+    write_csv(ACR_INSERT_FILE, ["AccountId", "ContactId", "AQP_As__c"], [{k: row[k] for k in ["AccountId", "ContactId", "AQP_As__c"]} for row in acr_rows])
     source_by_contact = {row["ContactId"]: source_by_row[row["ROW_INDEX"]] for row in acr_rows if row["ROW_INDEX"] in source_by_row}
     rejects_test = test_insert_acr(credentials, acr_rows[:TEST_LIMIT], source_by_row, source_headers)
     rejects_bulk: List[Dict[str, str]] = []
@@ -564,7 +602,8 @@ def phase2_full(credentials: Dict[str, str], source_headers: List[str], source_r
 
 def phase3_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
-    user_rows, rejects_pre = prepare_users(source_headers, source_by_row, contact_rows, contact_map)
+    created_contact_rows = load_created_contacts_succeeded()
+    user_rows = prepare_users(created_contact_rows)
     write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
     source_by_username = {row["Username"]: source_by_row[row["ROW_INDEX"]] for row in user_rows if row["ROW_INDEX"] in source_by_row}
     created_test, rejects_test = test_insert_users(credentials, user_rows[:TEST_LIMIT], source_by_row, source_headers)
@@ -583,17 +622,17 @@ def phase3_full(credentials: Dict[str, str], source_headers: List[str], source_r
             if source_row:
                 rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
     created_users = created_test + created_bulk
-    rejects_users = rejects_pre + rejects_test + rejects_bulk
+    rejects_users = rejects_test + rejects_bulk
     write_csv(CREATED_USERS_FILE, ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]} for row in created_users])
     write_csv(REJECTS_USER_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects_users)
     return user_rows, created_users, rejects_users
 
 
-def phase1_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str]) -> None:
-    contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map)
-    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
-    created, rejects_insert, _ = test_insert_contacts(credentials, contact_rows, build_source_by_row(source_rows), source_headers)
-    write_csv(CREATED_CONTACTS_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
+def phase1_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> None:
+    contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
+    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
+    created, rejects_insert, _, _ = test_insert_contacts(credentials, contact_rows, build_source_by_row(source_rows), source_headers)
+    write_csv(CREATED_CONTACTS_FILE, ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
     rejects = rejects_phase0 + rejects_insert
     write_csv(REJECTS_CONTACT_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
     write_summary(len(source_rows), sum(1 for row in created if row["__Status"] == "Succeeded"), len(rejects), 0, 0, 0, 0)
@@ -605,9 +644,8 @@ def phase1_test_only(credentials: Dict[str, str], source_headers: List[str], sou
 
 def phase2_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], limit: int) -> None:
     source_by_row = build_source_by_row(source_rows)
-    contact_rows = load_contact_rows_from_insert_file()
-    contact_map = load_contact_map_from_created_contacts()
-    acr_rows = prepare_acr(contact_rows, contact_map)[:limit]
+    acr_rows = prepare_acr(load_created_contacts_succeeded())
+    acr_rows = acr_rows[:limit]
     write_csv(ACR_INSERT_FILE, ["AccountId", "ContactId", "AQP_As__c"], [{k: row[k] for k in ["AccountId", "ContactId", "AQP_As__c"]} for row in acr_rows])
     rejects = test_insert_acr(credentials, acr_rows, source_by_row, source_headers)
     write_csv(REJECTS_ACR_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
@@ -618,13 +656,11 @@ def phase2_test_only(credentials: Dict[str, str], source_headers: List[str], sou
 
 def phase3_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], limit: int) -> None:
     source_by_row = build_source_by_row(source_rows)
-    contact_rows = load_contact_rows_from_insert_file()
-    contact_map = load_contact_map_from_created_contacts()
-    user_rows, rejects_pre = prepare_users(source_headers, source_by_row, contact_rows, contact_map)
+    user_rows = prepare_users(load_created_contacts_succeeded())
     user_rows = user_rows[:limit]
     write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
     created, rejects_insert = test_insert_users(credentials, user_rows, source_by_row, source_headers)
-    rejects = rejects_pre + rejects_insert
+    rejects = rejects_insert
     write_csv(CREATED_USERS_FILE, ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
     write_csv(REJECTS_USER_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
     print("Dry run: no")
@@ -637,12 +673,12 @@ def run() -> None:
     ensure_dirs()
     source_headers, source_rows = read_csv_rows(Path(args.input).resolve())
     lookup_rows = source_rows[: args.limit] if args.phase == "phase1-test" else source_rows
-    account_map = phase0_account_lookup(args.target_org, lookup_rows)
+    account_map, account_cf_by_id, bp_status_map = phase0_account_lookup(args.target_org, lookup_rows)
     if args.phase == "phase0":
         return
     credentials = get_org_credentials(args.target_org)
     if args.phase == "phase1-test":
-        phase1_test_only(credentials, source_headers, source_rows[: args.limit], account_map)
+        phase1_test_only(credentials, source_headers, source_rows[: args.limit], account_map, account_cf_by_id, bp_status_map)
         return
     if args.phase == "phase2-test":
         phase2_test_only(credentials, source_headers, source_rows, args.limit)
@@ -651,9 +687,9 @@ def run() -> None:
         phase3_test_only(credentials, source_headers, source_rows, args.limit)
         return
     if args.phase == "resume-phase23":
-        contact_rows, rejects_contact = prepare_contacts(source_headers, source_rows, account_map)
+        contact_rows, rejects_contact = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
         contact_map = load_contact_map_from_created_contacts()
-        acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, contact_map)
+        acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, {})
         user_rows, created_users, rejects_user = phase3_full(credentials, source_headers, source_rows, contact_rows, contact_map)
         write_summary(len(source_rows), len(contact_map), len(rejects_contact), len(acr_rows) - len(rejects_acr), len(rejects_acr), sum(1 for row in created_users if row["__Status"] == "Succeeded"), len(rejects_user))
         print("Dry run: no")
@@ -665,8 +701,8 @@ def run() -> None:
         print(f"Phase 3 - User rejects: {len(rejects_user)}")
         return
 
-    contact_rows, rejects_contact, contact_map = phase1_full(credentials, source_headers, source_rows, account_map)
-    acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, contact_map)
+    contact_rows, rejects_contact, contact_map, contact_map_by_account_cf = phase1_full(credentials, source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
+    acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, contact_map_by_account_cf)
     user_rows, created_users, rejects_user = phase3_full(credentials, source_headers, source_rows, contact_rows, contact_map)
     created_contacts = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
     write_summary(len(source_rows), sum(1 for row in created_contacts if row["__Status"] == "Succeeded"), len(rejects_contact), len(acr_rows) - len(rejects_acr), len(rejects_acr), sum(1 for row in created_users if row["__Status"] == "Succeeded"), len(rejects_user))
