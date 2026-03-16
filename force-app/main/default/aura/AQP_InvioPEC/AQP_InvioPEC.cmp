@@ -1,0 +1,7 @@
+<!--
+ - Created by Do.Migliaccio on 26/07/2023.
+ -->
+
+<aura:component implements="forceCommunity:availableForAllPageTypes,flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" access="global">
+    <c:aQP_RedirectInvioPEC recordId="{!v.recordId}"/>
+</aura:component>

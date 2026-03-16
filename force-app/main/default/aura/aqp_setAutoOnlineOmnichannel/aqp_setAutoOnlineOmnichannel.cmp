@@ -1,0 +1,17 @@
+<!--
+ - Created by A.Musto on 26/05/2023.
+ -->
+
+<aura:component description="aqp_setAutoOnlineOmnichannel" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:backgroundUtilityItem" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:omniToolkitAPI aura:id="omniToolkit" />
+    <ltng:require styles="{!$Resource.omnichannelCSS}" />
+    <!--
+        <lightning:utilityBarAPI aura:id="utilitybar" />
+        <lightning:button label="Get Status" onclick="{! c.getStatus }" />
+        <lightning:button label="Set Status" onclick="{! c.setStatus }" />
+  -->
+
+<!--    <aura:handler event="lightning:omniChannelStatusChanged" action="{!c.onStatusChanged}"/>-->
+    <aura:handler event="lightning:omniChannelLogout" action="{!c.onLogout}"/>
+</aura:component>

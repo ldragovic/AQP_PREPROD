@@ -1,0 +1,81 @@
+<template>
+    <div class="profile-container">
+        <template if:true={profileLoaded}>
+            <!-- Sezione Dati Anagrafici / Contatti -->
+            <div class="section">
+                <div class="banner">
+                    <h3>Dati Anagrafici / Contatti</h3>
+                </div>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label>Nome</label>
+                        <input type="text" value={nome} onchange={handleInputChange} data-field="nome"/>
+                    </div>
+                    <div class="form-row">
+                        <label>Email</label>
+                        <input type="text" value={email} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Cognome</label>
+                        <input type="text" value={cognome} onchange={handleInputChange} data-field="cognome"/>
+                    </div>
+                    <div class="form-row">
+                        <label>Cellulare</label>
+                        <input type="text" value={cellulare} onchange={handleInputChange} data-field="cellulare"/>
+                    </div>
+                    <div class="form-row">
+                        <label>Codice Fiscale</label>
+                        <input type="text" value={codiceFiscale} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Telefono Ufficio</label>
+                        <input type="text" value={telefonoUfficio} onchange={handleInputChange} data-field="telefonoUfficio"/>
+                    </div>
+                </div>
+            </div>
+            <!-- Sezione Dati del Comune e Convenzione (solo lettura) -->
+            <div class="section">
+                <div class="banner">
+                    <h3>Dati del Comune e Convenzione</h3>
+                </div>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label>Comune</label>
+                        <input type="text" value={comune} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Data Inizio Convenzione</label>
+                        <input type="date" value={dataInizioConvenzione} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Data Fine Convenzione</label>
+                        <input type="date" value={dataFineConvenzione} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Referente Comunale</label>
+                        <input type="text" value={referenteComunale} disabled/>
+                    </div>
+                    <div class="form-row">
+                        <label>Note</label>
+                        <textarea disabled>{note}</textarea>
+                    </div>
+                </div>
+            </div>
+            <!-- Container per i pulsanti, posizionati in basso a destra -->
+            <div class="button-container">
+                <!-- Bottone Aggiorna con spinner -->
+                <button class="btn-positive" onclick={updateProfile} disabled={isLoading}>
+                    <template if:true={isLoading}>
+                        <!-- Spinner piccolo all'interno del bottone -->
+                        <lightning-spinner alternative-text="Caricamento" size="x-small" class="button-spinner"></lightning-spinner>
+                    </template>
+                    <span>Aggiorna</span>
+                </button>
+                <button class="btn-negative" onclick={goBack}>Indietro</button>
+            </div>
+        </template>
+        <template if:true={error}>
+            <p class="text-center">Errore nel recupero dei dati: {error}</p>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,44 @@
+<!--
+ - Created by A.Musto on 07/09/2023.
+ -->
+
+<!-- Aqp Update Component Wizard -->
+<template>
+    <br/>
+    <div if:true={showSpinner} class="slds-spinner_container">
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </div>
+    <lightning-combobox name="selectRec"
+                        label="Seleziona Leads:"
+                        placeholder="Seleziona un lead..."
+                        options={options}
+                        onchange={handleChange} ></lightning-combobox>
+
+
+    <div if:true={showWarning} class="slds-box divCenter mt-1rem">
+        <div class="col-auto">
+            <lightning-icon icon-name="utility:warning"></lightning-icon>
+        </div>
+        <div class="col-auto">
+            <p>Le informazioni del Lead selezionato non sono aggiornate da più di {monthsMax} mesi</p>
+        </div>
+    </div>
+
+    <div if:true={showInfo} class="slds-grid slds-wrap slds-gutters pdDiv">
+        <lightning-input class="slds-size_5-of-12 mr-3pc" value={defaultFirstName} onchange={handleNameOnChange} label="Nome:"></lightning-input>
+        <lightning-input class="slds-size_5-of-12" value={defaultLastName} onchange={handleSurnameOnChange} label="Cognome:"></lightning-input>
+        <lightning-input class="slds-size_5-of-12 mr-3pc" value={defaultCF} onchange={handleCFOnChange} label="Codice Fiscale:"></lightning-input>
+        <lightning-input class="slds-size_5-of-12" value={defaultPiva} onchange={handlePivaOnChange} label="Partita IVA:"></lightning-input>
+    </div>
+    <div class="alignCenter" >
+        <div if:true={showSuccessMessage} class="divCenter">
+            <p class="successMessageStyle">Dati aggiornati correttamente!</p>
+        </div>
+        <div if:true={showErrorMessage} class="divCenter">
+            <p class="errorMessageStyle">Errore durante il tentativo di aggiornare i dati!</p>
+        </div>
+
+        <lightning-button if:true={showSave} variant="brand" label="Salva le modifiche" onclick={handleSave}></lightning-button>
+    </div>
+
+</template>

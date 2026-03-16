@@ -1,0 +1,127 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon
+                                    icon-name="standard:channel_program_levels"
+                                    alternative-text="Documenti"
+                                    title="Documenti">
+                            </lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h1 class="slds-text-heading_medium">Documenti</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <div class="slds-m-around_medium">
+        <template lwc:if={checklistItems}>
+            <table class="slds-table slds-table_cell-buffer slds-grid_align-spread slds-table_fixed-layout custom-table">
+                <thead>
+                <tr>
+                    <th class="column">Nome Documento</th>
+                    <th class="column">Acquisito</th>
+                    <!--<th class="column">Obbligatorio</th>-->
+                    <th class="column">Azioni</th>
+                </tr>
+                </thead>
+                <tbody>
+                <template for:each={checklistItems} for:item="item" for:index='index'>
+                    <tr key={item.record.Id}>
+                        <td style="
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+">{item.record.AQP_Nome_Documento__c}
+                            <template if:true={item.record.showAsterisk}><span style="color: red;">*</span></template>
+                        </td>
+                        <td>
+                            <lightning-input type="checkbox" checked={item.record.AQP_Acquisito__c}
+                                             disabled></lightning-input>
+                        </td>
+                        <!--<td>{item.record.AQP_Obbligatorio_per_l_accettazione__c}</td>-->
+                        <td>
+                            <lightning-file-upload
+                                    name="fileUploader"
+                                    accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                                    record-id={item.record.Id}
+                                    data-id-titolo={item.record.AQP_IdTitolo__c}
+                                    data-id-classe={item.record.AQP_IdClasse__c}
+                                    data-id-nomedocumento={item.record.AQP_Nome_Documento__c}
+                                    onuploadfinished={handleUpload}>
+                            </lightning-file-upload>
+                        </td>
+                    </tr>
+                    <tr key={item.record.Id} class="bordered" if:true={item.record.hasFiles}>
+                        <td colspan="4">
+                            <template lwc:if={item.files}>
+                                <lightning-accordion allow-multiple-sections-open class="accordionFontSize">
+                                    <lightning-accordion-section name={item.record.Id} label="Allegati">
+                                        <template for:each={item.files} for:item="file">
+                                            <div key={file.contentVersionId}
+                                                 class="file-row slds-grid slds-p-around_x-small">
+                                            <span class="slds-truncate">
+                                                    <a href={file.communityContFileUrl} target="_blank" rel="noopener noreferrer">
+                                                                    {file.title}
+                                                                        </a>
+                                            </span>
+                                                <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        alternative-text="Elimina"
+                                                        title="Elimina"
+                                                        data-id={file.contentVersionId}
+                                                        data-itemid={item.record.Id}
+                                                        onclick={handleOpenDeleteModal}
+                                                        variant="border-filled"
+                                                        size="small"
+                                                        class="slds-button_icon slds-m-left_small">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </template>
+                                    </lightning-accordion-section>
+                                </lightning-accordion>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-text-align_center">Nessun allegato trovato.</p>
+                            </template>
+                        </td>
+                    </tr>
+                </template>
+                </tbody>
+            </table>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-align_center">Nessun record trovato.</p>
+        </template>
+    </div>
+    <!-- Spinner-->
+    <lightning-spinner alternative-text="Caricamento" size="medium" if:true={isLoading}></lightning-spinner>
+
+    <!-- Modale di Conferma Eliminazione -->
+    <template if:true={isDeleteModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium">Conferma Eliminazione</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Sei sicuro di voler eliminare questo file?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Annulla" onclick={handleCloseDeleteModal}></lightning-button>
+                    <lightning-button variant="destructive" label="Elimina"
+                                      onclick={handleDeleteFile}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

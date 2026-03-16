@@ -1,0 +1,13 @@
+.img_container{
+    width: 100px;
+    height: 80px;
+    position:relative;
+}
+
+
+.icon-play-circle{
+    position:absolute;
+    top:45%;
+    left:45%;
+    color: white;
+}

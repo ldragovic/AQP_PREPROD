@@ -1,0 +1,50 @@
+<!--
+ - Created by A.Musto on 19/06/2023.
+ -->
+
+<!-- Aqp Custom Address Field Lwc -->
+<template>
+    <div>
+        <!--if:true={showResidenza}-->
+        <p>Nei campi VIA ed INDIRIZZO RESIDENZA NON INSERIRE IL CIVICO</p>
+        <lightning-input-address address-label={addressLabel} street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={resstreet} city={rescity} country={rescountry} province={resprovince} postal-code={respostalCode} required field-level-help="Seleziona l'indirizzo di residenza/sede Legale" show-address-lookup onchange={handleResidenzaChange}></lightning-input-address>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_4-of-6">
+                <lightning-input type="text" value={resLocalita} label="Frazione" onchange={handleChangeResidenzaLocalita} required></lightning-input>
+            </div>
+            <div class="slds-size_2-of-6">
+                <lightning-input class="ml05rm" value={resNumCivico} type="number" label="Numero civico" onchange={handleChangeResidenzaNcivico} required></lightning-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="slds-form-element mt1rm">
+        <label class="slds-checkbox_toggle slds-grid">
+            <span class="slds-form-element__label slds-m-bottom_none">Indirizzo Fatturazione (Se diverso da residenza/sede legale):</span>
+            <input type="checkbox" id="fatturazioneCheck" data-field="fatturazioneCheck" data-label="Fatturazione checkbox" onclick={fillFatturazioneAddress} />
+            <span id="checkbox-toggle-15" class="slds-checkbox_faux_container">
+                <span class="slds-checkbox_faux"></span>
+                <span class="slds-checkbox_on">Enabled</span>
+                <span class="slds-checkbox_off">Disabled</span>
+            </span>
+        </label>
+    </div>
+
+    <div class="slds-size_4-of-6">
+        <lightning-input type="text" label="Presso" value={fattPresso} onchange={handleChangeFatturazionePresso}></lightning-input>
+    </div>
+
+    <div if:true={showFatturazione}>
+        <br />
+        <p>Nei campi VIA ed INDIRIZZO FATTURAZIONE NON INSERIRE IL CIVICO</p>
+        <lightning-input-address address-label="Indirizzo di Fatturazione" street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={fattstreet} city={fattcity} country={fattcountry} province={fattprovince} postal-code={fattpostalCode} required field-level-help="Seleziona l'indirizzo di Fatturazione" show-address-lookup onchange={handleFatturazioneChange}></lightning-input-address>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_4-of-6">
+                <lightning-input type="text" label="Frazione" value={fattLocalita} onchange={handleChangeFatturazioneLocalita}></lightning-input>
+            </div>
+            <div class="slds-size_2-of-6">
+                <lightning-input class="ml05rm" type="number" value={fattNumCivico} label="Numero civico" onchange={handleChangeFatturazioneNcivico} required></lightning-input> 
+            </div>
+        </div>
+    </div>
+</template>

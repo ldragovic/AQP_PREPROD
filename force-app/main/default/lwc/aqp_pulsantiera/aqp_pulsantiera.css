@@ -1,0 +1,8 @@
+/**
+ * Created by A.Musto on 11/05/2023.
+ */
+.inlineForAllMonitorSize{
+    width:100%;
+    word-wrap:break-word;
+    display:inline-block;
+}

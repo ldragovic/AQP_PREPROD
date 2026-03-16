@@ -1,0 +1,7 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,lightning:isUrlAddressable" access="global">
+    <!-- contiene il record User con il solo campo Profile.Name -->
+    <aura:attribute name="userRecord" type="Object" />
+
+    <!-- carica i dati dell’utente corrente -->
+    <force:recordData recordId="{!$SObjectType.CurrentUser.Id}" fields="Profile.Name" targetFields="{!v.userRecord}" recordUpdated="{!c.onRecordLoaded}" />
+</aura:component>

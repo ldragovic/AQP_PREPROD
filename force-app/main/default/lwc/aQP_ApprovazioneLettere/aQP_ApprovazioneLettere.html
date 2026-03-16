@@ -1,0 +1,265 @@
+<template>
+    <template if:true={showSpinner}>
+        <!-- <div style="position: relative;
+                    background-color: #16325c;
+                    width:100%;
+                    height:100%;"> -->
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        <!-- </div> -->
+    </template>
+    <template if:true={showApprovazione}>
+        <lightning-card>
+            <template if:false={alredyOpen}>
+                <lightning-button label="Crea Richiesta Approvazione" onclick={showModalController} variant="brand" name="insert" slot="actions"></lightning-button>
+            </template>
+
+            <template if:true={showTable}>
+                <div>
+                    <div style="overflow-x: scroll; padding-top: 15px">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <!-- START MOD d.basso@almaviva.it 06/12/2023 -->
+                                    <!-- <th class="" scope="col">ID Richiesta Approvazione</th> -->
+                                    <!-- <th class="" scope="col">Stato Richiesta Approvazione</th> -->
+                                    <th class="" scope="col">ID Approvazione</th>
+                                    <th class="" scope="col">Stato Approvazione</th>
+                                    <!-- END MOD d.basso@almaviva.it 06/12/2023 -->
+                                    <th class="" scope="col">Approvatore</th>
+                                    <!-- START MOD d.basso@almaviva.it 06/12/2023 -->
+                                    <th class="" scope="col">Alternativo</th>
+                                    <!-- END MOD d.basso@almaviva.it 06/12/2023 -->
+                                    <th class="" scope="col">Approvazione</th>
+                                    <th colspan="3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--MANca IL MOSTRARE UN MESSAGGIO DI MANCANZA DI RICHIESTE-->
+                                <template for:each={listOfRequest} for:item="req">
+                                    <tr key={req.Id}>
+                                        <td>{req.Name}</td>
+                                        <td>{req.AQP_Stato_Richiesta__c}</td>
+                                        <td>
+                                            <template if:true={req.showUsers}>{req.AQP_Approvatore__r.Name}</template>
+                                        </td>
+                                        <!-- START MOD d.basso@almaviva.it 06/12/2023 -->
+                                        <td>
+                                            <template if:true={req.showAlternativo}>{req.AQP_Approvatore_Alternativo__r.Name}</template>
+                                        </td>
+                                        <!-- END MOD d.basso@almaviva.it 06/12/2023 -->
+                                        <td>{req.Approvazione}</td>
+
+                                        <!-- Annullata -->
+                                        <template if:true={req.isAnnullata}>
+                                            <td>
+                                                <div class="slds-align_absolute-center">
+                                                    <lightning-button-icon icon-name="utility:preview" variant="brand" onclick={showModalController} id={req.Id} name="preview"></lightning-button-icon>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="slds-align_absolute-center">
+                                                    <lightning-button-icon disabled="true" icon-name="utility:edit" variant="brand" onclick={showModalController} id={req.Id} name="edit"></lightning-button-icon>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="slds-align_absolute-center">
+                                                    <lightning-button-icon disabled="true" variant="destructive" icon-name="utility:delete" onclick={deleteRichiestaControllerBtn} name={req.Id}></lightning-button-icon>
+                                                </div>
+                                            </td>
+                                        </template>
+
+                                        <template if:true={req.onlyShow}>
+                                            <td>
+                                                <div class="slds-align_absolute-center">
+                                                    <lightning-button-icon icon-name="utility:preview" variant="brand" onclick={showModalController} id={req.Id} name="preview"></lightning-button-icon>
+                                                </div>
+                                            </td>
+                                            <template if:true={isManager}>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon icon-name="utility:edit" variant="brand" onclick={showModalController} id={req.Id} name="edit"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon variant="destructive" icon-name="utility:delete" onclick={deleteRichiestaControllerBtn} name={req.Id}></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                            </template>
+                                            <template if:false={isManager}>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon disabled="true" icon-name="utility:edit" variant="brand" onclick={showModalController} id={req.Id} name="edit"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon disabled="true" variant="destructive" icon-name="utility:delete" onclick={deleteRichiestaControllerBtn} name={req.Id}></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                            </template>
+                                        </template>
+
+                                        <template if:true={req.fullAction}>
+                                            <template if:false={req.isNotApprovazione}>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon icon-name="utility:preview" variant="brand" onclick={showModalController} id={req.Id} name="preview"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon disabled={disableFormInvio} icon-name="utility:edit" variant="brand" onclick={showModalController} id={req.Id} name="edit"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon disabled="true" variant="destructive" icon-name="utility:delete" onclick={deleteRichiestaControllerBtn} id={req.Id} name={req.Id}></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                            </template>
+                                            <template if:true={req.isNotApprovazione}>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon icon-name="utility:preview" variant="brand" onclick={showModalController} id={req.Id} name="preview"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon icon-name="utility:edit" variant="brand" onclick={showModalController} id={req.Id} name="edit"></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="slds-align_absolute-center">
+                                                        <lightning-button-icon variant="destructive" icon-name="utility:delete" onclick={deleteRichiestaControllerBtn} name={req.Id}></lightning-button-icon>
+                                                    </div>
+                                                </td>
+                                            </template>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <template if:false={isGuest}>
+                        <div class="slds-clearfix">
+                            <div class="slds-float_left" style="padding: 10px">
+                                <br />
+                                <p>Selezionare il metodo di invio lettera:</p>
+                                <lightning-radio-group onchange={radioButtonCTRL} value={workableReq.AQP_Modalita_Invio_Allegati__c} name="radioGroup" options={optionsOfRadioButton} type="button" disabled={disableFormInvio}></lightning-radio-group>
+                            </div>
+                        </div>
+
+                        <div style="width: 40%; padding: 10px; margin-top: 10px">
+                            <template if:true={isPec}>
+                                <!-- <lightning-input type="email" label="Da" disabled={disableFormInvio} value={workableReq.AQP_EmailFrom__c} required="true" data-target-id="AQP_EmailFrom__c" onblur={inptController}></lightning-input> -->
+                                <lightning-input type="text" label="A" disabled={disableFormInvio} value={workableReq.AQP_Indirizzo_Email_PEC__c} required="true" data-target-id="AQP_Indirizzo_Email_PEC__c" onblur={inptController}></lightning-input>
+                                <lightning-input type="text" label="CC" disabled={disableFormInvio} value={workableReq.AQP_CC__c} data-target-id="AQP_CC__c" onblur={inptController}></lightning-input>
+                                <!--<lightning-textarea data-target-id="AQP_Body__c" label="Body della mail" disabled={disableFormInvio} value={workableReq.AQP_Body__c} onblur={inptController}></lightning-textarea>-->
+                            </template>
+
+                            <template if:true={isPosta}>
+                                <lightning-input type="text" label="Nome Destinatario" disabled="true" value={workableReq.AQP_Destinatario__c} required="true" data-target-id="AQP_Destinatario__c" onblur={inptController}></lightning-input>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-3" style="width: 48%">
+                                        <lightning-input type="text" label="Via" value={workableReq.AQP_Via_Destinatario__c} disabled="true" required="true" data-target-id="AQP_Via_Destinatario__c" onblur={inptController}></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-3" style="width: 1%"></div>
+                                    <div class="slds-col slds-size_1-of-3" style="width: 48%">
+                                        <lightning-input type="text" label="Civico" value={workableReq.AQP_Civico_Destinatario__c} disabled="true" required="true" data-target-id="AQP_Civico_Destinatario__c" onblur={inptController}></lightning-input>
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-3" style="margin-right: 5px">
+                                        <lightning-input type="text" label="Comune" value={workableReq.AQP_Citta_Destinatario__c} disabled="true" required="true" data-target-id="AQP_Citta_Destinatario__c" onblur={inptController}></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-3" style="margin-right: 5px">
+                                        <lightning-input type="text" label="Codice Postale" value={workableReq.AQP_CAP_Destinatario__c} disabled="true" required="true" data-target-id="AQP_CAP_Destinatario__c" onblur={inptController}></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-3" style="margin-right: 5px">
+                                        <lightning-input type="text" label="Provincia" value={workableReq.AQP_Provincia_Destinatario__c} disabled="true" required="true" data-target-id="AQP_Provincia_Destinatario__c" onblur={inptController}></lightning-input>
+                                    </div>
+                                </div>
+                                <lightning-input type="text" label="Nazione" value={workableReq.AQP_Nazione_Destinatario__c} required="true" disabled="true" data-target-id="AQP_Nazione_Destinatario__c" onblur={inptController}></lightning-input>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <template if:true={thereIsAnActiveLettera}>
+                    <div slot="footer" class="slds-clearfix">
+                        <template if:true={isApprovatoreAlternativo}>
+                            <div class="slds-float_right">
+                                <template if:true={alredyOpen}>
+                                    <template if:false={daInviare}>
+                                        <lightning-button label="Approva ed Invia" name="Approva ed Invia" onclick={managarControllerBtn} variant="brand"></lightning-button>
+                                        &nbsp;&nbsp;
+                                    </template>
+                                </template>
+                                <template if:true={alredyOpen}>
+                                    <template if:false={daInviare}>
+                                        <lightning-button label="Approva" name="Approva" onclick={managarControllerBtn} variant="brand"></lightning-button>
+                                        &nbsp;&nbsp;
+                                    </template>
+                                </template>
+
+                                <template if:true={alredyOpen}>
+                                    <template if:false={daInviare}>
+                                        <lightning-button label="Non Approvare" name="Non Approvare" onclick={managarControllerBtn} variant="destructive"></lightning-button>
+                                    </template>
+                                </template>
+                                <!-- </template> -->
+                            </div>
+                        </template>
+                        <template if:false={isApprovatoreAlternativo}>
+                            <div class="slds-float_right">
+                                <template if:true={alredyOpen}>
+                                    <template if:true={isManager}>
+                                        <template if:true={daInviare}>
+                                            <lightning-button label="Invia" name="Invia" onclick={managarControllerBtn} variant="brand"></lightning-button>
+                                        </template>
+                                    </template>
+                                    <template if:false={daInviare}>
+                                        <lightning-button label="Approva ed Invia" name="Approva ed Invia" onclick={managarControllerBtn} variant="brand"></lightning-button>
+                                        &nbsp;&nbsp;
+                                    </template>
+                                </template>
+
+                                <template if:true={alredyOpen}>
+                                    <template if:false={daInviare}>
+                                        <lightning-button label="Non Approvare" name="Non Approvare" onclick={managarControllerBtn} variant="destructive"></lightning-button>
+                                    </template>
+                                </template>
+                                <!-- </template> -->
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={mandaInApprovazioneView}>
+                    <div slot="footer" class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <lightning-button label="Manda In Approvazione" onclick={mandaInApprovazione} variant="brand"></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={showTable}>
+                <p style="line-height: 50px; text-align: center">Non è presente nessuna richiesta</p>
+            </template>
+        </lightning-card>
+        <template if:true={showModal}>
+            <!-- <c-a-q-p_-modal-approvazione-lettere onallegati={handleAllegati} onclosemodal={handleCloseModal} 
+                                            is-manager={isManager} richiesta-selected={richiestaSelected} 
+                                            type-of-open-modal={typeOfOpenModal}>
+        </c-a-q-p_-modal-approvazione-lettere> -->
+            <c-a-q-p_-modal-approvazione-lettere isapprovatore={isApprovatore} onclosemodal={handleCloseModal} sfdc-file={sfdcFile} arco={arco} is-manager={isManager} richiesta-selected={richiestaSelected} type-of-open-modal={typeOfOpenModal} record-id={recordId}></c-a-q-p_-modal-approvazione-lettere>
+        </template>
+    </template>
+
+    <template if:false={showApprovazione}>
+        <p>Al momento non è possibile procedere con l'approvazione Lettera.</p>
+        <p>Avanzare il case allo step predisposto per effettuare la seguente operazione.</p>
+    </template>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" variant="brand" size="medium">
+        </lightning-spinner>
+    </template>
+    <!--INDIRIZZI-->
+    <c-aqp_-wizard-search-address-c-a account-id={bpAccountIdInput} onaddesscavalues={getAddessCAValues} value={SAPaddressSelectedNewCAP}></c-aqp_-wizard-search-address-c-a>
+
+    <div class="slds-grid slds-gutters slds-wrap">
+        <!--IPA B2G-->
+        <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+            <lightning-input name="ipaB2GElem" type="text" label="IPA B2G:" value={ipaB2G} required={isPAbp} onchange={handleChangeFormElementValue}></lightning-input>
+        </div>
+        <!--IPA B2B-->
+        <div class="slds-size_1-of-2  slds-p-right_medium">
+            <lightning-input name="ipaB2BElem" type="text" label="Ipa B2B:" value={ipaB2B} onchange={handleChangeFormElementValue}></lightning-input>
+        </div>
+        <!--CIG-->
+        <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+            <lightning-input name="cigElem" type="text" label="CIG:" value={cig} onchange={handleChangeFormElementValue}></lightning-input>
+        </div>
+        <!--CUP-->
+        <div class="slds-size_1-of-2  slds-p-right_medium">
+            <lightning-input name="cupElem" type="text" label="CUP:" value={cup} onchange={handleChangeFormElementValue}></lightning-input>
+        </div>
+        <!--PROVINCIA IMPIANTO-->
+        <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+            <lightning-combobox name="provImpElem" type="text" label="Provincia Impianto:" value={provinciaImpianto} options={provinciaImpiantoOptions} required onchange={handleChangeFormElementValue}></lightning-combobox>
+        </div>
+    </div>
+    <br>
+    <footer class="slds-modal__footer my-modal-footer">
+        <lightning-button label="Indietro" onclick={handlePrevious} variant="neutral">
+        </lightning-button>
+        <lightning-button label="Procedi" onclick={validateBeforeNext} disabled={disableProcediButton} variant="brand" class=slds-p-left_xx-small>
+        </lightning-button>
+    </footer>
+</template>

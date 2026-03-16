@@ -1,0 +1,68 @@
+<template>
+    <div class="slds-page-header header-container">
+        <div class="slds-page-header__row">
+            <!-- Sezione Icona e Dettagli del Record -->
+            <div class="slds-page-header__col-title">
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:case" size="medium" alternative-text="Record Icon" class="record-icon"></lightning-icon>
+                    </div>
+                    <div>
+                        <p class="record-label">{recordLabel}</p>
+                        <h1 class="record-name" title={recordTitle}>{recordName}</h1>
+                    </div>
+                </div>
+
+                <!-- Layout campi e valori -->
+                <lightning-layout multiple-rows="true" vertical-align="start">
+                    <lightning-layout-item size="2" class="itemSeparator">
+                        <div class="record-field">Codice BP</div>
+                        <div class="record-value">{codiceBP}</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2" class="itemSeparator">
+                        <div class="record-field">Conto Contrattuale</div>
+                        <div class="record-value">{billingAccount}</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2" class="itemSeparator">
+                        <div class="record-field">Abitato</div>
+                        <div class="record-value">{abitato}</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2" class="itemSeparator">
+                        <div class="record-field">Numero contratto</div>
+                        <div class="record-value">{numeroContrattoSAP}</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2" class="itemSeparator">
+                        <div class="record-field">Codice Fiscale</div>
+                        <div class="record-value">{codiceFiscaleAccount}</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="1" class="itemSeparator">
+                        <div class="record-field">Partita IVA</div>
+                        <div class="record-value">{pivaAccount}</div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+
+       <!--     <div class="slds-page-header__col-actions">
+                <button class="slds-button slds-button_neutral" onclick={openModal}>Gestione Anagrafica</button>
+            </div>-->
+        </div>
+    </div>
+
+   <!-- <template if:true={isModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Chiudi" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Chiudi" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Gestione Anagrafica</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-flow flow-api-name="AQP_Wizard_Anagrafica_ScreenFlow" onstatuschange={handleStatusChange} flow-input-variables={flowVariables}></lightning-flow>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>-->
+</template>

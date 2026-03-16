@@ -1,0 +1,10 @@
+<template>
+    <template if:true={showWarning}>
+        <lightning-card title="">
+            <div class="slds-align_absolute-center">
+                <lightning-icon icon-name="utility:warning" size="large" variant="warning" alternative-text="Warning" title="Warning"></lightning-icon>
+            </div>
+            <p style="text-align: center; font-size: 25px">{messageToShow}</p>
+        </lightning-card>
+    </template>
+</template>

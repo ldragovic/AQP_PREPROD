@@ -1,0 +1,4 @@
+.THIS *:focus {
+    outline: 2px solid #ff8c00 !important;
+    outline-offset: 1px;
+}

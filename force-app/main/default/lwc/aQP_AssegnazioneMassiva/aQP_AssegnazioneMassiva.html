@@ -1,0 +1,98 @@
+<template>
+    <lightning-card title="Assegnazione Massiva dei Ticket" icon-name="standard:case">
+        <!-- Spinner di caricamento -->
+        <template if:true={loading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Caricamento..." size="large"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Filtro per numero di case -->
+        <div class="filter-container">
+            <lightning-input 
+                class="case-number-filter"
+                label="Filtra per numero di Case"
+                value={caseNumberFilter}
+                onchange={handleFilterChange}>
+            </lightning-input>
+        </div>
+
+        <!-- Tabella dei case -->
+        <div class="table-container">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            <!-- Checkbox per selezionare tutti i case -->
+                            <lightning-input 
+                                type="checkbox"
+                                label="Seleziona tutti"
+                                onchange={handleSelectAll}>
+                            </lightning-input>
+                        </th>
+                        <th scope="col">Numero del Case</th>
+                        <th scope="col">Assegnatario attuale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template if:true={cases}>
+                        <template for:each={cases} for:item="caseItem">
+                            <tr key={caseItem.Id}>
+                                <td>
+                                    <!-- Checkbox per selezionare singoli case -->
+                                    <lightning-input 
+                                        type="checkbox"
+                                        data-id={caseItem.Id}
+                                        checked={caseItem.selected}
+                                        onchange={handleCheckboxChange}>
+                                    </lightning-input>
+                                </td>
+                                <td>{caseItem.CaseNumber}</td>
+                                <td>{caseItem.Owner.Name}</td>
+                            </tr>
+                        </template>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Messaggio se non ci sono case da mostrare -->
+        <template if:true={cases.length} if:false={cases.length > 0}>
+            <div class="empty-message">Nessun Case trovato.</div>
+        </template>
+
+        <!-- Paginazione -->
+        <div class="pagination-container">
+            <div class="pagination-buttons">
+                <lightning-button 
+                    label="Precedente"
+                    onclick={handlePreviousPage}
+                    class="slds-button_neutral"
+                    disabled={isFirstPage}>
+                </lightning-button>
+                <lightning-button 
+                    label="Successivo"
+                    onclick={handleNextPage}
+                    class="slds-button_neutral"
+                    disabled={isLastPage}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- Selezione del nuovo owner e aggiornamento -->
+        <div class="select-user-container">
+            <label for="newOwner">Nuovo assegnatario:</label>
+            <lightning-combobox 
+                name="newOwner"
+                options={userOptions}
+                value={selectedOwnerId}
+                placeholder="Seleziona un nuovo assegnatario"
+                onchange={handleOwnerChange}>
+            </lightning-combobox>
+        </div>
+
+        <div class="update-button-container">
+            <button class="update-button" onclick={handleUpdateOwner}>Aggiorna Owner</button>
+        </div>
+    </lightning-card>
+</template>

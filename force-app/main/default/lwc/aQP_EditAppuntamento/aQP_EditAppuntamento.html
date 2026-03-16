@@ -1,0 +1,1050 @@
+<template>
+  <template if:true={isButtonVisible}>
+    <lightning-card title="Modifica Appuntamento">
+      <lightning-record-edit-form
+        object-api-name="AQP_Appuntamento__c"
+        record-id={recordId}
+        onsuccess={handleSuccess}
+        onerror={handleError}
+      >
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Case__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_TICKET_ACS__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_RICEZIONE_RICHIESTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_ORA_RICEZIONE_RICHIESTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Id_Appuntamento__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_INSERIMENTO_APP__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PRIMA_DATA_PROPOSTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_APPUNTAMENTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Id_Fascia__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Data_Da__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Data_A__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Concordato__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_ID_TICKET_ACS__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_ID_TICKET_SOL__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_TICKET_SOL__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_MAT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPO_SERVIZIO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TASSONOMIA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DETTAGLIO_TICKET_ACS__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPOLOGIA_CONTRATTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPO_ALLACCIO_DA_REALIZZARE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_STATO_APPUNTAMENTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CAUSALE_ANNULLAMENTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LATITUDINEBOOKING__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LONGITUDINEBOOKING__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_IdTicketOriginario__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_NUMERO_PREVENTIVO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_PREVENTIVO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TOTALE_PREVENTIVO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_data_firma_preventivo__c"
+            ></lightning-input-field>
+          </div>
+          <!--Sezione Intestatorio-->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CODICE_BP__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CODICE_CA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_NOME_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COGNOME_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COD_FISCALE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_DI_NASCITA_PERSONA_FISICA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LUOGO_NASCITA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_SESSO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPO_PERSONA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_INDIRIZZO_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_SOTTOCIVICO_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COMUNE_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TEL_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LUOGO_REGISTRAZIONE_IMPRESA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CLASSIFICAZIONE_FISCALE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PRIVATO_ORGANIZZAZIONE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CIVICO_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CAP_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_NAZIONE_INT__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TEL_2_INT__c"
+            ></lightning-input-field>
+          </div>
+          <!-- Sezione Richiedente -->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COGNOME_RICHIEDENTE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_NOME_RICHIEDENTE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COD_FISCALE_RICH__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TEL_RICHIEDENTE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DATA_NASCITA_RIC__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPOLOGIA_RICH__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_EMAIL__c"
+            ></lightning-input-field>
+          </div>
+          <!-- Sezione Indirizzo di Recapito Fattura/Plico -->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_DENOM_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_INDIRIZZO_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CAP_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COMUNE_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PROVINCIA_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PRESSO_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CIVICO_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_SOTTOCIVICO_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CASELLA_RECAPITO_BOLLETTA__c"
+            ></lightning-input-field>
+          </div>
+          <!-- Sezione Scheda Tecnica - Edificio -->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_VIA_EDIFICIO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Via_Edificio_Descrizione__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_VIA4_EDIFICIO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CIVICO_EDIFICIO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_SOTTOCIVICO_EDIFICIO__c"
+            ></lightning-input-field>
+          </div>
+          <!-- Sezione Scheda Tecnica - Ubicazione Acqua -->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_VIA_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Via_Acqua_Descrizione__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_VIA4_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_CIVICO_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_SOTTOCIVICO_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_da_ubicare_acqua__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PROIEZIONE_MT_IDRICO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COD_UBIC_APP__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LATITUDINE_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_LONGITUDINE_ACQUA__c"
+            ></lightning-input-field>
+          </div>
+          <!-- Sezione Scheda Tecnica - Impianto -->
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COD_IMPIANTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPO_IMPIANTO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_TIPO_SCARICO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_NOTE_ABITATO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PIANO_TUTELA_DELLE_ACQUE__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Autorizzazione_Scarico__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c"
+            ></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_PROVINCIA_AUTORIZZAZIONE_SCARICO__c"
+            ></lightning-input-field>
+          </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_COMUNICAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_SOCIETA_TERZE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONTRATTO_DA_SUB_INN__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONTATORE_DA_SUB_INN__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_TIPO_LETTURA_SUB__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_NECESSITA_BON_SOSTITUZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONTATORE_SOSTITUITO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_LETTURA_SOSTITUITO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_Lettura_Contatore_Sostituito__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_TIPO_LETTURA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ANOMALIE_CONT_SOST__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CODICE_SIGILLO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CARATTERISTICHE_LUOGO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ACCESSIBILITA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_SEQUENZA_CONTATORI__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONTATORE_ANT_SUCCESSIVO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CODICE_DIVISIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CODICE_MAGAZZINO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONTATORE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_LETTURA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_Lettura_Contatore__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_NOTE_INSTALLATORE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_NOTE_PER_IL_LETTURISTA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_LETTURA_CONT_PADRE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_Lettura_Contatore_Padre__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_ATTIVAZIONE_ALLACCIAMENTO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CAUSALE_ATTIVAZIONE_POZZETTO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ESITO_GEOCALL__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ESITO_SAP__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_ESECUZIONE_APPUNTAMENTO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CAUSALE_ESITO_SOPRALLUOGO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CAUSALE_ESITO_APT__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CLIENTE_PRESENTE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CLIENTE_ACCETTA_PREVENTIVO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ContrattoObbligatorio__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_preventivo_compilato__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ACQUISISCE_FIRMA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_FirmaPreventivo__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_FirmaContratto__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_STAMPA_CONSEGNACONTRATTO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ModificaTipoImpianto__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_INTESTATARIO_DELEGATO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_NOME_SQUADRA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_COGNOME_OPERATORE_ASSEGNATARIO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_NOME_OPERATORE_ASSEGNATARIO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CON_SOPRALLUOGO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CON_PRESENZA_CLIENTE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CONSENSO_ANTICIPO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_RITARDO_CAUSA_CLIENTE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_INIZIO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ORA_INIZIO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_SBLOCCO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_ORA_SBLOCCO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_CAUSALE_ATTIVITA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_SOTTOSCRIZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_DATA_CONSEGNA__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_SMS__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_FLAG_PERSONALIZZATO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LIVELLO_APPLICATO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LIVELLO_DI_SERVIZIO__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LONGITUDINE_INIZIO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LATITUDINE_INIZIO_PRESTAZIONE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LONGITUDINE__c"
+              ></lightning-input-field>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+              <lightning-input-field
+                field-name="AQP_LATITUDINE__c"
+              ></lightning-input-field>
+            </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_EMAIL_PEC__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_RAG_SOC_INT__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_P_IVA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NUMERO_DI_REGISTRO_IMPRESA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_AUTORIZZAZIONE_SCARICO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NOLO_CONTATORE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_SETTORE_INDUSTRIALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NON_DISALIMENTABILE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CAUSALE_NON_DISALIMENTABILITA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_TICKET_IMPIANTO_PADRE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CONTATORE_PADRE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COD_IMPIANTO_PADRE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PRESCRIZIONI_TECNICHE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PERTINENZA_REALIZZ_IMPIANTI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_AUTORIZZAZIONI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Contatore_Aggiuntivo__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MULTIPLO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MULTIPLO_PUNTI_TOTALI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MULTIPLO_DA_ATTIVARE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PREDISP_NICCHIA_MULTIPLO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_IMPMULTIPLO_ESISTENTE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_IMPMULTIPLO_DA_REALIZZARE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COLLOCAZIONE_CONTATORE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PAVIMENTAZIONE_STRADALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Trasformazione__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Adeguamento_calibro__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Maggiorazione_Industriale__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_ONERI_COMUNALI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MAGGIORAZIONI_VIABILITA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NON_FATTIBILITA_ALLACCIAMENTO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CAUS_NON_FATTIBILITA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_ANNOTAZ_TECNICO_REALIZZATIVE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PRESCRIZIONI_REQUISITI_TECNCI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MANOMISSIONE_SEDE_STRADALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_N_MODULI_CONTRATTUALI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_N_MODULI_RILEVATI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_UNITA_MODULO_CONTRATTUALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COMPONENTI_NUCLEO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PRESENZE_STABILI__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_TIPO_USO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CODICE_ZCOC__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_MODALITA_DI_PAGAMENTO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CAUSALE_ESENZIONE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_FINE_CONTRATTO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_TIPO_EDIFICIO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COMUNE_AMMINISTRATIVO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COMUNE_CATASTALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_CODICE_COMUNE_CATASTALE__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_SEZIONE_URBANA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_FOGLIO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_PARTICELLA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_SUB__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NON_ACCATASTATO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Non_accatastabile__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Titolo_di_possesso__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_ALTRO_TITOLO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_TITOLO_POSSESSO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Tipo_Concessione_Edilizia__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NUM_CONCESSIONE_EDILIZIA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_CONCESSIONE_EDILIZIA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COMUNE_CONCESSIONE_EDILIZIA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Proprieta_del_muro__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Fonti_idriche_alternative__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Tipo_allacciamento_fogna__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_EFFETTUA_SOPRALLUOGO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Esito_Sopralluogo__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_ESITO_SOPRALLUOGO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_ORA_ESITO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_TIPO_LAVORO_IDRICO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_TIPO_LAVORO_FOGNA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_COGNOME_OPERATORE_ESITO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_NOME_OPERATORE_ESITO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATASTAMP__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DATA_RICEZIONE_DISDETTA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_ORA_RICEZIONE_DISDETTA__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DOC_VINCOLANTE_X_ALLACCIO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_DOC_NON_VINCOLANTE_X_ALLACCIO__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_IdDocumentiConsegnati__c"></lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field field-name="AQP_Changes__c"></lightning-input-field>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+            <lightning-input-field
+              field-name="AQP_Request__c"
+            ></lightning-input-field>
+          </div>
+        </div>
+        <div class="slds-m-top_medium slds-text-align_center">
+          <lightning-button
+                  variant="brand"
+                  type="submit"
+                  label="Salva"
+          ></lightning-button>
+        </div>
+      </lightning-record-edit-form>
+    </lightning-card>
+  </template>
+  <template if:false={isButtonVisible}>
+    <div class="slds-p-around_medium">
+      <div class="slds-text-align_center">
+        <h2 class="slds-text-heading_medium slds-text-color_error">
+          Attenzione!
+        </h2>
+        <p class="slds-text-body_regular">
+          Non e' possibile modificare l'appuntamento in questa determinata fase
+          del Processo
+        </p>
+      </div>
+    </div>
+  </template>
+</template>

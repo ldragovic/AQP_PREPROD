@@ -1,0 +1,9 @@
+/**
+ * Created by do.migliaccio on 29/11/2023.
+ */
+
+.my-modal-footer {
+    --slds-c-modal-footer-color-background: White;
+    --slds-c-modal-sizing-border: 0px;
+    --slds-c-modal-shadow: 0;
+}

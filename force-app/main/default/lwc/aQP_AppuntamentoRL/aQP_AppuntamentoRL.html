@@ -1,0 +1,290 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <!--SPINNER-->
+    <template if:true={showSpinner}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!--END SPINNER-->
+    <template if:true={showGeoCall}>
+        <!--Page Header-->
+        <article class="slds-card">
+            <div class="slds-page-header">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                                <span class="slds-icon_container slds-icon-standard-opportunity">
+                                    <lightning-icon icon-name="standard:channel_program_levels" alternative-text="Appuntamenti" title="Appuntamenti"></lightning-icon>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <div class="slds-page-header__name">
+                                    <div class="slds-page-header__name-title">
+                                        <h1>
+                                            <span>Appuntamenti</span>
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+                            <lightning-button-icon icon-name="utility:refresh" alternative-text="refresh" class="slds-m-left_xx-small slds-float_right" title="refresh" onclick={getAppuntamentiRL}></lightning-button-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <div>
+            <!--List-->
+            <template lwc:if={flagShowTable}>
+                <div>
+                    <div style="overflow-x: auto; padding-top: 15px; width: 100%">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-scrollable_x">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="ID App">ID App</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Data Da">Data</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Data A">Fascia Da</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Data A">Fascia A</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Stato">Stato</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Stato">Causale</div>
+                                    </th>
+                                    <!--BG-001270 Eliminare Id Fascia-->
+                                    <!--th class="" scope="col">
+                                        <div class="slds-truncate" title="Id Fascia">Id Fascia</div>
+                                    </th-->
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Id Fascia">Tipo Appuntamento</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Concordato">Concordato</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={pageData} for:item="app">
+                                    <tr key={app.Id} class="slds-hint-parent lineH">
+                                        <th scope="row">
+                                            <div class="slds-truncate"><a id={app.Id} onclick={openSubTab}>{app.AQP_Id_Appuntamento__c}</a></div>
+                                        </th>
+                                        <td>
+                                            <div class="slds-truncate">{app.data}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate">{app.fasciaDa}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate">{app.fasciaA}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate">{app.AQP_Stato__c}</div>
+                                        </td>
+                                        <template if:true={app.AQP_isAnnullato}>
+                                            <td>
+                                                <div class="slds-truncate">{app.AQP_Causale__c}</div>
+                                            </td>
+                                        </template>
+                                        <template if:false={app.AQP_isAnnullato}>
+                                            <td>
+                                                <div class="slds-truncate">{app.AQP_CAUSALE_ESITO_APT__c}</div>
+                                            </td>
+                                        </template>
+                                        <!--BG-001270 Eliminare Id Fascia-->
+                                        <!--td>
+                                            <div class="slds-truncate">{app.AQP_Id_Fascia__c}</div>
+                                        </td-->
+                                        <td>
+                                            <div class="slds-truncate">{app.AQP_TIPO_SERVIZIO__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate">{app.concordato}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!--* ***************************** PAGINAZIONE ************************************-->
+                    <br />
+                    <div>
+                        <div class="slds-align_absolute-center paddingPages">
+                            <template if:true={disablePrevious}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</template>
+                            <template if:false={disablePrevious}>
+                                <a onclick={handlePrevious} onkeypress={handlePrevious} tabindex="0" role="link" aria-label="Vai alla pagina precedente">Indietro</a>
+                                &nbsp;
+                            </template>
+                            <lightning-formatted-number value={page}></lightning-formatted-number>
+                            &nbsp;/&nbsp;
+                            <lightning-formatted-number value={totalPages}></lightning-formatted-number>
+                            <template if:false={disableNext}>
+                                &nbsp;&nbsp;
+                                <a onclick={handleNext} onkeypress={handleNext} tabindex="0" role="link" aria-label="Vai alla pagina successiva">Avanti</a>
+                            </template>
+                        </div>
+                        <div style="width: 100%; height: 50px">
+                            <div style="float: right">
+                                <div class="slds-page-header__col-actions">
+                                    <div class="slds-page-header__controls">
+                                        <div class="slds-page-header__control">
+                                            <lightning-combobox label="Numero righe mostrate" value={rowPerPageRender} options={numberOfResultPerPage} onchange={handleRowPerPage} dropdown-alignment="auto"></lightning-combobox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template lwc:else>
+                <p style="line-height: 50px; text-align: center; margin-top: 100px">Non esiste ancora un appuntamento per questo Case.</p>
+            </template>
+        </div>
+
+        <!--MODAL SLOT APPUNTAMENTI-->
+        <template if:true={showModalSlot}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={closeModal}>
+                        <lightning-icon class="whiteIcon" icon-name="utility:close"></lightning-icon>
+                    </button>
+                    <div class="slds-modal__header">
+                        <template if:true={flagModificaApp}>
+                            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Modifica Appuntamento</h1>
+                        </template>
+                        <template if:false={flagModificaApp}>
+                            <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate">Nuovo Appuntamento</h1>
+                        </template>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <template if:true={flagModificaApp}>
+                            <p style="text-align: center">Stai modificando il seguente Appuntamento</p>
+                            <div class="demo-only demo-only--sizing slds-grid slds-wrap slds-box" style="padding: 0; margin: 15px 0 15px 0">
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-047">Data</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-047" readonly="" placeholder="" class="slds-input" value={appDaModificare.data} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-048">Orario Inizio</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-048" readonly="" placeholder="" class="slds-input" value={appDaModificare.fasciaDa} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-049">Orario Fine</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-049" readonly="" placeholder="" class="slds-input" value={appDaModificare.fasciaA} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <p style="text-align: center; font-size: 20px">Data massima appuntamento per rientrare nell'indicatore IA24 : {maxDateIA24format}</p>
+                        <br />
+                        <template if:true={flagFasciaPrimaData}>
+                            <p style="text-align: center">Slot Prima Data</p>
+                            <div class="demo-only demo-only--sizing slds-grid slds-wrap slds-box" style="padding: 0; margin: 15px 0 15px 0">
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0471">Data</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0471" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.dataAppuntamento} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0481">Orario Inizio</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0481" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaDaApp} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0491">Orario Fine</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0491" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaAApp} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <p style="text-align: center">Seleziona Fascia Appuntamento</p>
+                        <lightning-combobox label="Seleziona Data" value={valueDate} placeholder="Seleziona Data" options={optionsDate} onchange={changeDataPicklist}></lightning-combobox>
+                        <lightning-combobox label="Seleziona Fascia" value={valueFascia} placeholder="Seleziona Fascia" options={optionsFasce} onchange={changeOrarioPicklist} disabled={disableFasce}></lightning-combobox>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModal}>Annulla</button>
+                        <button class="slds-button slds-button_brand" id="fascia" onclick={confermaAppuntamento}>Conferma Fascia Appuntamento</button>
+                        <template if:true={flagFasciaPrimaData}>
+                            <button class="slds-button slds-button_brand" id="primaData" onclick={confermaAppuntamento}>Conferma Prima Data Utile</button>
+                        </template>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <!--MODAL SLOT APPUNTAMENTI-->
+        <template if:true={showModalAnn}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={closeModalAnn}>
+                        <lightning-icon class="whiteIcon" icon-name="utility:close"></lightning-icon>
+                    </button>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Annulla appuntamento</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p style="text-align: center">Per annullare l'appuntamento seleziona al causale:</p>
+                        <lightning-combobox data-id="id-causale" onchange={changeCausale} placeholder="Selezionare la causale" options={picklistCausali}></lightning-combobox>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModalAnn}>Annulla</button>
+                        <button class="slds-button slds-button_brand" onclick={annullaAppuntamento}>Conferma</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </template>
+    <template if:false={showGeoCall}>
+        <p style="text-align: center; line-height: 30px">{messageValidation}</p>
+    </template>
+</template>

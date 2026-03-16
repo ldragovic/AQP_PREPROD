@@ -1,0 +1,160 @@
+<template>
+    <!--Page Header-->
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:channel_program_levels" alternative-text={nomeScheda} title={nomeScheda}></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>Scheda Cliente</span>
+                                        <span class="slds-page-header__title slds-truncate" title="Recently Viewed"><strong>{nomeScheda}</strong></span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <div>Sono stati trovati {numeroRecord} risultati</div>
+                            <div>{contesto}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-combobox label="Numero righe mostrate" value={rowPerPageRender} options={numberOfResultPerPage} onchange={handleRowPerPage} dropdown-alignment="auto"></lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-meta">
+                    <p class="slds-page-header__meta-text"></p>
+                </div>
+                <div class="slds-page-header__col-controls">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <div class="slds-dropdown-trigger slds-dropdown-trigger_click"></div>
+                        </div>
+                        <div class="slds-page-header__control">
+                            <div class="slds-dropdown-trigger slds-dropdown-trigger_click"></div>
+                        </div>
+                        <div class="slds-page-header__control"></div>
+                        <div class="slds-page-header__control"></div>
+                        <div class="slds-page-header__control"></div>
+                    </div>
+                </div>
+                <!--div class="slds-page-header__control"-->
+
+                <!--/div-->
+            </div>
+            <!--GESTIONE FILTRI-->
+            <div class="slds-p-around_x-small">
+                <lightning-layout>
+                    <template if:true={mostraFiltroCA}>
+                        <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                            <lightning-combobox name="CAfilter" label="Conto Contrattuale" value={selectedCA} placeholder="" options={CAOptions} onchange={handleCAFilterChange} class={CAfilterClass} disabled={disableCACombobox}></lightning-combobox>
+                            <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messCANonCompilato}</div>
+                        </lightning-layout-item>
+                        <template if:true={showDropdownPreventivi}>
+                            <template if:true={selectedCA}>
+                                <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                    <lightning-combobox name="ContractFilter" label="Contratto" value={selectedContract} placeholder="" options={contractOptions} onchange={handleContractFilterChange} class={contractFilterClass} disabled={disableContractCombobox}></lightning-combobox>
+                                    <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messContractNonCompilato}</div>
+                                </lightning-layout-item>
+                            </template>
+                        </template>
+                        <template if:true={isFatture}>
+                            <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                <lightning-input type="text" label="Numero Fattura" onchange={handleNumFatturaChange} data-id="filtroNumFatturaInput"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                <lightning-input type="text" label="Anno Fattura" onchange={handleAnnoFatturaChange} class={annoFatturaClass} data-id="filtroAnnoFatturaInput"></lightning-input>
+                                <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messAnnoNonNumerico}</div>
+                            </lightning-layout-item>
+                        </template>
+                        <template if:true={isLetture}>
+                            <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                <lightning-input type="date" label="Data partenza letture" onchange={handleDataPartenzaLettureChange} data-id="filtroDataPartenzaLettureInput"></lightning-input>
+                            </lightning-layout-item>
+                        </template>
+
+                        <template if:true={isEstrattoConto}>
+                            <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                <lightning-input type="text" label="Numero Estratto Conto" onchange={handleNumECChange} data-id="filtroNumECInput"></lightning-input>
+                            </lightning-layout-item>
+                        </template>
+
+                        <template if:true={showDropdownPreventivi}>
+                            <template if:true={isPreventivi}>
+                                <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                                    <lightning-input type="text" label="Numero Preventivo" onchange={handleNumPreventivoChange} data-id="filtroNumPreventivoInput"></lightning-input>
+                                </lightning-layout-item>
+                            </template>
+                        </template>
+                    </template>
+                </lightning-layout>
+            </div>
+            <div>
+                <lightning-button label="Cerca" variant="brand" onclick={searchData}></lightning-button>
+            </div>
+        </div>
+    </article>
+
+    <div>
+        <br />
+
+        <!--List-->
+        <div>
+            <lightning-card>
+                <template if:true={showSpinner}>
+                    <lightning-spinner></lightning-spinner>
+                </template>
+                <template if:true={isDataFound}>
+                    <lightning-datatable key-field="id" data={dataToDisplay} columns={columns} sorted-by={sortBy} sorted-direction={sortDirection} onsort={doSorting} onrowaction={handleRowAction} hide-checkbox-column="true" column-widths-mode="auto"></lightning-datatable>
+
+                    <br />
+
+                    <!--<div class="slds-align_absolute-center">
+                        <template if:true={isCase}>
+                            <lightning-button
+                                label="Scarica Selezionate"
+                                variant="brand"
+                                onclick={scaricaSelezionate}
+                            ></lightning-button>
+                        </template>
+                    </div>-->
+
+                    <!--* ***************************************************************** PAGINAZIONE-->
+                    <br />
+                    <div>
+                        <div class="slds-align_absolute-center paddingPages">
+                            <template if:true={disablePrevious}>
+                                <!--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-->
+                            </template>
+                            <template if:false={disablePrevious}>
+                                <lightning-button variant="base" label="Indietro" title="Indietro" onclick={handlePrevious} class="slds-m-left_x-small"></lightning-button>
+                                &nbsp;
+                            </template>
+                            <lightning-formatted-number value={page}></lightning-formatted-number>
+                            &nbsp;/&nbsp;
+                            <lightning-formatted-number value={totalPages}></lightning-formatted-number>
+                            <template if:false={disableNext}>
+                                &nbsp;&nbsp;
+                                <lightning-button variant="base" label="Avanti" title="Avanti" onclick={handleNext} class="slds-m-left_x-small"></lightning-button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <template if:false={isDataFound}>
+                    <div class="slds-align_absolute-center slds-p-around_x-small">{noResultsMessage}</div>
+                </template>
+            </lightning-card>
+        </div>
+    </div>
+</template>

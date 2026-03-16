@@ -1,0 +1,336 @@
+.THIS.custom-header {
+  background-color: rgb(20, 46, 72);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* ––– Notifiche (DESKTOP) ––– */
+.THIS .notification-container {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;      /* spazio tra campanella e lente */
+  cursor: pointer;
+}
+.THIS .icon-bell {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  transition: fill 0.3s;
+}
+.THIS .notification-container:hover .icon-bell {
+  fill: #add8e6;           /* stesso hover di .icon-search */
+}
+.THIS .notification-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+}
+.THIS .notification-container .notifications-dropdown {
+  position: absolute;
+  top: 100%;        /* subito sotto il contenitore */
+  right: 0;         /* allinea il bordo destro con quello del container */
+  margin: 0;        /* rimuove margin-top */
+  background: #fff;
+  color: rgb(20,46,72);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  border-radius: 4px;
+  width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 1002;
+}
+.THIS .notification-item {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+.THIS .notification-item:last-child {
+  border-bottom: none;
+}
+.THIS .no-notifications {
+  padding: 1rem;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* --- Desktop/Tablet Header --- */
+.THIS .desktop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  height: 100px;
+}
+.THIS .desktop-header .header-left {
+  display: flex;
+  flex-direction: column;
+}
+.THIS .desktop-header .bottom-row {
+  display: flex;
+  align-items: center;
+}
+.THIS .desktop-header .logo-link {
+  margin-right: 20px;
+}
+.THIS .desktop-header .logo {
+  height: 50px;
+  width: auto;
+}
+.THIS .desktop-header .nav-links a {
+  margin-right: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.THIS .desktop-header .nav-links a:hover {
+  color: #add8e6;
+}
+
+.THIS .desktop-header .header-right {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.THIS .desktop-header .search-container {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+.THIS .desktop-header .search-icon {
+  cursor: pointer;
+  margin-right: 10px;
+  transition: fill 0.3s;
+}
+.THIS .desktop-header .icon-search {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+.THIS .desktop-header .icon-search:hover {
+  fill: #add8e6;
+}
+.THIS .desktop-header .search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  background-color: #fff;
+  color: #000;
+}
+.THIS .desktop-header .search-input.open {
+  width: 150px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+
+.THIS .desktop-header .user-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.THIS .desktop-header .user-menu:hover .user-name {
+  color: #add8e6;
+}
+.THIS .desktop-header .user-name {
+  font-size: 14px;
+  margin-right: 5px;
+}
+.THIS .desktop-header .icon-caret {
+  width: 10px;
+  height: 10px;
+  fill: #fff;
+}
+.THIS .desktop-header .user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  color: rgb(20,46,72);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 150px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1001;
+}
+.THIS .desktop-header .dropdown-item {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+}
+.THIS .desktop-header .dropdown-item:hover {
+  background-color: #f2f2f2;
+}
+
+/* --- Mobile Header --- */
+.THIS .mobile-header {
+  display: none;
+}
+@media only screen and (max-width: 767px) {
+  .THIS .desktop-header {
+    display: none;
+  }
+  .THIS .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    height: 100px;
+  }
+  .THIS .mobile-left,
+  .THIS .mobile-center,
+  .THIS .mobile-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .THIS .mobile-left {
+    justify-content: flex-start;
+  }
+  .THIS .mobile-right {
+    justify-content: flex-end;
+  }
+  .THIS .small-logo {
+    height: 30px;
+    width: auto;
+    cursor: pointer;
+  }
+
+  /* Burger dropdown */
+  .THIS .burger-dropdown {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    background-color: rgb(20,46,72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    z-index: 1001;
+  }
+  .THIS .burger-dropdown .dropdown-item {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+  }
+  .THIS .burger-dropdown .dropdown-item:hover {
+    background-color: #add8e6;
+    color: #000;
+  }
+
+  /* Search container al centro */
+  .THIS .mobile-header .search-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .THIS .mobile-header .search-container .search-icon {
+    margin-right: 5px;
+  }
+  .THIS .mobile-header .search-container .search-input {
+    width: 120px;
+    opacity: 1;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #000;
+    transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  }
+  .THIS .user-dropdown-mobile {
+    position: absolute;
+    top: 100px;
+    right: 10px;
+    background-color: #fff;
+    color: rgb(20,46,72);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 150px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+  }
+  .THIS .user-dropdown-mobile .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+    text-align: right;
+  }
+  .THIS .user-dropdown-mobile .dropdown-item:hover {
+    background-color: #f2f2f2;
+  }
+
+  /* Utente: mostra le iniziali */
+  .THIS .user-menu-mobile {
+    cursor: pointer;
+  }
+  .THIS .user-initials {
+    background-color: #fff;
+    color: rgb(20,46,72);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+  }
+}
+
+/* ---- SEARCH ICON colore base + hover ---- */
+.THIS .search-icon lightning-icon svg {
+  fill: #fff;
+  transition: fill 0.3s;
+  width: 20px;
+  height: 20px;
+}
+.THIS .search-icon:hover lightning-icon svg {
+  fill: #add8e6;
+}
+
+/* ---- FRECCINA USER ICON colore base + hover ---- */
+.THIS .user-menu .icon-caret lightning-icon svg {
+  fill: #fff;
+  transition: fill 0.3s;
+}
+.THIS .user-menu:hover .icon-caret lightning-icon svg {
+  fill: #add8e6;
+}
+
+.THIS .notification-wrapper {
+  margin-right: 20px;
+  padding: 5px;
+  border-radius: 4px;
+  fill: #fff;
+}
+
+.THIS .notification-wrapper:hover {
+  fill: #add8e6;
+  cursor: pointer;
+}

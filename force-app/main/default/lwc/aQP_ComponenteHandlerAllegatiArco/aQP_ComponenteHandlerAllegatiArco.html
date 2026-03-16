@@ -1,0 +1,13 @@
+<!--
+ - Created by fabriziocitro on 17/02/25.
+ -->
+
+<!-- AQP Componente Handler Allegati Arco -->
+<template>
+    <template if:true={isOwner}>
+        <c-a-q-p_-upload-allegati-arco record-id={recordId}></c-a-q-p_-upload-allegati-arco>
+    </template>
+    <template if:false={isOwner}>
+        <c-a-q-p_-documenti-a-r-c-o record-id={recordId}></c-a-q-p_-documenti-a-r-c-o>
+    </template>
+</template>

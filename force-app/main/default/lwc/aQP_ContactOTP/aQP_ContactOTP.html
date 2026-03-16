@@ -1,0 +1,74 @@
+<!--
+ - Created by Do.Migliaccio on 08/09/2023.
+ -->
+
+<!-- AQPContactOTP -->
+<template>
+    <h1 style="display: none">{recordId}</h1>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" variant="brand" size="medium">
+        </lightning-spinner>
+    </template>
+    <h1 if:true={showTitleAndFooter} class="slds-modal__title slds-text-align_center slds-p-around_small">Modifica Contatto</h1>
+    <!-- Struttura:
+        Griglia esterna: [ Col 1 | Col 2]
+        Col1 ha un altra griglia: [Col 1.1 4/6] [col 1.2 2/6] e contiene i 4 campi del form
+        Col2 ha soltanto i 2 tasti per lanciare il flow
+    -->
+    <div class={paddingClass}>
+        <!-- Prima Colonna, Col1 - Start-->
+        <div class="slds-col">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <!--<lightning-input id="el01" type="text" label="Nome:" value={emailDB} required="true" onchange={handleChangeEmail}></lightning-input>-->
+                <!-- Prima Colonna, Col1.1 - Start-->
+                <div class="slds-col slds-size_4-of-6">
+                    <legend class="slds-form-element__legend slds-form-element__label">Email</legend>
+                    <lightning-input class="formEl04" type="email" variant="label-hidden"  value={emailValue} onchange={handleChangeEmail}></lightning-input>
+                    <div if:false={cellulareNonObbligatorio}>
+                        <lightning-input class="formEl03" type="tel" label="Cellulare" required="true" pattern="[0-9]{9,10}" value={mobileValue} onchange={handleChangeMobile}></lightning-input>
+                    </div>
+                    <div if:true={cellulareNonObbligatorio}>
+                        <lightning-input class="formEl03" type="tel" label="Cellulare" pattern="[0-9]{9,10}" value={mobileValue} onchange={handleChangeMobile}></lightning-input>
+                    </div>
+                </div>
+                <!-- Prima Colonna, Col1.1 - End-->
+                <!-- Seconda Colonna, Col1.2 - Start-->
+                <div class="slds-col slds-size_2-of-6">
+                    <label>Verificata
+                        <lightning-input class="EmailCBX" type="checkbox" variant="label-hidden" value={emailCheckBox} checked={emailCheckBox} onchange={handleChangeToggleEmail}></lightning-input>
+                    </label>
+                    <br>
+                    <label>Verificato
+                        <lightning-input class="NumeroCBX" type="checkbox" variant="label-hidden" value={mobileCheckBox} checked={mobileCheckBox} onchange={handleChangeToggleMobile}></lightning-input>
+                    </label>
+                </div>
+                <!-- Seconda Colonna, Col1.2 - End-->
+            </div>
+        </div>
+        <!-- Prima Colonna, Col1 - End-->
+        <!-- Seconda Colonna, Col2 - Start-->
+        <div class="slds-col" style="margin-top: 7px">
+            <div class="slds-p-top_medium">
+                <lightning-button  disabled={disableEmailButton} data-id="EmailButton2" stretch variant="brand-outline" label="Verifica Email" icon-name="utility:email" onclick={handleClickEmail} ></lightning-button>
+                <div class="slds-p-top_medium">
+                    <lightning-button  disabled={disableMobileButton} data-id="MobileButton2" stretch variant="brand-outline" label="Verifica Numero Mobile" icon-name="utility:call" onclick={handleClickNumero} ></lightning-button>
+                </div>
+            </div>
+        </div>
+        <!-- Seconda Colonna, Col2 - End-->
+    </div>
+    <!-- Sezione Codici - Start -->
+    <div if:true={showOtpEmail} class="slds-text-title_bold slds-p-left_small slds-p-top_x-small">
+        OTP Email: {OTPnumber_email}
+    </div>
+    <div if:true={showOtpNumber} class="slds-text-title_bold slds-p-left_small slds-p-top_x-small slds-p-bottom_small">
+        OTP Numero: {OTPnumber_mobile}
+    </div>
+    <!-- Sezione Codici - End -->
+
+    <!-- Sezione Tasto Save - Start -->
+    <footer if:true={showTitleAndFooter} class="slds-modal__footer">
+        <lightning-button class="slds-p-right_small" variant="brand" label="Salva" icon-name="utility:save" onclick={checkBeforeSave} ></lightning-button>
+    </footer>
+    <!-- Sezione Tasto Save - End -->
+</template>

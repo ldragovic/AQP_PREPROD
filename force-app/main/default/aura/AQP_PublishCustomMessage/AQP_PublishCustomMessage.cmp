@@ -1,0 +1,22 @@
+<aura:component implements="force:hasRecordId,lightning:availableForFlowScreens">
+    <lightning:messageChannel
+        type="AQP_CustomAlerts__c"
+        aura:id="aqpCustomAlerts" />
+    <lightning:messageChannel
+            type="AQP_RefreshChannel__c"
+            aura:id="aqpRefAlerts" />
+
+    <lightning:button
+        onclick="{! c.handleClick }"
+        label="Avanti"
+        class="vlocity-btn slds-button slds-button_brand slds-size_1-of-1 slds-p-horizontal_none slds-text-align_center"
+    />
+    <aura:attribute
+        type="String"
+        name="caseId"
+        access="global"></aura:attribute>
+    <aura:attribute
+        type="String"
+        name="recordId"
+        access="global"></aura:attribute>
+</aura:component>

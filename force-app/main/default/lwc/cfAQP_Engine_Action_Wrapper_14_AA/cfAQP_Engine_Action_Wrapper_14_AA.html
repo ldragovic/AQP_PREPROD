@@ -1,0 +1,89 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_cmt-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_cmt-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_cmt-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_cmt-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_cmt-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_cmt-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_cmt-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22color:%20#236fa1;%20background-color:%20#ffffff;%22%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2018pt;%20background-color:%20#ffffff;%22%3EStep%20Attuale%20del%20Processo:%20%3Cem%3E%7BStep%7D%20di%20%7BCaseInfo.Steps__c%7D%3C/em%3E%3C/span%3E%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_cmt-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_cmt-custom-lwc-wrapper class="" element-name="c-a-q-p_-case-polling-component" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-a-q-p_-case-polling-component   record-id={recordId} ></c-a-q-p_-case-polling-component></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_cmt-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_cmt-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"SceltaAzione","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-scelta-azione-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-scelta-azione-manuale-italiano   record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"SceltaAzione","type":"custom","hasMergeField":false}]}' ></c-scelta-azione-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Azione","operator":"==","value":"RiattivaCase","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-riattiva-case-manuale-italiano" property='\{"LabelAzione":"{LabelAzione}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-riattiva-case-manuale-italiano   record-id={recordId}  -context-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Azione","operator":"==","value":"RiattivaCase","type":"custom","hasMergeField":false}]}' ></c-riattiva-case-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"AssegnaCoda","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-assegna-gruppo-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-assegna-gruppo-manuale-italiano   record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"AssegnaCoda","type":"custom","hasMergeField":false}]}' ></c-assegna-gruppo-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"GestioneContatore","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-gestione-contatore-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-gestione-contatore-manuale-italiano   -context-id={recordId}  record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"GestioneContatore","type":"custom","hasMergeField":false}]}' ></c-gestione-contatore-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-13","field":"Azione","operator":"==","value":"FineProcesso","type":"custom","hasMergeField":false}]}' ><c-cf-a-q-p_-chiusura_-case data-style-id="state0element0block_element7_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{records[0]}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-13","field":"Azione","operator":"==","value":"FineProcesso","type":"custom","hasMergeField":false}]}'  parent-attribute='\{"Status":"{status}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-a-q-p_-chiusura_-case>
+    </div>
+        </div></vlocity_cmt-block>
+    </div>
+        </div>
+      </vlocity_cmt-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_cmt-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_cmt-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_cmt-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22color:%20#236fa1;%20background-color:%20#ffffff;%22%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2018pt;%20background-color:%20#ffffff;%22%3EStep%20Attuale%20del%20Processo:%20%3Cem%3E%7BStep%7D%20di%20%7BCaseInfo.Steps__c%7D%3C/em%3E%3C/span%3E%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_cmt-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_cmt-custom-lwc-wrapper class="" element-name="c-a-q-p_-case-polling-component" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-a-q-p_-case-polling-component   record-id={recordId} ></c-a-q-p_-case-polling-component></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_cmt-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_cmt-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"SceltaAzione","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-scelta-azione-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-scelta-azione-manuale-italiano   record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"SceltaAzione","type":"custom","hasMergeField":false}]}' ></c-scelta-azione-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Azione","operator":"==","value":"RiattivaCase","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-riattiva-case-manuale-italiano" property='\{"LabelAzione":"{LabelAzione}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-riattiva-case-manuale-italiano   record-id={recordId}  -context-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Azione","operator":"==","value":"RiattivaCase","type":"custom","hasMergeField":false}]}' ></c-riattiva-case-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"AssegnaCoda","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-assegna-gruppo-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-assegna-gruppo-manuale-italiano   record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"AssegnaCoda","type":"custom","hasMergeField":false}]}' ></c-assegna-gruppo-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"GestioneContatore","type":"custom","hasMergeField":false}]}' >
+    <vlocity_cmt-custom-lwc-wrapper class="condition-element" element-name="c-gestione-contatore-manuale-italiano" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-gestione-contatore-manuale-italiano   -context-id={recordId}  record-id={recordId}  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"Azione","operator":"==","value":"GestioneContatore","type":"custom","hasMergeField":false}]}' ></c-gestione-contatore-manuale-italiano></vlocity_cmt-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-13","field":"Azione","operator":"==","value":"FineProcesso","type":"custom","hasMergeField":false}]}' ><c-cf-a-q-p_-chiusura_-case data-style-id="state0element0block_element7_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{records[0]}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-13","field":"Azione","operator":"==","value":"FineProcesso","type":"custom","hasMergeField":false}]}'  parent-attribute='\{"Status":"{status}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-a-q-p_-chiusura_-case>
+    </div>
+        </div></vlocity_cmt-block>
+    </div>
+        </div>
+      </vlocity_cmt-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_cmt-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_cmt-action>
+  
+            <vlocity_cmt-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_cmt-action>
+            </div>
+          </template>

@@ -1,0 +1,55 @@
+<!--
+ - Created by Do.Migliaccio on 25/07/2023.
+ -->
+
+<!-- A Qp Redirect Invio Pec -->
+<template>
+    <div>
+        <template if:true={showPec}>
+            <lightning-button variant="brand" label="Invio PEC" icon-name="utility:email" onclick={handleNavigate} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+        </template>
+        <template if:false={showPecComuneCliente}>
+        <template if:true={showPecComune}>
+            <lightning-button variant="brand" label="Invio PEC al Comune" icon-name="utility:email" onclick={handleNavigate} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+        </template>
+        <template if:true={showPecCliente}>
+            <lightning-button variant="brand" label="Invio PEC al Cliente" icon-name="utility:email" onclick={handleNavigate} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+        </template>
+        </template>
+        <template if:true={showPecComuneCliente}>
+            <lightning-button variant="brand" label="Invio PEC" icon-name="utility:email" onclick={handleShowModal} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+            <div if:true={showModal}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={handleCloseModal}>
+                            <lightning-icon class="whiteIcon" icon-name="utility:close" alternative-text="Chiudi" title="Chiudi"></lightning-icon>
+                            <span class="slds-assistive-text">Chiudi finestra</span>
+                        </button>
+                        <div class="slds-modal__header">
+                            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Invio PEC</h1>
+                        </div>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                            <p class="slds-text-align_center">Vuoi inviare una PEC al Comune o al Cliente?</p>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning-button variant="brand" label="Invio PEC al Comune" icon-name="utility:email" onclick={handleNavigate} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning-button variant="brand" label="Invio PEC al Cliente" icon-name="utility:email" onclick={handleNavigate} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </div>
+        </template>
+
+        <div if:true={showError} class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-12">
+                <lightning-icon class="slds-m-right_xx-small" variant="error" icon-name="utility:error" title="Error" size="small"></lightning-icon>
+            </div>
+            <div class="slds-col slds-size_11-of-12">{errorMessage}</div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,58 @@
+<!--
+ - Created by A.Musto on 11/05/2023.
+ -->
+
+<!-- Aqp Pulsantiera -->
+<template>
+
+<!--    <div if:false={showModal}>-->
+<!--        <lightning-button label="Inizia!" title="Gestione Anagrafica" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>-->
+<!--    </div>-->
+
+<!--    <template if:true={showModal}>-->
+<!--        <lightning-spinner if:true={showSpinner} variant="base" size="medium"></lightning-spinner>-->
+    <div if:true={showSpinner} class="slds-spinner_container">
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </div>
+    <div if:true={showModal}>
+        <lightning-card variant="narrow" title="Gestione Anagrafica" icon-name="utility:user">
+            <c-a-q-p_wizard-new-account-create-italiano prefill={jsonPrefill} layout="lightning"></c-a-q-p_wizard-new-account-create-italiano>
+        </lightning-card>
+        <footer class="slds-modal__footer">
+            <button if:true={showCloseButton} class="slds-button slds-button_brand" onclick={closeModal} aria-label="Pulsante Chiudi per uscire dalla form di gestione anagrafica">Chiudi</button>
+        </footer>
+    </div>
+
+<!--    </template>-->
+
+    <!--<template if:true={showModal}>
+
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small"
+                 aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container" tabindex=0>
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Chiudi" onclick={closeModal} aria-label=Chiudi>
+                        <lightning-icon icon-name="utility:close" size=medium title="Chiudi"
+                                        variant=inverse></lightning-icon>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Gestione Anagrafica</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                    <div>
+                        <lightning-card variant="narrow" title="Gestione Anagrafica" icon-name="utility:user">
+                            <c-a-q-p_wizard-new-account-create-italiano prefill={jsonPrefill} layout="lightning"></c-a-q-p_wizard-new-account-create-italiano>
+                        </lightning-card>
+                    </div>
+
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <button if:true={showCloseButton} class="slds-button slds-button_brand" onclick={closeModal} aria-label="Pulsante Chiudi per uscire dalla form di gestione anagrafica">Chiudi</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>-->
+</template>

@@ -1,0 +1,10 @@
+<!--
+ - Created by Do.Migliaccio on 26/07/2023.
+ -->
+
+<aura:documentation>
+    <aura:description>Documentation for AQP_InvioPEC</aura:description>
+    <aura:example name="AQP_InvioPEC" ref="AQP_InvioPEC" label="AQP_InvioPEC">
+        Example for AQP_InvioPEC
+    </aura:example>
+</aura:documentation>

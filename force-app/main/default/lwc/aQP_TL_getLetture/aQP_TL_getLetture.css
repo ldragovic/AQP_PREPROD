@@ -1,0 +1,34 @@
+.slds-button_brand[disabled],
+.slds-button_brand:disabled,
+.slds-button--brand[disabled],
+.slds-button--brand:disabled {
+  display: none !important;
+}
+
+td.slds-align_absolute-center {
+  height: 40px;
+}
+
+.spinner-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3); /* Sfondo semi-trasparente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000; /* Assicurati che sia sopra tutto */
+}
+
+.custom-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  color: #0070d2; /* Blu Salesforce */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 0 20px 0;
+  border-bottom: 2px solid #ddd; /* Linea sottile */
+}

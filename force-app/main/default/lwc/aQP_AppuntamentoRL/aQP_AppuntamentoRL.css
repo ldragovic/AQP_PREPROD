@@ -1,0 +1,18 @@
+.whiteIcon {
+    --lwc-colorTextIconDefault: white;
+}
+
+.widthSplit{
+    width: 50%!important;
+    display: inline-block!important;
+}
+
+.buttonrigth {
+    margin-right: 0;
+    margin-left: auto;
+    display: block;
+}
+
+.lineH{
+    line-height: 32px;
+}

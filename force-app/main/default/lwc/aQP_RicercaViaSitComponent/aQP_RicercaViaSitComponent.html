@@ -1,0 +1,201 @@
+<template>
+    <lightning-card>
+        <div slot="title">
+            <h1><strong>Ricerca coordinate impianto</strong></h1>
+        </div>
+        <div slot="actions">
+            <div
+                class="slds-p-around_small"
+                style="display: inline-block">
+                <lightning-button
+                    label="Reset Filtri Ricerca"
+                    onclick={resetFiltri}
+                    variant="destructive-text"></lightning-button>
+            </div>
+            <div
+                class="slds-p-around_small"
+                style="display: inline-block">
+                <lightning-button
+                    label="Aggiorna Filtri Ricerca"
+                    onclick={aggiornaFiltri}></lightning-button>
+            </div>
+            <div
+                class="slds-p-around_small"
+                style="display: inline-block">
+                <lightning-button
+                    label="Ricerca Via"
+                    onclick={recuperaVia}
+                    variant="brand-outline"></lightning-button>
+            </div>
+            <div
+                class="slds-p-around_small"
+                style="display: inline-block">
+                <lightning-button
+                    label="Conferma Via"
+                    onclick={confermaVia}
+                    variant="success"></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={sitSpinner}>
+            <lightning-spinner
+                variant="brand"
+                alternative-text="Recupero indirizzi sit"
+                size="medium"
+                class="spins"></lightning-spinner>
+        </template>
+
+        <!--template if:true={startSearch}-->
+        <!--div class="slds-p-around_small"><h3>Indirizzo Ricercato: {indirizzoInput} {capInput} {cittaInput} {provinciaInput}</h3></div-->
+
+        <!--************************TABELLA INDIRIZZI SAP -->
+        <lightning-card
+            title="Indirizzi SAP"
+            class="slds-card_boundary"
+            icon-name="standard:travel_mode">
+            <template if:false={sapScelto}>
+                <div>
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="4">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-input
+                                    type="text"
+                                    label="Indirizzo Stradario"
+                                    data-id="searchSapIndirizzoInput"
+                                    variant="label-hidden"
+                                    placeholder="Via da ricercare"
+                                    value={searchSapIndirizzo}></lightning-input>
+                            </div>
+                        </lightning-layout-item>
+
+                        <!--lightning-layout-item size="2">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-input
+                                    type="text"
+                                    label="Località Stradario"
+                                    data-id="searchSapLocalitàInput"
+                                    read-only="true"
+                                    value={searchSapLocalità}></lightning-input>
+                            </div>
+                        </lightning-layout-item-->
+
+                        <lightning-layout-item size="2">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-input
+                                    type="text"
+                                    data-id="searchSapCivicoInput"
+                                    label="Civico Stradario"
+                                    placeholder="Civico da ricercare"
+                                    variant="label-hidden"
+                                    value={searchSapCivico}></lightning-input>
+                            </div>
+                        </lightning-layout-item>
+
+                        <lightning-layout-item size="4">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-button
+                                    label="Associa Strada da denominarsi"
+                                    variant="brand"
+                                    onclick={associaStradaDenominarsi}></lightning-button>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+
+                <!--GESTIONE TABELLA-->
+                <template if:false={noResultSap}>
+                    <lightning-datatable
+                        data-id="tabellaSap"
+                        key-field="id"
+                        data={sapAddressList}
+                        columns={columnStradario}
+                        max-row-selection="1"></lightning-datatable>
+                </template>
+                <template if:true={noResultSap}>
+                    <div class="slds-p-around_small">
+                        <h2>Risultato SAP:</h2>
+                        <p>{noResultSapMessage}</p>
+                    </div>
+                </template>
+            </template>
+            <template if:true={sapScelto}>
+                <div
+                    class="slds-p-around_small"
+                    style="display: inline-block">
+                    <p>Stradario Sap già associato. Per riassociare e ripetere la procedura premere il bottone Reset</p>
+                </div>
+            </template>
+        </lightning-card>
+
+        <!--************************TABELLA INDIRIZZI SIT -->
+        <!--template if:false={noResultSit}-->
+        <lightning-card
+            title="Indirizzi SIT"
+            variant="Narrow"
+            icon-name="standard:system_and_global_variable">
+            <template if:false={sitScelto}>
+                <div>
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="4">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-input
+                                    type="text"
+                                    label="Indirizzo SIT"
+                                    data-id="searchSitIndirizzoInput"
+                                    value={searchSitIndirizzo}
+                                    placeholder="Via sit da ricercare"
+                                    variant="label-hidden"></lightning-input>
+                            </div>
+                        </lightning-layout-item>
+
+                        <!--lightning-layout-item size="2">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-input
+                                    type="text"
+                                    label="Località SIT"
+                                    read-only="true"
+                                    data-id="searchSitLocalitàInput"
+                                    value={searchSitLocalità}></lightning-input>
+                            </div>
+                        </lightning-layout-item-->
+
+                        <lightning-layout-item size="4">
+                            <div class="slds-p-around_medium lgc-bg">
+                                <lightning-button
+                                    label="Associa Centroide"
+                                    variant="brand"
+                                    onclick={associaCentroide}></lightning-button>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <template if:false={noResultSit}>
+                    <div style="height: 300px">
+                        <lightning-datatable
+                            data-id="tabellaSit"
+                            key-field="id"
+                            data={sitAddressList}
+                            columns={columns}
+                            max-row-selection="1"></lightning-datatable>
+                    </div>
+                </template>
+                <template if:true={noResultSit}>
+                    <div class="slds-p-around_small">
+                        <h2>Risultato SIT:</h2>
+                        <p>{noResultSitMessage}</p>
+                    </div>
+                </template>
+            </template>
+            <template if:true={sitScelto}>
+                <div
+                    class="slds-p-around_small"
+                    style="display: inline-block">
+                    <p>Coordinate geografiche già associate. Per riassociare e ripetere la procedura premere il bottone Reset</p>
+                </div>
+            </template>
+        </lightning-card>
+
+        <!--/template-->
+        <!--/template-->
+    </lightning-card>
+</template>

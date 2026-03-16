@@ -1,0 +1,39 @@
+/**
+ * Created by Do.Migliaccio on 08/09/2023.
+ */
+
+.allineaRiga{
+    margin-block: 30px;
+}
+.marginTopColonna{
+    margin-top: 11px;
+}
+
+.marginBody{
+    margin-right: -10%;
+    margin-top: -2%;
+}
+
+.marginTopBottom {
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+.alignTitle{
+    text-align: center;
+    margin-left: -6%;
+}
+
+.marginOTP{
+    margin-top: -3%;
+}
+
+.widthAndMArginTopToggle{
+    max-width: 15%;
+    margin-top: -9px;
+}
+
+.customRequired{
+    color: var(--slds-g-color-error-base-40, var(--lwc-colorTextError,rgb(234, 0, 30)));
+    margin-left: 3rem;
+}

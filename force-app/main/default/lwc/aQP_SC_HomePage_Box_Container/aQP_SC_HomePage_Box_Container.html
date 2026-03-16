@@ -1,0 +1,17 @@
+<template>
+    <div class="box-container">
+        <template for:each={boxesWithImageUrl} for:item="box">
+            <div key={box.id} class="box-item">
+                <a class="box" href={box.linkUrl} 
+                   onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave}>
+                    <img src={box.staticImageUrl} 
+                         alt={box.label} 
+                         class="box-image"
+                         data-static-src={box.staticImageUrl}
+                         data-animated-src={box.animatedImageUrl} />
+                </a>
+                <div class="box-label">{box.label}</div>
+            </div>
+        </template>
+    </div>
+</template>

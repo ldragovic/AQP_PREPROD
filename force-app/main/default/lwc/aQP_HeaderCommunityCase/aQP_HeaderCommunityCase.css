@@ -1,0 +1,44 @@
+.header-container {
+    background: white; /* Imposta lo sfondo bianco */
+    padding: 1rem;
+}
+
+.record-label {
+    font-size: 0.85rem; /* Font ridotto */
+    color: #5f5f5f;
+    margin: 0;
+}
+
+.record-name {
+    font-size: 1.1rem; /* Font principale */
+    margin: 0;
+}
+
+.slds-media{
+    margin-bottom: 1rem;
+}
+
+.record-field {
+    font-size: 0.85rem;
+    color: #5f5f5f;
+    /*font-weight: bold;*/
+}
+
+.record-value {
+    font-size: 0.95rem;
+    color: #000; /* Colore per i valori */
+}
+/* file: yourComponent.css */
+
+.itemSeparator:not(:last-child) {
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding-right: 0.75rem;
+    margin-right: 0.75rem;
+}
+
+/* Rimuove il bordo dall’ultimo elemento */
+.itemSeparator:last-child {
+  /* opzionale: per chiarezza */
+  border: none;
+  padding: 0;
+}

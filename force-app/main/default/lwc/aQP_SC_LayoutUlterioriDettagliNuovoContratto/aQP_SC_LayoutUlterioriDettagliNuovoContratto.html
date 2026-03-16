@@ -1,0 +1,356 @@
+<!--
+ - Created by fabriziocitro on 19/03/25.
+ -->
+
+<!-- AQP SC Layout Ulteriori Dettagli Nuovo Contratto -->
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner class="z-spinner" variant="brand"></lightning-spinner>
+    </template>
+    <div class="primaryDiv">
+        <lightning-card class="test" title="">
+            <lightning-record-edit-form object-api-name="AQP_Ulteriori_Dettagli__c" record-id={recordId}>
+                <lightning-progress-indicator current-step={currentStep} type="path">
+                    <template for:each={steps} for:item="step">
+                        <lightning-progress-step key={step.value} label={step.label} value={step.value}></lightning-progress-step>
+                    </template>
+                </lightning-progress-indicator>
+                <br />
+                <!-- Contenuto dinamico per ogni step -->
+                <template if:true={isStep1}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Tipologia</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Tipo_Richiesta__c" value={ulterioriDettagliRecord.AQP_Tipo_Richiesta__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Stato__c" value={ulterioriDettagliRecord.AQP_Stato__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" data-id="AQP_Desc_Tipo_Impianto__c" field-name="AQP_Desc_Tipo_Impianto__c" onchange={setTipoScarico} value={ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Impianto__c" data-id="AQP_Impianto__c" value={ulterioriDettagliRecord.AQP_Impianto__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Tipo_Somministrazione_Dipendente__c" data-id="AQP_Tipo_Somministrazione_Dipendente__c" value={ulterioriDettagliRecord.AQP_Tipo_Somministrazione_Dipendente__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep2}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Uso</div>
+                    <template if:true={noTipoUso}>
+                        <div style="padding: 0.25rem">
+                            <lightning-icon style="line-height: 22px" class="slds-float_left slds-p-right_x-small" size="xx-small" icon-name="utility:warning" alternative-text="Warning!" title="Warning" variant="warning"></lightning-icon>
+                            <p style="padding: 0.25rem">Non è possibile procedere alla compilazione dell'ulteriori dettagli per il tipo impianto selezionato.</p>
+                        </div>
+                    </template>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-combobox label="Uso del Servizio" data-id="AQP_Uso_Servizio_Dipendente__c" variant="label-inline" value={ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c} placeholder="" options={uso_servizioPicklist} onchange={setUsoServizio}></lightning-combobox>
+                            <!--<lightning-input-field disabled={isDisable} field-name="AQP_Uso_Servizio__c" value={ulterioriDettagliRecord.AQP_Uso_Servizio__c}></lightning-input-field>-->
+                        </div>
+                        <template if:true={showTipoScarico}>
+                            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                                <!--<lightning-input-field disabled={isDisable} field-name="AQP_Tipo_di_scarico__c" value={ulterioriDettagliRecord.AQP_Tipo_di_scarico__c}></lightning-input-field>-->
+                                <lightning-combobox onchange={changeTipoScarico} label="Tipo di Scarico" data-id="AQP_Tipo_di_scarico__c" variant="label-inline" value={ulterioriDettagliRecord.AQP_Tipo_di_scarico__c} placeholder="" options={tipo_scaricoPicklist}></lightning-combobox>
+                            </div>
+                        </template>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-combobox label="Non Disalimentabilità" disabled={editableDis} data-id="AQP_Non_Disalimentabile__c" variant="label-inline" value={ulterioriDettagliRecord.AQP_Non_Disalimentabile__c} onchange={changeDisalimentabilita} placeholder="" options={non_disPicklist}></lightning-combobox>
+                            <!--<lightning-input-field disabled={isDisable} field-name="AQP_Non_Disalimentabile__c" value={ulterioriDettagliRecord.AQP_Non_Disalimentabile__c}></lightning-input-field>-->
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Moduli_Impegnativi_Contr_Nr__c" field-name="AQP_Moduli_Impegnativi_Contr_Nr__c" value={ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c} onchange={setModuli}></lightning-input-field>
+                        </div>
+                        <template if:true={showDettaglioDom}>
+                            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                                <lightning-combobox label="Dettaglio Uso Domestico" data-id="AQP_Dettaglio_Uso_Domestico__c" variant="label-inline" value={ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c} placeholder="" options={uso_domPicklist} onchange={changeFieldUsoDom}></lightning-combobox>
+                                <!--<lightning-input-field disabled={isDisable} field-name="AQP_Dettaglio_Uso_Domestico__c" value={ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c}></lightning-input-field>-->
+                            </div>
+                        </template>
+                        <!--                                <template if:true={showCausaliDis}>-->
+                        <!--                                    <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">-->
+                        <!--                                        <lightning-combobox label="Causale non disalimentabilità" data-id="AQP_Causale_Non_disalimentabilita__c" variant="label-inline" value={ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c} placeholder="" options={causale_disPicklist} onchange={changeFieldDis}></lightning-combobox>-->
+                        <!--<lightning-input-field disabled={isDisable} field-name="AQP_Causale_Non_disalimentabilita__c" value={ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c}></lightning-input-field>-->
+                        <!--                                    </div>-->
+
+                        <!--                                </template>-->
+                        <template if:true={showNumComp}>
+                            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                                <lightning-input-field disabled={isDisable} data-id="AQP_Nr_Componenti_familiari__c" field-name="AQP_Nr_Componenti_familiari__c" value={ulterioriDettagliRecord.AQP_Nr_Componenti_familiari__c} onchange={changeField}></lightning-input-field>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Codice ATECO</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Codice_Ateco__c" onchange={changeAteco} value={ulterioriDettagliRecord.AQP_Codice_Ateco__c}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Descrizione__c" value={ulterioriDettagliRecord.AQP_Descrizione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <template if:true={showDocAgg}>
+                            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                                <lightning-input-field disabled="true" field-name="AQP_Documenti_Aggiuntivi__c" value={ulterioriDettagliRecord.AQP_Documenti_Aggiuntivi__c} onchange={changeField}></lightning-input-field>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStep3}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Immobile da servire</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Immobile__c" field-name="AQP_Immobile__c" value={ulterioriDettagliRecord.AQP_Immobile__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Nr_Concessione_edilizia__c" value={ulterioriDettagliRecord.AQP_Nr_Concessione_edilizia__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Data_rilascio_concessione__c" value={ulterioriDettagliRecord.AQP_Data_rilascio_concessione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_ComuneConcessione__c" value={ulterioriDettagliRecord.AQP_ComuneConcessione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Nr_Domanda_Sanatoria__c" value={ulterioriDettagliRecord.AQP_Nr_Domanda_Sanatoria__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_In_Data__c" value={ulterioriDettagliRecord.AQP_In_Data__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Domanda_in_Sanatoria_presentata_a__c" value={ulterioriDettagliRecord.AQP_Domanda_in_Sanatoria_presentata_a__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep4}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Composizione immobile</div>
+                    <div class="slds-grid slds-wrap">
+                        <!-- <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Residente__c" value={ulterioriDettagliRecord.AQP_Residente__c} onchange={changeField}></lightning-input-field>
+                        </div>-->
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Abitativo_Nr__c" value={ulterioriDettagliRecord.AQP_Abitativo_Nr__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Commerciale_Nr__c" value={ulterioriDettagliRecord.AQP_Commerciale_Nr__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Pubblico_Nr__c" value={ulterioriDettagliRecord.AQP_Pubblico_Nr__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <!--                                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Presenze_stabili__c" value={ulterioriDettagliRecord.AQP_Presenze_stabili__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Artig_Agric_Ind_Nr__c" value={ulterioriDettagliRecord.AQP_Artig_Agric_Ind_Nr__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Fontanine_Idranti_Nr__c" value={ulterioriDettagliRecord.AQP_Fontanine_Idranti_Nr__c} onchange={changeField}></lightning-input-field>
+                        </div>-->
+                    </div>
+                </template>
+
+                <template if:true={isStep5}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Fonti idriche alternative</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Disponibilita_Fonti_Idriche__c" value={ulterioriDettagliRecord.AQP_Disponibilita_Fonti_Idriche__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Tipo_fonte_idrica__c" value={ulterioriDettagliRecord.AQP_Tipo_fonte_idrica__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Gestore__c" value={ulterioriDettagliRecord.AQP_Gestore__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Altro__c" value={ulterioriDettagliRecord.AQP_Altro__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep6}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Servizi di Somministrazione forniti da AQP</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Dispone__c" value={ulterioriDettagliRecord.AQP_Dispone__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Contratto_servizio__c" value={ulterioriDettagliRecord.AQP_Contratto_servizio__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep7}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Estremi Dichiarazione</div>
+                    <div class="slds-grid slds-wrap">
+                        <!--<div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_in_qualita_di__c" value={ulterioriDettagliRecord.AQP_in_qualita_di__c} onchange={changeField}></lightning-input-field>
+                        </div>-->
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Di_essere__c" field-name="AQP_Di_essere__c" value={ulterioriDettagliRecord.AQP_Di_essere__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Titolare__c" field-name="AQP_Titolare__c" value={ulterioriDettagliRecord.AQP_Titolare__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Essere_dal__c" field-name="AQP_Essere_dal__c" value={ulterioriDettagliRecord.AQP_Essere_dal__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Dichiarazione_muro_del_contatore__c" value={ulterioriDettagliRecord.AQP_Dichiarazione_muro_del_contatore__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep8}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Contratto di Affitto</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Nr_Contratto_Affitto__c" value={ulterioriDettagliRecord.AQP_Nr_Contratto_Affitto__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Registrato_il__c" value={ulterioriDettagliRecord.AQP_Registrato_il__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep9}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Dati Catastali</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Comune__c" field-name="AQP_Comune__c" value={ulterioriDettagliRecord.AQP_Comune__c} onchange={changeComune}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Codice__c" value={ulterioriDettagliRecord.AQP_Codice__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Sezione_urbana__c" value={ulterioriDettagliRecord.AQP_Sezione_urbana__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Foglio_di_mappa__c" max-length="4" value={ulterioriDettagliRecord.AQP_Foglio_di_mappa__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Particella__c" max-length="5" value={ulterioriDettagliRecord.AQP_Particella__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Subalterno_particella__c" value={ulterioriDettagliRecord.AQP_Subalterno_particella__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Tipo_Edificio__c" value={ulterioriDettagliRecord.AQP_Tipo_Edificio__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <!--                                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Non_Accatastabile__c" field-name="AQP_Non_Accatastabile__c" checked={ulterioriDettagliRecord.AQP_Non_Accatastabile__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Non_Accatastato__c" field-name="AQP_Non_Accatastato__c" checked={ulterioriDettagliRecord.AQP_Non_Accatastato__c} onchange={changeField}></lightning-input-field>
+                        </div>-->
+                    </div>
+                </template>
+
+                <template if:true={isStep10}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Camera di commercio</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Nr_Iscrizione__c" value={ulterioriDettagliRecord.AQP_Nr_Iscrizione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Data_Iscrizione__c" value={ulterioriDettagliRecord.AQP_Data_Iscrizione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_Regime_IVA__c" value={ulterioriDettagliRecord.AQP_Regime_IVA__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep11}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Autorizzazione conferimento reflui (IMHOFF)</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Dal_Comune__c" field-name="AQP_Dal_Comune__c" value={ulterioriDettagliRecord.AQP_Dal_Comune__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Il__c" field-name="AQP_Il__c" value={ulterioriDettagliRecord.AQP_Il__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Nr_Autorizzazione__c" field-name="AQP_Nr_Autorizzazione__c" value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Tipo_Allaccio_fogna__c" field-name="AQP_Tipo_Allaccio_fogna__c" value={ulterioriDettagliRecord.AQP_Tipo_Allaccio_fogna__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep12}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Autorizzazione allo scarico industriale</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Data_rilascio_AUA__c" field-name="AQP_Data_rilascio_AUA__c" value={ulterioriDettagliRecord.AQP_Data_rilascio_AUA__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} data-id="AQP_Nr_Autorizzazione_AUA__c" field-name="AQP_Nr_Autorizzazione_AUA__c" value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione_AUA__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep13}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Estremi per fatturazione elettronica</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_CUU__c" value={ulterioriDettagliRecord.AQP_CUU__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_CIG__c" value={ulterioriDettagliRecord.AQP_CIG__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled="true" field-name="AQP_CUP__c" value={ulterioriDettagliRecord.AQP_CUP__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Codice_Destinatario__c" value={ulterioriDettagliRecord.AQP_Codice_Destinatario__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Determina_Dirigenziale__c" value={ulterioriDettagliRecord.AQP_Determina_Dirigenziale__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Data_Determina__c" value={ulterioriDettagliRecord.AQP_Data_Determina__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep14}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Rilascio Info per Privacy</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Dati_Sensibili__c" value={ulterioriDettagliRecord.AQP_Dati_Sensibili__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Promo__c" value={ulterioriDettagliRecord.AQP_Promo__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isStep15}>
+                    <div class="slds-text-heading_medium slds-text-align_center" style="margin-bottom: 25px">Domiciliazione bancaria</div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_Domiciliazione_bancaria__c" value={ulterioriDettagliRecord.AQP_Domiciliazione_bancaria__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-around_none">
+                            <lightning-input-field disabled={isDisable} field-name="AQP_BIC_SWIFT__c" value={ulterioriDettagliRecord.AQP_BIC_SWIFT__c} onchange={changeField}></lightning-input-field>
+                        </div>
+                    </div>
+                </template>
+
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small" class="slds-text-align_left"></lightning-layout-item>
+
+                    <lightning-layout-item size="9" flexibility="auto" padding="horizontal-small" class="slds-text-align_right">
+                        <lightning-button label="Indietro" onclick={previousStep} disabled={disablePrevious}></lightning-button>
+                        <lightning-button label={nextButtonLabel} onclick={handleSubmit} class="slds-m-left_x-small" disabled={disableNext}></lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </lightning-record-edit-form>
+        </lightning-card>
+    </div>
+</template>

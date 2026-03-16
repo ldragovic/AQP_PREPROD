@@ -1,0 +1,305 @@
+/* --- Stili comuni al Custom Header --- */
+.custom-header {
+  background-color: rgb(20, 46, 72);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* ––– Notifiche (DESKTOP) ––– */
+.notification-container {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;      /* spazio tra campanella e lente */
+  cursor: pointer;
+}
+.icon-bell {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  transition: fill 0.3s;
+}
+.notification-container:hover .icon-bell {
+  fill: #add8e6;           /* stesso hover di .icon-search */
+}
+.notification-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+}
+.notification-container .notifications-dropdown {
+  position: absolute;
+  top: 100%;        /* subito sotto il contenitore */
+  right: 0;         /* allinea il bordo destro con quello del container */
+  margin: 0;        /* rimuove margin-top */
+  background: #fff;
+  color: rgb(20,46,72);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  border-radius: 4px;
+  width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 1002;
+}
+.notification-item {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+.notification-item:last-child {
+  border-bottom: none;
+}
+.no-notifications {
+  padding: 1rem;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+
+/* --- Desktop/Tablet Header --- */
+.desktop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  height: 100px;
+}
+.desktop-header .header-left {
+  display: flex;
+  flex-direction: column;
+}
+.desktop-header .bottom-row {
+  display: flex;
+  align-items: center;
+}
+.desktop-header .logo-link {
+  margin-right: 20px;
+}
+.desktop-header .logo {
+  height: 50px;
+  width: auto;
+}
+.desktop-header .nav-links a {
+  margin-right: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.desktop-header .nav-links a:hover {
+  color: #add8e6;
+}
+
+.desktop-header .header-right {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.desktop-header .search-container {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+.desktop-header .search-icon {
+  cursor: pointer;
+  margin-right: 10px;
+  transition: fill 0.3s;
+}
+.desktop-header .icon-search {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+.desktop-header .icon-search:hover {
+  fill: #add8e6;
+}
+.desktop-header .search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  background-color: #fff;
+  color: #000;
+}
+.desktop-header .search-input.open {
+  width: 150px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+
+.desktop-header .user-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.desktop-header .user-menu:hover .user-name {
+  color: #add8e6;
+}
+.desktop-header .user-name {
+  font-size: 14px;
+  margin-right: 5px;
+}
+.desktop-header .icon-caret {
+  width: 10px;
+  height: 10px;
+  fill: #fff;
+}
+.desktop-header .user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  color: rgb(20,46,72);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 150px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1001;
+}
+.desktop-header .dropdown-item {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+}
+.desktop-header .dropdown-item:hover {
+  background-color: #f2f2f2;
+}
+
+
+/* --- Mobile Header --- */
+.mobile-header {
+  display: none;
+}
+@media only screen and (max-width: 767px) {
+  .desktop-header {
+    display: none;
+  }
+  .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    height: 100px;
+  }
+  .mobile-left, .mobile-center, .mobile-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-left {
+    justify-content: flex-start;
+  }
+  .mobile-right {
+    justify-content: flex-end;
+  }
+  .small-logo {
+    height: 30px;
+    width: auto;
+    cursor: pointer;
+  }
+
+  /* Burger dropdown */
+  .burger-dropdown {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    background-color: rgb(20,46,72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    z-index: 1001;
+  }
+  .burger-dropdown .dropdown-item {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+  }
+  .burger-dropdown .dropdown-item:hover {
+    background-color: #add8e6;
+    color: #000;
+  }
+
+  /* Search container al centro */
+  .mobile-header .search-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-header .search-container .search-icon {
+    margin-right: 5px;
+  }
+  .mobile-header .search-container .search-input {
+    width: 120px;
+    opacity: 1;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #000;
+    transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  }
+  .user-dropdown-mobile {
+    position: absolute;
+    top: 100px;
+    right: 10px;
+    background-color: #fff;
+    color: rgb(20,46,72);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 150px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+  }
+  .user-dropdown-mobile .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+    text-align: right;
+  }
+  .user-dropdown-mobile .dropdown-item:hover {
+    background-color: #f2f2f2;
+  }
+
+  /* Utente: mostra le iniziali */
+  .user-menu-mobile {
+    cursor: pointer;
+  }
+  .user-initials {
+    background-color: #fff;
+    color: rgb(20,46,72);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+  }
+}

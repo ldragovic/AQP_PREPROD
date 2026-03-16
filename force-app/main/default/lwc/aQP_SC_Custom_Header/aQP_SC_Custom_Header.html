@@ -1,0 +1,119 @@
+<template>
+    <header class="custom-header">
+      <!-- Desktop/Tablet Header: visibile per schermi larghi -->
+      <div class="desktop-header">
+        <div class="header-left">
+          <div class="bottom-row">
+            <a href={communityHomeUrl} class="logo-link">
+              <img src={logoAQP} alt="Logo AQP" class="logo"/>
+            </a>
+            <nav class="nav-links">
+              <a href={communityHomeUrl}>HOME</a>
+              <a href={casePageUrl}>CASE</a>
+              <a href={reportPageUrl}>REPORT</a>
+            </nav>
+          </div>
+        </div>
+        <div class="header-right">
+          
+          <!-- ––– Icona notifiche ––– -->
+          <div class="notification-container" onclick={toggleNotifications}>
+            <svg class="icon-bell" viewBox="0 0 24 24">
+              <path d="M12 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 006 14h12a1 1 0 00.707-1.707L18 11.586V8a6 6 0 00-6-6zm1 17h-2v-1h2v1z"/>
+            </svg>
+            <template if:true={hasNotifications}>
+              <span class="notification-badge"></span>
+            </template>
+          </div>
+        
+          <!-- ––– Dropdown notifiche ––– -->
+          <template if:true={isNotificationsOpen}>
+            <div class="notifications-dropdown">
+              <template if:true={notifications.length}>
+                <template for:each={notifications} for:item="note">
+                  <div key={note.id} class="notification-item">
+                    {note.message}
+                  </div>
+                </template>
+              </template>
+              <template if:false={notifications.length}>
+                <div class="no-notifications">
+                  Nessuna nuova notifica
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <div class="search-container">
+            <div class="search-icon" onclick={toggleSearch}>
+              <svg class="icon-search" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5C16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+              </svg>
+            </div>
+            <input type="text" 
+                   class={searchInputClass} 
+                   placeholder="Cerca..." 
+                   onkeydown={handleSearchKeydown}
+                   onchange={handleSearchChange} />
+          </div>
+          <div class="user-menu" onclick={toggleUserMenu}>
+            <span class="user-name">{userFullName}</span>
+            <svg class="icon-caret" viewBox="0 0 10 10">
+              <path d="M0 2.5 L5 7.5 L10 2.5 Z"></path>
+            </svg>
+          </div>
+          <template if:true={isUserMenuOpen}>
+            <div class="user-dropdown">
+              <a href={profilePageUrl} class="dropdown-item">Il Mio Profilo</a>
+              <a href={logoutUrl} class="dropdown-item">Esci</a>
+            </div>
+          </template>
+          
+        </div>
+      </div>
+  
+      <!-- Mobile Header: visibile solo per schermi piccoli -->
+      <div class="mobile-header">
+        <div class="mobile-left">
+          <!-- Piccolo logo che funge da burger -->
+          <div class="burger-container" onclick={toggleBurgerMenu}>
+            <img src={smallLogo} alt="Small Logo" class="small-logo"/>
+          </div>
+        </div>
+        <div class="mobile-center">
+          <div class="search-container">
+            <div class="search-icon" onclick={toggleSearch}>
+              <svg class="icon-search" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5C16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+              </svg>
+            </div>
+            <input type="text" 
+                   class={searchInputClass} 
+                   placeholder="Cerca..." 
+                   onkeydown={handleSearchKeydown}
+                   onchange={handleSearchChange} />
+          </div>
+        </div>
+        <div class="mobile-right">
+          <div class="user-menu-mobile" onclick={toggleUserMenu}>
+            <span class="user-initials">{userInitials}</span>
+          </div>
+        </div>
+        <!-- Dropdown burger menu -->
+        <template if:true={isBurgerMenuOpen}>
+          <div class="burger-dropdown">
+            <a href={communityHomeUrl} class="dropdown-item">HOME</a>
+            <a href={casePageUrl} class="dropdown-item">CASE</a>
+            <a href={reportPageUrl} class="dropdown-item">REPORT</a>
+          </div>
+        </template>
+        <!-- Dropdown utente in mobile -->
+        <template if:true={isUserMenuOpen}>
+          <div class="user-dropdown-mobile">
+            <a href={profilePageUrl} class="dropdown-item">Il Mio Profilo</a>
+            <a href={logoutUrl} class="dropdown-item">Esci</a>
+          </div>
+        </template>
+      </div>
+    </header>
+  </template>

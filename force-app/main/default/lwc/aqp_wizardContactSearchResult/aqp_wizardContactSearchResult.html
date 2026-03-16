@@ -1,0 +1,58 @@
+<!--
+ - Created by A.Musto on 29/11/2023.
+ -->
+
+<!-- Aqp Wizard Contact Search Result -->
+<template>
+    <br>
+    <template if:true={showComponent}>
+        <div>
+            Di seguito l'elenco degli attuali Referenti associati al BP.<br>
+            Seleziona quello di tuo interesse se presente.
+        </div>
+        <br>
+        <br>
+        <div class="slds-show_inline-block">
+            <lightning-button label="Deseleziona Scelta" onclick={handleDeselect} variant="Neutral">
+            </lightning-button>
+            <lightning-button label="Crea nuovo Referente" onclick={handleNewContact} variant="neutral" class=slds-p-left_xx-small>
+            </lightning-button>
+            <lightning-button if:true={showModifyButton} label="Modifica Referente" onclick={handleModifyContact} variant="neutral" class=slds-p-left_xx-small>
+            </lightning-button>
+        </div>
+        <br>
+        <br>
+        <div style="height:300px;">
+            <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={columns}
+                column-widths-mode="auto"
+                wrap-text-max-lines="2"
+                enable-infinite-loading="true"
+
+                max-row-selection=1
+                show-row-number-column="true"
+                onrowselection={handleRowSelection}
+            >
+            </lightning-datatable> <!--onloadmore={loadMoreData}-->
+        </div>
+        <br>
+        <br>
+    </template>
+    <br>
+    <template if:false={showComponent} class="slds-text-color_error">
+        {errorMessage}
+        <br>
+    </template>
+    <br>
+    <!-- Sezione Checkbox -->
+    <lightning-input type="checkbox" data-id="checkbox" label='Non associare refente al Case' onchange={handleIgnoreContact} ></lightning-input>
+
+    <footer class="slds-modal__footer my-modal-footer">
+        <lightning-button label="Indietro" onclick={handlePrevious} variant="neutral">
+        </lightning-button>
+        <lightning-button label="Procedi" onclick={handleNextStep} variant="brand" class=slds-p-left_xx-small>
+        </lightning-button>
+    </footer>
+</template>

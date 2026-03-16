@@ -1,0 +1,190 @@
+<template>
+    <!--Page Header-->
+    <template if:true={showSpinner}>
+        <div class="spinner-container">
+            <lightning-spinner></lightning-spinner>
+        </div>
+    </template>
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:channel_program_levels" alternative-text={nomeScheda} title={nomeScheda}></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>Scheda Cliente</span>
+                                        <span class="slds-page-header__title slds-truncate" title="Recently Viewed"><strong>{nomeScheda}</strong></span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <div>Sono stati trovati {numeroRecord} risultati</div>
+                            <div>{contesto}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-combobox label="Numero righe mostrate" value={rowPerPageRender} options={numberOfResultPerPage} onchange={handleRowPerPage} dropdown-alignment="auto"></lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-meta">
+                    <p class="slds-page-header__meta-text"></p>
+                </div>
+                <div class="slds-page-header__col-controls">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <div class="slds-dropdown-trigger slds-dropdown-trigger_click"></div>
+                        </div>
+                        <div class="slds-page-header__control">
+                            <div class="slds-dropdown-trigger slds-dropdown-trigger_click"></div>
+                        </div>
+                        <div class="slds-page-header__control"></div>
+                        <div class="slds-page-header__control"></div>
+                        <div class="slds-page-header__control"></div>
+                    </div>
+                </div>
+                <!--div class="slds-page-header__control"-->
+
+                <!--/div-->
+            </div>
+            <div class="slds-p-around_x-small">
+                <lightning-layout>
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-combobox name="CAfilter" label="Conto Contrattuale" value={selectedCA} placeholder="" options={CAOptions} onchange={handleCAFilterChange} class={CAfilterClass} disabled={disableCACombobox}></lightning-combobox>
+                        <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messCANonCompilato}</div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-combobox name="ContractFilter" label="Contratto" value={selectedContract} placeholder="" options={contractOptions} onchange={handleContractFilterChange} class={contractFilterClass} disabled={disableContractCombobox}></lightning-combobox>
+                        <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messContractNonCompilato}</div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-input type="date" label="Data partenza lettura" onchange={handleDataPartenzaLettureChange} value={filtroDataPartenzaLettureInput} data-id="filtroDataPartenzaLettureInput"></lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-input type="date" label="Data fine lettura" onchange={handleDataFineLettureChange} value={filtroDataFineLettureInput} data-id="filtroDataFineLettureInput"></lightning-input>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <div>
+                    <lightning-button label="Cerca" class="slds-p-right_small slds-p-left_small" variant="brand" onclick={searchData}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </article>
+    <br />
+    <!--List-->
+    <template lwc:if={showAllarme}>
+        <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+            <span class="slds-icon_container slds-icon-utility-warning slds-m-right_small" title="warning">
+                <lightning-icon icon-name="utility:warning" size="small"></lightning-icon>
+            </span>
+            <strong>Attenzione!</strong>
+            &nbsp; Sono presenti allarmi attivi. Per ulteriori dettagli, consultare la scheda degli allarmi.
+        </div>
+        <div class="slds-m-bottom_medium"></div>
+    </template>
+    <template lwc:if={flagShowTable}>
+        <div>
+            <lightning-datatable key-field="id" data={dataToDisplay} columns={columns} sorted-by={sortBy} sorted-direction={sortDirection} onsort={doSorting} onrowaction={handleRowAction} hide-checkbox-column="true" column-widths-mode="auto"></lightning-datatable>
+
+            <!--* ***************************** PAGINAZIONE ************************************-->
+            <br />
+            <div>
+                <div class="slds-align_absolute-center paddingPages">
+                    <template if:true={disablePrevious}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</template>
+                    <template if:false={disablePrevious}>
+                        <a onclick={handlePrevious} onkeypress={handlePrevious} tabindex="0" role="link" aria-label="Vai alla pagina precedente">Indietro</a>
+                        &nbsp;
+                    </template>
+                    <lightning-formatted-number value={page}></lightning-formatted-number>
+                    &nbsp;/&nbsp;
+                    <lightning-formatted-number value={totalPages}></lightning-formatted-number>
+                    <template if:false={disableNext}>
+                        &nbsp;&nbsp;
+                        <a onclick={handleNext} onkeypress={handleNext} tabindex="0" role="link" aria-label="Vai alla pagina successiva">Avanti</a>
+                    </template>
+                </div>
+                <div style="width: 100%; height: 50px">
+                    <div style="float: right">
+                        <div class="slds-page-header__col-actions">
+                            <div class="slds-page-header__controls">
+                                <div class="slds-page-header__control">
+                                    <lightning-combobox label="Numero righe mostrate" value={rowPerPageRender} options={numberOfResultPerPage} onchange={handleRowPerPage} dropdown-alignment="auto"></lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template lwc:if={noRecordFound}>
+        <div class="slds-align_absolute-center slds-p-around_x-small">Nessuna Lettura trovata per il periodo e i parametri selezionati.</div>
+    </template>
+    <template lwc:else>
+        <p style="line-height: 50px; text-align: center; margin-top: 100px"></p>
+    </template>
+
+    <template lwc:if={showModalDownload}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={chiudiModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Download foto contatore</h2>
+                </header>
+
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <template if:false={showFotoAttuale}>
+                        <div class="slds-grid slds-gutters">
+                            <template for:each={foto} for:item="fotoSingola">
+                                <div key={fotoSingola.index} class="slds-col slds-size_3-of-12">
+                                    <div class="slds-text-align_center">
+                                        <template if:false={fotoSingola.showIcon}><img class="" src={fotoSingola.Photo} /></template>
+                                        <template if:true={fotoSingola.showIcon}><lightning-icon icon-name="doctype:image" size="large" alternative-text={fotoSingola.Name} title={fotoSingola.Name}></lightning-icon></template>
+                                        <!---->
+                                        <div class="slds-m-top_xx-small"><a onclick={getFoto}>{fotoSingola.Name}</a></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={showFotoAttuale}>
+                        <div class="slds-text-align_center">
+                            <h2 class="custom-title">{fotoAttuale.Name}</h2>
+                            <div class="slds-align_absolute-center"><img class="" src={fotoAttuale.Photo} /></div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <lightning-button class="slds-p-left_x-small" label="Chiudi" onclick={chiudiModal}></lightning-button>
+
+                    <template if:true={showFotoAttuale}>
+                        <lightning-button class="slds-p-left_x-small" label="Torna all'elenco" onclick={goBack}></lightning-button>
+                        <lightning-button class="slds-p-left_x-small" label="Download" onclick={downloadFoto}></lightning-button>
+                    </template>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

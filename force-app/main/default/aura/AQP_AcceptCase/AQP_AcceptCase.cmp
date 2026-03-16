@@ -1,0 +1,57 @@
+<aura:component controller="AQP_AcceptCaseController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens">
+
+    <aura:attribute type="String" name="recordId" access="global"></aura:attribute>
+    <aura:attribute type="String" name="message" access="global"></aura:attribute>
+    <aura:attribute type="String" name="renderAcceptButton" access="global" default="false"></aura:attribute>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <!-- RM 21/04 Aggiunta del Refresh Tab Account-->
+    <lightning:workspaceAPI aura:id="workspace"/>
+
+    <!--<ltng:require styles="{!$Resource.customCasePath}" />-->
+
+    <!-- Style per replicare lo standard di UI Salesforce-->
+    <aura:html tag="style">
+        .message{
+        margin-top: 2rem !important;
+        margin-bottom: 2rem !important;
+        text-align:center !important;
+        font-size: 1rem
+        }
+    </aura:html>
+
+
+
+    <aura:if isTrue="{!v.renderAcceptButton}">
+        <lightning:card>
+            <!-- Body Form -->
+            <div class="message">
+                {!v.message}
+            </div>
+
+        </lightning:card>
+
+        <!-- Footer della modale -->
+        <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+            <div class="forceChangeRecordTypeFooter">
+                <!--aura:if isTrue="{!v.renderAcceptButton}"-->
+                <lightning:button type="brand" label="Prendi in carico" onclick="{!c.acceptCase}" />
+                <!--/aura:if-->
+            </div>
+        </div>
+
+
+    </aura:if>
+
+
+    <!--Spinner-->
+    <aura:attribute name="genericLoading" type="Boolean" default="false" />
+    <div>
+        <aura:if isTrue="{!v.genericLoading}">
+            <lightning:spinner  alternativeText="Loading" />
+        </aura:if>
+    </div>
+    <!--SPINNER-->
+
+</aura:component>

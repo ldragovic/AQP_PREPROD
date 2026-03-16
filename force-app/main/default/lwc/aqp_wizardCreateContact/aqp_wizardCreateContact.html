@@ -1,0 +1,76 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" variant="brand" size="medium">
+        </lightning-spinner>
+    </template>
+    <div if:false={disableCFInput}>
+        <input type="text" id="form-element-0" class="slds-input" value={cfSearchValue} label="CodiceFiscale" oninput={handleChangeSearchCF} /> <!--oninput={handleChangeInputValue}-->
+    </div>
+    <br>
+    <div if:true={createContactForm}>
+        <div>
+            Non sono stati trovati referenti per questo Codice Fiscale, compilando i seguenti campi è possibile creare un referente ed associarlo al case ed al BP selezionato.
+        </div>
+        <!-- Sezione di creazione del Contatto - Start -->
+        <div class="slds-grid slds-gutters slds-wrap">
+            <!--NOME-->
+            <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+                <lightning-input type="text" id="form-element-01"  label="Nome:" value={nome} onchange={handleChangeInputValue} ></lightning-input>
+            </div>
+            <!--COGNOME-->
+            <div class="slds-size_1-of-2 slds-p-right_medium">
+                <lightning-input type="text" id="form-element-02" value={cognome} label="Cognome:" required="true" onchange={handleChangeInputValue} ></lightning-input>
+            </div>
+            <!--CODFISCALE-->
+            <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+                <lightning-input type="text" id="form-element-03"  label="Codice Fiscale:" value={codiceFiscale} required="true" maxlength="16" min-length="16" onchange={handleChangeInputValue} ></lightning-input>
+            </div>
+            <!--START MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047-->
+            <!--CODICEESTERO-->
+            <div class="slds-size_1-of-2 slds-p-right_small">
+                <lightning-input name="codEstElem" type="checkbox" label="Codice fiscale estero:" variant="label-stacked" onchange={handleOnChangeNotItalianCF}></lightning-input>
+            </div>
+            <!--END MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047-->
+            <!--SESSO-->
+            <!--START MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047-->
+            <!--<div class="slds-size_1-of-2 slds-p-right_medium">
+                <lightning-input type="text" label="Sesso:"  value={sesso} required disabled={disableInfoByCF}></lightning-input>
+            </div>-->
+            <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+                <lightning-combobox name="sessoElem" type="text" label="Sesso:" options={sessoOptions} value={sesso} required disabled={disableInfoByCF} onchange={handleChangeInputValue}></lightning-combobox>
+            </div>
+            <!--END MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047-->
+            <!--DATANASCITA-->
+            <div class="slds-size_1-of-2 slds-p-right_medium">
+                <lightning-input name="dataNascElem" type="date" id="form-element-05" label="Data di nascita:"  value={dataNascita} disabled={disableInfoByCF} onchange={handleChangeInputValue}></lightning-input>
+            </div>
+            <!--LUOGONASCITA-->
+            <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+                <lightning-input name="luogoNascElem" type="text" value={luogoNascita} label="Luogo di Nascita:" disabled={disableInfoByCF} onchange={handleChangeInputValue}></lightning-input>
+            </div>
+            <!--PROVINCIANASCITA-->
+            <div class="slds-size_1-of-2 slds-p-right_medium">
+                <lightning-input name="provNascElem" type="text" label="Provincia di nascita:" value={provinciaNascita} required disabled={disableInfoByCF} onchange={handleChangeInputValue}></lightning-input>
+            </div>
+            <!--QUALITA DI-->
+            <div class="slds-size_1-of-2 slds-p-left_small slds-p-right_medium">
+                <lightning-combobox  id="form-element-04" label="In qualità di:" value={inQualitaDi}
+                                     options={optionsQualitaDi} onchange={handleChangeInputValue}>
+                </lightning-combobox>
+            </div>
+        </div>
+        <!-- OTP Section -->
+        <c-a-q-p_-contact-o-t-p if:true={rerenderOTP} is-crea-anagrafica={isWizardCreazioneAccount} ongetnumbervalue= {handleGetNumber} ongetnumbercbxvalue={handleGetNumberCBX} ongetemailvalue={handleGetEmail} ongetemailcbxvalue={handleGetEmailCBX} oncheckchildfields={handleCheckChildFields} cellulare-from-bp-privato={cellulare} email-from-bp-privato={email}></c-a-q-p_-contact-o-t-p>
+        <!-- Sezione di creazione del Contatto - End  -->
+    </div>
+    <br>
+
+    <footer class="slds-modal__footer my-modal-footer">
+        <lightning-button label="Indietro" onclick={handlePrevious} variant="neutral">
+        </lightning-button>
+        <lightning-button if:true={searchContactNextButton} class=slds-p-left_xx-small label="Ricerca referente" variant="brand" disabled={disableSearchButton} onclick={handleStartSearch}  >
+        </lightning-button>
+        <lightning-button if:true={checkContactButton} label="Procedi" onclick={validateBeforeNext} variant="brand" disabled={disableCheckContact} class=slds-p-left_xx-small>
+        </lightning-button>
+    </footer>
+</template>

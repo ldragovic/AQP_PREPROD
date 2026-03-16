@@ -1,0 +1,26 @@
+.numPageClass{
+    position: relative;
+    left: calc(100% - 160px);  
+}
+
+.blueIcon {
+    --lwc-colorTextIconDefault: rgb(1, 118, 211);
+}
+
+.blueIcon svg{
+    --lwc-colorTextIconDefault: rgb(1, 118, 211);
+}
+
+.redIcon {
+    --lwc-colorTextIconDefault: #ea001e;
+}
+
+.redIcon svg{
+    fill: #ea001e;
+    --lwc-colorTextIconDefault: #ea001e;
+}
+
+.divisor{
+    width: 10px;
+    display: inline-block;
+}

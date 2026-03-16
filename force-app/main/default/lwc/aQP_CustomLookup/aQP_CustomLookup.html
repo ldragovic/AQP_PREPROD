@@ -1,0 +1,42 @@
+<template>
+    <div class="slds-form-element lookup">
+        <label class="slds-form-element__label" for="lookup-input">{label}</label>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container slds-has-token-list">
+                <div class={comboboxClass} aria-expanded={showDropdown} aria-haspopup="listbox" role="combobox">
+                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded={showDropdown} aria-haspopup="listbox" role="combobox">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                            <input id="lookup-input" class="slds-input slds-combobox__input" type="text" placeholder={placeholder} value={searchKey} oninput={onSearchKeyChange} onfocus={onInputFocus} />
+                            <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                <lightning-icon size="x-small" icon-name="utility:search" alternative-text="search"></lightning-icon>
+                            </span>
+                        </div>
+                        <template if:true={showDropdown}>
+                            <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid">
+                                <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                    <template for:each={results} for:item="item">
+                                        <li key={item.Id} role="presentation" class="slds-listbox__item" onmousedown={selectItem} data-id={item.Id} data-name={item.Name}>
+                                            <div class="slds-listbox__option slds-listbox__option_entity" role="option">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                    <lightning-icon icon-name="custom:custom61" size="small" alternative-text="icon"></lightning-icon>
+                                                    &nbsp; {item.Name}
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                    <template if:true={noResults}>
+                                        <li class="slds-listbox__item" role="presentation">
+                                            <div class="slds-listbox__option slds-listbox__option_plain" role="option">
+                                                <span class="slds-listbox__option-text">Nessun risultato</span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

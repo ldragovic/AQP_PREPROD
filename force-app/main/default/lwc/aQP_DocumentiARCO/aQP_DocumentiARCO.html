@@ -1,0 +1,176 @@
+<template>
+    <!--Page Header-->
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span
+                                class="slds-icon_container slds-icon-standard-opportunity"
+                            >
+                                <lightning-icon
+                                    icon-name="standard:channel_program_levels"
+                                    alternative-text={nomeScheda}
+                                    title={nomeScheda}
+                                ></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>Documenti</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- [START MOD] f.citro - controllo profilo community / download allegato Arco (if:false={isCommunityProfile})-->
+                        <div if:false={isCommunityProfile} class="slds-no-flex">
+                            <!-- [END MOD] f.citro - controllo profilo community / download allegato Arco (if:false={isCommunityProfile})-->
+                            <button class="slds-button slds-button_brand" onclick={openGestAllegati}>Gestione Allegati</button>
+                            <button class="slds-button slds-button_brand" onclick={openGenFasc}>Genera Fascicolo</button>
+                        </div>
+                    </div>
+                </div>                
+            </div>            
+        </div>
+    </article>
+
+    <div>
+        <!--List-->
+        <template lwc:if={flagShowTable}>
+            <div>
+                <div style="overflow-x:scroll;padding-top:15px;" >
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-scrollable_x">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Titolo Documento">Titolo Documento</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Classe Documento">Classe Documento</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Id Fascicolo">Id Fascicolo</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Id Documento">Id Documento</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Documento Allegato">Documento Allegato</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Cartaceo Conservato">Cartaceo Conservato</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Codice Cliente">Codice Cliente</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Azioni">Azioni</div>
+                            </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={pageData} for:item="document">
+                                <tr key={document.key} class="slds-hint-parent">
+                                    <th scope="row">
+                                        <div class="slds-truncate">{document.titoloDocumento}</div>
+                                    </th>
+                                    <td>
+                                        <div class="slds-truncate">{document.classeDocumento}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate">{document.idFascicolo}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate">{document.idDocumento}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate">{document.documentoAllegato}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate">{document.cartaceoConservato}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate">{document.codiceCliente}</div>
+                                    </td>                        
+                                    <td>
+                                        <!-- [START MOD] f.citro - controllo profilo community / download allegato Arco -->
+                                        <div if:true={isCommunityProfile} class="slds-truncate">
+                                            <lightning-button-icon icon-name="utility:download" alternative-text="Download" title="Download" data-id-fascicolo={document.idFascicolo} data-id-documento={document.idDocumento} data-titolo-documento={document.titoloDocumento} onclick={downloadDocumentoArco}></lightning-button-icon>
+                                            <span class="divisor"></span>
+                                        </div>
+                                        <!-- [END MOD] f.citro - controllo profilo community / download allegato Arco -->
+                                        <div if:false={isCommunityProfile} class="slds-truncate">
+                                            <lightning-button-icon class="blueIcon" icon-name="utility:document_preview" alternative-text="Preview" title="Preview" data-id={document.key} onclick={previewDocument}></lightning-button-icon>
+                                            <span class="divisor"></span>
+                                            <lightning-button-icon class="redIcon" icon-name="utility:delete" alternative-text="Delete" title="Delete" data-id={document.key} onclick={deleteDocument}></lightning-button-icon> 
+                                        </div>  
+                                    </td>
+                                </tr>    
+                            </template>                  
+                        </tbody>
+                    </table>
+                </div>    
+                <!--* ***************************** PAGINAZIONE ************************************-->
+                <br />
+                <div>
+                    <div class="slds-align_absolute-center paddingPages">
+                        <template if:true={disablePrevious}>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        </template>
+                        <template if:false={disablePrevious}>
+                            <a
+                                onclick={handlePrevious}
+                                onkeypress={handlePrevious}
+                                tabindex="0"
+                                role="link"
+                                aria-label="Vai alla pagina precedente"
+                                >Indietro </a
+                            >&nbsp;
+                        </template>
+                        <lightning-formatted-number
+                            value={page}
+                        ></lightning-formatted-number>
+                        &nbsp;/&nbsp;
+                        <lightning-formatted-number
+                            value={totalPages}
+                        ></lightning-formatted-number>
+                        <template if:false={disableNext}>
+                            &nbsp;&nbsp;<a
+                                onclick={handleNext}
+                                onkeypress={handleNext}
+                                tabindex="0"
+                                role="link"
+                                aria-label="Vai alla pagina successiva"
+                            >
+                                Avanti
+                            </a>
+                        </template>
+                    </div>     
+                    <div style="width: 100%;height: 50px;">  
+                        <div style="float:right">           
+                            <div class="slds-page-header__col-actions" > 
+                                <div class="slds-page-header__controls">
+                                    <div class="slds-page-header__control">
+                                        <lightning-combobox
+                                            label="Numero righe mostrate"
+                                            value={rowPerPageRender}
+                                            options={numberOfResultPerPage}
+                                            onchange={handleRowPerPage}
+                                            dropdown-alignment="auto"
+                                        ></lightning-combobox>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div> 
+                </div>
+            </div>
+        </template>
+        <template lwc:else> 
+            <p style="line-height: 50px;text-align: center;">Non è stato trovato nessun documento</p>
+        </template>
+    </div>
+</template>

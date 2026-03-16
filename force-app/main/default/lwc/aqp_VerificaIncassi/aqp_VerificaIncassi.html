@@ -1,0 +1,62 @@
+<!--
+ - Created by D.Migliaccio on 04/10/2023.
+ -->
+
+<!-- Aqp Verifica Incassi -->
+<template>
+    <div>
+        <lightning-card>
+            <template if:true={showSpinner}>
+                <lightning-spinner class="z-spinner"></lightning-spinner>
+            </template>
+            <!--<lightning-datatable
+                    key-field="id"
+                    data={dataToDisplay}
+                    columns={columns}
+                    hide-checkbox-column="true"
+            >
+            </lightning-datatable>-->
+            <template if:true={showRecords}>
+                <!--LIGHTNING DATATABLE-->
+                <div>
+                    <lightning-datatable key-field="Id" data={recordsToDisplay} hide-checkbox-column="true" columns={columns}></lightning-datatable>
+                </div>
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread" style="padding-top: 0.5em;">
+                    <!--RECORDS PER PAGE-->
+                    <div class="slds-col">
+                        <div class="slds-list_inline slds-p-bottom_xx-small">
+                            <label class="slds-text-color_weak slds-p-horizontal_x-small" for="recordsPerPage">Righe per pagina:</label>
+                            <div class="slds-select_container">
+                                <select class="slds-select" id="recordsPerPage" onchange={handleRecordsPerPage}>
+                                    <template for:each={pageSizeOptions} for:item="option">
+                                        <option key={option} value={option}>{option}</option>
+                                    </template>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--PAGE NAVIGATION-->
+                    <div class="slds-align_absolute-center" style="height:5rem">
+                        <lightning-button disabled={bDisableFirst} icon-name="utility:jump_to_left" label="Prima" class="slds-p-horizontal_x-small" alternative-text="first page" onclick={firstPage}></lightning-button>
+                        <lightning-button disabled={bDisableFirst} icon-name="utility:chevronleft" label="Indietro" alternative-text="Previous" onclick={previousPage}></lightning-button>
+                        &nbsp;
+                        <span class="slds-badge">{pageNumber} &nbsp;di&nbsp; {totalPages} &nbsp;&nbsp;Pagina/e</span>
+                        &nbsp;
+                        <lightning-button disabled={bDisableLast} icon-name="utility:chevronright" label="Avanti" alternative-text="Next" onclick={nextPage} class="slds-p-horizontal_x-small" icon-position="right"></lightning-button>
+                        <lightning-button disabled={bDisableLast} icon-name="utility:jump_to_right" label="Ultima" alternative-text="last page" onclick={lastPage} icon-position="right"></lightning-button>
+                    </div>
+                    <!--TOTAL RECORDS-->
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <span class="slds-badge"> Records Totali: {totalRecords}</span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <br>
+
+            <lightning-button icon-name="utility:play" label="Esegui Verifica / Salva" variant="brand" class="slds-align_absolute-center" onclick={tryVerifica}></lightning-button>
+        </lightning-card>
+    </div>
+</template>

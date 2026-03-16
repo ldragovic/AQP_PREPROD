@@ -1,0 +1,233 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <!--SPINNER-->
+    <template if:true={showSpinner}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!--END SPINNER-->
+    <template if:true={showGeoCall}>
+        <div class="slds-no-flex" style="margin-top: 5px">
+            <div class="demo-only demo-only--sizing slds-grid slds-wrap">
+                <template if:false={showPrimaData}>
+                    <div class="slds-size_2-of-2">
+                        <lightning-input class="slds-float_left" type="datetime" data-id="dataTimeCliente" name="dataTimeCliente" label="Data Utile Cliente"></lightning-input>
+                    </div>
+                    <div class="slds-size_2-of-2">
+                        <template if:false={flagEsitoGeoCall}>
+                            <template if:true={flagModificaApp}>
+                                <button style="margin-left: 10px; margin-top: 12px" class="slds-button slds-button_brand slds-float_right" onclick={callGetSlotApp}>Modifica Appuntamento - Concordato</button>
+                            </template>
+                            <template if:false={flagModificaApp}>
+                                <button style="margin-left: 10px; margin-top: 12px; width: 285px" class="slds-button slds-button_brand slds-float_right" onclick={callGetSlotApp}>Nuova Attività in Campo</button>
+                                <!--<button style="margin-left: 10px; margin-top: 12px; width: 285px" class="slds-button slds-button_brand slds-float_right" onclick={callGetSlotAppNC}>Nuova Attività in Campo - Non Concordato</button>-->
+                            </template>
+                        </template>
+                        <template if:true={flagEsitoGeoCall}>
+                            <template if:true={flagIndisponibilitaAQP}>
+                                <button style="margin-left: 10px; margin-top: 12px" class="slds-button slds-button_brand slds-float_right" onclick={callGetSlotApp}>Nuova Attività in Campo - Indisponibilità AQP</button>
+                            </template>
+                            <template if:true={flagIndisponibilitaCliente}>
+                                <button style="margin-left: 10px; margin-top: 12px" class="slds-button slds-button_brand slds-float_right" onclick={callGetSlotApp}>Nuova Attività in Campo - Richiesta Cliente</button>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+                <template if:true={showPrimaData}>
+                    <template if:true={flagFasciaPrimaDataInit}>
+                        <p>E' stato riservato un appuntamento. Se si vuole concordare un orario diverso procedere con l'annullamento del seguente.</p>
+                        <br />
+                        <p>Slot Prima Data :</p>
+                        <div class="demo-only demo-only--sizing slds-grid slds-wrap slds-box" style="padding: 0; margin: 15px 0 15px 0; width: 100%">
+                            <div class="slds-size_3-of-3">
+                                <div class="slds-align_absolute-center">
+                                    <lightning-radio-group disabled={showConcordato} onchange={changeValueRadio} name="radioGroup" label="Appuntamento " options={optionsConcordato} value={valueConcordato} type="radio"></lightning-radio-group>
+                                </div>
+                            </div>
+                            <div class="slds-size_1-of-3">
+                                <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-04711">Data</label>
+                                        <div class="slds-form-element__control">
+                                            <input style="text-align: center; padding: 0" type="text" id="text-input-id-04711" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.dataAppuntamento} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-size_1-of-3">
+                                <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-04811">Orario Inizio</label>
+                                        <div class="slds-form-element__control">
+                                            <input style="text-align: center; padding: 0" type="text" id="text-input-id-04811" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaDaApp} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-size_1-of-3">
+                                <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-04911">Orario Fine</label>
+                                        <div class="slds-form-element__control">
+                                            <input style="text-align: center; padding: 0" type="text" id="text-input-id-04911" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaAApp} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="slds-size_1-of-2">
+                        <button style="margin-top: 12px" class="slds-button slds-float_left slds-button_outline-brand" onclick={chiusuraCase}>Chiudi Case</button>
+                    </div>
+                    <div class="slds-size_1-of-2">
+                        <button style="margin-left: 10px; margin-top: 12px; width: 285px" class="slds-button slds-button_brand slds-float_right" onclick={openModalAnnullamento}>Annulla Appuntamento Riservato</button>
+                        <button style="margin-left: 10px; margin-top: 12px; width: 285px" id="riservato" class="slds-button slds-button_brand slds-float_right" onclick={salvaAppuntamento}>Conferma Appuntamento Riservato</button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!--MODAL SLOT APPUNTAMENTI-->
+        <template if:true={showModalSlot}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={closeModal}>
+                        <lightning-icon class="whiteIcon" icon-name="utility:close"></lightning-icon>
+                    </button>
+                    <div class="slds-modal__header">
+                        <template if:true={flagModificaApp}>
+                            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Modifica Appuntamento</h1>
+                        </template>
+                        <template if:false={flagModificaApp}>
+                            <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate">Nuovo Appuntamento</h1>
+                        </template>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-align_absolute-center">
+                            <lightning-radio-group disabled={showConcordato} onchange={changeValueRadio} name="radioGroup" label="Appuntamento " options={optionsConcordato} value={valueConcordato} type="radio"></lightning-radio-group>
+                        </div>
+                        <br />
+                        <template if:true={flagModificaApp}>
+                            <p style="text-align: center">Stai modificando il seguente Appuntamento</p>
+                            <div class="demo-only demo-only--sizing slds-grid slds-wrap slds-box" style="padding: 0; margin: 15px 0 15px 0">
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-047">Data</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-047" readonly="" placeholder="" class="slds-input" value={appDaModificare.data} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-048">Orario Inizio</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-048" readonly="" placeholder="" class="slds-input" value={appDaModificare.fasciaDa} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-049">Orario Fine</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-049" readonly="" placeholder="" class="slds-input" value={appDaModificare.fasciaA} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={showIndicatore}>
+                            <p style="text-align: center; font-size: 20px">Data massima appuntamento per rientrare nell'indicatore IA24 : {maxDateIA24format}</p>
+                        </template>
+                        <br />
+                        <template if:true={flagFasciaPrimaData}>
+                            <p style="text-align: center">Slot Prima Data</p>
+                            <div class="demo-only demo-only--sizing slds-grid slds-wrap slds-box" style="padding: 0; margin: 15px 0 15px 0">
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0471">Data</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0471" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.dataAppuntamento} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0481">Orario Inizio</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0481" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaDaApp} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-size_1-of-3">
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small" style="padding: 0; border: none">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="text-input-id-0491">Orario Fine</label>
+                                            <div class="slds-form-element__control">
+                                                <input style="text-align: center; padding: 0" type="text" id="text-input-id-0491" readonly="" placeholder="" class="slds-input" value={fasciaPrimaData.fasciaAApp} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <p style="text-align: center">Seleziona Fascia Appuntamento</p>
+                        <lightning-combobox label="Seleziona Data" value={valueDate} placeholder="Seleziona Data" options={optionsDate} onchange={changeDataPicklist}></lightning-combobox>
+                        <lightning-combobox label="Seleziona Fascia" value={valueFascia} placeholder="Seleziona Fascia" options={optionsFasce} onchange={changeOrarioPicklist} disabled={disableFasce}></lightning-combobox>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModal}>Annulla</button>
+                        <button class="slds-button slds-button_brand" id="fascia" onclick={salvaAppuntamento}>Conferma Fascia Appuntamento</button>
+                        <template if:true={flagFasciaPrimaData}>
+                            <button class="slds-button slds-button_brand" id="primaData" onclick={salvaAppuntamento}>Conferma Prima Data Utile</button>
+                        </template>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <!--MODAL SLOT APPUNTAMENTI-->
+        <template if:true={showModalAnn}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={closeModalAnn}>
+                        <lightning-icon class="whiteIcon" icon-name="utility:close"></lightning-icon>
+                    </button>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Annulla appuntamento</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p style="text-align: center">Per annullare l'appuntamento seleziona al causale:</p>
+                        <lightning-combobox data-id="id-causale" onchange={changeCausale} placeholder="Selezionare la causale" options={picklistCausali}></lightning-combobox>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModalAnn}>Annulla</button>
+                        <button class="slds-button slds-button_brand" onclick={annullaAppuntamento}>Conferma</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </template>
+    <template if:false={showGeoCall}>
+        <p style="text-align: center; line-height: 30px">{messageValidation}</p>
+    </template>
+</template>

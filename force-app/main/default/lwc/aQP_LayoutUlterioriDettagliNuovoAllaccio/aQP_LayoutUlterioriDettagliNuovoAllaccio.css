@@ -1,0 +1,12 @@
+.slds-docked-form-footer {
+  bottom: 32px !important;
+}
+
+.slds-modal__content {
+  overflow: hidden;
+}
+
+/*lightning-combobox {
+  width: 66% !important;
+  float: right !important;
+}*/

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Aqp Wizard Create Contact</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Aqp Wizard Create Contact</masterLabel>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="bpAccountIdInput" type="String" label="Id BusinessPartner" role="inputOnly" />
+            <property name="bpAccountRecordTypeIdInput" type="String" label="RecordTypeId del BP selezionato" role="inputOnly" />
+            <property name="cfBpInput" type="String" label="CF del BP selezionato" role="inputOnly" />
+            <property name="cfBpInputRicercato" type="String" label="CF del BP ricercato - CF del Bp creato" role="inputOnly" />
+            <property name="jsonContactFound" type="String" label="Contatto JSON trovato dalla ricerca per CF" role="outputOnly" />
+            <property name="contactIdOutput" type="String" label="IdContatto trovato dalla ricerca per CF" role="outputOnly" />
+            <property name="goToUpdateCase" type="Boolean" label="Booleano utilizzato nella decision" role="outputOnly" />
+            <property name="isWizardCreazioneAccount" type="Boolean" /> <!--OTP-->
+            <property name="nomeChiamante" type="String" label="Nome Chiamante" role="outputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

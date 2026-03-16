@@ -1,0 +1,6 @@
+/**
+ * Created by Pi.Fiumara on 02/08/2023.
+ */
+.slds-modal__content {
+    background-color: rgba(0,0,0,0) !important;
+}

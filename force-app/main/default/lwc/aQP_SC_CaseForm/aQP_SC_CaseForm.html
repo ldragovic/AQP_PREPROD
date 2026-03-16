@@ -1,0 +1,31 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+    <lightning-card title="Nuovo Case" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+            <!-- <lightning-record-edit-form object-api-name="Case" onsuccess={handleSuccess} onsubmit={handleSubmit}>
+                
+                <c-a-q-p-_-custom-lookup label="Tassonomia" placeholder="Cerca Tassonomia..." icon-name="standard:case" onlookupupdate={handleLookupSelection}></c-a-q-p-_-custom-lookup>
+
+                
+                <lightning-input-field field-name="AQP_Data_richiesta__c"></lightning-input-field>
+                <lightning-input-field field-name="Description"></lightning-input-field>
+                <lightning-input-field field-name="OwnerId"></lightning-input-field>
+
+                <div class="slds-m-top_small">
+                    <lightning-button variant="brand" type="submit" label="Crea Case"></lightning-button>
+                </div>
+            </lightning-record-edit-form>-->
+
+            <!-- Campo Data Richiesta (AQP_Data_richiesta__c) -->
+            <c-a-q-p-_-custom-lookup label="Tassonomia" placeholder="Cerca Tassonomia..." icon-name="standard:case" onlookupupdate={handleLookupSelection}></c-a-q-p-_-custom-lookup>
+            <!--<lightning-input type="datetime-local" label="Data richiesta" value={dateRequest} onchange={handleDateChange}></lightning-input>-->
+            <!-- Campo Description -->
+            <lightning-textarea label="Descrizione" value={description} onchange={handleDescChange}></lightning-textarea>
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Crea Case" onclick={handleSave}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

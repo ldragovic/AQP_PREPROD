@@ -1,0 +1,16 @@
+<aura:component
+    controller="AQP_CasePollingController"
+    implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens"
+    access="global"
+>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="recordId" type="String" />
+    <lightning:workspaceAPI aura:id="workspace" />
+    <lightning:navigation aura:id="navigation" />
+
+    <lightning:messageChannel
+        type="AQP_CustomAlerts__c"
+        aura:id="AQP_CustomAlerts__c"
+        onMessage="{!c.handleAlertMessage}"
+    />
+</aura:component>

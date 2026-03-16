@@ -1,0 +1,59 @@
+/* Contenitore principale con bordo arrotondato e ombra */
+.link-utili-container {
+    background-color: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    /*box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);*/
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* Header con sfondo aziendale e spaziatura migliore */
+.header {
+    background-color: rgb(20, 46, 72);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Lista dei link: rimuove bullet e padding/margin predefiniti */
+.link-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Ogni elemento della lista con bordo inferiore */
+.link-list li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Rimuove il bordo dall'ultimo elemento */
+.link-list li:last-child {
+    border-bottom: none;
+}
+
+/* Stile per ciascun link con spaziatura e effetto hover */
+.link-item {
+    display: block;
+    padding: 12px 16px;
+    color: rgb(20, 46, 72);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Effetto hover: sfondo leggero e barra sinistra evidenziata */
+.link-item:hover {
+    background-color: rgba(20, 46, 72, 0.1);
+    transform: translateX(4px);
+    border-left: 4px solid rgb(20, 46, 72);
+}

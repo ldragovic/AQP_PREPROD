@@ -1,0 +1,8 @@
+/**
+ * Created by D.Migliaccio on 04/10/2023.
+ */
+
+.z-spinner{
+    z-index: 9999 !important;
+    position: fixed !important;
+}

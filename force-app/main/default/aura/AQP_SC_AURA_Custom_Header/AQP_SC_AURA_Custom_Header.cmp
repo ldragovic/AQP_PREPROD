@@ -1,0 +1,114 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
+    <!-- ATTRIBUTES -->
+    <aura:attribute name="isUserMenuOpen"   type="Boolean" default="false"/>
+    <aura:attribute name="isSearchOpen"     type="Boolean" default="false"/>
+    <aura:attribute name="isBurgerMenuOpen" type="Boolean" default="false"/>
+    <aura:attribute name="searchQuery"      type="String"  default=""/>
+    <aura:attribute name="simpleRecord"     type="Object"/>
+    <aura:attribute name="userInitials"     type="String"  default=""/>
+
+    <!-- NAV URLs -->
+    <aura:attribute name="communityHomeUrl" type="String" default="/"/>
+    <aura:attribute name="casePageUrl"      type="String" default="/s/case/Case/Default"/>
+    <aura:attribute name="reportPageUrl"    type="String" default="/s/report/Report/Recent"/>
+    <aura:attribute name="profilePageUrl"   type="String" default="/s/il-mio-profilo"/>
+    <aura:attribute name="logoutUrl"        type="String" default="{!$Site.BaseUrl + '/secur/logout.jsp'}"/>
+
+    <!-- FETCH CURRENT USER -->
+    <force:recordData
+        aura:id="userRecord"
+        recordId="{!$SObjectType.CurrentUser.Id}"
+        fields="Name"
+        targetFields="{!v.simpleRecord}"
+        mode="VIEW"
+        recordUpdated="{!c.handleRecordUpdated}"/>
+
+    <header class="custom-header">
+        <!-- DESKTOP -->
+        <div class="desktop-header">
+            <div class="header-left">
+                <div class="bottom-row">
+                    <a href="{!v.communityHomeUrl}" class="logo-link">
+                        <img src="{!$Resource.AQPLogoWhite}" alt="Logo AQP" class="logo"/>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="{!v.communityHomeUrl}">HOME</a>
+                        <a href="{!v.casePageUrl}">CASE</a>
+                        <!-- <a href="{!v.reportPageUrl}">REPORT</a>-->
+                    </nav>
+                </div>
+            </div>
+            <div class="header-right">
+                <!-- notifiche standard -->
+                 <div class="notification-wrapper">
+                    <forceCommunity:notifications />
+                </div>
+
+                <!-- SEARCH -->
+                <div class="search-container">
+                    <div class="search-icon" onclick="{!c.toggleSearch}">
+                        <lightning:icon iconName="utility:search" size="small" class="icon-search" alternativeText="Cerca"/>
+                    </div>
+                    <aura:if isTrue="{!v.isSearchOpen}">
+                        <input aura:id="searchInput" type="text" class="search-input open" placeholder="Cerca..." onkeydown="{!c.handleSearchKeydown}" onchange="{!c.handleSearchChange}"/>
+                        <aura:set attribute="else">
+                            <input aura:id="searchInput" type="text" class="search-input" placeholder="Cerca..." onkeydown="{!c.handleSearchKeydown}" onchange="{!c.handleSearchChange}"/>
+                        </aura:set>
+                    </aura:if>
+                </div>
+
+                <!-- USER MENU -->
+                <div class="user-menu" onclick="{!c.toggleUserMenu}">
+                    <span class="user-name">{!v.simpleRecord.Name}</span>
+                    <lightning:icon iconName="utility:chevrondown" size="xx-small" class="icon-caret" alternativeText="Menu"/>
+                </div>
+                <aura:if isTrue="{!v.isUserMenuOpen}">
+                    <div class="user-dropdown">
+                        <a href="{!v.profilePageUrl}" class="dropdown-item">Il Mio Profilo</a>
+                        <a href="{!v.logoutUrl}"      class="dropdown-item">Esci</a>
+                    </div>
+                </aura:if>
+            </div>
+        </div>
+
+        <!-- MOBILE -->
+        <div class="mobile-header">
+            <div class="mobile-left">
+                <div class="burger-container" onclick="{!c.toggleBurgerMenu}">
+                    <img src="{!$Resource.AQPSmallLogoWhite}" alt="Small Logo" class="small-logo"/>
+                </div>
+            </div>
+            <div class="mobile-center">
+                <div class="search-container">
+                    <div class="search-icon" onclick="{!c.toggleSearch}">
+                        <lightning:icon iconName="utility:search" size="small" class="icon-search" alternativeText="Cerca"/>
+                    </div>
+                    <aura:if isTrue="{!v.isSearchOpen}">
+                        <input aura:id="searchInputMobile" type="text" class="search-input open" placeholder="Cerca..." onkeydown="{!c.handleSearchKeydown}" onchange="{!c.handleSearchChange}"/>
+                        <aura:set attribute="else">
+                            <input aura:id="searchInputMobile" type="text" class="search-input" placeholder="Cerca..." onkeydown="{!c.handleSearchKeydown}" onchange="{!c.handleSearchChange}"/>
+                        </aura:set>
+                    </aura:if>
+                </div>
+            </div>
+            <div class="mobile-right">
+                <div class="user-menu-mobile" onclick="{!c.toggleUserMenu}">
+                    <span class="user-initials">{!v.userInitials}</span>
+                </div>
+            </div>
+            <aura:if isTrue="{!v.isBurgerMenuOpen}">
+                <div class="burger-dropdown">
+                    <a href="{!v.communityHomeUrl}" class="dropdown-item">HOME</a>
+                    <a href="{!v.casePageUrl}"      class="dropdown-item">CASE</a>
+                    <a href="{!v.reportPageUrl}"    class="dropdown-item">REPORT</a>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.isUserMenuOpen}">
+                <div class="user-dropdown-mobile">
+                    <a href="{!v.profilePageUrl}" class="dropdown-item">Il Mio Profilo</a>
+                    <a href="{!v.logoutUrl}"      class="dropdown-item">Esci</a>
+                </div>
+            </aura:if>
+        </div>
+    </header>
+</aura:component>

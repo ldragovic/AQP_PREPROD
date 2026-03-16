@@ -1,0 +1,40 @@
+<!--
+Created by do.migliaccio on 30/11/2023.
+-->
+
+<template>
+    <div class="slds-grid slds-gutters">
+        <!-- Prima Colonna del form Start-->
+        <div class="slds-col">
+            <lightning-input type="text" id="form-element-01" value={nome} label="Nome" disabled="true" onchange={handleChangeInputValue} ></lightning-input>
+            <lightning-input type="text" id="form-element-03" value={codiceFiscale} label="Codice Fiscale" disabled="true" ></lightning-input>
+            <lightning-input type="date" id="form-element-05" value={dataDiNascita} label="Data di nascita" disabled="true" ></lightning-input>
+            <!--<lightning-input type="text" id="form-element-07" label="Note" onchange={handleChangeInputValue}></lightning-input>-->
+
+            <!--<input type="text" id="form-element-90" class="slds-input" value={nome} label="nomeinputclassic" oninput= {handleChangeInputValue} />-->
+        </div>
+        <!-- Prima Colonna del form End-->
+        <!-- Seconda Colonna del form End-->
+        <div class="slds-col">
+            <!-- Secondo elemento del form -->
+            <lightning-input type="text" id="form-element-02" value={cognome} label="Cognome" disabled="true" onchange={handleChangeInputValue} ></lightning-input>
+            <lightning-input type="text" id="form-element-04" value={luogoDiNascita} label="Luogo di Nascita" disabled="true" onchange={handleChangeInputValue} ></lightning-input>
+            <!--<lightning-input type="pic" id="form-element-06" value={inQualitaDi} label="In qualità di" onchange={handleChangeInputValue}     if:true={optionsLoaded} ></lightning-input>-->
+            <lightning-combobox  name="qualitaDiElem" label="In qualità di" value={inQualitaDi}
+                                options={optionsQualitaDi} onchange={handleChangeInputValue}>
+            </lightning-combobox>
+        </div>
+        <!-- Seconda Colonna del form End-->
+    </div>
+    <!-- OTP Section -->
+    <c-a-q-p_-contact-o-t-p is-modifica-anagrafica={isModificaAnagrafica} contact-id-from-parent={contactId} ongetnumbervalue= {handleGetNumber} ongetnumbercbxvalue={handleGetNumberCBX} ongetemailvalue={handleGetEmail} ongetemailcbxvalue={handleGetEmailCBX} oncheckchildfields={handleCheckChildFields} ondefaultotpvalues={handleGetDefaultValues}></c-a-q-p_-contact-o-t-p>
+
+    <br>
+    <footer class="slds-modal__footer my-modal-footer">
+        <lightning-button label="Indietro" onclick={handlePrevious} variant="neutral">
+        </lightning-button>
+        <lightning-button label="Procedi" onclick={validateBeforeNext} variant="brand" disabled={disableProcediButton} class=slds-p-left_xx-small>
+        </lightning-button>
+    </footer>
+
+</template>

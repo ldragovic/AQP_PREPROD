@@ -1,0 +1,45 @@
+.numPageClass{
+    position: relative;
+    left: calc(100% - 160px);
+}
+
+.blueIcon {
+    --lwc-colorTextIconDefault: rgb(1, 118, 211);
+}
+
+.blueIcon svg{
+    --lwc-colorTextIconDefault: rgb(1, 118, 211);
+}
+
+.redIcon {
+    --lwc-colorTextIconDefault: #ea001e;
+}
+
+.redIcon svg{
+    fill: #ea001e;
+    --lwc-colorTextIconDefault: #ea001e;
+}
+
+.accordionFontSize {
+    --sds-c-accordion-heading-font-size:0.8rem;
+    --slds-c-accordion-heading-line-height: 1.1rem;
+}
+
+.bordered{
+    border-bottom: 1px solid grey;
+}
+
+.custom-table {
+    width: 100%;
+}
+
+.custom-table .column {
+    width: 33.33%; /* Ogni colonna occupa un terzo dello spazio */
+    text-align: left; /* Opzionale: allinea il testo a sinistra */
+}
+
+/* Ulteriori stili per migliorare l'aspetto */
+.custom-table th,
+.custom-table td {
+    padding: 10px;
+}

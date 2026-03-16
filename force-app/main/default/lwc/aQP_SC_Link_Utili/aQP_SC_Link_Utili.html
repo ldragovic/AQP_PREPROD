@@ -1,0 +1,16 @@
+<template>
+    <div class="link-utili-container">
+        <div class="header">
+            LINK UTILI
+        </div>
+        <ul class="link-list">
+            <template for:each={links} for:item="link">
+                <li key={link.url}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" class="link-item">
+                        {link.label}
+                    </a>
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>

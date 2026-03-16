@@ -1,0 +1,11 @@
+<!--
+ - Created by F.Irrissuto on 24/05/2023.
+ -->
+
+<!-- A Qp Back Operation -->
+<template>
+    <div if:true={showSpinner} class="slds-spinner_container">
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </div>
+    <button if:true={showButton} style="position:relative; bottom: -47px;"  onclick={handle_backOperation} class="slds-button slds-button_neutral">Indietro </button>
+</template>

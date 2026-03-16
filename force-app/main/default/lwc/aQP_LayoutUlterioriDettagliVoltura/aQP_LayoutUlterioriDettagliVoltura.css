@@ -1,0 +1,15 @@
+/**
+ * Created by A.Musto on 26/02/2024.
+ */
+.slds-docked-form-footer {
+  bottom: 32px !important;
+  position: inherit !important;
+}
+
+.slds-modal__content {
+  overflow: hidden;
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}

@@ -1,0 +1,49 @@
+<!--
+ - Created by Do.Migliaccio on 22/11/2023.
+ -->
+
+<!-- Aqp Show Search Result -->
+<template>
+    <br>
+    <template if:false={showErrorMessage}>
+        <div class="slds-show_inline-block">
+            <lightning-button label="Deseleziona Scelta" onclick={handleDeselect} variant="Neutral">
+            </lightning-button>
+            <lightning-button label="Crea nuovo CA" onclick={handleNavigationToCA} variant="neutral" class=slds-p-left_xx-small>
+            </lightning-button>
+        </div>
+        <br>
+        <br>
+        <div style="height:300px;">
+            <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={columns}
+                column-widths-mode="auto"
+                wrap-text-max-lines="2"
+                enable-infinite-loading="true"
+                max-row-selection=1
+                show-row-number-column="true"
+                onrowselection={handleRowSelection}
+                hide-checkbox-column={isNuovoAllaccioOrVoltura}
+            >
+            </lightning-datatable>
+        </div>
+    </template>
+    <template if:true={showErrorMessage}>
+        {errorMessage}
+    </template>
+    <template if:true={showErrorMessageSelection}>
+        <br>
+        <br>
+        {errorMessage}
+    </template>
+    <br>
+    <br>
+    <footer class="slds-modal__footer my-modal-footer">
+        <lightning-button label="Indietro" onclick={checkPrev} variant="neutral">
+        </lightning-button>
+        <lightning-button label="Procedi" onclick={checkNext} variant="brand" class=slds-p-left_xx-small disabled={isNuovoAllaccioOrVoltura}>
+        </lightning-button>
+    </footer>
+</template>

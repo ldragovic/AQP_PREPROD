@@ -1,0 +1,31 @@
+<!--
+ - Created by A.Musto on 19/12/2023.
+ -->
+
+<!-- AQP Validazione -->
+<template>
+    <template if:true={check}>
+        <div class="slds-notify_container slds-is-relative">
+            <div class="slds-theme_success" role="status">
+                <span class="slds-assistive-text">success</span>
+                <span class="slds-icon_container slds-icon-utility-success slds-m-right_small slds-no-flex slds-align-top" title="Codice Fiscale Valido">
+    </span>
+                <div class="slds-notify__content" style="height: 35px;">
+                    <h2 class="slds-text-heading_small ">Codice Fiscale Numerico Valido</h2>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:false= {check}>
+        <div class="slds-notify_container slds-is-relative">
+            <div class="slds-theme_error" role="status">
+                <span class="slds-assistive-text">error</span>
+                <span class="slds-icon_container slds-icon-utility-error slds-m-right_small slds-no-flex slds-align-top" title="Codice Fiscale non Valido">
+    </span>
+                <div class="slds-notify__content" style="height: 35px;">
+                    <h2 class="slds-text-heading_small ">Codice Fiscale Numerico non Valido</h2>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

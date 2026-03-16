@@ -1,0 +1,14 @@
+/**
+ * Created by A.Musto on 22/03/2024.
+ */
+
+.z-spinner{
+    z-index: 9999 !important;
+    position: fixed !important;
+}
+
+.bgWhite{
+    background: white !important;
+    padding: 1rem;
+    border-radius: 4px;
+}

@@ -1,0 +1,28 @@
+<template>
+    <lightning-card>
+        <lightning-tabset>
+            <template if:true={contestoFound}>
+                <template for:each={configs} for:item="config">
+                    <template if:true={config.isLettura}>
+                        <lightning-tab key={config.nomeScheda} label={config.nomeScheda}>
+                            <c-a-q-p_-t-l_get-letture nome-scheda={config.nomeScheda} record-id={recordId} contesto={config.contesto}></c-a-q-p_-t-l_get-letture>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={config.isCustom}>
+                        <lightning-tab key={config.nomeScheda} label={config.nomeScheda}>
+                            <c-a-q-p_-scheda-cliente-wrapper nome-scheda={config.nomeScheda} record-id={recordId} contesto={config.contesto} drop-down-code={config.dropDownCode}></c-a-q-p_-scheda-cliente-wrapper>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={config.isAllarme}>
+                        <lightning-tab key={config.nomeScheda} label={config.nomeScheda}>
+                            <c-a-q-p_-t-l_get-allarmi nome-scheda={config.nomeScheda} record-id={recordId} contesto={config.contesto} drop-down-code={config.dropDownCode}></c-a-q-p_-t-l_get-allarmi>
+                        </lightning-tab>
+                    </template>
+                </template>
+            </template>
+            <template if:false={contestoFound}>
+                <div class="slds-align_absolute-center slds-p-around_x-small">{fraseContestoNonTrovato}</div>
+            </template>
+        </lightning-tabset>
+    </lightning-card>
+</template>

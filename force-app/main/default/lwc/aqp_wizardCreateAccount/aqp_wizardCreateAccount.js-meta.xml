@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <description>Aqp Wizard Create Account</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Aqp Wizard Create Account</masterLabel>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordAction</target>
+    </targets>
+    <targetConfigs> 
+        <targetConfig targets="lightning__FlowScreen"> 
+            <property
+        name="cfBpInput"
+        type="String"
+        label="CF del BP ricercato - CF del Bp creato"
+      />
+            <property
+        name="pIvaInput"
+        type="String"
+        label="IVA del BP ricercato"
+        role="inputOnly"
+      />
+            <property
+        name="isWizardCreazioneAccount"
+        type="Boolean"
+      /> <!--OTP-->
+            <property name="accountType" type="String" />
+            <property
+        name="jsonAccountOutputComplete"
+        type="String"
+        label="Json dell'oggeto account popolato con i valori del form"
+      /> <!--Lo usiamo per poter risettare i valori di default in caso di 'Indietro' / 'Avanti' -->
+            <property
+        name="isNuovoAllaccio"
+        type="String"
+        label="isNuovoAllaccio"
+        role="inputOnly"
+      />
+            <property
+        name="IdBusinessPartner"
+        type="String"
+        label="IdBP appena inserito"
+        role="outputOnly"
+      />
+            <property
+        name="IdBillingAccount"
+        type="String"
+        label="IdCA appena inserito"
+        role="outputOnly"
+      />
+       <property name="erroreCA" type="Boolean" label="Errore CA (OBSOLETO)" />
+      <property name="errorCA" type="String" label="Errore CA" />
+
+      <property name="flagErrorCA" type="Boolean" label="Flag errore CA" />
+            <!--<property name="jsonAccountInput" type="String" label="Json che setta i valori di Default del form se definito" role="inputOnly" />-->
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

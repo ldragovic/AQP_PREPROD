@@ -1,0 +1,12 @@
+<template>
+    <lightning-button-icon icon-name="utility:refresh" alternative-text="refresh" class="slds-m-left_xx-small slds-float_right" title="refresh" onclick={clickReload}></lightning-button-icon>
+    <template if:true={showProgressBar}>
+        <lightning-card></lightning-card>
+            <p style="text-align: center; color: #236fa1">Avanzamento Motore</p>
+            <lightning-progress-bar value={progress} size="large" variant="circular"></lightning-progress-bar>
+        </lightning-card>
+    </template>
+    <template if:true={showErrorMessage}>
+        <lightning-card><p>Attenzione: si è verificato un errore durante l'avanzamento.Provare a ricaricare la pagina</p></lightning-card>
+    </template>
+</template>

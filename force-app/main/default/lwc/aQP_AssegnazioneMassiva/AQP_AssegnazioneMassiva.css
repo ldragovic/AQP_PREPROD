@@ -1,0 +1,151 @@
+/* Container principale */
+.slds-box {
+    margin: 1rem auto;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+/* Sezione per la paginazione e filtro */
+.pagination-container,
+.filter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Campo di input per il filtro del numero di case */
+.case-number-filter {
+    margin-right: 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.slds-input {
+    font-size: 1rem;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    border: 1px solid #d8dde6;
+}
+
+/* Spinner di caricamento */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.spinner {
+    margin: 2rem;
+}
+
+/* Tabella dei case */
+.table-container {
+    margin-top: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.slds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.slds-table thead {
+    background-color: #f3f2f2;
+    font-weight: 600;
+}
+
+.slds-table th,
+.slds-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Righe della tabella */
+.slds-table tr:hover {
+    background-color: #f4f6f9;
+    cursor: pointer;
+}
+
+.slds-checkbox {
+    margin-right: 1rem;
+}
+
+/* Pulsanti per la paginazione */
+.slds-button {
+    margin: 0 0.25rem;
+}
+
+.slds-button_brand {
+    background-color: #0070d2;
+    color: #ffffff;
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+}
+
+.slds-button_brand:hover {
+    background-color: #005fb2;
+}
+
+/* Stile per pulsanti di navigazione */
+.pagination-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Messaggio vuoto */
+.empty-message {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #999999;
+    margin-top: 2rem;
+}
+
+/* Sezione per il selettore degli utenti */
+.select-user-container {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.select-user-container label {
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.slds-select {
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #d8dde6;
+}
+
+/* Pulsante di aggiornamento */
+.update-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.update-button {
+    background-color: #28a745;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.update-button:hover {
+    background-color: #218838;
+}

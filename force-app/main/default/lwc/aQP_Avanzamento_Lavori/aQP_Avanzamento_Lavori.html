@@ -1,0 +1,53 @@
+<template>
+
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+    <div class="slds-card__header slds-grid">
+        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name="custom:custom108"></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <h2 class="slds-card__header-title">
+                    <span>Stato Avanzamento Lavori</span>
+                </h2>
+            </div>
+        </header>
+    </div>
+    <div class="slds-card__body">
+        <template if:true={showAvanzamento}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="" scope="col">
+                            Data
+                        </th>
+                        <th class="" scope="col">
+                            Stato
+                        </th>
+                        <th class="" scope="col">
+                            Descrizione
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            {esito.Informazioni.Data}
+                        </td>
+                        <td>
+                            {esito.Stato}
+                        </td>
+                        <td>
+                            {esito.Informazioni.Descrizione}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </template>
+        <template if:false={showAvanzamento}>
+            <h1><b>AQPTECH non riesce a recuperare lo stato dell'avanzamento lavori per questo ticket</b></h1>
+        </template>
+    </div>
+</template>

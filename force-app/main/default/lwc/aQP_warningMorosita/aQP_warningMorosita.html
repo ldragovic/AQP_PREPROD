@@ -1,0 +1,13 @@
+<template>
+    <template if:true={showWarning}>
+        <lightning-card title="">
+            <div class="slds-align_absolute-center">
+                <lightning-icon icon-name="utility:warning" size="large" variant="warning" alternative-text="Warning" title="Warning"></lightning-icon>
+            </div>
+            <p style="text-align: center; font-size: 25px">{messageToShow}</p>
+            <div style="height: 30px;padding-right:20px;">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="refresh" class="slds-m-left_xx-small slds-float_right" title="refresh" onclick={connectedCallback}></lightning-button-icon>
+            </div>
+        </lightning-card>
+    </template>
+</template>

@@ -1,0 +1,29 @@
+<template>
+    <template if:true={showComponent}>
+        <div class="slds-show_inline-block">
+            <lightning-button label="Deseleziona Scelta" onclick={handleDeselect} variant="Neutral">
+            </lightning-button>
+        </div>
+        <br>
+        <br>
+        <div style="height:300px;">
+            <lightning-datatable
+                 key-field="id"
+                 data={data}
+                 columns={columns}
+                 column-widths-mode="auto"
+                 wrap-text-max-lines="2"
+                 enable-infinite-loading="true"
+
+                 max-row-selection=1
+                 show-row-number-column="true"
+                 onrowselection={handleRowSelection}
+            >
+            </lightning-datatable> <!--onloadmore={loadMoreData}-->
+        </div>
+        <br>
+    </template>
+    <template if:true={showErrorMessage} class="slds-theme_error">
+        {errorMessage}
+    </template>
+</template>

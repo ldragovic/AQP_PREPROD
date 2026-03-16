@@ -1,0 +1,10 @@
+/**
+ * Created by do.migliaccio.
+ */
+
+
+.my-modal-footer {
+    --slds-c-modal-footer-color-background: White;
+    --slds-c-modal-sizing-border: 0px;
+    --slds-c-modal-shadow: 0;
+}

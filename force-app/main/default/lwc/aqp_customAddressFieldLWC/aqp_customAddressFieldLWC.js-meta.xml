@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <description>Aqp Custom Address Field Lwc</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Aqp Custom Address Field Lwc</masterLabel>
+    <runtimeNamespace>vlocity_cmt</runtimeNamespace>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage, lightning__RecordPage,lightning__FlowScreen">
+            <property name="accountType" type="string"/>
+            <!--<property name="rescity" type="string"/>
+            <property name="resstreet" type="string"/>
+            <property name="rescountry" type="string"/>
+            <property name="resprovince" type="string"/>
+            <property name="respostalCode" type="string"/>
+            <property name="fattcity" type="string"/>
+            <property name="fattstreet" type="string"/>
+            <property name="fattcountry" type="string"/>
+            <property name="fattprovince" type="string"/>
+            <property name="fattpostalCode" type="string"/>-->
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,11 @@
+<!--
+ - Created by A.Musto on 26/05/2023.
+ -->
+
+<aura:documentation>
+    <aura:description>Documentation for aqp_setAutoOnlineOmnichannel</aura:description>
+    <aura:example name="aqp_setAutoOnlineOmnichannel" ref="aqp_setAutoOnlineOmnichannel"
+                  label="aqp_setAutoOnlineOmnichannel">
+        Example for aqp_setAutoOnlineOmnichannel
+    </aura:example>
+</aura:documentation>

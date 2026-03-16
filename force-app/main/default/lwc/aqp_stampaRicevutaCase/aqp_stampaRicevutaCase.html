@@ -1,0 +1,21 @@
+<!--
+ - Created by A.Musto on 22/03/2024.
+ -->
+
+<!-- Aqp Stampa Ricevuta Case -->
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner class="z-spinner"></lightning-spinner>
+    </template>
+    <div>
+        <div class="bgWhite">
+            <lightning-button label="Stampa Ricevuta" icon-name="utility:print" stretch onclick={handleOnClick} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+        </div>
+        <div if:true={showError} class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-12">
+                <lightning-icon class="slds-m-right_xx-small" variant="error" icon-name="utility:error" title="Error" size="small"></lightning-icon>
+            </div>
+            <div class="slds-col slds-size_11-of-12">{errorMessage}</div>
+        </div>
+    </div>
+</template>

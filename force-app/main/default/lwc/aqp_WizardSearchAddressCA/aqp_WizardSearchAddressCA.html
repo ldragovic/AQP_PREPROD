@@ -1,0 +1,17 @@
+<!--
+ - Created by A.Musto on 21/09/2023.
+ -->
+
+<!-- Aqp Wizard Search Address Ca -->
+<template>
+    <div>
+        <lightning-combobox if:true={showCombobox}
+                name="addressSelect"
+                label="Seleziona un indirizzo:"
+                value={value}
+                placeholder="Seleziona un indirizzo"
+                options={options}
+                required
+                onchange={handleChange} ></lightning-combobox>
+    </div>
+</template>

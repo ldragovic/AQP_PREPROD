@@ -1,0 +1,18 @@
+<!--
+ - Created by A.Musto on 25/07/2023.
+ -->
+
+<!-- Aqp Pulsante Attribuzioni Lavori -->
+<template>
+    <div if:true={showSpinner} class="slds-spinner_container">
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </div>
+    <div if:true={showModal}>
+        <lightning-card variant="narrow" title="Gestione Anagrafica" icon-name="utility:user">
+            <c-a-q-p_wizard-new-account-attribuzioni-lavori-create-italiano prefill={jsonPrefill} layout="lightning"></c-a-q-p_wizard-new-account-attribuzioni-lavori-create-italiano>
+        </lightning-card>
+        <footer class="slds-modal__footer">
+            <button if:true={showCloseButton} class="slds-button slds-button_brand" onclick={closeModal} aria-label="Pulsante Chiudi per uscire dalla form di gestione anagrafica">Chiudi</button>
+        </footer>
+    </div>
+</template>

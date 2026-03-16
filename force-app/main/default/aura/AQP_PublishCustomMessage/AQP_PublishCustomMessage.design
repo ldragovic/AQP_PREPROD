@@ -1,0 +1,4 @@
+<design:component>
+  <design:attribute name="caseId"></design:attribute>
+  <design:attribute name="recordId"></design:attribute>
+</design:component>

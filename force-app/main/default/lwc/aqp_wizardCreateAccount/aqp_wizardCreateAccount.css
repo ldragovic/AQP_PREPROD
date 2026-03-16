@@ -1,0 +1,16 @@
+/**
+ * Created by A.Musto on 04/12/2023.
+ */
+.alignText{
+    text-align: center;
+}
+
+.pdl1r{
+    padding-left: 1rem;
+}
+
+.my-modal-footer {
+    --slds-c-modal-footer-color-background: White;
+    --slds-c-modal-sizing-border: 0px;
+    --slds-c-modal-shadow: 0;
+}

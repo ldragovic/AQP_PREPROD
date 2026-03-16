@@ -1,0 +1,24 @@
+.slds-docked-form-footer {
+  bottom: 32px !important;
+}
+.z-spinner {
+  z-index: 9999 !important;
+  position: fixed !important;
+  width: 100%;
+}
+.slds-modal__content {
+  overflow: hidden;
+}
+
+/*lightning-combobox {
+  width: 66% !important;
+  float: right !important;
+}*/
+
+.test {
+}
+
+.primaryDiv {
+  margin-left: 2% !important;
+  margin-right: 2% !important;
+}

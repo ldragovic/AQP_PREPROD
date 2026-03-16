@@ -1,0 +1,5 @@
+.THIS div[data-aura-class="forceRelatedListSingleContainer"] lightning-button[data-key="addFiles"],
+.THIS div[data-aura-class="forceRelatedListSingleContainer"] button[title="Add Files"],
+.THIS div[data-aura-class="forceRelatedListSingleContainer"] button[title="Aggiungi file"] {
+    display: none !important;
+}

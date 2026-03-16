@@ -1,0 +1,97 @@
+<template>
+    <template if:true={showSpinner}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:true={showListCampiModificati}>
+        <article class="slds-card">
+            <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:record_update" alternative-text="Changes" title="Changes"></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>Changes - Modifica dati commerciali SAP - Campi Modificati</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </article>
+        <lightning-accordion allow-multiple-sections-open active-section-name={activeSectionsFields} onclick={handleSectionToggleFields}>
+            <lightning-accordion-section name="CampiModificati" label="Campi Modificati">
+                <div class="demo-only demo-only--sizing slds-grid slds-wrap">
+                    <template for:each={listaCampi} for:item="campo">
+                        <div class="slds-size_1-of-2" key={campo.label}>
+                            <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small">
+                                <lightning-input type="text" label={campo.label} value={campo.value} disabled="true"></lightning-input>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </template>
+    <template if:true={showListUbiModificate}>
+        <article class="slds-card">
+            <div class="slds-page-header">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:service_territory_location" alternative-text="Changes" title="Changes"></lightning-icon>
+                            </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <div class="slds-page-header__name">
+                                    <div class="slds-page-header__name-title">
+                                        <h1>
+                                            <span>Changes - Modifica dati commerciali SAP - Ubicazioni Fogna Modificate</span>
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <div>
+            <template for:each={ubicazioniFognaMap} for:item="ubi">
+                <lightning-accordion allow-multiple-sections-open active-section-name={activeSections} onclick={handleSectionToggle} key={ubi.key}>
+                    <lightning-accordion-section name={ubi.key} label={ubi.label} key={ubi.key}>
+                        <div class="demo-only demo-only--sizing slds-grid slds-wrap">
+                            <template for:each={ubi.value} for:item="ubiInst">
+                                <div class="slds-size_1-of-2" key={ubiInst.label}>
+                                    <div class="slds-box slds-box_x-small slds-text-align_center slds-m-around_x-small">
+                                        <lightning-input type="text" label={ubiInst.label} value={ubiInst.value} disabled="true"></lightning-input>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                    </lightning-accordion-section>
+                </lightning-accordion>
+            </template>
+        </div>
+    </template>
+    <template if:false={showList}>Non sono presenti Changes.</template>
+</template>

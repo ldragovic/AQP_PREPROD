@@ -1,0 +1,24 @@
+<template>
+    <div class="slds-grid slds-wrap slds-grid--pull-padded">
+        <div
+            if:true={isChartJsInitialized}
+            class="slds-col--padded slds-size--1-of-1"
+        >
+            <div style="height: 16px;"></div>
+            <canvas
+                class="linechart"
+                lwc:dom="manual"
+                data-id={areraItemId}
+            ></canvas>
+            <div style="display: none;">
+                a: {timerValue} passedTime: {passedTime} epochTimer: {epochTimer}
+            </div>
+        </div>
+        <div
+            if:false={isChartJsInitialized} 
+            class="slds-col--padded slds-size--1-of-1"
+        >
+            ChartJs Not loaded yet
+        </div>
+    </div>
+</template>

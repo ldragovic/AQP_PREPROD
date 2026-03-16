@@ -1,0 +1,21 @@
+<template>
+    <template if:true={showSpinner}>
+        <div class="slds-is-relative">
+            <lightning-spinner class="slds-is-fixed" variant="brand"></lightning-spinner>
+        </div>
+    </template>
+    <lightning-card>
+        <div class="slds-p-around_small">
+            <div><p>Premere il bottone Recupera Lettura per recuperare l'ultima lettura</p></div>
+        </div>
+
+        <div class="slds-p-around_small">
+            <lightning-button label="Recupera Lettura" onclick={getLettura}></lightning-button>
+        </div>
+
+        <div class="slds-p-around_small">
+            <p>Ultima Lettura: {ultimaLettura}</p>
+            <p>Data ultima lettura: {dataUltimaLettura}</p>
+        </div>
+    </lightning-card>
+</template>
