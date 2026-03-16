@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 
+# ── Paths ──────────────────────────────────────────────────────────────────────
+
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_DIR = BASE_DIR / "input"
 OUTPUT_DIR = BASE_DIR / "output"
@@ -26,6 +28,10 @@ SUMMARY_FILE = OUTPUT_DIR / "riepilogo.txt"
 REJECTS_CONTACT_FILE = REJECTS_DIR / "rejects_contact.csv"
 REJECTS_ACR_FILE = REJECTS_DIR / "rejects_acr.csv"
 REJECTS_USER_FILE = REJECTS_DIR / "rejects_user.csv"
+LAST_BULK_JOB_FILE = OUTPUT_DIR / "_last_bulk_job.json"
+INTEGRATED_JOBS_FILE = OUTPUT_DIR / "_integrated_jobs.json"
+
+# ── Salesforce constants ───────────────────────────────────────────────────────
 
 PROFILE_ID = "00e9Q000007RKwHQAW"
 USERNAME_SUFFIX = ".pcaqp"
@@ -40,10 +46,42 @@ AQP_INIZIALI_OPERATORE = "Migrato da AQPFacile"
 CONTACT_RECORD_TYPE_ID = "0129Q00000BOYQTQA5"
 AQP_NAZIONALITA = "IT"
 ACR_ROLE = "Titolare del contratto domestico"
+
+# ── Execution parameters ──────────────────────────────────────────────────────
+
 TEST_LIMIT = 5
 POLL_SECONDS = 5
-POLL_TIMEOUT_SECONDS = 900
+POLL_TIMEOUT_SECONDS = 6 * 3600  # 6 hours — graceful exit, not crash
+BULK_CHUNK_SIZE = 10_000
 
+# ── CSV header constants ──────────────────────────────────────────────────────
+
+CONTACT_INSERT_HEADERS = [
+    "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c",
+    "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId",
+]
+CONTACT_AUDIT_HEADERS = ["ROW_INDEX"] + CONTACT_INSERT_HEADERS
+
+CREATED_CONTACTS_HEADERS = [
+    "ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c",
+    "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors",
+]
+
+ACR_INSERT_HEADERS = ["AccountId", "ContactId", "AQP_As__c"]
+
+USER_INSERT_HEADERS = [
+    "FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId",
+    "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey",
+    "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c",
+]
+USER_AUDIT_HEADERS = ["ROW_INDEX"] + USER_INSERT_HEADERS
+
+CREATED_USERS_HEADERS = ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]
+
+REJECT_EXTRA_HEADERS = ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"]
+
+
+# ── Data structures ───────────────────────────────────────────────────────────
 
 @dataclass
 class SourceRow:
@@ -51,18 +89,29 @@ class SourceRow:
     data: Dict[str, str]
 
 
+# ── CLI ────────────────────────────────────────────────────────────────────────
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Migratore Community Privati")
     parser.add_argument("--input", default=str(INPUT_DIR / "Privati_refactoredCSV_test.csv"))
     parser.add_argument("--target-org", default="l.dragovic@aqp.it.preprod")
     parser.add_argument(
         "--phase",
-        choices=["phase0", "phase1-test", "phase2-test", "phase3-test", "all", "resume-phase23"],
+        choices=[
+            "phase0",
+            "phase1-test", "phase2-test", "phase3-test",
+            "all",
+            "resume-phase23",
+            "resume-poll",
+        ],
         default="phase1-test",
     )
     parser.add_argument("--limit", type=int, default=TEST_LIMIT)
+    parser.add_argument("--job-id", default=None, help="Bulk job ID for resume-poll")
     return parser.parse_args()
 
+
+# ── I/O helpers ────────────────────────────────────────────────────────────────
 
 def ensure_dirs() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -94,20 +143,18 @@ def write_csv(file_path: Path, headers: List[str], rows: List[Dict[str, str]], d
             writer.writerow({header: row.get(header, "") for header in headers})
 
 
-def write_bulk_source(file_path: Path, rows: List[Dict[str, str]], headers: List[str]) -> None:
-    with file_path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=headers, delimiter=",")
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({header: row.get(header, "") for header in headers})
-
-
 def parse_csv_text(text: str, delimiter: str = ",") -> List[Dict[str, str]]:
     if not text.strip():
         return []
     reader = csv.DictReader(text.splitlines(), delimiter=delimiter)
     return [{key: (value or "") for key, value in row.items()} for row in reader]
 
+
+def project_rows(rows: List[Dict[str, str]], headers: List[str]) -> List[Dict[str, str]]:
+    return [{key: row.get(key, "") for key in headers} for row in rows]
+
+
+# ── Data helpers ───────────────────────────────────────────────────────────────
 
 def get_value(row: SourceRow, *names: str) -> str:
     for name in names:
@@ -132,6 +179,8 @@ def build_reject_row(source_headers: List[str], source_row: SourceRow, motivo: s
 def build_source_by_row(source_rows: List[SourceRow]) -> Dict[str, SourceRow]:
     return {str(row.row_index): row for row in source_rows}
 
+
+# ── Salesforce CLI / REST ──────────────────────────────────────────────────────
 
 def sf_json(args: List[str]) -> Dict[str, object]:
     command = subprocess.list2cmdline(["sf", *args, "--json"])
@@ -181,19 +230,88 @@ def rest_csv(credentials: Dict[str, str], request_path: str) -> str:
     return rest_request(credentials, "GET", request_path, body=None, content_type="", accept="text/csv")
 
 
+# ── Bulk API ───────────────────────────────────────────────────────────────────
+
+class BulkPollTimeoutError(RuntimeError):
+    def __init__(self, job_id: str, elapsed: int):
+        self.job_id = job_id
+        self.elapsed = elapsed
+        super().__init__(f"Bulk job {job_id} still running after {elapsed}s. Use --phase resume-poll --job-id {job_id} to resume.")
+
+
+def _load_integrated_jobs() -> set:
+    if INTEGRATED_JOBS_FILE.exists():
+        try:
+            return set(json.loads(INTEGRATED_JOBS_FILE.read_text(encoding="utf-8")))
+        except (json.JSONDecodeError, TypeError):
+            pass
+    return set()
+
+
+def _mark_job_integrated(job_id: str) -> None:
+    integrated = _load_integrated_jobs()
+    integrated.add(job_id)
+    INTEGRATED_JOBS_FILE.write_text(json.dumps(sorted(integrated)), encoding="utf-8")
+
+
+def save_bulk_job_info(job_id: str, sobject: str) -> None:
+    LAST_BULK_JOB_FILE.write_text(
+        json.dumps({"jobId": job_id, "sobject": sobject, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}),
+        encoding="utf-8",
+    )
+    print(f"  Bulk job ID saved: {job_id} ({sobject})")
+
+
+def collect_bulk_results(credentials: Dict[str, str], job_id: str) -> Dict[str, str]:
+    api = credentials["apiVersion"]
+    return {
+        "jobId": job_id,
+        "successfulResults": rest_csv(credentials, f"/services/data/v{api}/jobs/ingest/{job_id}/successfulResults"),
+        "failedResults": rest_csv(credentials, f"/services/data/v{api}/jobs/ingest/{job_id}/failedResults"),
+        "unprocessedRecords": rest_csv(credentials, f"/services/data/v{api}/jobs/ingest/{job_id}/unprocessedrecords"),
+    }
+
+
+def poll_bulk_job(credentials: Dict[str, str], job_id: str, timeout: int = POLL_TIMEOUT_SECONDS) -> Dict[str, str]:
+    api = credentials["apiVersion"]
+    started = time.time()
+    poll_count = 0
+    while True:
+        status = rest_json(credentials, "GET", f"/services/data/v{api}/jobs/ingest/{job_id}")
+        state = status.get("state", "")
+        poll_count += 1
+        elapsed = int(time.time() - started)
+        processed = status.get("numberRecordsProcessed", "?")
+        failed = status.get("numberRecordsFailed", "?")
+        if poll_count % 12 == 0:
+            print(f"  Polling job {job_id} — {elapsed}s elapsed, state={state}, processed={processed}, failed={failed}")
+        if state == "JobComplete":
+            print(f"  Job {job_id} completed in {elapsed}s — processed={processed}, failed={failed}")
+            return collect_bulk_results(credentials, job_id)
+        if state in {"Failed", "Aborted"}:
+            raise RuntimeError(f"Bulk job {job_id} ended with state {state}")
+        if timeout and elapsed > timeout:
+            print(f"  WARNING: Job {job_id} still running after {elapsed}s — exiting poll gracefully.")
+            print(f"  Resume with: python migrator.py --phase resume-poll --job-id {job_id}")
+            raise BulkPollTimeoutError(job_id, elapsed)
+        time.sleep(POLL_SECONDS)
+
+
 def bulk_insert(credentials: Dict[str, str], sobject: str, csv_path: Path) -> Dict[str, str]:
+    api = credentials["apiVersion"]
     job = rest_json(
         credentials,
         "POST",
-        f"/services/data/v{credentials['apiVersion']}/jobs/ingest",
+        f"/services/data/v{api}/jobs/ingest",
         {"object": sobject, "operation": "insert", "lineEnding": "LF", "columnDelimiter": "COMMA"},
     )
     job_id = job["id"]
+    save_bulk_job_info(job_id, sobject)
     csv_body = csv_path.read_text(encoding="utf-8").encode("utf-8")
     rest_request(
         credentials,
         "PUT",
-        f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}/batches",
+        f"/services/data/v{api}/jobs/ingest/{job_id}/batches",
         body=csv_body,
         content_type="text/csv",
         accept="application/json",
@@ -201,26 +319,33 @@ def bulk_insert(credentials: Dict[str, str], sobject: str, csv_path: Path) -> Di
     rest_json(
         credentials,
         "PATCH",
-        f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}",
+        f"/services/data/v{api}/jobs/ingest/{job_id}",
         {"state": "UploadComplete"},
     )
-    started = time.time()
-    while True:
-        status = rest_json(credentials, "GET", f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}")
-        state = status.get("state", "")
-        if state == "JobComplete":
-            return {
-                "jobId": job_id,
-                "successfulResults": rest_csv(credentials, f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}/successfulResults"),
-                "failedResults": rest_csv(credentials, f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}/failedResults"),
-                "unprocessedRecords": rest_csv(credentials, f"/services/data/v{credentials['apiVersion']}/jobs/ingest/{job_id}/unprocessedrecords"),
-            }
-        if state in {"Failed", "Aborted"}:
-            raise RuntimeError(f"Bulk job {job_id} ended with state {state}")
-        if time.time() - started > POLL_TIMEOUT_SECONDS:
-            raise RuntimeError(f"Bulk job {job_id} timed out")
-        time.sleep(POLL_SECONDS)
+    return poll_bulk_job(credentials, job_id)
 
+
+def bulk_insert_chunked(
+    credentials: Dict[str, str],
+    sobject: str,
+    rows: List[Dict[str, str]],
+    headers: List[str],
+    chunk_size: int = BULK_CHUNK_SIZE,
+) -> List[Dict[str, str]]:
+    all_results: List[Dict[str, str]] = []
+    total_chunks = (len(rows) + chunk_size - 1) // chunk_size
+    for chunk_start in range(0, len(rows), chunk_size):
+        chunk_num = chunk_start // chunk_size + 1
+        chunk = rows[chunk_start : chunk_start + chunk_size]
+        print(f"  Bulk chunk {chunk_num}/{total_chunks} — {len(chunk)} records")
+        chunk_path = OUTPUT_DIR / f"_bulk_{sobject.lower()}_chunk_{chunk_num}.csv"
+        write_csv(chunk_path, headers, chunk, delimiter=",")
+        result = bulk_insert(credentials, sobject, chunk_path)
+        all_results.append(result)
+    return all_results
+
+
+# ── Single-record create ──────────────────────────────────────────────────────
 
 def create_record(credentials: Dict[str, str], sobject: str, fields: Dict[str, object]) -> Tuple[str, str]:
     try:
@@ -240,6 +365,8 @@ def create_record(credentials: Dict[str, str], sobject: str, fields: Dict[str, o
             pass
         return "", str(error)
 
+
+# ── Phase 0 — Account lookup ──────────────────────────────────────────────────
 
 def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str]]:
     bp_values = sorted({get_value(row, "ACCOUNTID", "ACCOUNID") for row in source_rows if get_value(row, "ACCOUNTID", "ACCOUNID")})
@@ -282,13 +409,21 @@ def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tupl
     print(f"Phase 0 - Accounts found: {records_found}")
     print(f"Phase 0 - Account map entries: {len(account_map)}")
     print(f"Phase 0 - Account CF map entries: {len(account_cf_by_id)}")
-    print(f"Phase 0 - BP not found in org: {sum(1 for status in bp_status_map.values() if status == 'BP_NOT_FOUND_IN_ORG')}")
-    print(f"Phase 0 - BP wrong record type: {sum(1 for status in bp_status_map.values() if status == 'BP_FOUND_WRONG_RECORDTYPE')}")
-    print(f"Phase 0 - BP excluded by filters: {sum(1 for status in bp_status_map.values() if status == 'BP_FOUND_EXCLUDED_BY_FILTERS')}")
+    print(f"Phase 0 - BP not found in org: {sum(1 for s in bp_status_map.values() if s == 'BP_NOT_FOUND_IN_ORG')}")
+    print(f"Phase 0 - BP wrong record type: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_WRONG_RECORDTYPE')}")
+    print(f"Phase 0 - BP excluded by filters: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_EXCLUDED_BY_FILTERS')}")
     return account_map, account_cf_by_id, bp_status_map
 
 
-def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+# ── Phase 1 — Contact preparation & insert ────────────────────────────────────
+
+def prepare_contacts(
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    account_map: Dict[str, str],
+    account_cf_by_id: Dict[str, str],
+    bp_status_map: Dict[str, str],
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     contacts: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
     for source_row in source_rows:
@@ -318,7 +453,12 @@ def prepare_contacts(source_headers: List[str], source_rows: List[SourceRow], ac
     return contacts, rejects
 
 
-def test_insert_contacts(credentials: Dict[str, str], contact_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
+def sync_insert_contacts(
+    credentials: Dict[str, str],
+    contact_rows: List[Dict[str, str]],
+    source_by_row: Dict[str, SourceRow],
+    source_headers: List[str],
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
     created: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
     contact_map_by_email: Dict[str, str] = {}
@@ -420,21 +560,26 @@ def merge_contact_bulk_results(
     return created, rejects, contact_map_by_email, contact_map_by_account_cf
 
 
+# ── Phase 2 — ACR preparation & insert ────────────────────────────────────────
+
 def prepare_acr(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
-    acr_rows: List[Dict[str, str]] = []
-    for row in created_contact_rows:
-        acr_rows.append(
-            {
-                "ROW_INDEX": row["ROW_INDEX"],
-                "AccountId": row["AccountId"],
-                "ContactId": row["__Id"],
-                "AQP_As__c": ACR_ROLE,
-            }
-        )
-    return acr_rows
+    return [
+        {
+            "ROW_INDEX": row["ROW_INDEX"],
+            "AccountId": row["AccountId"],
+            "ContactId": row["__Id"],
+            "AQP_As__c": ACR_ROLE,
+        }
+        for row in created_contact_rows
+    ]
 
 
-def test_insert_acr(credentials: Dict[str, str], acr_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> List[Dict[str, str]]:
+def sync_insert_acr(
+    credentials: Dict[str, str],
+    acr_rows: List[Dict[str, str]],
+    source_by_row: Dict[str, SourceRow],
+    source_headers: List[str],
+) -> List[Dict[str, str]]:
     rejects: List[Dict[str, str]] = []
     for row in acr_rows:
         record_id, error = create_record(
@@ -446,6 +591,8 @@ def test_insert_acr(credentials: Dict[str, str], acr_rows: List[Dict[str, str]],
             rejects.append(build_reject_row(source_headers, source_by_row[row["ROW_INDEX"]], "INSERT_FAILED", error))
     return rejects
 
+
+# ── Phase 3 — User preparation & insert ───────────────────────────────────────
 
 def prepare_users(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
     users: List[Dict[str, str]] = []
@@ -478,7 +625,12 @@ def prepare_users(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, 
     return users
 
 
-def test_insert_users(credentials: Dict[str, str], user_rows: List[Dict[str, str]], source_by_row: Dict[str, SourceRow], source_headers: List[str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+def sync_insert_users(
+    credentials: Dict[str, str],
+    user_rows: List[Dict[str, str]],
+    source_by_row: Dict[str, SourceRow],
+    source_headers: List[str],
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     created: List[Dict[str, str]] = []
     rejects: List[Dict[str, str]] = []
     for row in user_rows:
@@ -520,7 +672,14 @@ def test_insert_users(credentials: Dict[str, str], user_rows: List[Dict[str, str
     return created, rejects
 
 
-def write_summary(total_rows: int, phase1_success: int, phase1_rejects: int, phase2_success: int, phase2_rejects: int, phase3_success: int, phase3_rejects: int) -> None:
+# ── Summary ────────────────────────────────────────────────────────────────────
+
+def write_summary(
+    total_rows: int,
+    phase1_success: int, phase1_rejects: int,
+    phase2_success: int, phase2_rejects: int,
+    phase3_success: int, phase3_rejects: int,
+) -> None:
     lines = [
         f"Totale righe sorgente: {total_rows}",
         f"Fase 1 Contact - Successi insert: {phase1_success}",
@@ -533,15 +692,13 @@ def write_summary(total_rows: int, phase1_success: int, phase1_rejects: int, pha
     SUMMARY_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# ── File loaders ───────────────────────────────────────────────────────────────
+
 def load_contact_map_from_created_contacts() -> Dict[str, str]:
     if not CREATED_CONTACTS_FILE.exists():
         raise RuntimeError(f"Missing file: {CREATED_CONTACTS_FILE}")
     rows = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
-    contact_map: Dict[str, str] = {}
-    for row in rows:
-        if row.get("__Status") == "Succeeded" and row.get("Email") and row.get("__Id"):
-            contact_map[row["Email"]] = row["__Id"]
-    return contact_map
+    return {row["Email"]: row["__Id"] for row in rows if row.get("__Status") == "Succeeded" and row.get("Email") and row.get("__Id")}
 
 
 def load_created_contacts_succeeded() -> List[Dict[str, str]]:
@@ -551,169 +708,375 @@ def load_created_contacts_succeeded() -> List[Dict[str, str]]:
     return [row for row in rows if row.get("__Status") == "Succeeded" and row.get("__Id")]
 
 
-def phase1_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
+# ── Unified phase runners ─────────────────────────────────────────────────────
+
+def run_phase1(
+    credentials: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    account_map: Dict[str, str],
+    account_cf_by_id: Dict[str, str],
+    bp_status_map: Dict[str, str],
+    *,
+    bulk: bool = False,
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
     contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
-    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
+    write_csv(CONTACT_INSERT_FILE, CONTACT_AUDIT_HEADERS, project_rows(contact_rows, CONTACT_AUDIT_HEADERS))
     source_by_row = build_source_by_row(source_rows)
-    prepared_by_email = {row["Email"]: row for row in contact_rows if row.get("Email")}
 
-    created_test, rejects_test, contact_map_test, contact_map_by_account_cf_test = test_insert_contacts(credentials, contact_rows[:TEST_LIMIT], source_by_row, source_headers)
+    if bulk:
+        sync_rows = contact_rows[:TEST_LIMIT]
+        remaining = contact_rows[TEST_LIMIT:]
+    else:
+        sync_rows = contact_rows
+        remaining = []
+
+    created_sync, rejects_sync, cmap_email, cmap_cf = sync_insert_contacts(credentials, sync_rows, source_by_row, source_headers)
+
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
-    contact_map_bulk: Dict[str, str] = {}
-    contact_map_by_account_cf_bulk: Dict[str, str] = {}
-    remaining_rows = contact_rows[TEST_LIMIT:]
-    bulk_source_path = OUTPUT_DIR / "_contacts_bulk_source.csv"
-    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"])
-    if remaining_rows:
-        bulk_result = bulk_insert(credentials, "Contact", bulk_source_path)
-        created_bulk, rejects_bulk, contact_map_bulk, contact_map_by_account_cf_bulk = merge_contact_bulk_results(source_headers, source_by_row, prepared_by_email, parse_csv_text(bulk_result["successfulResults"]), parse_csv_text(bulk_result["failedResults"]), parse_csv_text(bulk_result["unprocessedRecords"]))
+    cmap_email_bulk: Dict[str, str] = {}
+    cmap_cf_bulk: Dict[str, str] = {}
 
-    created_contacts = created_test + created_bulk
-    rejects_contact = rejects_phase0 + rejects_test + rejects_bulk
-    contact_map = {**contact_map_test, **contact_map_bulk}
-    contact_map_by_account_cf = {**contact_map_by_account_cf_test, **contact_map_by_account_cf_bulk}
-    write_csv(CREATED_CONTACTS_FILE, ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created_contacts])
-    write_csv(REJECTS_CONTACT_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects_contact)
-    return contact_rows, rejects_contact, contact_map, contact_map_by_account_cf
+    if remaining:
+        prepared_by_email = {row["Email"]: row for row in contact_rows if row.get("Email")}
+        for result in bulk_insert_chunked(credentials, "Contact", project_rows(remaining, CONTACT_INSERT_HEADERS), CONTACT_INSERT_HEADERS):
+            c, r, ce, cc = merge_contact_bulk_results(
+                source_headers, source_by_row, prepared_by_email,
+                parse_csv_text(result["successfulResults"]),
+                parse_csv_text(result["failedResults"]),
+                parse_csv_text(result["unprocessedRecords"]),
+            )
+            created_bulk.extend(c)
+            rejects_bulk.extend(r)
+            cmap_email_bulk.update(ce)
+            cmap_cf_bulk.update(cc)
+
+    all_created = created_sync + created_bulk
+    all_rejects = rejects_phase0 + rejects_sync + rejects_bulk
+    contact_map = {**cmap_email, **cmap_email_bulk}
+    contact_map_cf = {**cmap_cf, **cmap_cf_bulk}
+
+    write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
+    write_csv(REJECTS_CONTACT_FILE, source_headers + REJECT_EXTRA_HEADERS, all_rejects)
+
+    print(f"Phase 1 - Contact prepared: {len(contact_rows)}")
+    print(f"Phase 1 - Contact rejects: {len(all_rejects)}")
+    return contact_rows, all_rejects, contact_map, contact_map_cf
 
 
-def phase2_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map_by_account_cf: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+def run_phase2(
+    credentials: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    *,
+    bulk: bool = False,
+    limit: int | None = None,
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
-    created_contact_rows = load_created_contacts_succeeded()
-    acr_rows = prepare_acr(created_contact_rows)
-    write_csv(ACR_INSERT_FILE, ["AccountId", "ContactId", "AQP_As__c"], [{k: row[k] for k in ["AccountId", "ContactId", "AQP_As__c"]} for row in acr_rows])
-    source_by_contact = {row["ContactId"]: source_by_row[row["ROW_INDEX"]] for row in acr_rows if row["ROW_INDEX"] in source_by_row}
-    rejects_test = test_insert_acr(credentials, acr_rows[:TEST_LIMIT], source_by_row, source_headers)
+    acr_rows = prepare_acr(load_created_contacts_succeeded())
+    if limit is not None:
+        acr_rows = acr_rows[:limit]
+
+    write_csv(ACR_INSERT_FILE, ACR_INSERT_HEADERS, project_rows(acr_rows, ACR_INSERT_HEADERS))
+
+    if bulk:
+        sync_rows = acr_rows[:TEST_LIMIT]
+        remaining = acr_rows[TEST_LIMIT:]
+    else:
+        sync_rows = acr_rows
+        remaining = []
+
+    rejects_sync = sync_insert_acr(credentials, sync_rows, source_by_row, source_headers)
     rejects_bulk: List[Dict[str, str]] = []
-    remaining_rows = acr_rows[TEST_LIMIT:]
-    bulk_source_path = OUTPUT_DIR / "_acr_bulk_source.csv"
-    write_bulk_source(bulk_source_path, remaining_rows, ["AccountId", "ContactId", "AQP_As__c"])
-    if remaining_rows:
-        bulk_result = bulk_insert(credentials, "AccountContactRelation", bulk_source_path)
-        for row in parse_csv_text(bulk_result["failedResults"]) + parse_csv_text(bulk_result["unprocessedRecords"]):
-            source_row = source_by_contact.get(row.get("ContactId", ""))
-            if source_row and "This contact already has a relationship with this account" not in row.get("sf__Error", ""):
-                rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
-    rejects = rejects_test + rejects_bulk
-    write_csv(REJECTS_ACR_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
-    return acr_rows, rejects
+
+    if remaining:
+        source_by_contact = {row["ContactId"]: source_by_row[row["ROW_INDEX"]] for row in remaining if row["ROW_INDEX"] in source_by_row}
+        for result in bulk_insert_chunked(credentials, "AccountContactRelation", project_rows(remaining, ACR_INSERT_HEADERS), ACR_INSERT_HEADERS):
+            for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
+                source_row = source_by_contact.get(row.get("ContactId", ""))
+                if source_row and "This contact already has a relationship with this account" not in row.get("sf__Error", ""):
+                    rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
+
+    all_rejects = rejects_sync + rejects_bulk
+    write_csv(REJECTS_ACR_FILE, source_headers + REJECT_EXTRA_HEADERS, all_rejects)
+
+    print(f"Phase 2 - ACR prepared: {len(acr_rows)}")
+    print(f"Phase 2 - ACR rejects: {len(all_rejects)}")
+    return acr_rows, all_rejects
 
 
-def phase3_full(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], contact_rows: List[Dict[str, str]], contact_map: Dict[str, str]) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], List[Dict[str, str]]]:
+def run_phase3(
+    credentials: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    *,
+    bulk: bool = False,
+    limit: int | None = None,
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
-    created_contact_rows = load_created_contacts_succeeded()
-    user_rows = prepare_users(created_contact_rows)
-    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
+    user_rows = prepare_users(load_created_contacts_succeeded())
+    if limit is not None:
+        user_rows = user_rows[:limit]
+
+    write_csv(USER_INSERT_FILE, USER_AUDIT_HEADERS, project_rows(user_rows, USER_AUDIT_HEADERS))
     source_by_username = {row["Username"]: source_by_row[row["ROW_INDEX"]] for row in user_rows if row["ROW_INDEX"] in source_by_row}
-    created_test, rejects_test = test_insert_users(credentials, user_rows[:TEST_LIMIT], source_by_row, source_headers)
+
+    if bulk:
+        sync_rows = user_rows[:TEST_LIMIT]
+        remaining = user_rows[TEST_LIMIT:]
+    else:
+        sync_rows = user_rows
+        remaining = []
+
+    created_sync, rejects_sync = sync_insert_users(credentials, sync_rows, source_by_row, source_headers)
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
-    remaining_rows = user_rows[TEST_LIMIT:]
-    bulk_source_path = OUTPUT_DIR / "_users_bulk_source.csv"
-    write_bulk_source(bulk_source_path, remaining_rows, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"])
-    if remaining_rows:
-        bulk_result = bulk_insert(credentials, "User", bulk_source_path)
-        for row in parse_csv_text(bulk_result["successfulResults"]):
-            created_bulk.append({"Email": row.get("Email", ""), "Username": row.get("Username", ""), "Alias": row.get("Alias", ""), "__Status": "Succeeded", "__Id": row.get("sf__Id", ""), "__Action": "Inserted", "__Errors": ""})
-        for row in parse_csv_text(bulk_result["failedResults"]) + parse_csv_text(bulk_result["unprocessedRecords"]):
-            created_bulk.append({"Email": row.get("Email", ""), "Username": row.get("Username", ""), "Alias": row.get("Alias", ""), "__Status": "Failed", "__Id": "", "__Action": "Failed", "__Errors": row.get("sf__Error", "")})
-            source_row = source_by_username.get(row.get("Username", ""))
-            if source_row:
-                rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
-    created_users = created_test + created_bulk
-    rejects_users = rejects_test + rejects_bulk
-    write_csv(CREATED_USERS_FILE, ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]} for row in created_users])
-    write_csv(REJECTS_USER_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects_users)
+
+    if remaining:
+        for result in bulk_insert_chunked(credentials, "User", project_rows(remaining, USER_INSERT_HEADERS), USER_INSERT_HEADERS):
+            for row in parse_csv_text(result["successfulResults"]):
+                created_bulk.append({
+                    "Email": row.get("Email", ""), "Username": row.get("Username", ""),
+                    "Alias": row.get("Alias", ""), "__Status": "Succeeded",
+                    "__Id": row.get("sf__Id", ""), "__Action": "Inserted", "__Errors": "",
+                })
+            for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
+                created_bulk.append({
+                    "Email": row.get("Email", ""), "Username": row.get("Username", ""),
+                    "Alias": row.get("Alias", ""), "__Status": "Failed",
+                    "__Id": "", "__Action": "Failed", "__Errors": row.get("sf__Error", ""),
+                })
+                source_row = source_by_username.get(row.get("Username", ""))
+                if source_row:
+                    rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
+
+    created_users = created_sync + created_bulk
+    rejects_users = rejects_sync + rejects_bulk
+
+    write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(created_users, CREATED_USERS_HEADERS))
+    write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, rejects_users)
+
+    print(f"Phase 3 - User prepared: {len(user_rows)}")
+    print(f"Phase 3 - User rejects: {len(rejects_users)}")
     return user_rows, created_users, rejects_users
 
 
-def phase1_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], account_map: Dict[str, str], account_cf_by_id: Dict[str, str], bp_status_map: Dict[str, str]) -> None:
-    contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
-    write_csv(CONTACT_INSERT_FILE, ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"], [{k: row[k] for k in ["FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId"]} for row in contact_rows])
-    created, rejects_insert, _, _ = test_insert_contacts(credentials, contact_rows, build_source_by_row(source_rows), source_headers)
-    write_csv(CREATED_CONTACTS_FILE, ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c", "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
-    rejects = rejects_phase0 + rejects_insert
-    write_csv(REJECTS_CONTACT_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
-    write_summary(len(source_rows), sum(1 for row in created if row["__Status"] == "Succeeded"), len(rejects), 0, 0, 0, 0)
-    print("Dry run: no")
-    print(f"Input rows: {len(source_rows)}")
-    print(f"Phase 1 - Contact prepared: {len(contact_rows)}")
-    print(f"Phase 1 - Contact rejects: {len(rejects)}")
+# ── Resume poll ────────────────────────────────────────────────────────────────
 
-
-def phase2_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], limit: int) -> None:
+def _reconstruct_contact_outputs(
+    result: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    contact_rows: List[Dict[str, str]],
+) -> None:
     source_by_row = build_source_by_row(source_rows)
-    acr_rows = prepare_acr(load_created_contacts_succeeded())
-    acr_rows = acr_rows[:limit]
-    write_csv(ACR_INSERT_FILE, ["AccountId", "ContactId", "AQP_As__c"], [{k: row[k] for k in ["AccountId", "ContactId", "AQP_As__c"]} for row in acr_rows])
-    rejects = test_insert_acr(credentials, acr_rows, source_by_row, source_headers)
-    write_csv(REJECTS_ACR_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
-    print("Dry run: no")
-    print(f"Phase 2 - ACR prepared: {len(acr_rows)}")
-    print(f"Phase 2 - ACR rejects: {len(rejects)}")
+    prepared_by_email = {row["Email"]: row for row in contact_rows if row.get("Email")}
+    created, rejects, _, _ = merge_contact_bulk_results(
+        source_headers, source_by_row, prepared_by_email,
+        parse_csv_text(result["successfulResults"]),
+        parse_csv_text(result["failedResults"]),
+        parse_csv_text(result["unprocessedRecords"]),
+    )
+    # Append to existing created_contacts.csv if present
+    existing: List[Dict[str, str]] = []
+    if CREATED_CONTACTS_FILE.exists():
+        existing = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
+    all_created = existing + created
+    write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
+    # Append to existing rejects if present
+    existing_rejects: List[Dict[str, str]] = []
+    if REJECTS_CONTACT_FILE.exists():
+        existing_rejects = parse_csv_text(REJECTS_CONTACT_FILE.read_text(encoding="utf-8"), ";")
+    write_csv(REJECTS_CONTACT_FILE, source_headers + REJECT_EXTRA_HEADERS, existing_rejects + rejects)
+    print(f"  Reconstructed Contact outputs: {len(created)} created rows, {len(rejects)} rejects")
 
 
-def phase3_test_only(credentials: Dict[str, str], source_headers: List[str], source_rows: List[SourceRow], limit: int) -> None:
+def _reconstruct_user_outputs(
+    result: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+    user_rows: List[Dict[str, str]],
+) -> None:
     source_by_row = build_source_by_row(source_rows)
-    user_rows = prepare_users(load_created_contacts_succeeded())
-    user_rows = user_rows[:limit]
-    write_csv(USER_INSERT_FILE, ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"], [{k: row[k] for k in ["FirstName", "LastName", "Email", "Username", "ContactId", "ProfileId", "Alias", "CommunityNickname", "CompanyName", "TimeZoneSidKey", "LocaleSidKey", "EmailEncodingKey", "LanguageLocaleKey", "IsActive", "AQP_Iniziali_Operatore__c"]} for row in user_rows])
-    created, rejects_insert = test_insert_users(credentials, user_rows, source_by_row, source_headers)
-    rejects = rejects_insert
-    write_csv(CREATED_USERS_FILE, ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"], [{k: row.get(k, "") for k in ["Email", "Username", "Alias", "__Status", "__Id", "__Action", "__Errors"]} for row in created])
-    write_csv(REJECTS_USER_FILE, source_headers + ["MOTIVO_ERRORE", "DETTAGLIO_ERRORE"], rejects)
-    print("Dry run: no")
-    print(f"Phase 3 - User prepared: {len(user_rows)}")
-    print(f"Phase 3 - User rejects: {len(rejects)}")
+    source_by_username = {row["Username"]: source_by_row.get(row["ROW_INDEX"]) for row in user_rows if row.get("ROW_INDEX") in build_source_by_row(source_rows)}
+    created: List[Dict[str, str]] = []
+    rejects: List[Dict[str, str]] = []
+    for row in parse_csv_text(result["successfulResults"]):
+        created.append({
+            "Email": row.get("Email", ""), "Username": row.get("Username", ""),
+            "Alias": row.get("Alias", ""), "__Status": "Succeeded",
+            "__Id": row.get("sf__Id", ""), "__Action": "Inserted", "__Errors": "",
+        })
+    for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
+        created.append({
+            "Email": row.get("Email", ""), "Username": row.get("Username", ""),
+            "Alias": row.get("Alias", ""), "__Status": "Failed",
+            "__Id": "", "__Action": "Failed", "__Errors": row.get("sf__Error", ""),
+        })
+        source_row = source_by_username.get(row.get("Username", ""))
+        if source_row:
+            rejects.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
+    # Append to existing files
+    existing: List[Dict[str, str]] = []
+    if CREATED_USERS_FILE.exists():
+        existing = parse_csv_text(CREATED_USERS_FILE.read_text(encoding="utf-8"), ";")
+    write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(existing + created, CREATED_USERS_HEADERS))
+    existing_rejects: List[Dict[str, str]] = []
+    if REJECTS_USER_FILE.exists():
+        existing_rejects = parse_csv_text(REJECTS_USER_FILE.read_text(encoding="utf-8"), ";")
+    write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, existing_rejects + rejects)
+    print(f"  Reconstructed User outputs: {len(created)} created rows, {len(rejects)} rejects")
 
+
+def run_resume_poll(
+    credentials: Dict[str, str],
+    job_id: str,
+    source_headers: List[str] | None = None,
+    source_rows: List[SourceRow] | None = None,
+) -> None:
+    info: Dict[str, str] = {}
+    if LAST_BULK_JOB_FILE.exists():
+        try:
+            info = json.loads(LAST_BULK_JOB_FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
+
+    sobject = info.get("sobject", "")
+    print(f"Polling job {job_id}...")
+    if sobject:
+        print(f"  Object: {sobject}")
+
+    # Poll with no timeout — this is an explicit user action
+    result = poll_bulk_job(credentials, job_id, timeout=0)
+
+    successful = parse_csv_text(result["successfulResults"])
+    failed = parse_csv_text(result["failedResults"])
+    unprocessed = parse_csv_text(result["unprocessedRecords"])
+
+    print(f"Job {job_id} results:")
+    print(f"  Successful: {len(successful)}")
+    print(f"  Failed: {len(failed)}")
+    print(f"  Unprocessed: {len(unprocessed)}")
+
+    # Always save raw results
+    results_dir = OUTPUT_DIR / f"_job_{job_id}"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    if result["successfulResults"].strip():
+        (results_dir / "successful.csv").write_text(result["successfulResults"], encoding="utf-8")
+    if result["failedResults"].strip():
+        (results_dir / "failed.csv").write_text(result["failedResults"], encoding="utf-8")
+    if result["unprocessedRecords"].strip():
+        (results_dir / "unprocessed.csv").write_text(result["unprocessedRecords"], encoding="utf-8")
+    print(f"  Raw results saved to: {results_dir}")
+
+    # Guard against double integration
+    if job_id in _load_integrated_jobs():
+        print(f"  Job {job_id} already integrated into output files. Skipping reconstruction.")
+        print(f"  To force re-integration, remove {job_id} from {INTEGRATED_JOBS_FILE}")
+        return
+
+    # Reconstruct phase outputs if we have source context
+    if source_headers and source_rows and sobject:
+        if sobject == "Contact":
+            if CONTACT_INSERT_FILE.exists():
+                contact_rows_from_file = parse_csv_text(CONTACT_INSERT_FILE.read_text(encoding="utf-8"), ";")
+                if contact_rows_from_file:
+                    _reconstruct_contact_outputs(result, source_headers, source_rows, contact_rows_from_file)
+                    _mark_job_integrated(job_id)
+                    return
+            print("  WARNING: Cannot reconstruct Contact outputs — 1_contact_insert.csv not found")
+        elif sobject == "User":
+            if USER_INSERT_FILE.exists():
+                user_rows_from_file = parse_csv_text(USER_INSERT_FILE.read_text(encoding="utf-8"), ";")
+                if user_rows_from_file:
+                    _reconstruct_user_outputs(result, source_headers, source_rows, user_rows_from_file)
+                    _mark_job_integrated(job_id)
+                    return
+            print("  WARNING: Cannot reconstruct User outputs — 3_user_insert.csv not found")
+        elif sobject == "AccountContactRelation":
+            _mark_job_integrated(job_id)
+            print("  ACR results collected. Rejects for ACR are reconstructed only in normal flow.")
+        else:
+            print(f"  Unknown sobject '{sobject}' — raw results only.")
+    elif not source_headers:
+        print("  No source file context — raw results only. Re-run with --input to reconstruct outputs.")
+
+
+# ── Main ───────────────────────────────────────────────────────────────────────
 
 def run() -> None:
     args = parse_args()
     ensure_dirs()
+
+    if args.phase == "resume-poll":
+        credentials = get_org_credentials(args.target_org)
+        job_id = args.job_id
+        if not job_id and LAST_BULK_JOB_FILE.exists():
+            job_id = json.loads(LAST_BULK_JOB_FILE.read_text(encoding="utf-8")).get("jobId")
+        if not job_id:
+            raise RuntimeError("No --job-id provided and no saved job info found")
+        # Load source for output reconstruction if available
+        input_path = Path(args.input).resolve()
+        src_headers: List[str] | None = None
+        src_rows: List[SourceRow] | None = None
+        if input_path.exists():
+            src_headers, src_rows = read_csv_rows(input_path)
+        run_resume_poll(credentials, job_id, src_headers, src_rows)
+        return
+
     source_headers, source_rows = read_csv_rows(Path(args.input).resolve())
     lookup_rows = source_rows[: args.limit] if args.phase == "phase1-test" else source_rows
     account_map, account_cf_by_id, bp_status_map = phase0_account_lookup(args.target_org, lookup_rows)
+
     if args.phase == "phase0":
         return
+
     credentials = get_org_credentials(args.target_org)
+
     if args.phase == "phase1-test":
-        phase1_test_only(credentials, source_headers, source_rows[: args.limit], account_map, account_cf_by_id, bp_status_map)
-        return
-    if args.phase == "phase2-test":
-        phase2_test_only(credentials, source_headers, source_rows, args.limit)
-        return
-    if args.phase == "phase3-test":
-        phase3_test_only(credentials, source_headers, source_rows, args.limit)
-        return
-    if args.phase == "resume-phase23":
-        contact_rows, rejects_contact = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
-        contact_map = load_contact_map_from_created_contacts()
-        acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, {})
-        user_rows, created_users, rejects_user = phase3_full(credentials, source_headers, source_rows, contact_rows, contact_map)
-        write_summary(len(source_rows), len(contact_map), len(rejects_contact), len(acr_rows) - len(rejects_acr), len(rejects_acr), sum(1 for row in created_users if row["__Status"] == "Succeeded"), len(rejects_user))
-        print("Dry run: no")
-        print(f"Input rows: {len(source_rows)}")
-        print(f"Resume mode - Contacts already loaded: {len(contact_map)}")
-        print(f"Phase 2 - ACR prepared: {len(acr_rows)}")
-        print(f"Phase 2 - ACR rejects: {len(rejects_acr)}")
-        print(f"Phase 3 - User prepared: {len(user_rows)}")
-        print(f"Phase 3 - User rejects: {len(rejects_user)}")
+        limited_rows = source_rows[: args.limit]
+        _, rejects, _, _ = run_phase1(credentials, source_headers, limited_rows, account_map, account_cf_by_id, bp_status_map, bulk=False)
+        created = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
+        successes = sum(1 for r in created if r.get("__Status") == "Succeeded")
+        write_summary(len(limited_rows), successes, len(rejects), 0, 0, 0, 0)
+        print(f"Input rows: {len(limited_rows)}")
         return
 
-    contact_rows, rejects_contact, contact_map, contact_map_by_account_cf = phase1_full(credentials, source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
-    acr_rows, rejects_acr = phase2_full(credentials, source_headers, source_rows, contact_rows, contact_map_by_account_cf)
-    user_rows, created_users, rejects_user = phase3_full(credentials, source_headers, source_rows, contact_rows, contact_map)
+    if args.phase == "phase2-test":
+        run_phase2(credentials, source_headers, source_rows, bulk=False, limit=args.limit)
+        return
+
+    if args.phase == "phase3-test":
+        run_phase3(credentials, source_headers, source_rows, bulk=False, limit=args.limit)
+        return
+
+    if args.phase == "resume-phase23":
+        _, rejects_contact = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
+        contact_map = load_contact_map_from_created_contacts()
+        acr_rows, rejects_acr = run_phase2(credentials, source_headers, source_rows, bulk=True)
+        user_rows, created_users, rejects_user = run_phase3(credentials, source_headers, source_rows, bulk=True)
+        write_summary(
+            len(source_rows), len(contact_map), len(rejects_contact),
+            len(acr_rows) - len(rejects_acr), len(rejects_acr),
+            sum(1 for r in created_users if r.get("__Status") == "Succeeded"), len(rejects_user),
+        )
+        print(f"Input rows: {len(source_rows)}")
+        print(f"Resume mode - Contacts already loaded: {len(contact_map)}")
+        return
+
+    # ── phase "all" ──
+    _, rejects_contact, _, _ = run_phase1(credentials, source_headers, source_rows, account_map, account_cf_by_id, bp_status_map, bulk=True)
+    acr_rows, rejects_acr = run_phase2(credentials, source_headers, source_rows, bulk=True)
+    _, created_users, rejects_user = run_phase3(credentials, source_headers, source_rows, bulk=True)
     created_contacts = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
-    write_summary(len(source_rows), sum(1 for row in created_contacts if row["__Status"] == "Succeeded"), len(rejects_contact), len(acr_rows) - len(rejects_acr), len(rejects_acr), sum(1 for row in created_users if row["__Status"] == "Succeeded"), len(rejects_user))
-    print("Dry run: no")
+    write_summary(
+        len(source_rows),
+        sum(1 for r in created_contacts if r.get("__Status") == "Succeeded"), len(rejects_contact),
+        len(acr_rows) - len(rejects_acr), len(rejects_acr),
+        sum(1 for r in created_users if r.get("__Status") == "Succeeded"), len(rejects_user),
+    )
     print(f"Input rows: {len(source_rows)}")
-    print(f"Phase 1 - Contact prepared: {len(contact_rows)}")
-    print(f"Phase 1 - Contact rejects: {len(rejects_contact)}")
-    print(f"Phase 2 - ACR prepared: {len(acr_rows)}")
-    print(f"Phase 2 - ACR rejects: {len(rejects_acr)}")
-    print(f"Phase 3 - User prepared: {len(user_rows)}")
-    print(f"Phase 3 - User rejects: {len(rejects_user)}")
 
 
 if __name__ == "__main__":
