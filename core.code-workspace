@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "c:/Users/L.Dragovic/Documents/VSCODE/Almaviva/AQP/AQP_PREPROD"
+    }
+  ],
+  "settings": {
+    "eslint.workingDirectories": [
+      "c:/Users/L.Dragovic/Documents/VSCODE/Almaviva/AQP/AQP_PREPROD"
+    ],
+    "eslint.validate": [
+      "javascript",
+      "typescript"
+    ],
+    "eslint.options": {
+      "overrideConfigFile": "c:\\Users\\L.Dragovic\\Documents\\VSCODE\\Almaviva\\AQP\\AQP_PREPROD\\.eslintrc.json"
+    }
+  }
+}

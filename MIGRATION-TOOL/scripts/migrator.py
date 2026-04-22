@@ -6,8 +6,10 @@ import json
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -36,6 +38,7 @@ INTEGRATED_JOBS_FILE = OUTPUT_DIR / "_integrated_jobs.json"
 PROFILE_ID = "00e9Q000007RKwHQAW"
 USERNAME_SUFFIX = ".pcaqp"
 COMMUNITY_NICKNAME_SUFFIX = ".MyAQP"
+COMMUNITY_NICKNAME_PREFIX = "MyAQP_A_"
 COMPANY_NAME = "AQP"
 TIME_ZONE = "Europe/Rome"
 LOCALE = "it_IT"
@@ -53,6 +56,8 @@ TEST_LIMIT = 5
 POLL_SECONDS = 5
 POLL_TIMEOUT_SECONDS = 6 * 3600  # 6 hours — graceful exit, not crash
 BULK_CHUNK_SIZE = 10_000
+USER_BULK_CHUNK_SIZE = 200  # User inserts use smaller chunks to avoid Bulk API timeout
+PHASE0_QUERY_CHUNK_SIZE = 200
 
 # ── CSV header constants ──────────────────────────────────────────────────────
 
@@ -100,6 +105,7 @@ def parse_args() -> argparse.Namespace:
         choices=[
             "phase0",
             "phase1-test", "phase2-test", "phase3-test",
+            "phase3-only",
             "all",
             "resume-phase23",
             "resume-poll",
@@ -116,6 +122,10 @@ def parse_args() -> argparse.Namespace:
 def ensure_dirs() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     REJECTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def log(message: str) -> None:
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {message}", flush=True)
 
 
 def read_csv_rows(file_path: Path) -> Tuple[List[str], List[SourceRow]]:
@@ -230,6 +240,19 @@ def rest_csv(credentials: Dict[str, str], request_path: str) -> str:
     return rest_request(credentials, "GET", request_path, body=None, content_type="", accept="text/csv")
 
 
+def query_all_records(credentials: Dict[str, str], soql: str) -> List[Dict[str, object]]:
+    api = credentials["apiVersion"]
+    request_path = f"/services/data/v{api}/query?q={urllib.parse.quote(soql)}"
+    response = rest_json(credentials, "GET", request_path)
+    records = list(response.get("records", []))
+    next_url = response.get("nextRecordsUrl")
+    while next_url:
+        response = rest_json(credentials, "GET", str(next_url))
+        records.extend(response.get("records", []))
+        next_url = response.get("nextRecordsUrl")
+    return records
+
+
 # ── Bulk API ───────────────────────────────────────────────────────────────────
 
 class BulkPollTimeoutError(RuntimeError):
@@ -337,6 +360,9 @@ def bulk_insert_chunked(
     for chunk_start in range(0, len(rows), chunk_size):
         chunk_num = chunk_start // chunk_size + 1
         chunk = rows[chunk_start : chunk_start + chunk_size]
+        start_row = chunk_start + 1
+        end_row = chunk_start + len(chunk)
+        log(f"Bulk chunk {chunk_num}/{total_chunks} ({sobject}) - rows {start_row}-{end_row}, {len(chunk)} records")
         print(f"  Bulk chunk {chunk_num}/{total_chunks} — {len(chunk)} records")
         chunk_path = OUTPUT_DIR / f"_bulk_{sobject.lower()}_chunk_{chunk_num}.csv"
         write_csv(chunk_path, headers, chunk, delimiter=",")
@@ -374,8 +400,12 @@ def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tupl
     account_cf_by_id: Dict[str, str] = {}
     bp_status_map: Dict[str, str] = {bp: "BP_NOT_FOUND_IN_ORG" for bp in bp_values}
     records_found = 0
-    for start in range(0, len(bp_values), 200):
-        chunk = bp_values[start : start + 200]
+    total_chunks = (len(bp_values) + PHASE0_QUERY_CHUNK_SIZE - 1) // PHASE0_QUERY_CHUNK_SIZE if bp_values else 0
+    log(f"Phase 0 - starting Account lookup for {len(bp_values)} BP keys")
+    for start in range(0, len(bp_values), PHASE0_QUERY_CHUNK_SIZE):
+        chunk_num = start // PHASE0_QUERY_CHUNK_SIZE + 1
+        chunk = bp_values[start : start + PHASE0_QUERY_CHUNK_SIZE]
+        log(f"Phase 0 - query chunk {chunk_num}/{total_chunks} ({len(chunk)} BP keys)")
         escaped_chunk = [value.replace("'", "\\'") for value in chunk]
         quoted = ",".join(f"'{value}'" for value in escaped_chunk)
         query = (
@@ -405,13 +435,17 @@ def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tupl
                 bp_status_map[bp] = "BP_OK"
             if account_id and account_cf:
                 account_cf_by_id[account_id] = account_cf
-    print(f"Phase 0 - Source BP keys: {len(bp_values)}")
-    print(f"Phase 0 - Accounts found: {records_found}")
-    print(f"Phase 0 - Account map entries: {len(account_map)}")
-    print(f"Phase 0 - Account CF map entries: {len(account_cf_by_id)}")
-    print(f"Phase 0 - BP not found in org: {sum(1 for s in bp_status_map.values() if s == 'BP_NOT_FOUND_IN_ORG')}")
-    print(f"Phase 0 - BP wrong record type: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_WRONG_RECORDTYPE')}")
-    print(f"Phase 0 - BP excluded by filters: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_EXCLUDED_BY_FILTERS')}")
+        log(
+            "Phase 0 - partial progress: "
+            f"accounts found={records_found}, account map={len(account_map)}, account CF map={len(account_cf_by_id)}"
+        )
+    log(f"Phase 0 - Source BP keys: {len(bp_values)}")
+    log(f"Phase 0 - Accounts found: {records_found}")
+    log(f"Phase 0 - Account map entries: {len(account_map)}")
+    log(f"Phase 0 - Account CF map entries: {len(account_cf_by_id)}")
+    log(f"Phase 0 - BP not found in org: {sum(1 for s in bp_status_map.values() if s == 'BP_NOT_FOUND_IN_ORG')}")
+    log(f"Phase 0 - BP wrong record type: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_WRONG_RECORDTYPE')}")
+    log(f"Phase 0 - BP excluded by filters: {sum(1 for s in bp_status_map.values() if s == 'BP_FOUND_EXCLUDED_BY_FILTERS')}")
     return account_map, account_cf_by_id, bp_status_map
 
 
@@ -594,14 +628,34 @@ def sync_insert_acr(
 
 # ── Phase 3 — User preparation & insert ───────────────────────────────────────
 
-def prepare_users(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
+def get_next_community_nickname_index(credentials: Dict[str, str]) -> int:
+    prefix = COMMUNITY_NICKNAME_PREFIX.replace("'", "\\'")
+    records = query_all_records(
+        credentials,
+        f"SELECT CommunityNickname FROM User WHERE CommunityNickname LIKE '{prefix}%'",
+    )
+    max_index = 0
+    for record in records:
+        nickname = str(record.get("CommunityNickname") or "")
+        if not nickname.startswith(COMMUNITY_NICKNAME_PREFIX):
+            continue
+        suffix = nickname[len(COMMUNITY_NICKNAME_PREFIX) :]
+        if suffix.isdigit():
+            max_index = max(max_index, int(suffix))
+    next_index = max_index + 1
+    log(f"Phase 3 - CommunityNickname next index: {next_index}")
+    return next_index
+
+
+def prepare_users(created_contact_rows: List[Dict[str, str]], community_nickname_start: int) -> List[Dict[str, str]]:
     users: List[Dict[str, str]] = []
-    for contact_row in created_contact_rows:
+    for offset, contact_row in enumerate(created_contact_rows):
         row_index = int(contact_row["ROW_INDEX"])
         first_name = contact_row["FirstName"]
         last_name = contact_row["LastName"]
         email = contact_row["Email"]
         alias = build_alias(first_name, last_name, row_index)
+        community_nickname = f"{COMMUNITY_NICKNAME_PREFIX}{community_nickname_start + offset}"
         users.append(
             {
                 "ROW_INDEX": contact_row["ROW_INDEX"],
@@ -612,7 +666,7 @@ def prepare_users(created_contact_rows: List[Dict[str, str]]) -> List[Dict[str, 
                 "ContactId": contact_row["__Id"],
                 "ProfileId": PROFILE_ID,
                 "Alias": alias,
-                "CommunityNickname": f"{alias}{COMMUNITY_NICKNAME_SUFFIX}",
+                "CommunityNickname": community_nickname,
                 "CompanyName": COMPANY_NAME,
                 "TimeZoneSidKey": TIME_ZONE,
                 "LocaleSidKey": LOCALE,
@@ -720,7 +774,9 @@ def run_phase1(
     *,
     bulk: bool = False,
 ) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, str], Dict[str, str]]:
+    log(f"Phase 1 - preparing Contacts from {len(source_rows)} source rows")
     contact_rows, rejects_phase0 = prepare_contacts(source_headers, source_rows, account_map, account_cf_by_id, bp_status_map)
+    log(f"Phase 1 - prepared {len(contact_rows)} Contacts, phase0 rejects={len(rejects_phase0)}")
     write_csv(CONTACT_INSERT_FILE, CONTACT_AUDIT_HEADERS, project_rows(contact_rows, CONTACT_AUDIT_HEADERS))
     source_by_row = build_source_by_row(source_rows)
 
@@ -731,7 +787,9 @@ def run_phase1(
         sync_rows = contact_rows
         remaining = []
 
+    log(f"Phase 1 - sync insert Contacts: {len(sync_rows)}")
     created_sync, rejects_sync, cmap_email, cmap_cf = sync_insert_contacts(credentials, sync_rows, source_by_row, source_headers)
+    log(f"Phase 1 - sync Contacts done: created={sum(1 for row in created_sync if row['__Status'] == 'Succeeded')}, failed={len(rejects_sync)}")
 
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
@@ -760,8 +818,8 @@ def run_phase1(
     write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
     write_csv(REJECTS_CONTACT_FILE, source_headers + REJECT_EXTRA_HEADERS, all_rejects)
 
-    print(f"Phase 1 - Contact prepared: {len(contact_rows)}")
-    print(f"Phase 1 - Contact rejects: {len(all_rejects)}")
+    log(f"Phase 1 - Contact prepared: {len(contact_rows)}")
+    log(f"Phase 1 - Contact rejects: {len(all_rejects)}")
     return contact_rows, all_rejects, contact_map, contact_map_cf
 
 
@@ -778,6 +836,7 @@ def run_phase2(
     if limit is not None:
         acr_rows = acr_rows[:limit]
 
+    log(f"Phase 2 - preparing ACR from {len(acr_rows)} created Contacts")
     write_csv(ACR_INSERT_FILE, ACR_INSERT_HEADERS, project_rows(acr_rows, ACR_INSERT_HEADERS))
 
     if bulk:
@@ -787,6 +846,7 @@ def run_phase2(
         sync_rows = acr_rows
         remaining = []
 
+    log(f"Phase 2 - sync insert ACR: {len(sync_rows)}")
     rejects_sync = sync_insert_acr(credentials, sync_rows, source_by_row, source_headers)
     rejects_bulk: List[Dict[str, str]] = []
 
@@ -801,8 +861,8 @@ def run_phase2(
     all_rejects = rejects_sync + rejects_bulk
     write_csv(REJECTS_ACR_FILE, source_headers + REJECT_EXTRA_HEADERS, all_rejects)
 
-    print(f"Phase 2 - ACR prepared: {len(acr_rows)}")
-    print(f"Phase 2 - ACR rejects: {len(all_rejects)}")
+    log(f"Phase 2 - ACR prepared: {len(acr_rows)}")
+    log(f"Phase 2 - ACR rejects: {len(all_rejects)}")
     return acr_rows, all_rejects
 
 
@@ -815,10 +875,12 @@ def run_phase3(
     limit: int | None = None,
 ) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], List[Dict[str, str]]]:
     source_by_row = build_source_by_row(source_rows)
-    user_rows = prepare_users(load_created_contacts_succeeded())
+    community_nickname_start = get_next_community_nickname_index(credentials)
+    user_rows = prepare_users(load_created_contacts_succeeded(), community_nickname_start)
     if limit is not None:
         user_rows = user_rows[:limit]
 
+    log(f"Phase 3 - preparing Users from {len(user_rows)} created Contacts")
     write_csv(USER_INSERT_FILE, USER_AUDIT_HEADERS, project_rows(user_rows, USER_AUDIT_HEADERS))
     source_by_username = {row["Username"]: source_by_row[row["ROW_INDEX"]] for row in user_rows if row["ROW_INDEX"] in source_by_row}
 
@@ -829,12 +891,14 @@ def run_phase3(
         sync_rows = user_rows
         remaining = []
 
+    log(f"Phase 3 - sync insert Users: {len(sync_rows)}")
     created_sync, rejects_sync = sync_insert_users(credentials, sync_rows, source_by_row, source_headers)
+    log(f"Phase 3 - sync Users done: created={sum(1 for row in created_sync if row['__Status'] == 'Succeeded')}, failed={len(rejects_sync)}")
     created_bulk: List[Dict[str, str]] = []
     rejects_bulk: List[Dict[str, str]] = []
 
     if remaining:
-        for result in bulk_insert_chunked(credentials, "User", project_rows(remaining, USER_INSERT_HEADERS), USER_INSERT_HEADERS):
+        for result in bulk_insert_chunked(credentials, "User", project_rows(remaining, USER_INSERT_HEADERS), USER_INSERT_HEADERS, chunk_size=USER_BULK_CHUNK_SIZE):
             for row in parse_csv_text(result["successfulResults"]):
                 created_bulk.append({
                     "Email": row.get("Email", ""), "Username": row.get("Username", ""),
@@ -857,8 +921,8 @@ def run_phase3(
     write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(created_users, CREATED_USERS_HEADERS))
     write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, rejects_users)
 
-    print(f"Phase 3 - User prepared: {len(user_rows)}")
-    print(f"Phase 3 - User rejects: {len(rejects_users)}")
+    log(f"Phase 3 - User prepared: {len(user_rows)}")
+    log(f"Phase 3 - User rejects: {len(rejects_users)}")
     return user_rows, created_users, rejects_users
 
 
@@ -1026,6 +1090,25 @@ def run() -> None:
         return
 
     source_headers, source_rows = read_csv_rows(Path(args.input).resolve())
+
+    if args.phase == "phase3-only":
+        credentials = get_org_credentials(args.target_org)
+        user_rows, created_users, rejects_user = run_phase3(credentials, source_headers, source_rows, bulk=True)
+        created_contacts = load_created_contacts_succeeded()
+        write_summary(
+            len(source_rows),
+            len(created_contacts),
+            0,
+            0,
+            0,
+            sum(1 for row in created_users if row["__Status"] == "Succeeded"),
+            len(rejects_user),
+        )
+        print(f"Input rows: {len(source_rows)}")
+        print(f"Phase 3 only - Users prepared: {len(user_rows)}")
+        print(f"Phase 3 only - User rejects: {len(rejects_user)}")
+        return
+
     lookup_rows = source_rows[: args.limit] if args.phase == "phase1-test" else source_rows
     account_map, account_cf_by_id, bp_status_map = phase0_account_lookup(args.target_org, lookup_rows)
 
