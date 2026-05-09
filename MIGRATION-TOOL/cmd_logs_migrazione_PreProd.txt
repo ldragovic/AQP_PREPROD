@@ -1,0 +1,2628 @@
+
+C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD>python MIGRATION-TOOL\scripts\migrator.py --phase all --input MIGRATION-TOOL\scripts\input\Privati_officina.csv
+[18:31:07] Phase 0 - starting Account lookup for 68534 BP keys
+[18:31:07] Phase 0 - query chunk 1/343 (200 BP keys)
+[18:31:10] Phase 0 - partial progress: accounts found=199, account map=198, account CF map=198
+[18:31:10] Phase 0 - query chunk 2/343 (200 BP keys)
+[18:31:13] Phase 0 - partial progress: accounts found=397, account map=396, account CF map=396
+[18:31:13] Phase 0 - query chunk 3/343 (200 BP keys)
+[18:31:16] Phase 0 - partial progress: accounts found=597, account map=595, account CF map=595
+[18:31:16] Phase 0 - query chunk 4/343 (200 BP keys)
+[18:31:19] Phase 0 - partial progress: accounts found=796, account map=793, account CF map=793
+[18:31:19] Phase 0 - query chunk 5/343 (200 BP keys)
+[18:31:22] Phase 0 - partial progress: accounts found=995, account map=991, account CF map=991
+[18:31:22] Phase 0 - query chunk 6/343 (200 BP keys)
+[18:31:25] Phase 0 - partial progress: accounts found=1195, account map=1191, account CF map=1191
+[18:31:25] Phase 0 - query chunk 7/343 (200 BP keys)
+[18:31:28] Phase 0 - partial progress: accounts found=1395, account map=1391, account CF map=1391
+[18:31:28] Phase 0 - query chunk 8/343 (200 BP keys)
+[18:31:31] Phase 0 - partial progress: accounts found=1595, account map=1589, account CF map=1589
+[18:31:31] Phase 0 - query chunk 9/343 (200 BP keys)
+[18:31:34] Phase 0 - partial progress: accounts found=1795, account map=1787, account CF map=1787
+[18:31:34] Phase 0 - query chunk 10/343 (200 BP keys)
+[18:31:37] Phase 0 - partial progress: accounts found=1995, account map=1987, account CF map=1987
+[18:31:37] Phase 0 - query chunk 11/343 (200 BP keys)
+[18:31:40] Phase 0 - partial progress: accounts found=2194, account map=2185, account CF map=2185
+[18:31:40] Phase 0 - query chunk 12/343 (200 BP keys)
+[18:31:43] Phase 0 - partial progress: accounts found=2394, account map=2385, account CF map=2385
+[18:31:43] Phase 0 - query chunk 13/343 (200 BP keys)
+[18:31:46] Phase 0 - partial progress: accounts found=2593, account map=2584, account CF map=2584
+[18:31:46] Phase 0 - query chunk 14/343 (200 BP keys)
+[18:31:49] Phase 0 - partial progress: accounts found=2793, account map=2784, account CF map=2784
+[18:31:49] Phase 0 - query chunk 15/343 (200 BP keys)
+[18:31:52] Phase 0 - partial progress: accounts found=2992, account map=2982, account CF map=2982
+[18:31:52] Phase 0 - query chunk 16/343 (200 BP keys)
+[18:31:55] Phase 0 - partial progress: accounts found=3192, account map=3182, account CF map=3182
+[18:31:55] Phase 0 - query chunk 17/343 (200 BP keys)
+[18:31:58] Phase 0 - partial progress: accounts found=3390, account map=3379, account CF map=3379
+[18:31:58] Phase 0 - query chunk 18/343 (200 BP keys)
+[18:32:01] Phase 0 - partial progress: accounts found=3589, account map=3577, account CF map=3577
+[18:32:01] Phase 0 - query chunk 19/343 (200 BP keys)
+[18:32:04] Phase 0 - partial progress: accounts found=3789, account map=3777, account CF map=3777
+[18:32:04] Phase 0 - query chunk 20/343 (200 BP keys)
+[18:32:07] Phase 0 - partial progress: accounts found=3988, account map=3976, account CF map=3976
+[18:32:07] Phase 0 - query chunk 21/343 (200 BP keys)
+[18:32:10] Phase 0 - partial progress: accounts found=4188, account map=4176, account CF map=4176
+[18:32:10] Phase 0 - query chunk 22/343 (200 BP keys)
+[18:32:13] Phase 0 - partial progress: accounts found=4388, account map=4376, account CF map=4376
+[18:32:13] Phase 0 - query chunk 23/343 (200 BP keys)
+[18:32:16] Phase 0 - partial progress: accounts found=4587, account map=4575, account CF map=4575
+[18:32:16] Phase 0 - query chunk 24/343 (200 BP keys)
+[18:32:19] Phase 0 - partial progress: accounts found=4786, account map=4773, account CF map=4773
+[18:32:19] Phase 0 - query chunk 25/343 (200 BP keys)
+[18:32:22] Phase 0 - partial progress: accounts found=4986, account map=4973, account CF map=4973
+[18:32:22] Phase 0 - query chunk 26/343 (200 BP keys)
+[18:32:25] Phase 0 - partial progress: accounts found=5185, account map=5172, account CF map=5172
+[18:32:25] Phase 0 - query chunk 27/343 (200 BP keys)
+[18:32:28] Phase 0 - partial progress: accounts found=5383, account map=5370, account CF map=5370
+[18:32:28] Phase 0 - query chunk 28/343 (200 BP keys)
+[18:32:31] Phase 0 - partial progress: accounts found=5583, account map=5570, account CF map=5570
+[18:32:31] Phase 0 - query chunk 29/343 (200 BP keys)
+[18:32:34] Phase 0 - partial progress: accounts found=5783, account map=5770, account CF map=5770
+[18:32:34] Phase 0 - query chunk 30/343 (200 BP keys)
+[18:32:37] Phase 0 - partial progress: accounts found=5983, account map=5970, account CF map=5970
+[18:32:37] Phase 0 - query chunk 31/343 (200 BP keys)
+[18:32:40] Phase 0 - partial progress: accounts found=6183, account map=6170, account CF map=6170
+[18:32:40] Phase 0 - query chunk 32/343 (200 BP keys)
+[18:32:43] Phase 0 - partial progress: accounts found=6381, account map=6368, account CF map=6368
+[18:32:43] Phase 0 - query chunk 33/343 (200 BP keys)
+[18:32:46] Phase 0 - partial progress: accounts found=6579, account map=6565, account CF map=6565
+[18:32:46] Phase 0 - query chunk 34/343 (200 BP keys)
+[18:32:49] Phase 0 - partial progress: accounts found=6779, account map=6764, account CF map=6764
+[18:32:49] Phase 0 - query chunk 35/343 (200 BP keys)
+[18:32:52] Phase 0 - partial progress: accounts found=6978, account map=6963, account CF map=6963
+[18:32:52] Phase 0 - query chunk 36/343 (200 BP keys)
+[18:32:55] Phase 0 - partial progress: accounts found=7177, account map=7162, account CF map=7162
+[18:32:55] Phase 0 - query chunk 37/343 (200 BP keys)
+[18:32:58] Phase 0 - partial progress: accounts found=7377, account map=7362, account CF map=7362
+[18:32:58] Phase 0 - query chunk 38/343 (200 BP keys)
+[18:33:01] Phase 0 - partial progress: accounts found=7576, account map=7561, account CF map=7561
+[18:33:01] Phase 0 - query chunk 39/343 (200 BP keys)
+[18:33:04] Phase 0 - partial progress: accounts found=7775, account map=7760, account CF map=7760
+[18:33:04] Phase 0 - query chunk 40/343 (200 BP keys)
+[18:33:07] Phase 0 - partial progress: accounts found=7973, account map=7956, account CF map=7956
+[18:33:07] Phase 0 - query chunk 41/343 (200 BP keys)
+[18:33:10] Phase 0 - partial progress: accounts found=8173, account map=8156, account CF map=8156
+[18:33:10] Phase 0 - query chunk 42/343 (200 BP keys)
+[18:33:13] Phase 0 - partial progress: accounts found=8373, account map=8356, account CF map=8356
+[18:33:13] Phase 0 - query chunk 43/343 (200 BP keys)
+[18:33:16] Phase 0 - partial progress: accounts found=8571, account map=8554, account CF map=8554
+[18:33:16] Phase 0 - query chunk 44/343 (200 BP keys)
+[18:33:19] Phase 0 - partial progress: accounts found=8771, account map=8754, account CF map=8754
+[18:33:19] Phase 0 - query chunk 45/343 (200 BP keys)
+[18:33:22] Phase 0 - partial progress: accounts found=8970, account map=8953, account CF map=8953
+[18:33:22] Phase 0 - query chunk 46/343 (200 BP keys)
+[18:33:25] Phase 0 - partial progress: accounts found=9169, account map=9151, account CF map=9151
+[18:33:25] Phase 0 - query chunk 47/343 (200 BP keys)
+[18:33:28] Phase 0 - partial progress: accounts found=9368, account map=9350, account CF map=9350
+[18:33:28] Phase 0 - query chunk 48/343 (200 BP keys)
+[18:33:31] Phase 0 - partial progress: accounts found=9567, account map=9548, account CF map=9548
+[18:33:31] Phase 0 - query chunk 49/343 (200 BP keys)
+[18:33:34] Phase 0 - partial progress: accounts found=9767, account map=9748, account CF map=9748
+[18:33:34] Phase 0 - query chunk 50/343 (200 BP keys)
+[18:33:37] Phase 0 - partial progress: accounts found=9967, account map=9948, account CF map=9948
+[18:33:37] Phase 0 - query chunk 51/343 (200 BP keys)
+[18:33:40] Phase 0 - partial progress: accounts found=10167, account map=10148, account CF map=10148
+[18:33:40] Phase 0 - query chunk 52/343 (200 BP keys)
+[18:33:43] Phase 0 - partial progress: accounts found=10366, account map=10347, account CF map=10347
+[18:33:43] Phase 0 - query chunk 53/343 (200 BP keys)
+[18:33:46] Phase 0 - partial progress: accounts found=10566, account map=10547, account CF map=10547
+[18:33:46] Phase 0 - query chunk 54/343 (200 BP keys)
+[18:33:49] Phase 0 - partial progress: accounts found=10766, account map=10747, account CF map=10747
+[18:33:49] Phase 0 - query chunk 55/343 (200 BP keys)
+[18:33:52] Phase 0 - partial progress: accounts found=10966, account map=10947, account CF map=10947
+[18:33:52] Phase 0 - query chunk 56/343 (200 BP keys)
+[18:33:56] Phase 0 - partial progress: accounts found=11164, account map=11145, account CF map=11145
+[18:33:56] Phase 0 - query chunk 57/343 (200 BP keys)
+[18:33:59] Phase 0 - partial progress: accounts found=11363, account map=11343, account CF map=11343
+[18:33:59] Phase 0 - query chunk 58/343 (200 BP keys)
+[18:34:02] Phase 0 - partial progress: accounts found=11563, account map=11543, account CF map=11543
+[18:34:02] Phase 0 - query chunk 59/343 (200 BP keys)
+[18:34:05] Phase 0 - partial progress: accounts found=11762, account map=11742, account CF map=11742
+[18:34:05] Phase 0 - query chunk 60/343 (200 BP keys)
+[18:34:08] Phase 0 - partial progress: accounts found=11962, account map=11942, account CF map=11942
+[18:34:08] Phase 0 - query chunk 61/343 (200 BP keys)
+[18:34:11] Phase 0 - partial progress: accounts found=12162, account map=12142, account CF map=12142
+[18:34:11] Phase 0 - query chunk 62/343 (200 BP keys)
+[18:34:14] Phase 0 - partial progress: accounts found=12362, account map=12340, account CF map=12340
+[18:34:14] Phase 0 - query chunk 63/343 (200 BP keys)
+[18:34:17] Phase 0 - partial progress: accounts found=12562, account map=12540, account CF map=12540
+[18:34:17] Phase 0 - query chunk 64/343 (200 BP keys)
+[18:34:19] Phase 0 - partial progress: accounts found=12761, account map=12739, account CF map=12739
+[18:34:19] Phase 0 - query chunk 65/343 (200 BP keys)
+[18:34:22] Phase 0 - partial progress: accounts found=12961, account map=12939, account CF map=12939
+[18:34:22] Phase 0 - query chunk 66/343 (200 BP keys)
+[18:34:25] Phase 0 - partial progress: accounts found=13160, account map=13137, account CF map=13137
+[18:34:25] Phase 0 - query chunk 67/343 (200 BP keys)
+[18:34:29] Phase 0 - partial progress: accounts found=13359, account map=13336, account CF map=13336
+[18:34:29] Phase 0 - query chunk 68/343 (200 BP keys)
+[18:34:32] Phase 0 - partial progress: accounts found=13559, account map=13536, account CF map=13536
+[18:34:32] Phase 0 - query chunk 69/343 (200 BP keys)
+[18:34:35] Phase 0 - partial progress: accounts found=13759, account map=13736, account CF map=13736
+[18:34:35] Phase 0 - query chunk 70/343 (200 BP keys)
+[18:34:38] Phase 0 - partial progress: accounts found=13958, account map=13935, account CF map=13935
+[18:34:38] Phase 0 - query chunk 71/343 (200 BP keys)
+[18:34:41] Phase 0 - partial progress: accounts found=14158, account map=14134, account CF map=14134
+[18:34:41] Phase 0 - query chunk 72/343 (200 BP keys)
+[18:34:44] Phase 0 - partial progress: accounts found=14358, account map=14334, account CF map=14334
+[18:34:44] Phase 0 - query chunk 73/343 (200 BP keys)
+[18:34:47] Phase 0 - partial progress: accounts found=14558, account map=14509, account CF map=14508
+[18:34:47] Phase 0 - query chunk 74/343 (200 BP keys)
+[18:34:50] Phase 0 - partial progress: accounts found=14758, account map=14686, account CF map=14685
+[18:34:50] Phase 0 - query chunk 75/343 (200 BP keys)
+[18:34:53] Phase 0 - partial progress: accounts found=14958, account map=14875, account CF map=14874
+[18:34:53] Phase 0 - query chunk 76/343 (200 BP keys)
+[18:34:55] Phase 0 - partial progress: accounts found=15158, account map=15067, account CF map=15066
+[18:34:55] Phase 0 - query chunk 77/343 (200 BP keys)
+[18:34:58] Phase 0 - partial progress: accounts found=15358, account map=15256, account CF map=15255
+[18:34:58] Phase 0 - query chunk 78/343 (200 BP keys)
+[18:35:02] Phase 0 - partial progress: accounts found=15558, account map=15455, account CF map=15454
+[18:35:02] Phase 0 - query chunk 79/343 (200 BP keys)
+[18:35:04] Phase 0 - partial progress: accounts found=15758, account map=15643, account CF map=15642
+[18:35:04] Phase 0 - query chunk 80/343 (200 BP keys)
+[18:35:08] Phase 0 - partial progress: accounts found=15956, account map=15841, account CF map=15840
+[18:35:08] Phase 0 - query chunk 81/343 (200 BP keys)
+[18:35:11] Phase 0 - partial progress: accounts found=16154, account map=16038, account CF map=16036
+[18:35:11] Phase 0 - query chunk 82/343 (200 BP keys)
+[18:35:14] Phase 0 - partial progress: accounts found=16354, account map=16238, account CF map=16236
+[18:35:14] Phase 0 - query chunk 83/343 (200 BP keys)
+[18:35:16] Phase 0 - partial progress: accounts found=16552, account map=16436, account CF map=16434
+[18:35:16] Phase 0 - query chunk 84/343 (200 BP keys)
+[18:35:19] Phase 0 - partial progress: accounts found=16751, account map=16633, account CF map=16631
+[18:35:19] Phase 0 - query chunk 85/343 (200 BP keys)
+[18:35:22] Phase 0 - partial progress: accounts found=16950, account map=16829, account CF map=16827
+[18:35:22] Phase 0 - query chunk 86/343 (200 BP keys)
+[18:35:25] Phase 0 - partial progress: accounts found=17149, account map=17028, account CF map=17026
+[18:35:25] Phase 0 - query chunk 87/343 (200 BP keys)
+[18:35:28] Phase 0 - partial progress: accounts found=17347, account map=17223, account CF map=17221
+[18:35:28] Phase 0 - query chunk 88/343 (200 BP keys)
+[18:35:31] Phase 0 - partial progress: accounts found=17546, account map=17422, account CF map=17420
+[18:35:31] Phase 0 - query chunk 89/343 (200 BP keys)
+[18:35:34] Phase 0 - partial progress: accounts found=17745, account map=17619, account CF map=17617
+[18:35:34] Phase 0 - query chunk 90/343 (200 BP keys)
+[18:35:37] Phase 0 - partial progress: accounts found=17945, account map=17817, account CF map=17815
+[18:35:37] Phase 0 - query chunk 91/343 (200 BP keys)
+[18:35:40] Phase 0 - partial progress: accounts found=18144, account map=18015, account CF map=18013
+[18:35:40] Phase 0 - query chunk 92/343 (200 BP keys)
+[18:35:43] Phase 0 - partial progress: accounts found=18343, account map=18211, account CF map=18209
+[18:35:43] Phase 0 - query chunk 93/343 (200 BP keys)
+[18:35:47] Phase 0 - partial progress: accounts found=18542, account map=18409, account CF map=18407
+[18:35:47] Phase 0 - query chunk 94/343 (200 BP keys)
+[18:35:50] Phase 0 - partial progress: accounts found=18741, account map=18607, account CF map=18605
+[18:35:50] Phase 0 - query chunk 95/343 (200 BP keys)
+[18:35:53] Phase 0 - partial progress: accounts found=18941, account map=18805, account CF map=18803
+[18:35:53] Phase 0 - query chunk 96/343 (200 BP keys)
+[18:35:55] Phase 0 - partial progress: accounts found=19141, account map=19005, account CF map=19003
+[18:35:55] Phase 0 - query chunk 97/343 (200 BP keys)
+[18:35:58] Phase 0 - partial progress: accounts found=19341, account map=19204, account CF map=19202
+[18:35:58] Phase 0 - query chunk 98/343 (200 BP keys)
+[18:36:02] Phase 0 - partial progress: accounts found=19541, account map=19403, account CF map=19401
+[18:36:02] Phase 0 - query chunk 99/343 (200 BP keys)
+[18:36:04] Phase 0 - partial progress: accounts found=19741, account map=19602, account CF map=19600
+[18:36:04] Phase 0 - query chunk 100/343 (200 BP keys)
+[18:36:09] Phase 0 - partial progress: accounts found=19941, account map=19800, account CF map=19798
+[18:36:09] Phase 0 - query chunk 101/343 (200 BP keys)
+[18:36:13] Phase 0 - partial progress: accounts found=20140, account map=19999, account CF map=19997
+[18:36:13] Phase 0 - query chunk 102/343 (200 BP keys)
+[18:36:16] Phase 0 - partial progress: accounts found=20340, account map=20198, account CF map=20196
+[18:36:16] Phase 0 - query chunk 103/343 (200 BP keys)
+[18:36:19] Phase 0 - partial progress: accounts found=20540, account map=20397, account CF map=20395
+[18:36:19] Phase 0 - query chunk 104/343 (200 BP keys)
+[18:36:22] Phase 0 - partial progress: accounts found=20739, account map=20596, account CF map=20594
+[18:36:22] Phase 0 - query chunk 105/343 (200 BP keys)
+[18:36:25] Phase 0 - partial progress: accounts found=20938, account map=20795, account CF map=20792
+[18:36:25] Phase 0 - query chunk 106/343 (200 BP keys)
+[18:36:28] Phase 0 - partial progress: accounts found=21136, account map=20993, account CF map=20990
+[18:36:28] Phase 0 - query chunk 107/343 (200 BP keys)
+[18:36:31] Phase 0 - partial progress: accounts found=21335, account map=21188, account CF map=21185
+[18:36:31] Phase 0 - query chunk 108/343 (200 BP keys)
+[18:36:34] Phase 0 - partial progress: accounts found=21535, account map=21386, account CF map=21383
+[18:36:34] Phase 0 - query chunk 109/343 (200 BP keys)
+[18:36:37] Phase 0 - partial progress: accounts found=21735, account map=21584, account CF map=21581
+[18:36:37] Phase 0 - query chunk 110/343 (200 BP keys)
+[18:36:40] Phase 0 - partial progress: accounts found=21934, account map=21783, account CF map=21780
+[18:36:40] Phase 0 - query chunk 111/343 (200 BP keys)
+[18:36:43] Phase 0 - partial progress: accounts found=22134, account map=21983, account CF map=21979
+[18:36:43] Phase 0 - query chunk 112/343 (200 BP keys)
+[18:36:46] Phase 0 - partial progress: accounts found=22333, account map=22181, account CF map=22177
+[18:36:46] Phase 0 - query chunk 113/343 (200 BP keys)
+[18:36:49] Phase 0 - partial progress: accounts found=22532, account map=22378, account CF map=22374
+[18:36:49] Phase 0 - query chunk 114/343 (200 BP keys)
+[18:36:52] Phase 0 - partial progress: accounts found=22730, account map=22572, account CF map=22567
+[18:36:52] Phase 0 - query chunk 115/343 (200 BP keys)
+[18:36:55] Phase 0 - partial progress: accounts found=22930, account map=22772, account CF map=22767
+[18:36:55] Phase 0 - query chunk 116/343 (200 BP keys)
+[18:36:58] Phase 0 - partial progress: accounts found=23130, account map=22972, account CF map=22967
+[18:36:58] Phase 0 - query chunk 117/343 (200 BP keys)
+[18:37:01] Phase 0 - partial progress: accounts found=23329, account map=23169, account CF map=23164
+[18:37:01] Phase 0 - query chunk 118/343 (200 BP keys)
+[18:37:04] Phase 0 - partial progress: accounts found=23527, account map=23365, account CF map=23360
+[18:37:04] Phase 0 - query chunk 119/343 (200 BP keys)
+[18:37:07] Phase 0 - partial progress: accounts found=23727, account map=23563, account CF map=23558
+[18:37:07] Phase 0 - query chunk 120/343 (200 BP keys)
+[18:37:10] Phase 0 - partial progress: accounts found=23926, account map=23760, account CF map=23755
+[18:37:10] Phase 0 - query chunk 121/343 (200 BP keys)
+[18:37:13] Phase 0 - partial progress: accounts found=24124, account map=23957, account CF map=23952
+[18:37:13] Phase 0 - query chunk 122/343 (200 BP keys)
+[18:37:16] Phase 0 - partial progress: accounts found=24323, account map=24151, account CF map=24146
+[18:37:16] Phase 0 - query chunk 123/343 (200 BP keys)
+[18:37:19] Phase 0 - partial progress: accounts found=24520, account map=24344, account CF map=24338
+[18:37:19] Phase 0 - query chunk 124/343 (200 BP keys)
+[18:37:22] Phase 0 - partial progress: accounts found=24720, account map=24543, account CF map=24537
+[18:37:22] Phase 0 - query chunk 125/343 (200 BP keys)
+[18:37:25] Phase 0 - partial progress: accounts found=24920, account map=24740, account CF map=24734
+[18:37:25] Phase 0 - query chunk 126/343 (200 BP keys)
+[18:37:28] Phase 0 - partial progress: accounts found=25119, account map=24935, account CF map=24929
+[18:37:28] Phase 0 - query chunk 127/343 (200 BP keys)
+[18:37:31] Phase 0 - partial progress: accounts found=25317, account map=25128, account CF map=25122
+[18:37:31] Phase 0 - query chunk 128/343 (200 BP keys)
+[18:37:34] Phase 0 - partial progress: accounts found=25515, account map=25316, account CF map=25309
+[18:37:34] Phase 0 - query chunk 129/343 (200 BP keys)
+[18:37:37] Phase 0 - partial progress: accounts found=25715, account map=25511, account CF map=25504
+[18:37:37] Phase 0 - query chunk 130/343 (200 BP keys)
+[18:37:40] Phase 0 - partial progress: accounts found=25915, account map=25704, account CF map=25697
+[18:37:40] Phase 0 - query chunk 131/343 (200 BP keys)
+[18:37:43] Phase 0 - partial progress: accounts found=26114, account map=25893, account CF map=25886
+[18:37:43] Phase 0 - query chunk 132/343 (200 BP keys)
+[18:37:46] Phase 0 - partial progress: accounts found=26313, account map=26080, account CF map=26073
+[18:37:46] Phase 0 - query chunk 133/343 (200 BP keys)
+[18:37:49] Phase 0 - partial progress: accounts found=26511, account map=26262, account CF map=26255
+[18:37:49] Phase 0 - query chunk 134/343 (200 BP keys)
+[18:37:52] Phase 0 - partial progress: accounts found=26709, account map=26443, account CF map=26436
+[18:37:52] Phase 0 - query chunk 135/343 (200 BP keys)
+[18:37:55] Phase 0 - partial progress: accounts found=26906, account map=26614, account CF map=26607
+[18:37:55] Phase 0 - query chunk 136/343 (200 BP keys)
+[18:37:58] Phase 0 - partial progress: accounts found=27105, account map=26803, account CF map=26796
+[18:37:58] Phase 0 - query chunk 137/343 (200 BP keys)
+[18:38:01] Phase 0 - partial progress: accounts found=27303, account map=26980, account CF map=26973
+[18:38:01] Phase 0 - query chunk 138/343 (200 BP keys)
+[18:38:04] Phase 0 - partial progress: accounts found=27502, account map=27163, account CF map=27155
+[18:38:04] Phase 0 - query chunk 139/343 (200 BP keys)
+[18:38:07] Phase 0 - partial progress: accounts found=27701, account map=27346, account CF map=27337
+[18:38:07] Phase 0 - query chunk 140/343 (200 BP keys)
+[18:38:10] Phase 0 - partial progress: accounts found=27901, account map=27531, account CF map=27522
+[18:38:10] Phase 0 - query chunk 141/343 (200 BP keys)
+[18:38:13] Phase 0 - partial progress: accounts found=28101, account map=27708, account CF map=27699
+[18:38:13] Phase 0 - query chunk 142/343 (200 BP keys)
+[18:38:16] Phase 0 - partial progress: accounts found=28299, account map=27890, account CF map=27881
+[18:38:16] Phase 0 - query chunk 143/343 (200 BP keys)
+[18:38:19] Phase 0 - partial progress: accounts found=28497, account map=28073, account CF map=28064
+[18:38:19] Phase 0 - query chunk 144/343 (200 BP keys)
+[18:38:22] Phase 0 - partial progress: accounts found=28694, account map=28249, account CF map=28240
+[18:38:22] Phase 0 - query chunk 145/343 (200 BP keys)
+[18:38:25] Phase 0 - partial progress: accounts found=28892, account map=28438, account CF map=28429
+[18:38:25] Phase 0 - query chunk 146/343 (200 BP keys)
+[18:38:28] Phase 0 - partial progress: accounts found=29092, account map=28605, account CF map=28596
+[18:38:28] Phase 0 - query chunk 147/343 (200 BP keys)
+[18:38:31] Phase 0 - partial progress: accounts found=29291, account map=28795, account CF map=28786
+[18:38:31] Phase 0 - query chunk 148/343 (200 BP keys)
+[18:38:35] Phase 0 - partial progress: accounts found=29488, account map=28990, account CF map=28981
+[18:38:35] Phase 0 - query chunk 149/343 (200 BP keys)
+[18:38:38] Phase 0 - partial progress: accounts found=29688, account map=29190, account CF map=29181
+[18:38:38] Phase 0 - query chunk 150/343 (200 BP keys)
+[18:38:41] Phase 0 - partial progress: accounts found=29888, account map=29390, account CF map=29381
+[18:38:41] Phase 0 - query chunk 151/343 (200 BP keys)
+[18:38:44] Phase 0 - partial progress: accounts found=30084, account map=29584, account CF map=29575
+[18:38:44] Phase 0 - query chunk 152/343 (200 BP keys)
+[18:38:46] Phase 0 - partial progress: accounts found=30282, account map=29781, account CF map=29772
+[18:38:46] Phase 0 - query chunk 153/343 (200 BP keys)
+[18:38:49] Phase 0 - partial progress: accounts found=30480, account map=29977, account CF map=29968
+[18:38:49] Phase 0 - query chunk 154/343 (200 BP keys)
+[18:38:52] Phase 0 - partial progress: accounts found=30678, account map=30172, account CF map=30163
+[18:38:52] Phase 0 - query chunk 155/343 (200 BP keys)
+[18:38:55] Phase 0 - partial progress: accounts found=30876, account map=30368, account CF map=30359
+[18:38:55] Phase 0 - query chunk 156/343 (200 BP keys)
+[18:38:58] Phase 0 - partial progress: accounts found=31073, account map=30564, account CF map=30555
+[18:38:58] Phase 0 - query chunk 157/343 (200 BP keys)
+[18:39:01] Phase 0 - partial progress: accounts found=31272, account map=30761, account CF map=30752
+[18:39:01] Phase 0 - query chunk 158/343 (200 BP keys)
+[18:39:04] Phase 0 - partial progress: accounts found=31472, account map=30958, account CF map=30949
+[18:39:04] Phase 0 - query chunk 159/343 (200 BP keys)
+[18:39:07] Phase 0 - partial progress: accounts found=31671, account map=31156, account CF map=31147
+[18:39:07] Phase 0 - query chunk 160/343 (200 BP keys)
+[18:39:10] Phase 0 - partial progress: accounts found=31869, account map=31352, account CF map=31343
+[18:39:10] Phase 0 - query chunk 161/343 (200 BP keys)
+[18:39:13] Phase 0 - partial progress: accounts found=32068, account map=31551, account CF map=31542
+[18:39:13] Phase 0 - query chunk 162/343 (200 BP keys)
+[18:39:16] Phase 0 - partial progress: accounts found=32266, account map=31747, account CF map=31738
+[18:39:16] Phase 0 - query chunk 163/343 (200 BP keys)
+[18:39:19] Phase 0 - partial progress: accounts found=32465, account map=31945, account CF map=31936
+[18:39:19] Phase 0 - query chunk 164/343 (200 BP keys)
+[18:39:22] Phase 0 - partial progress: accounts found=32662, account map=32141, account CF map=32132
+[18:39:22] Phase 0 - query chunk 165/343 (200 BP keys)
+[18:39:25] Phase 0 - partial progress: accounts found=32862, account map=32338, account CF map=32329
+[18:39:25] Phase 0 - query chunk 166/343 (200 BP keys)
+[18:39:28] Phase 0 - partial progress: accounts found=33060, account map=32535, account CF map=32526
+[18:39:28] Phase 0 - query chunk 167/343 (200 BP keys)
+[18:39:31] Phase 0 - partial progress: accounts found=33258, account map=32731, account CF map=32722
+[18:39:31] Phase 0 - query chunk 168/343 (200 BP keys)
+[18:39:34] Phase 0 - partial progress: accounts found=33455, account map=32927, account CF map=32918
+[18:39:34] Phase 0 - query chunk 169/343 (200 BP keys)
+[18:39:37] Phase 0 - partial progress: accounts found=33655, account map=33126, account CF map=33117
+[18:39:37] Phase 0 - query chunk 170/343 (200 BP keys)
+[18:39:40] Phase 0 - partial progress: accounts found=33852, account map=33323, account CF map=33314
+[18:39:40] Phase 0 - query chunk 171/343 (200 BP keys)
+[18:39:44] Phase 0 - partial progress: accounts found=34049, account map=33517, account CF map=33508
+[18:39:44] Phase 0 - query chunk 172/343 (200 BP keys)
+[18:39:47] Phase 0 - partial progress: accounts found=34247, account map=33715, account CF map=33706
+[18:39:47] Phase 0 - query chunk 173/343 (200 BP keys)
+[18:39:50] Phase 0 - partial progress: accounts found=34446, account map=33910, account CF map=33901
+[18:39:50] Phase 0 - query chunk 174/343 (200 BP keys)
+[18:39:53] Phase 0 - partial progress: accounts found=34645, account map=34106, account CF map=34097
+[18:39:53] Phase 0 - query chunk 175/343 (200 BP keys)
+[18:39:56] Phase 0 - partial progress: accounts found=34845, account map=34303, account CF map=34294
+[18:39:56] Phase 0 - query chunk 176/343 (200 BP keys)
+[18:39:59] Phase 0 - partial progress: accounts found=35044, account map=34502, account CF map=34493
+[18:39:59] Phase 0 - query chunk 177/343 (200 BP keys)
+[18:40:02] Phase 0 - partial progress: accounts found=35242, account map=34697, account CF map=34688
+[18:40:02] Phase 0 - query chunk 178/343 (200 BP keys)
+[18:40:05] Phase 0 - partial progress: accounts found=35440, account map=34894, account CF map=34885
+[18:40:05] Phase 0 - query chunk 179/343 (200 BP keys)
+[18:40:08] Phase 0 - partial progress: accounts found=35638, account map=35091, account CF map=35082
+[18:40:08] Phase 0 - query chunk 180/343 (200 BP keys)
+[18:40:11] Phase 0 - partial progress: accounts found=35834, account map=35287, account CF map=35278
+[18:40:11] Phase 0 - query chunk 181/343 (200 BP keys)
+[18:40:14] Phase 0 - partial progress: accounts found=36033, account map=35483, account CF map=35474
+[18:40:14] Phase 0 - query chunk 182/343 (200 BP keys)
+[18:40:17] Phase 0 - partial progress: accounts found=36231, account map=35680, account CF map=35671
+[18:40:17] Phase 0 - query chunk 183/343 (200 BP keys)
+[18:40:20] Phase 0 - partial progress: accounts found=36430, account map=35879, account CF map=35870
+[18:40:20] Phase 0 - query chunk 184/343 (200 BP keys)
+[18:40:23] Phase 0 - partial progress: accounts found=36627, account map=36071, account CF map=36062
+[18:40:23] Phase 0 - query chunk 185/343 (200 BP keys)
+[18:40:26] Phase 0 - partial progress: accounts found=36823, account map=36267, account CF map=36258
+[18:40:26] Phase 0 - query chunk 186/343 (200 BP keys)
+[18:40:29] Phase 0 - partial progress: accounts found=37022, account map=36466, account CF map=36457
+[18:40:29] Phase 0 - query chunk 187/343 (200 BP keys)
+[18:40:32] Phase 0 - partial progress: accounts found=37219, account map=36662, account CF map=36653
+[18:40:32] Phase 0 - query chunk 188/343 (200 BP keys)
+[18:40:35] Phase 0 - partial progress: accounts found=37416, account map=36856, account CF map=36847
+[18:40:35] Phase 0 - query chunk 189/343 (200 BP keys)
+[18:40:38] Phase 0 - partial progress: accounts found=37615, account map=37054, account CF map=37045
+[18:40:38] Phase 0 - query chunk 190/343 (200 BP keys)
+[18:40:41] Phase 0 - partial progress: accounts found=37815, account map=37254, account CF map=37245
+[18:40:41] Phase 0 - query chunk 191/343 (200 BP keys)
+[18:40:44] Phase 0 - partial progress: accounts found=38014, account map=37452, account CF map=37443
+[18:40:44] Phase 0 - query chunk 192/343 (200 BP keys)
+[18:40:47] Phase 0 - partial progress: accounts found=38212, account map=37648, account CF map=37639
+[18:40:47] Phase 0 - query chunk 193/343 (200 BP keys)
+[18:40:50] Phase 0 - partial progress: accounts found=38410, account map=37845, account CF map=37836
+[18:40:50] Phase 0 - query chunk 194/343 (200 BP keys)
+[18:40:53] Phase 0 - partial progress: accounts found=38609, account map=38039, account CF map=38030
+[18:40:53] Phase 0 - query chunk 195/343 (200 BP keys)
+[18:40:56] Phase 0 - partial progress: accounts found=38809, account map=38239, account CF map=38230
+[18:40:56] Phase 0 - query chunk 196/343 (200 BP keys)
+[18:40:59] Phase 0 - partial progress: accounts found=39009, account map=38439, account CF map=38430
+[18:40:59] Phase 0 - query chunk 197/343 (200 BP keys)
+[18:41:02] Phase 0 - partial progress: accounts found=39209, account map=38637, account CF map=38628
+[18:41:02] Phase 0 - query chunk 198/343 (200 BP keys)
+[18:41:05] Phase 0 - partial progress: accounts found=39409, account map=38833, account CF map=38824
+[18:41:05] Phase 0 - query chunk 199/343 (200 BP keys)
+[18:41:08] Phase 0 - partial progress: accounts found=39609, account map=39033, account CF map=39024
+[18:41:08] Phase 0 - query chunk 200/343 (200 BP keys)
+[18:41:12] Phase 0 - partial progress: accounts found=39809, account map=39233, account CF map=39224
+[18:41:12] Phase 0 - query chunk 201/343 (200 BP keys)
+[18:41:15] Phase 0 - partial progress: accounts found=40006, account map=39430, account CF map=39421
+[18:41:15] Phase 0 - query chunk 202/343 (200 BP keys)
+[18:41:18] Phase 0 - partial progress: accounts found=40204, account map=39628, account CF map=39619
+[18:41:18] Phase 0 - query chunk 203/343 (200 BP keys)
+[18:41:21] Phase 0 - partial progress: accounts found=40404, account map=39826, account CF map=39817
+[18:41:21] Phase 0 - query chunk 204/343 (200 BP keys)
+[18:41:24] Phase 0 - partial progress: accounts found=40602, account map=40023, account CF map=40014
+[18:41:24] Phase 0 - query chunk 205/343 (200 BP keys)
+[18:41:27] Phase 0 - partial progress: accounts found=40799, account map=40217, account CF map=40208
+[18:41:27] Phase 0 - query chunk 206/343 (200 BP keys)
+[18:41:30] Phase 0 - partial progress: accounts found=40999, account map=40416, account CF map=40407
+[18:41:30] Phase 0 - query chunk 207/343 (200 BP keys)
+[18:41:33] Phase 0 - partial progress: accounts found=41197, account map=40612, account CF map=40603
+[18:41:33] Phase 0 - query chunk 208/343 (200 BP keys)
+[18:41:36] Phase 0 - partial progress: accounts found=41396, account map=40811, account CF map=40802
+[18:41:36] Phase 0 - query chunk 209/343 (200 BP keys)
+[18:41:39] Phase 0 - partial progress: accounts found=41595, account map=41010, account CF map=41001
+[18:41:39] Phase 0 - query chunk 210/343 (200 BP keys)
+[18:41:42] Phase 0 - partial progress: accounts found=41795, account map=41209, account CF map=41200
+[18:41:42] Phase 0 - query chunk 211/343 (200 BP keys)
+[18:41:45] Phase 0 - partial progress: accounts found=41994, account map=41408, account CF map=41399
+[18:41:45] Phase 0 - query chunk 212/343 (200 BP keys)
+[18:41:48] Phase 0 - partial progress: accounts found=42193, account map=41606, account CF map=41597
+[18:41:48] Phase 0 - query chunk 213/343 (200 BP keys)
+[18:41:51] Phase 0 - partial progress: accounts found=42391, account map=41804, account CF map=41795
+[18:41:51] Phase 0 - query chunk 214/343 (200 BP keys)
+[18:41:54] Phase 0 - partial progress: accounts found=42588, account map=42000, account CF map=41991
+[18:41:54] Phase 0 - query chunk 215/343 (200 BP keys)
+[18:41:57] Phase 0 - partial progress: accounts found=42788, account map=42200, account CF map=42191
+[18:41:57] Phase 0 - query chunk 216/343 (200 BP keys)
+[18:42:00] Phase 0 - partial progress: accounts found=42988, account map=42399, account CF map=42390
+[18:42:00] Phase 0 - query chunk 217/343 (200 BP keys)
+[18:42:03] Phase 0 - partial progress: accounts found=43188, account map=42598, account CF map=42589
+[18:42:03] Phase 0 - query chunk 218/343 (200 BP keys)
+[18:42:06] Phase 0 - partial progress: accounts found=43385, account map=42795, account CF map=42786
+[18:42:06] Phase 0 - query chunk 219/343 (200 BP keys)
+[18:42:09] Phase 0 - partial progress: accounts found=43585, account map=42994, account CF map=42985
+[18:42:09] Phase 0 - query chunk 220/343 (200 BP keys)
+[18:42:13] Phase 0 - partial progress: accounts found=43784, account map=43191, account CF map=43182
+[18:42:13] Phase 0 - query chunk 221/343 (200 BP keys)
+[18:42:16] Phase 0 - partial progress: accounts found=43982, account map=43389, account CF map=43380
+[18:42:16] Phase 0 - query chunk 222/343 (200 BP keys)
+[18:42:19] Phase 0 - partial progress: accounts found=44182, account map=43587, account CF map=43578
+[18:42:19] Phase 0 - query chunk 223/343 (200 BP keys)
+[18:42:22] Phase 0 - partial progress: accounts found=44382, account map=43787, account CF map=43778
+[18:42:22] Phase 0 - query chunk 224/343 (200 BP keys)
+[18:42:25] Phase 0 - partial progress: accounts found=44581, account map=43984, account CF map=43975
+[18:42:25] Phase 0 - query chunk 225/343 (200 BP keys)
+[18:42:28] Phase 0 - partial progress: accounts found=44780, account map=44183, account CF map=44174
+[18:42:28] Phase 0 - query chunk 226/343 (200 BP keys)
+[18:42:31] Phase 0 - partial progress: accounts found=44978, account map=44378, account CF map=44369
+[18:42:31] Phase 0 - query chunk 227/343 (200 BP keys)
+[18:42:34] Phase 0 - partial progress: accounts found=45175, account map=44574, account CF map=44565
+[18:42:34] Phase 0 - query chunk 228/343 (200 BP keys)
+[18:42:37] Phase 0 - partial progress: accounts found=45374, account map=44771, account CF map=44762
+[18:42:37] Phase 0 - query chunk 229/343 (200 BP keys)
+[18:42:40] Phase 0 - partial progress: accounts found=45573, account map=44968, account CF map=44959
+[18:42:40] Phase 0 - query chunk 230/343 (200 BP keys)
+[18:42:43] Phase 0 - partial progress: accounts found=45772, account map=45167, account CF map=45158
+[18:42:43] Phase 0 - query chunk 231/343 (200 BP keys)
+[18:42:46] Phase 0 - partial progress: accounts found=45968, account map=45363, account CF map=45354
+[18:42:46] Phase 0 - query chunk 232/343 (200 BP keys)
+[18:42:49] Phase 0 - partial progress: accounts found=46166, account map=45561, account CF map=45552
+[18:42:49] Phase 0 - query chunk 233/343 (200 BP keys)
+[18:42:52] Phase 0 - partial progress: accounts found=46365, account map=45759, account CF map=45750
+[18:42:52] Phase 0 - query chunk 234/343 (200 BP keys)
+[18:42:55] Phase 0 - partial progress: accounts found=46564, account map=45958, account CF map=45949
+[18:42:55] Phase 0 - query chunk 235/343 (200 BP keys)
+[18:42:58] Phase 0 - partial progress: accounts found=46761, account map=46153, account CF map=46144
+[18:42:58] Phase 0 - query chunk 236/343 (200 BP keys)
+[18:43:01] Phase 0 - partial progress: accounts found=46960, account map=46351, account CF map=46342
+[18:43:01] Phase 0 - query chunk 237/343 (200 BP keys)
+[18:43:04] Phase 0 - partial progress: accounts found=47160, account map=46550, account CF map=46541
+[18:43:04] Phase 0 - query chunk 238/343 (200 BP keys)
+[18:43:07] Phase 0 - partial progress: accounts found=47360, account map=46750, account CF map=46741
+[18:43:07] Phase 0 - query chunk 239/343 (200 BP keys)
+[18:43:10] Phase 0 - partial progress: accounts found=47560, account map=46948, account CF map=46939
+[18:43:10] Phase 0 - query chunk 240/343 (200 BP keys)
+[18:43:13] Phase 0 - partial progress: accounts found=47759, account map=47145, account CF map=47136
+[18:43:13] Phase 0 - query chunk 241/343 (200 BP keys)
+[18:43:16] Phase 0 - partial progress: accounts found=47955, account map=47339, account CF map=47330
+[18:43:16] Phase 0 - query chunk 242/343 (200 BP keys)
+[18:43:19] Phase 0 - partial progress: accounts found=48153, account map=47535, account CF map=47526
+[18:43:19] Phase 0 - query chunk 243/343 (200 BP keys)
+[18:43:22] Phase 0 - partial progress: accounts found=48351, account map=47732, account CF map=47723
+[18:43:22] Phase 0 - query chunk 244/343 (200 BP keys)
+[18:43:25] Phase 0 - partial progress: accounts found=48550, account map=47930, account CF map=47921
+[18:43:25] Phase 0 - query chunk 245/343 (200 BP keys)
+[18:43:28] Phase 0 - partial progress: accounts found=48748, account map=48128, account CF map=48119
+[18:43:28] Phase 0 - query chunk 246/343 (200 BP keys)
+[18:43:31] Phase 0 - partial progress: accounts found=48948, account map=48325, account CF map=48316
+[18:43:31] Phase 0 - query chunk 247/343 (200 BP keys)
+[18:43:34] Phase 0 - partial progress: accounts found=49147, account map=48524, account CF map=48515
+[18:43:34] Phase 0 - query chunk 248/343 (200 BP keys)
+[18:43:37] Phase 0 - partial progress: accounts found=49347, account map=48723, account CF map=48714
+[18:43:37] Phase 0 - query chunk 249/343 (200 BP keys)
+[18:43:40] Phase 0 - partial progress: accounts found=49546, account map=48921, account CF map=48912
+[18:43:40] Phase 0 - query chunk 250/343 (200 BP keys)
+[18:43:43] Phase 0 - partial progress: accounts found=49743, account map=49117, account CF map=49108
+[18:43:43] Phase 0 - query chunk 251/343 (200 BP keys)
+[18:43:47] Phase 0 - partial progress: accounts found=49939, account map=49310, account CF map=49301
+[18:43:47] Phase 0 - query chunk 252/343 (200 BP keys)
+[18:43:50] Phase 0 - partial progress: accounts found=50138, account map=49508, account CF map=49499
+[18:43:50] Phase 0 - query chunk 253/343 (200 BP keys)
+[18:43:53] Phase 0 - partial progress: accounts found=50336, account map=49706, account CF map=49697
+[18:43:53] Phase 0 - query chunk 254/343 (200 BP keys)
+[18:43:56] Phase 0 - partial progress: accounts found=50535, account map=49905, account CF map=49896
+[18:43:56] Phase 0 - query chunk 255/343 (200 BP keys)
+[18:44:00] Phase 0 - partial progress: accounts found=50734, account map=50103, account CF map=50094
+[18:44:00] Phase 0 - query chunk 256/343 (200 BP keys)
+[18:44:03] Phase 0 - partial progress: accounts found=50931, account map=50300, account CF map=50291
+[18:44:03] Phase 0 - query chunk 257/343 (200 BP keys)
+[18:44:06] Phase 0 - partial progress: accounts found=51131, account map=50499, account CF map=50489
+[18:44:06] Phase 0 - query chunk 258/343 (200 BP keys)
+[18:44:09] Phase 0 - partial progress: accounts found=51330, account map=50697, account CF map=50687
+[18:44:09] Phase 0 - query chunk 259/343 (200 BP keys)
+[18:44:12] Phase 0 - partial progress: accounts found=51526, account map=50893, account CF map=50883
+[18:44:12] Phase 0 - query chunk 260/343 (200 BP keys)
+[18:44:15] Phase 0 - partial progress: accounts found=51722, account map=51089, account CF map=51079
+[18:44:15] Phase 0 - query chunk 261/343 (200 BP keys)
+[18:44:18] Phase 0 - partial progress: accounts found=51920, account map=51286, account CF map=51276
+[18:44:18] Phase 0 - query chunk 262/343 (200 BP keys)
+[18:44:21] Phase 0 - partial progress: accounts found=52119, account map=51485, account CF map=51475
+[18:44:21] Phase 0 - query chunk 263/343 (200 BP keys)
+[18:44:24] Phase 0 - partial progress: accounts found=52316, account map=51682, account CF map=51672
+[18:44:24] Phase 0 - query chunk 264/343 (200 BP keys)
+[18:44:27] Phase 0 - partial progress: accounts found=52515, account map=51881, account CF map=51871
+[18:44:27] Phase 0 - query chunk 265/343 (200 BP keys)
+[18:44:30] Phase 0 - partial progress: accounts found=52715, account map=52081, account CF map=52071
+[18:44:30] Phase 0 - query chunk 266/343 (200 BP keys)
+[18:44:33] Phase 0 - partial progress: accounts found=52915, account map=52277, account CF map=52267
+[18:44:33] Phase 0 - query chunk 267/343 (200 BP keys)
+[18:44:36] Phase 0 - partial progress: accounts found=53113, account map=52473, account CF map=52463
+[18:44:36] Phase 0 - query chunk 268/343 (200 BP keys)
+[18:44:39] Phase 0 - partial progress: accounts found=53313, account map=52672, account CF map=52662
+[18:44:39] Phase 0 - query chunk 269/343 (200 BP keys)
+[18:44:42] Phase 0 - partial progress: accounts found=53513, account map=52872, account CF map=52862
+[18:44:42] Phase 0 - query chunk 270/343 (200 BP keys)
+[18:44:45] Phase 0 - partial progress: accounts found=53712, account map=53070, account CF map=53060
+[18:44:45] Phase 0 - query chunk 271/343 (200 BP keys)
+[18:44:48] Phase 0 - partial progress: accounts found=53910, account map=53267, account CF map=53257
+[18:44:48] Phase 0 - query chunk 272/343 (200 BP keys)
+[18:44:51] Phase 0 - partial progress: accounts found=54110, account map=53467, account CF map=53457
+[18:44:51] Phase 0 - query chunk 273/343 (200 BP keys)
+[18:44:54] Phase 0 - partial progress: accounts found=54308, account map=53664, account CF map=53654
+[18:44:54] Phase 0 - query chunk 274/343 (200 BP keys)
+[18:44:57] Phase 0 - partial progress: accounts found=54507, account map=53861, account CF map=53851
+[18:44:57] Phase 0 - query chunk 275/343 (200 BP keys)
+[18:45:00] Phase 0 - partial progress: accounts found=54704, account map=54056, account CF map=54046
+[18:45:00] Phase 0 - query chunk 276/343 (200 BP keys)
+[18:45:03] Phase 0 - partial progress: accounts found=54904, account map=54256, account CF map=54246
+[18:45:03] Phase 0 - query chunk 277/343 (200 BP keys)
+[18:45:06] Phase 0 - partial progress: accounts found=55102, account map=54454, account CF map=54444
+[18:45:06] Phase 0 - query chunk 278/343 (200 BP keys)
+[18:45:09] Phase 0 - partial progress: accounts found=55300, account map=54652, account CF map=54642
+[18:45:09] Phase 0 - query chunk 279/343 (200 BP keys)
+[18:45:12] Phase 0 - partial progress: accounts found=55500, account map=54852, account CF map=54842
+[18:45:12] Phase 0 - query chunk 280/343 (200 BP keys)
+[18:45:15] Phase 0 - partial progress: accounts found=55699, account map=55050, account CF map=55040
+[18:45:15] Phase 0 - query chunk 281/343 (200 BP keys)
+[18:45:18] Phase 0 - partial progress: accounts found=55895, account map=55246, account CF map=55236
+[18:45:18] Phase 0 - query chunk 282/343 (200 BP keys)
+[18:45:21] Phase 0 - partial progress: accounts found=56093, account map=55444, account CF map=55434
+[18:45:21] Phase 0 - query chunk 283/343 (200 BP keys)
+[18:45:24] Phase 0 - partial progress: accounts found=56291, account map=55640, account CF map=55630
+[18:45:24] Phase 0 - query chunk 284/343 (200 BP keys)
+[18:45:27] Phase 0 - partial progress: accounts found=56487, account map=55835, account CF map=55825
+[18:45:27] Phase 0 - query chunk 285/343 (200 BP keys)
+[18:45:30] Phase 0 - partial progress: accounts found=56686, account map=56034, account CF map=56024
+[18:45:30] Phase 0 - query chunk 286/343 (200 BP keys)
+[18:45:33] Phase 0 - partial progress: accounts found=56882, account map=56230, account CF map=56220
+[18:45:33] Phase 0 - query chunk 287/343 (200 BP keys)
+[18:45:36] Phase 0 - partial progress: accounts found=57082, account map=56430, account CF map=56420
+[18:45:36] Phase 0 - query chunk 288/343 (200 BP keys)
+[18:45:39] Phase 0 - partial progress: accounts found=57279, account map=56627, account CF map=56617
+[18:45:39] Phase 0 - query chunk 289/343 (200 BP keys)
+[18:45:42] Phase 0 - partial progress: accounts found=57473, account map=56821, account CF map=56811
+[18:45:42] Phase 0 - query chunk 290/343 (200 BP keys)
+[18:45:45] Phase 0 - partial progress: accounts found=57670, account map=57018, account CF map=57008
+[18:45:45] Phase 0 - query chunk 291/343 (200 BP keys)
+[18:45:48] Phase 0 - partial progress: accounts found=57868, account map=57216, account CF map=57206
+[18:45:48] Phase 0 - query chunk 292/343 (200 BP keys)
+[18:45:51] Phase 0 - partial progress: accounts found=58064, account map=57410, account CF map=57400
+[18:45:51] Phase 0 - query chunk 293/343 (200 BP keys)
+[18:45:54] Phase 0 - partial progress: accounts found=58262, account map=57608, account CF map=57598
+[18:45:54] Phase 0 - query chunk 294/343 (200 BP keys)
+[18:45:57] Phase 0 - partial progress: accounts found=58460, account map=57806, account CF map=57796
+[18:45:57] Phase 0 - query chunk 295/343 (200 BP keys)
+[18:46:00] Phase 0 - partial progress: accounts found=58648, account map=57994, account CF map=57984
+[18:46:00] Phase 0 - query chunk 296/343 (200 BP keys)
+[18:46:03] Phase 0 - partial progress: accounts found=58846, account map=58192, account CF map=58182
+[18:46:03] Phase 0 - query chunk 297/343 (200 BP keys)
+[18:46:06] Phase 0 - partial progress: accounts found=59040, account map=58386, account CF map=58376
+[18:46:06] Phase 0 - query chunk 298/343 (200 BP keys)
+[18:46:09] Phase 0 - partial progress: accounts found=59237, account map=58582, account CF map=58572
+[18:46:09] Phase 0 - query chunk 299/343 (200 BP keys)
+[18:46:12] Phase 0 - partial progress: accounts found=59434, account map=58778, account CF map=58768
+[18:46:12] Phase 0 - query chunk 300/343 (200 BP keys)
+[18:46:15] Phase 0 - partial progress: accounts found=59623, account map=58967, account CF map=58957
+[18:46:15] Phase 0 - query chunk 301/343 (200 BP keys)
+[18:46:18] Phase 0 - partial progress: accounts found=59815, account map=59159, account CF map=59149
+[18:46:18] Phase 0 - query chunk 302/343 (200 BP keys)
+[18:46:21] Phase 0 - partial progress: accounts found=60008, account map=59352, account CF map=59342
+[18:46:21] Phase 0 - query chunk 303/343 (200 BP keys)
+[18:46:24] Phase 0 - partial progress: accounts found=60203, account map=59546, account CF map=59536
+[18:46:24] Phase 0 - query chunk 304/343 (200 BP keys)
+[18:46:27] Phase 0 - partial progress: accounts found=60398, account map=59741, account CF map=59731
+[18:46:27] Phase 0 - query chunk 305/343 (200 BP keys)
+[18:46:30] Phase 0 - partial progress: accounts found=60587, account map=59929, account CF map=59919
+[18:46:30] Phase 0 - query chunk 306/343 (200 BP keys)
+[18:46:33] Phase 0 - partial progress: accounts found=60781, account map=60122, account CF map=60112
+[18:46:33] Phase 0 - query chunk 307/343 (200 BP keys)
+[18:46:37] Phase 0 - partial progress: accounts found=60973, account map=60312, account CF map=60301
+[18:46:37] Phase 0 - query chunk 308/343 (200 BP keys)
+[18:46:40] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:40] Phase 0 - query chunk 309/343 (200 BP keys)
+[18:46:43] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:43] Phase 0 - query chunk 310/343 (200 BP keys)
+[18:46:46] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:46] Phase 0 - query chunk 311/343 (200 BP keys)
+[18:46:49] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:49] Phase 0 - query chunk 312/343 (200 BP keys)
+[18:46:52] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:52] Phase 0 - query chunk 313/343 (200 BP keys)
+[18:46:55] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:55] Phase 0 - query chunk 314/343 (200 BP keys)
+[18:46:58] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:46:58] Phase 0 - query chunk 315/343 (200 BP keys)
+[18:47:01] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:01] Phase 0 - query chunk 316/343 (200 BP keys)
+[18:47:04] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:04] Phase 0 - query chunk 317/343 (200 BP keys)
+[18:47:07] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:07] Phase 0 - query chunk 318/343 (200 BP keys)
+[18:47:10] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:10] Phase 0 - query chunk 319/343 (200 BP keys)
+[18:47:13] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:13] Phase 0 - query chunk 320/343 (200 BP keys)
+[18:47:16] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:16] Phase 0 - query chunk 321/343 (200 BP keys)
+[18:47:19] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:19] Phase 0 - query chunk 322/343 (200 BP keys)
+[18:47:22] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:22] Phase 0 - query chunk 323/343 (200 BP keys)
+[18:47:25] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:25] Phase 0 - query chunk 324/343 (200 BP keys)
+[18:47:28] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:28] Phase 0 - query chunk 325/343 (200 BP keys)
+[18:47:31] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:31] Phase 0 - query chunk 326/343 (200 BP keys)
+[18:47:34] Phase 0 - partial progress: accounts found=60976, account map=60315, account CF map=60304
+[18:47:34] Phase 0 - query chunk 327/343 (200 BP keys)
+[18:47:37] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:37] Phase 0 - query chunk 328/343 (200 BP keys)
+[18:47:40] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:40] Phase 0 - query chunk 329/343 (200 BP keys)
+[18:47:43] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:43] Phase 0 - query chunk 330/343 (200 BP keys)
+[18:47:46] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:46] Phase 0 - query chunk 331/343 (200 BP keys)
+[18:47:49] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:49] Phase 0 - query chunk 332/343 (200 BP keys)
+[18:47:52] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:52] Phase 0 - query chunk 333/343 (200 BP keys)
+[18:47:55] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:55] Phase 0 - query chunk 334/343 (200 BP keys)
+[18:47:58] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:47:58] Phase 0 - query chunk 335/343 (200 BP keys)
+[18:48:01] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:01] Phase 0 - query chunk 336/343 (200 BP keys)
+[18:48:04] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:04] Phase 0 - query chunk 337/343 (200 BP keys)
+[18:48:07] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:07] Phase 0 - query chunk 338/343 (200 BP keys)
+[18:48:10] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:10] Phase 0 - query chunk 339/343 (200 BP keys)
+[18:48:13] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:13] Phase 0 - query chunk 340/343 (200 BP keys)
+[18:48:16] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:16] Phase 0 - query chunk 341/343 (200 BP keys)
+[18:48:19] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:19] Phase 0 - query chunk 342/343 (200 BP keys)
+[18:48:22] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:22] Phase 0 - query chunk 343/343 (134 BP keys)
+[18:48:25] Phase 0 - partial progress: accounts found=60979, account map=60318, account CF map=60307
+[18:48:25] Phase 0 - Source BP keys: 68534
+[18:48:25] Phase 0 - Accounts found: 60979
+[18:48:25] Phase 0 - Account map entries: 60318
+[18:48:25] Phase 0 - Account CF map entries: 60307
+[18:48:25] Phase 0 - BP not found in org: 7555
+[18:48:25] Phase 0 - BP wrong record type: 660
+[18:48:25] Phase 0 - BP excluded by filters: 1
+[18:48:28] Phase 1 - preparing Contacts from 70940 source rows
+[18:48:29] Phase 1 - prepared 62387 Contacts, phase0 rejects=8553
+[18:48:29] Phase 1 - sync insert Contacts: 5
+[18:48:31] Phase 1 - sync Contacts done: created=0, failed=5
+[18:48:31] Bulk chunk 1/7 (Contact) - rows 1-10000, 10000 records
+  Bulk chunk 1/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eG9TMQA0 (Contact)
+  Polling job 7509Q00000eG9TMQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eG9TMQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eG9TMQA0 — 202s elapsed, state=InProgress, processed=1200, failed=43
+  Polling job 7509Q00000eG9TMQA0 — 271s elapsed, state=InProgress, processed=2600, failed=117
+  Polling job 7509Q00000eG9TMQA0 — 340s elapsed, state=InProgress, processed=4000, failed=205
+  Polling job 7509Q00000eG9TMQA0 — 408s elapsed, state=InProgress, processed=5200, failed=281
+  Polling job 7509Q00000eG9TMQA0 — 478s elapsed, state=InProgress, processed=6600, failed=388
+  Polling job 7509Q00000eG9TMQA0 — 547s elapsed, state=InProgress, processed=8000, failed=478
+  Polling job 7509Q00000eG9TMQA0 — 615s elapsed, state=InProgress, processed=9600, failed=607
+  Job 7509Q00000eG9TMQA0 completed in 649s — processed=10000, failed=640
+[18:59:26] Bulk chunk 2/7 (Contact) - rows 10001-20000, 10000 records
+  Bulk chunk 2/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eGZxJQAW (Contact)
+  Polling job 7509Q00000eGZxJQAW — 64s elapsed, state=InProgress, processed=600, failed=40
+  Polling job 7509Q00000eGZxJQAW — 135s elapsed, state=InProgress, processed=2000, failed=150
+  Polling job 7509Q00000eGZxJQAW — 204s elapsed, state=InProgress, processed=3200, failed=234
+  Polling job 7509Q00000eGZxJQAW — 274s elapsed, state=InProgress, processed=4600, failed=350
+  Polling job 7509Q00000eGZxJQAW — 343s elapsed, state=InProgress, processed=5800, failed=454
+  Polling job 7509Q00000eGZxJQAW — 413s elapsed, state=InProgress, processed=7200, failed=597
+  Polling job 7509Q00000eGZxJQAW — 482s elapsed, state=InProgress, processed=8600, failed=723
+  Polling job 7509Q00000eGZxJQAW — 552s elapsed, state=InProgress, processed=10000, failed=840
+  Job 7509Q00000eGZxJQAW completed in 557s — processed=10000, failed=840
+[19:08:49] Bulk chunk 3/7 (Contact) - rows 20001-30000, 10000 records
+  Bulk chunk 3/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eGsTeQAK (Contact)
+  Polling job 7509Q00000eGsTeQAK — 63s elapsed, state=InProgress, processed=800, failed=83
+  Polling job 7509Q00000eGsTeQAK — 133s elapsed, state=InProgress, processed=2000, failed=218
+  Polling job 7509Q00000eGsTeQAK — 201s elapsed, state=InProgress, processed=3200, failed=323
+  Polling job 7509Q00000eGsTeQAK — 271s elapsed, state=InProgress, processed=4600, failed=468
+  Polling job 7509Q00000eGsTeQAK — 340s elapsed, state=InProgress, processed=5800, failed=584
+  Polling job 7509Q00000eGsTeQAK — 410s elapsed, state=InProgress, processed=7200, failed=739
+  Polling job 7509Q00000eGsTeQAK — 481s elapsed, state=InProgress, processed=8800, failed=927
+  Job 7509Q00000eGsTeQAK completed in 545s — processed=10000, failed=1049
+[19:17:59] Bulk chunk 4/7 (Contact) - rows 30001-40000, 10000 records
+  Bulk chunk 4/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eGt4lQAC (Contact)
+  Polling job 7509Q00000eGt4lQAC — 64s elapsed, state=InProgress, processed=1000, failed=111
+  Polling job 7509Q00000eGt4lQAC — 132s elapsed, state=InProgress, processed=2400, failed=255
+  Polling job 7509Q00000eGt4lQAC — 201s elapsed, state=InProgress, processed=4000, failed=453
+  Polling job 7509Q00000eGt4lQAC — 270s elapsed, state=InProgress, processed=5600, failed=624
+  Polling job 7509Q00000eGt4lQAC — 339s elapsed, state=InProgress, processed=7000, failed=815
+  Polling job 7509Q00000eGt4lQAC — 407s elapsed, state=InProgress, processed=8600, failed=1012
+  Polling job 7509Q00000eGt4lQAC — 477s elapsed, state=JobComplete, processed=10000, failed=1189
+  Job 7509Q00000eGt4lQAC completed in 477s — processed=10000, failed=1189
+[19:26:03] Bulk chunk 5/7 (Contact) - rows 40001-50000, 10000 records
+  Bulk chunk 5/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eGvg1QAC (Contact)
+  Polling job 7509Q00000eGvg1QAC — 64s elapsed, state=InProgress, processed=1200, failed=150
+  Polling job 7509Q00000eGvg1QAC — 131s elapsed, state=InProgress, processed=2800, failed=370
+  Polling job 7509Q00000eGvg1QAC — 199s elapsed, state=InProgress, processed=4000, failed=496
+  Polling job 7509Q00000eGvg1QAC — 269s elapsed, state=InProgress, processed=5600, failed=706
+  Polling job 7509Q00000eGvg1QAC — 338s elapsed, state=InProgress, processed=6800, failed=858
+  Polling job 7509Q00000eGvg1QAC — 407s elapsed, state=InProgress, processed=8400, failed=1086
+  Polling job 7509Q00000eGvg1QAC — 475s elapsed, state=InProgress, processed=10000, failed=1316
+  Job 7509Q00000eGvg1QAC completed in 487s — processed=10000, failed=1316
+[19:34:15] Bulk chunk 6/7 (Contact) - rows 50001-60000, 10000 records
+  Bulk chunk 6/7 — 10000 records
+  Bulk job ID saved: 7509Q00000eGuYgQAK (Contact)
+  Polling job 7509Q00000eGuYgQAK — 63s elapsed, state=InProgress, processed=1400, failed=218
+  Polling job 7509Q00000eGuYgQAK — 132s elapsed, state=InProgress, processed=3000, failed=457
+  Polling job 7509Q00000eGuYgQAK — 202s elapsed, state=InProgress, processed=4600, failed=694
+  Polling job 7509Q00000eGuYgQAK — 271s elapsed, state=InProgress, processed=6200, failed=954
+  Polling job 7509Q00000eGuYgQAK — 340s elapsed, state=InProgress, processed=7600, failed=1177
+  Polling job 7509Q00000eGuYgQAK — 410s elapsed, state=InProgress, processed=9000, failed=1379
+  Job 7509Q00000eGuYgQAK completed in 461s — processed=10000, failed=1544
+[19:42:03] Bulk chunk 7/7 (Contact) - rows 60001-62382, 2382 records
+  Bulk chunk 7/7 — 2382 records
+  Bulk job ID saved: 7509Q00000eGb4cQAC (Contact)
+  Polling job 7509Q00000eGb4cQAC — 63s elapsed, state=InProgress, processed=1000, failed=172
+  Job 7509Q00000eGb4cQAC completed in 127s — processed=2382, failed=421
+[19:44:16] Phase 1 - Contact prepared: 62387
+[19:44:16] Phase 1 - Contact rejects: 15557
+[19:44:16] Phase 2 - preparing ACR from 55383 created Contacts
+[19:44:16] Phase 2 - sync insert ACR: 5
+[19:44:17] Bulk chunk 1/6 (AccountContactRelation) - rows 1-10000, 10000 records
+  Bulk chunk 1/6 — 10000 records
+  Bulk job ID saved: 7509Q00000eGuIaQAK (AccountContactRelation)
+  Job 7509Q00000eGuIaQAK completed in 45s — processed=10000, failed=10000
+[19:45:08] Bulk chunk 2/6 (AccountContactRelation) - rows 10001-20000, 10000 records
+  Bulk chunk 2/6 — 10000 records
+  Bulk job ID saved: 7509Q00000eGUCtQAO (AccountContactRelation)
+  Job 7509Q00000eGUCtQAO completed in 51s — processed=10000, failed=10000
+[19:46:04] Bulk chunk 3/6 (AccountContactRelation) - rows 20001-30000, 10000 records
+  Bulk chunk 3/6 — 10000 records
+  Bulk job ID saved: 7509Q00000eGa8aQAC (AccountContactRelation)
+  Polling job 7509Q00000eGa8aQAC — 62s elapsed, state=InProgress, processed=10000, failed=10000
+  Job 7509Q00000eGa8aQAC completed in 69s — processed=10000, failed=10000
+[19:47:18] Bulk chunk 4/6 (AccountContactRelation) - rows 30001-40000, 10000 records
+  Bulk chunk 4/6 — 10000 records
+  Bulk job ID saved: 7509Q00000eGRYLQA4 (AccountContactRelation)
+  Job 7509Q00000eGRYLQA4 completed in 58s — processed=10000, failed=10000
+[19:48:21] Bulk chunk 5/6 (AccountContactRelation) - rows 40001-50000, 10000 records
+  Bulk chunk 5/6 — 10000 records
+  Bulk job ID saved: 7509Q00000eGgvWQAS (AccountContactRelation)
+  Job 7509Q00000eGgvWQAS completed in 56s — processed=10000, failed=10000
+[19:49:23] Bulk chunk 6/6 (AccountContactRelation) - rows 50001-55378, 5378 records
+  Bulk chunk 6/6 — 5378 records
+  Bulk job ID saved: 7509Q00000eGZMBQA4 (AccountContactRelation)
+  Job 7509Q00000eGZMBQA4 completed in 39s — processed=5378, failed=5378
+[19:50:07] Phase 2 - ACR prepared: 55383
+[19:50:07] Phase 2 - ACR rejects: 0
+[19:50:09] Phase 3 - CommunityNickname next index: 8006
+[19:50:09] Phase 3 - preparing Users from 55383 created Contacts
+[19:50:10] Phase 3 - sync insert Users: 5
+[19:50:17] Phase 3 - sync Users done: created=5, failed=0
+[19:50:17] Bulk chunk 1/277 (User) - rows 1-200, 200 records
+  Bulk chunk 1/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGlFIQA0 (User)
+  Polling job 7509Q00000eGlFIQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGlFIQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGlFIQA0 completed in 179s — processed=200, failed=0
+[19:53:21] Bulk chunk 2/277 (User) - rows 201-400, 200 records
+  Bulk chunk 2/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGoxuQAC (User)
+  Polling job 7509Q00000eGoxuQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGoxuQAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGoxuQAC completed in 177s — processed=200, failed=0
+[19:56:25] Bulk chunk 3/277 (User) - rows 401-600, 200 records
+  Bulk chunk 3/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGg19QAC (User)
+  Polling job 7509Q00000eGg19QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGg19QAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGg19QAC — 201s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eGg19QAC completed in 201s — processed=200, failed=0
+[19:59:50] Bulk chunk 4/277 (User) - rows 601-800, 200 records
+  Bulk chunk 4/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGzYLQA0 (User)
+  Polling job 7509Q00000eGzYLQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGzYLQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGzYLQA0 — 203s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eGzYLQA0 completed in 208s — processed=200, failed=0
+[20:03:23] Bulk chunk 5/277 (User) - rows 801-1000, 200 records
+  Bulk chunk 5/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGsDYQA0 (User)
+  Polling job 7509Q00000eGsDYQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGsDYQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGsDYQA0 completed in 190s — processed=200, failed=0
+[20:06:38] Bulk chunk 6/277 (User) - rows 1001-1200, 200 records
+  Bulk chunk 6/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGtw0QAC (User)
+  Polling job 7509Q00000eGtw0QAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGtw0QAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGtw0QAC — 200s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGtw0QAC completed in 212s — processed=200, failed=0
+[20:10:15] Bulk chunk 7/277 (User) - rows 1201-1400, 200 records
+  Bulk chunk 7/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGVvHQAW (User)
+  Polling job 7509Q00000eGVvHQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGVvHQAW — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGVvHQAW — 203s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGVvHQAW completed in 243s — processed=200, failed=0
+[20:14:24] Bulk chunk 8/277 (User) - rows 1401-1600, 200 records
+  Bulk chunk 8/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGwYsQAK (User)
+  Polling job 7509Q00000eGwYsQAK — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGwYsQAK — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGwYsQAK — 199s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eGwYsQAK completed in 199s — processed=200, failed=0
+[20:17:48] Bulk chunk 9/277 (User) - rows 1601-1800, 200 records
+  Bulk chunk 9/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGWhgQAG (User)
+  Polling job 7509Q00000eGWhgQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGWhgQAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGWhgQAG — 203s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGWhgQAG — 272s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eGWhgQAG completed in 272s — processed=200, failed=0
+[20:22:23] Bulk chunk 10/277 (User) - rows 1801-2000, 200 records
+  Bulk chunk 10/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGztLQAS (User)
+  Polling job 7509Q00000eGztLQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGztLQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGztLQAS — 201s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eGztLQAS completed in 206s — processed=200, failed=0
+[20:25:54] Bulk chunk 11/277 (User) - rows 2001-2200, 200 records
+  Bulk chunk 11/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH1rtQAC (User)
+  Polling job 7509Q00000eH1rtQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH1rtQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH1rtQAC — 204s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH1rtQAC completed in 227s — processed=200, failed=0
+[20:29:45] Bulk chunk 12/277 (User) - rows 2201-2400, 200 records
+  Bulk chunk 12/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGsdLQAS (User)
+  Polling job 7509Q00000eGsdLQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGsdLQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGsdLQAS — 201s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGsdLQAS completed in 247s — processed=200, failed=0
+[20:33:57] Bulk chunk 13/277 (User) - rows 2401-2600, 200 records
+  Bulk chunk 13/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH30rQAC (User)
+  Polling job 7509Q00000eH30rQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH30rQAC — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH30rQAC — 201s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH30rQAC completed in 257s — processed=200, failed=0
+[20:38:19] Bulk chunk 14/277 (User) - rows 2601-2800, 200 records
+  Bulk chunk 14/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH1f0QAC (User)
+  Polling job 7509Q00000eH1f0QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH1f0QAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH1f0QAC — 201s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH1f0QAC — 270s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eH1f0QAC completed in 287s — processed=200, failed=0
+[20:43:10] Bulk chunk 15/277 (User) - rows 2801-3000, 200 records
+  Bulk chunk 15/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGpAqQAK (User)
+  Polling job 7509Q00000eGpAqQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGpAqQAK — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGpAqQAK — 204s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGpAqQAK completed in 227s — processed=200, failed=0
+[20:47:01] Bulk chunk 16/277 (User) - rows 3001-3200, 200 records
+  Bulk chunk 16/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGzV9QAK (User)
+  Polling job 7509Q00000eGzV9QAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGzV9QAK — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGzV9QAK — 202s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGzV9QAK completed in 225s — processed=200, failed=0
+[20:50:52] Bulk chunk 17/277 (User) - rows 3201-3400, 200 records
+  Bulk chunk 17/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGV2RQAW (User)
+  Polling job 7509Q00000eGV2RQAW — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGV2RQAW — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGV2RQAW completed in 195s — processed=200, failed=0
+[20:54:11] Bulk chunk 18/277 (User) - rows 3401-3600, 200 records
+  Bulk chunk 18/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGoLFQA0 (User)
+  Polling job 7509Q00000eGoLFQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGoLFQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGoLFQA0 completed in 192s — processed=200, failed=0
+[20:57:26] Bulk chunk 19/277 (User) - rows 3601-3800, 200 records
+  Bulk chunk 19/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH0EKQA0 (User)
+  Polling job 7509Q00000eH0EKQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH0EKQA0 — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH0EKQA0 completed in 185s — processed=200, failed=0
+[21:00:36] Bulk chunk 20/277 (User) - rows 3801-4000, 200 records
+  Bulk chunk 20/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH5lqQAC (User)
+  Polling job 7509Q00000eH5lqQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH5lqQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH5lqQAC — 202s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH5lqQAC completed in 261s — processed=200, failed=0
+[21:05:01] Bulk chunk 21/277 (User) - rows 4001-4200, 200 records
+  Bulk chunk 21/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGfptQAC (User)
+  Polling job 7509Q00000eGfptQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGfptQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGfptQAC completed in 191s — processed=200, failed=0
+[21:08:15] Bulk chunk 22/277 (User) - rows 4201-4400, 200 records
+  Bulk chunk 22/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH8i5QAC (User)
+  Polling job 7509Q00000eH8i5QAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH8i5QAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH8i5QAC completed in 187s — processed=200, failed=0
+[21:11:27] Bulk chunk 23/277 (User) - rows 4401-4600, 200 records
+  Bulk chunk 23/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH5lrQAC (User)
+  Polling job 7509Q00000eH5lrQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH5lrQAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH5lrQAC completed in 196s — processed=200, failed=0
+[21:14:48] Bulk chunk 24/277 (User) - rows 4601-4800, 200 records
+  Bulk chunk 24/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGmRUQA0 (User)
+  Polling job 7509Q00000eGmRUQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGmRUQA0 — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGmRUQA0 completed in 176s — processed=200, failed=0
+[21:17:49] Bulk chunk 25/277 (User) - rows 4801-5000, 200 records
+  Bulk chunk 25/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH9npQAC (User)
+  Polling job 7509Q00000eH9npQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH9npQAC — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH9npQAC completed in 186s — processed=200, failed=0
+[21:21:00] Bulk chunk 26/277 (User) - rows 5001-5200, 200 records
+  Bulk chunk 26/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGuopQAC (User)
+  Polling job 7509Q00000eGuopQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGuopQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGuopQAC — 202s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eGuopQAC completed in 202s — processed=200, failed=0
+[21:24:26] Bulk chunk 27/277 (User) - rows 5201-5400, 200 records
+  Bulk chunk 27/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHAFFQA4 (User)
+  Polling job 7509Q00000eHAFFQA4 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHAFFQA4 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHAFFQA4 completed in 198s — processed=200, failed=0
+[21:27:47] Bulk chunk 28/277 (User) - rows 5401-5600, 200 records
+  Bulk chunk 28/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHAS9QAO (User)
+  Polling job 7509Q00000eHAS9QAO — 63s elapsed, state=UploadComplete, processed=0, failed=0
+  Polling job 7509Q00000eHAS9QAO — 132s elapsed, state=UploadComplete, processed=0, failed=0
+  Polling job 7509Q00000eHAS9QAO — 201s elapsed, state=UploadComplete, processed=0, failed=0
+  Polling job 7509Q00000eHAS9QAO — 270s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHAS9QAO — 340s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHAS9QAO — 408s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHAS9QAO completed in 462s — processed=200, failed=0
+[21:35:34] Bulk chunk 29/277 (User) - rows 5601-5800, 200 records
+  Bulk chunk 29/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH7kQQAS (User)
+  Polling job 7509Q00000eH7kQQAS — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 199s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 270s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 340s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 409s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 479s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 548s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7kQQAS — 619s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH7kQQAS completed in 631s — processed=200, failed=0
+[21:46:10] Bulk chunk 30/277 (User) - rows 5801-6000, 200 records
+  Bulk chunk 30/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGvOLQA0 (User)
+  Polling job 7509Q00000eGvOLQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGvOLQA0 — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGvOLQA0 completed in 171s — processed=200, failed=0
+[21:49:06] Bulk chunk 31/277 (User) - rows 6001-6200, 200 records
+  Bulk chunk 31/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH7HRQA0 (User)
+  Polling job 7509Q00000eH7HRQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7HRQA0 — 130s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH7HRQA0 completed in 164s — processed=200, failed=0
+[21:51:55] Bulk chunk 32/277 (User) - rows 6201-6400, 200 records
+  Bulk chunk 32/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHFWfQAO (User)
+  Polling job 7509Q00000eHFWfQAO — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHFWfQAO — 130s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHFWfQAO completed in 176s — processed=200, failed=0
+[21:54:55] Bulk chunk 33/277 (User) - rows 6401-6600, 200 records
+  Bulk chunk 33/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHEvaQAG (User)
+  Polling job 7509Q00000eHEvaQAG — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHEvaQAG — 130s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHEvaQAG completed in 169s — processed=200, failed=0
+[21:57:48] Bulk chunk 34/277 (User) - rows 6601-6800, 200 records
+  Bulk chunk 34/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGnnNQAS (User)
+  Polling job 7509Q00000eGnnNQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGnnNQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGnnNQAS completed in 174s — processed=200, failed=0
+[22:00:47] Bulk chunk 35/277 (User) - rows 6801-7000, 200 records
+  Bulk chunk 35/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGuDoQAK (User)
+  Polling job 7509Q00000eGuDoQAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGuDoQAK — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGuDoQAK completed in 194s — processed=200, failed=0
+[22:04:06] Bulk chunk 36/277 (User) - rows 7001-7200, 200 records
+  Bulk chunk 36/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHH5RQAW (User)
+  Polling job 7509Q00000eHH5RQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHH5RQAW — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHH5RQAW — 203s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHH5RQAW — 275s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHH5RQAW completed in 329s — processed=200, failed=0
+[22:09:39] Bulk chunk 37/277 (User) - rows 7201-7400, 200 records
+  Bulk chunk 37/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHHVGQA4 (User)
+  Polling job 7509Q00000eHHVGQA4 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHHVGQA4 — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHHVGQA4 — 205s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHHVGQA4 — 276s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eHHVGQA4 completed in 276s — processed=200, failed=0
+[22:14:19] Bulk chunk 38/277 (User) - rows 7401-7600, 200 records
+  Bulk chunk 38/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHJQbQAO (User)
+  Polling job 7509Q00000eHJQbQAO — 63s elapsed, state=UploadComplete, processed=0, failed=0
+  Polling job 7509Q00000eHJQbQAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHJQbQAO — 203s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHJQbQAO — 272s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHJQbQAO — 341s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eHJQbQAO completed in 376s — processed=200, failed=0
+[22:20:40] Bulk chunk 39/277 (User) - rows 7601-7800, 200 records
+  Bulk chunk 39/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH6wSQAS (User)
+  Polling job 7509Q00000eH6wSQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH6wSQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH6wSQAS — 201s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH6wSQAS — 271s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eH6wSQAS completed in 294s — processed=200, failed=0
+[22:25:38] Bulk chunk 40/277 (User) - rows 7801-8000, 200 records
+  Bulk chunk 40/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHNZ3QAO (User)
+  Polling job 7509Q00000eHNZ3QAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHNZ3QAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHNZ3QAO — 205s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHNZ3QAO — 274s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eHNZ3QAO completed in 303s — processed=200, failed=0
+[22:30:45] Bulk chunk 41/277 (User) - rows 8001-8200, 200 records
+  Bulk chunk 41/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH7cOQAS (User)
+  Polling job 7509Q00000eH7cOQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 201s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 270s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 339s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 408s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH7cOQAS — 478s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH7cOQAS completed in 496s — processed=200, failed=0
+[22:39:06] Bulk chunk 42/277 (User) - rows 8201-8400, 200 records
+  Bulk chunk 42/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHQIPQA4 (User)
+  Polling job 7509Q00000eHQIPQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHQIPQA4 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHQIPQA4 completed in 190s — processed=200, failed=0
+[22:42:21] Bulk chunk 43/277 (User) - rows 8401-8600, 200 records
+  Bulk chunk 43/277 — 200 records
+  Bulk job ID saved: 7509Q00000eGniYQAS (User)
+  Polling job 7509Q00000eGniYQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGniYQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eGniYQAS — 201s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eGniYQAS completed in 218s — processed=200, failed=0
+[22:46:05] Bulk chunk 44/277 (User) - rows 8601-8800, 200 records
+  Bulk chunk 44/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHRmLQAW (User)
+  Polling job 7509Q00000eHRmLQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHRmLQAW — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHRmLQAW — 204s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHRmLQAW completed in 215s — processed=200, failed=0
+[22:49:45] Bulk chunk 45/277 (User) - rows 8801-9000, 200 records
+  Bulk chunk 45/277 — 200 records
+  Bulk job ID saved: 7509Q00000eH9MRQA0 (User)
+  Polling job 7509Q00000eH9MRQA0 — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eH9MRQA0 — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eH9MRQA0 completed in 195s — processed=200, failed=0
+[22:53:04] Bulk chunk 46/277 (User) - rows 9001-9200, 200 records
+  Bulk chunk 46/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHT1lQAG (User)
+  Polling job 7509Q00000eHT1lQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHT1lQAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHT1lQAG completed in 179s — processed=200, failed=0
+[22:56:06] Bulk chunk 47/277 (User) - rows 9201-9400, 200 records
+  Bulk chunk 47/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHTcrQAG (User)
+  Polling job 7509Q00000eHTcrQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTcrQAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTcrQAG — 202s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTcrQAG — 273s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTcrQAG — 343s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTcrQAG — 414s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eHTcrQAG completed in 420s — processed=200, failed=0
+[23:03:10] Bulk chunk 48/277 (User) - rows 9401-9600, 200 records
+  Bulk chunk 48/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHUfNQAW (User)
+  Polling job 7509Q00000eHUfNQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHUfNQAW — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHUfNQAW — 202s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHUfNQAW — 271s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHUfNQAW — 342s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHUfNQAW completed in 372s — processed=200, failed=0
+[23:09:28] Bulk chunk 49/277 (User) - rows 9601-9800, 200 records
+  Bulk chunk 49/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHW7hQAG (User)
+  Polling job 7509Q00000eHW7hQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHW7hQAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHW7hQAG completed in 173s — processed=200, failed=0
+[23:12:26] Bulk chunk 50/277 (User) - rows 9801-10000, 200 records
+  Bulk chunk 50/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHI4oQAG (User)
+  Polling job 7509Q00000eHI4oQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHI4oQAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHI4oQAG completed in 184s — processed=200, failed=0
+[23:15:34] Bulk chunk 51/277 (User) - rows 10001-10200, 200 records
+  Bulk chunk 51/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHXF3QAO (User)
+  Polling job 7509Q00000eHXF3QAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHXF3QAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHXF3QAO completed in 193s — processed=200, failed=0
+[23:18:51] Bulk chunk 52/277 (User) - rows 10201-10400, 200 records
+  Bulk chunk 52/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHYELQA4 (User)
+  Polling job 7509Q00000eHYELQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHYELQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHYELQA4 completed in 196s — processed=200, failed=0
+[23:22:11] Bulk chunk 53/277 (User) - rows 10401-10600, 200 records
+  Bulk chunk 53/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHZK5QAO (User)
+  Polling job 7509Q00000eHZK5QAO — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHZK5QAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHZK5QAO completed in 185s — processed=200, failed=0
+[23:25:20] Bulk chunk 54/277 (User) - rows 10601-10800, 200 records
+  Bulk chunk 54/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHT9qQAG (User)
+  Polling job 7509Q00000eHT9qQAG — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHT9qQAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHT9qQAG completed in 172s — processed=200, failed=0
+[23:28:17] Bulk chunk 55/277 (User) - rows 10801-11000, 200 records
+  Bulk chunk 55/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHamPQAS (User)
+  Polling job 7509Q00000eHamPQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHamPQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHamPQAS — 202s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eHamPQAS completed in 202s — processed=200, failed=0
+[23:31:43] Bulk chunk 56/277 (User) - rows 11001-11200, 200 records
+  Bulk chunk 56/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHTg6QAG (User)
+  Polling job 7509Q00000eHTg6QAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTg6QAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHTg6QAG — 205s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eHTg6QAG completed in 205s — processed=200, failed=0
+[23:35:13] Bulk chunk 57/277 (User) - rows 11201-11400, 200 records
+  Bulk chunk 57/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHBUgQAO (User)
+  Polling job 7509Q00000eHBUgQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHBUgQAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eHBUgQAO — 202s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eHBUgQAO completed in 225s — processed=200, failed=0
+[23:39:03] Bulk chunk 58/277 (User) - rows 11401-11600, 200 records
+  Bulk chunk 58/277 — 200 records
+  Bulk job ID saved: 7509Q00000eHdPJQA0 (User)
+Traceback (most recent call last):
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 241, in rest_request
+    with urllib.request.urlopen(request, timeout=120) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 493, in open
+    response = meth(req, response)
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\L.Dragovic\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 1197, in <module>
+    run()
+    ~~~^^
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 1185, in run
+    _, created_users, rejects_user = run_phase3(credentials, source_headers, source_rows, bulk=True)
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 928, in run_phase3
+    for result in bulk_insert_chunked(credentials, "User", project_rows(remaining, USER_INSERT_HEADERS), USER_INSERT_HEADERS, chunk_size=USER_BULK_CHUNK_SIZE):
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 384, in bulk_insert_chunked
+    result = bulk_insert(credentials, sobject, chunk_path)
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 363, in bulk_insert
+    return poll_bulk_job(credentials, job_id)
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 318, in poll_bulk_job
+    status = rest_json(credentials, "GET", f"/services/data/v{api}/jobs/ingest/{job_id}")
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 250, in rest_json
+    text = rest_request(credentials, method, request_path, body=body)
+  File "C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\migrator.py", line 245, in rest_request
+    raise RuntimeError(detail or f"HTTP {error.code} on {request_path}") from error
+RuntimeError: [{"message":"Session expired or invalid","errorCode":"INVALID_SESSION_ID"}]
+
+C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD>sf org list
+┌────┬───────────┬───────────────────────────────────────┬────────────────────┬───────────┬─────────┐
+│    │ Alias     │ Username                              │ Org Id             │ Status    │ Type    │
+├────┼───────────┼───────────────────────────────────────┼────────────────────┼───────────┼─────────┤
+│    │ AQP_PROD  │ m.magnaneschi@almaviva.it.aqp.prod    │ 00D6800000274mTEAQ │ Connected │         │
+│    │ jujuOrg   │ amelio.galli.84@wise-koala-90qnpb.com │ 00Dd200000UVGGvEAP │ Connected │         │
+│ 🍁 │ vscodeOrg │ l.dragovic@aqp.it.preprod             │ 00D1q0000004oq5EAA │ Connected │ Sandbox │
+│    │           │ l.dragovic@aqp.it.devb                │ 00DFg000007mXVYMA2 │ Connected │ Sandbox │
+│    │           │ l.dragovic@aqp.it.uat                 │ 00DFg000007kTz3MAE │ Connected │ Sandbox │
+└────┴───────────┴───────────────────────────────────────┴────────────────────┴───────────┴─────────┘
+
+
+Legend:  🌳=Default DevHub, 🍁=Default Org      Use --all to see expired and deleted scratch orgs
+
+C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD>python MIGRATION-TOOL\scripts\migrator.py --phase resume-poll --input MIGRATION-TOOL\scripts\input\Privati_officina.csv --target-org l.dragovic@aqp.it.preprod
+Polling job 7509Q00000eHdPJQA0...
+  Object: User
+  Job 7509Q00000eHdPJQA0 completed in 3s — processed=200, failed=0
+Job 7509Q00000eHdPJQA0 results:
+  Successful: 200
+  Failed: 0
+  Unprocessed: 0
+  Raw results saved to: C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\output\_job_7509Q00000eHdPJQA0
+  Reconstructed User outputs: 200 created rows, 0 rejects
+
+C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD>python MIGRATION-TOOL\scripts\migrator.py --phase resume-poll --input MIGRATION-TOOL\scripts\input\Privati_officina.csv --target-org l.dragovic@aqp.it.preprod
+Polling job 7509Q00000eHdPJQA0...
+  Object: User
+  Job 7509Q00000eHdPJQA0 completed in 1s — processed=200, failed=0
+Job 7509Q00000eHdPJQA0 results:
+  Successful: 200
+  Failed: 0
+  Unprocessed: 0
+  Raw results saved to: C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\output\_job_7509Q00000eHdPJQA0
+  Job 7509Q00000eHdPJQA0 already integrated into output files. Skipping reconstruction.
+  To force re-integration, remove 7509Q00000eHdPJQA0 from C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD\MIGRATION-TOOL\scripts\output\_integrated_jobs.json
+[08:27:50] Bulk chunk 59/277 (User) - rows 11601-11800, 200 records
+  Bulk chunk 59/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJEOUQA4 (User)
+  Polling job 7509Q00000eJEOUQA4 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJEOUQA4 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJEOUQA4 completed in 175s — processed=200, failed=0
+[08:30:49] Bulk chunk 60/277 (User) - rows 11801-12000, 200 records
+  Bulk chunk 60/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJRlRQAW (User)
+  Polling job 7509Q00000eJRlRQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJRlRQAW — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJRlRQAW completed in 185s — processed=200, failed=0
+[08:33:58] Bulk chunk 61/277 (User) - rows 12001-12200, 200 records
+  Bulk chunk 61/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJSj7QAG (User)
+  Polling job 7509Q00000eJSj7QAG — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJSj7QAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJSj7QAG completed in 171s — processed=200, failed=0
+[08:36:55] Bulk chunk 62/277 (User) - rows 12201-12400, 200 records
+  Bulk chunk 62/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJTDlQAO (User)
+  Polling job 7509Q00000eJTDlQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJTDlQAO — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJTDlQAO completed in 187s — processed=200, failed=0
+[08:40:06] Bulk chunk 63/277 (User) - rows 12401-12600, 200 records
+  Bulk chunk 63/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJTSHQA4 (User)
+  Polling job 7509Q00000eJTSHQA4 — 67s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJTSHQA4 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJTSHQA4 completed in 166s — processed=200, failed=0
+[08:42:56] Bulk chunk 64/277 (User) - rows 12601-12800, 200 records
+  Bulk chunk 64/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJF1AQAW (User)
+  Polling job 7509Q00000eJF1AQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJF1AQAW — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJF1AQAW completed in 170s — processed=200, failed=0
+[08:45:52] Bulk chunk 65/277 (User) - rows 12801-13000, 200 records
+  Bulk chunk 65/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJUpmQAG (User)
+  Polling job 7509Q00000eJUpmQAG — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJUpmQAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJUpmQAG completed in 172s — processed=200, failed=0
+[08:48:49] Bulk chunk 66/277 (User) - rows 13001-13200, 200 records
+  Bulk chunk 66/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVc9QAG (User)
+  Polling job 7509Q00000eJVc9QAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVc9QAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVc9QAG completed in 172s — processed=200, failed=0
+[08:51:46] Bulk chunk 67/277 (User) - rows 13201-13400, 200 records
+  Bulk chunk 67/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVqhQAG (User)
+  Polling job 7509Q00000eJVqhQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVqhQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVqhQAG completed in 170s — processed=200, failed=0
+[08:54:40] Bulk chunk 68/277 (User) - rows 13401-13600, 200 records
+  Bulk chunk 68/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJWYDQA4 (User)
+  Polling job 7509Q00000eJWYDQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJWYDQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJWYDQA4 completed in 163s — processed=200, failed=0
+[08:57:29] Bulk chunk 69/277 (User) - rows 13601-13800, 200 records
+  Bulk chunk 69/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJURbQAO (User)
+  Polling job 7509Q00000eJURbQAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJURbQAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJURbQAO completed in 181s — processed=200, failed=0
+[09:00:35] Bulk chunk 70/277 (User) - rows 13801-14000, 200 records
+  Bulk chunk 70/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJYIHQA4 (User)
+  Polling job 7509Q00000eJYIHQA4 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJYIHQA4 — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJYIHQA4 completed in 194s — processed=200, failed=0
+[09:03:55] Bulk chunk 71/277 (User) - rows 14001-14200, 200 records
+  Bulk chunk 71/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJZW5QAO (User)
+  Polling job 7509Q00000eJZW5QAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJZW5QAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJZW5QAO completed in 174s — processed=200, failed=0
+[09:06:53] Bulk chunk 72/277 (User) - rows 14201-14400, 200 records
+  Bulk chunk 72/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJYN8QAO (User)
+  Polling job 7509Q00000eJYN8QAO — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJYN8QAO — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJYN8QAO completed in 167s — processed=200, failed=0
+[09:09:46] Bulk chunk 73/277 (User) - rows 14401-14600, 200 records
+  Bulk chunk 73/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJURdQAO (User)
+  Polling job 7509Q00000eJURdQAO — 67s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJURdQAO — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJURdQAO completed in 174s — processed=200, failed=0
+[09:12:45] Bulk chunk 74/277 (User) - rows 14601-14800, 200 records
+  Bulk chunk 74/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJF1BQAW (User)
+  Polling job 7509Q00000eJF1BQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJF1BQAW — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJF1BQAW completed in 189s — processed=200, failed=0
+[09:16:00] Bulk chunk 75/277 (User) - rows 14801-15000, 200 records
+  Bulk chunk 75/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJbZVQA0 (User)
+  Polling job 7509Q00000eJbZVQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJbZVQA0 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJbZVQA0 completed in 174s — processed=200, failed=0
+[09:18:57] Bulk chunk 76/277 (User) - rows 15001-15200, 200 records
+  Bulk chunk 76/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJAnrQAG (User)
+  Polling job 7509Q00000eJAnrQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJAnrQAG — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJAnrQAG completed in 184s — processed=200, failed=0
+[09:22:08] Bulk chunk 77/277 (User) - rows 15201-15400, 200 records
+  Bulk chunk 77/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJcwzQAC (User)
+  Polling job 7509Q00000eJcwzQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJcwzQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJcwzQAC completed in 175s — processed=200, failed=0
+[09:25:08] Bulk chunk 78/277 (User) - rows 15401-15600, 200 records
+  Bulk chunk 78/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJMgyQAG (User)
+  Polling job 7509Q00000eJMgyQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJMgyQAG — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJMgyQAG completed in 188s — processed=200, failed=0
+[09:28:22] Bulk chunk 79/277 (User) - rows 15601-15800, 200 records
+  Bulk chunk 79/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJKs2QAG (User)
+  Polling job 7509Q00000eJKs2QAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJKs2QAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJKs2QAG completed in 171s — processed=200, failed=0
+[09:31:18] Bulk chunk 80/277 (User) - rows 15801-16000, 200 records
+  Bulk chunk 80/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJbRSQA0 (User)
+  Polling job 7509Q00000eJbRSQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJbRSQA0 — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJbRSQA0 completed in 188s — processed=200, failed=0
+[09:34:33] Bulk chunk 81/277 (User) - rows 16001-16200, 200 records
+  Bulk chunk 81/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJOFlQAO (User)
+  Polling job 7509Q00000eJOFlQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJOFlQAO — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJOFlQAO completed in 170s — processed=200, failed=0
+[09:37:29] Bulk chunk 82/277 (User) - rows 16201-16400, 200 records
+  Bulk chunk 82/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJS9fQAG (User)
+  Polling job 7509Q00000eJS9fQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJS9fQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJS9fQAG completed in 176s — processed=200, failed=0
+[09:40:31] Bulk chunk 83/277 (User) - rows 16401-16600, 200 records
+  Bulk chunk 83/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJcllQAC (User)
+  Polling job 7509Q00000eJcllQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJcllQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJcllQAC completed in 171s — processed=200, failed=0
+[09:43:27] Bulk chunk 84/277 (User) - rows 16601-16800, 200 records
+  Bulk chunk 84/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJU1pQAG (User)
+  Polling job 7509Q00000eJU1pQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJU1pQAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJU1pQAG completed in 169s — processed=200, failed=0
+[09:46:20] Bulk chunk 85/277 (User) - rows 16801-17000, 200 records
+  Bulk chunk 85/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJS9gQAG (User)
+  Polling job 7509Q00000eJS9gQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJS9gQAG — 137s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJS9gQAG — 207s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eJS9gQAG completed in 207s — processed=200, failed=0
+[09:49:53] Bulk chunk 86/277 (User) - rows 17001-17200, 200 records
+  Bulk chunk 86/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJWTRQA4 (User)
+  Polling job 7509Q00000eJWTRQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJWTRQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJWTRQA4 completed in 175s — processed=200, failed=0
+[09:52:53] Bulk chunk 87/277 (User) - rows 17201-17400, 200 records
+  Bulk chunk 87/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJIn3QAG (User)
+  Polling job 7509Q00000eJIn3QAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJIn3QAG — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJIn3QAG completed in 184s — processed=200, failed=0
+[09:56:01] Bulk chunk 88/277 (User) - rows 17401-17600, 200 records
+  Bulk chunk 88/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJOimQAG (User)
+  Polling job 7509Q00000eJOimQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJOimQAG — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJOimQAG completed in 173s — processed=200, failed=0
+[09:59:00] Bulk chunk 89/277 (User) - rows 17601-17800, 200 records
+  Bulk chunk 89/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJS9jQAG (User)
+  Polling job 7509Q00000eJS9jQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJS9jQAG — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJS9jQAG completed in 185s — processed=200, failed=0
+[10:02:10] Bulk chunk 90/277 (User) - rows 17801-18000, 200 records
+  Bulk chunk 90/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgTeQAK (User)
+  Polling job 7509Q00000eJgTeQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgTeQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgTeQAK completed in 169s — processed=200, failed=0
+[10:05:04] Bulk chunk 91/277 (User) - rows 18001-18200, 200 records
+  Bulk chunk 91/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVKSQA4 (User)
+  Polling job 7509Q00000eJVKSQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVKSQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVKSQA4 completed in 187s — processed=200, failed=0
+[10:08:16] Bulk chunk 92/277 (User) - rows 18201-18400, 200 records
+  Bulk chunk 92/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJOvhQAG (User)
+  Polling job 7509Q00000eJOvhQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJOvhQAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJOvhQAG completed in 176s — processed=200, failed=0
+[10:11:16] Bulk chunk 93/277 (User) - rows 18401-18600, 200 records
+  Bulk chunk 93/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJZaxQAG (User)
+  Polling job 7509Q00000eJZaxQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJZaxQAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJZaxQAG completed in 174s — processed=200, failed=0
+[10:14:15] Bulk chunk 94/277 (User) - rows 18601-18800, 200 records
+  Bulk chunk 94/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgffQAC (User)
+  Polling job 7509Q00000eJgffQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgffQAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgffQAC completed in 168s — processed=200, failed=0
+[10:17:10] Bulk chunk 95/277 (User) - rows 18801-19000, 200 records
+  Bulk chunk 95/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgJ4QAK (User)
+  Polling job 7509Q00000eJgJ4QAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgJ4QAK — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgJ4QAK completed in 184s — processed=200, failed=0
+[10:20:19] Bulk chunk 96/277 (User) - rows 19001-19200, 200 records
+  Bulk chunk 96/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJMAhQAO (User)
+  Polling job 7509Q00000eJMAhQAO — 67s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJMAhQAO — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJMAhQAO completed in 189s — processed=200, failed=0
+[10:23:34] Bulk chunk 97/277 (User) - rows 19201-19400, 200 records
+  Bulk chunk 97/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJZayQAG (User)
+  Polling job 7509Q00000eJZayQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJZayQAG — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJZayQAG completed in 191s — processed=200, failed=0
+[10:26:51] Bulk chunk 98/277 (User) - rows 19401-19600, 200 records
+  Bulk chunk 98/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJhBuQAK (User)
+  Polling job 7509Q00000eJhBuQAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJhBuQAK — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJhBuQAK completed in 189s — processed=200, failed=0
+[10:30:07] Bulk chunk 99/277 (User) - rows 19601-19800, 200 records
+  Bulk chunk 99/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJcKMQA0 (User)
+  Polling job 7509Q00000eJcKMQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJcKMQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJcKMQA0 completed in 173s — processed=200, failed=0
+[10:33:05] Bulk chunk 100/277 (User) - rows 19801-20000, 200 records
+  Bulk chunk 100/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJBySQAW (User)
+  Polling job 7509Q00000eJBySQAW — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJBySQAW — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJBySQAW completed in 189s — processed=200, failed=0
+[10:36:20] Bulk chunk 101/277 (User) - rows 20001-20200, 200 records
+  Bulk chunk 101/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJZb1QAG (User)
+  Polling job 7509Q00000eJZb1QAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJZb1QAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJZb1QAG completed in 177s — processed=200, failed=0
+[10:39:23] Bulk chunk 102/277 (User) - rows 20201-20400, 200 records
+  Bulk chunk 102/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJmWXQA0 (User)
+  Polling job 7509Q00000eJmWXQA0 — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJmWXQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJmWXQA0 completed in 173s — processed=200, failed=0
+[10:42:21] Bulk chunk 103/277 (User) - rows 20401-20600, 200 records
+  Bulk chunk 103/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJNzhQAG (User)
+  Polling job 7509Q00000eJNzhQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJNzhQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJNzhQAG completed in 183s — processed=200, failed=0
+[10:45:28] Bulk chunk 104/277 (User) - rows 20601-20800, 200 records
+  Bulk chunk 104/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJlNaQAK (User)
+  Polling job 7509Q00000eJlNaQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJlNaQAK — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJlNaQAK completed in 182s — processed=200, failed=0
+[10:48:38] Bulk chunk 105/277 (User) - rows 20801-21000, 200 records
+  Bulk chunk 105/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJQr3QAG (User)
+  Polling job 7509Q00000eJQr3QAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJQr3QAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJQr3QAG completed in 190s — processed=200, failed=0
+[10:51:52] Bulk chunk 106/277 (User) - rows 21001-21200, 200 records
+  Bulk chunk 106/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJdOSQA0 (User)
+  Polling job 7509Q00000eJdOSQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJdOSQA0 — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJdOSQA0 completed in 171s — processed=200, failed=0
+[10:54:48] Bulk chunk 107/277 (User) - rows 21201-21400, 200 records
+  Bulk chunk 107/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgcRQAS (User)
+  Polling job 7509Q00000eJgcRQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgcRQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgcRQAS completed in 169s — processed=200, failed=0
+[10:57:42] Bulk chunk 108/277 (User) - rows 21401-21600, 200 records
+  Bulk chunk 108/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVh1QAG (User)
+  Polling job 7509Q00000eJVh1QAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVh1QAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVh1QAG completed in 182s — processed=200, failed=0
+[11:00:50] Bulk chunk 109/277 (User) - rows 21601-21800, 200 records
+  Bulk chunk 109/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJnpBQAS (User)
+  Polling job 7509Q00000eJnpBQAS — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJnpBQAS — 141s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJnpBQAS completed in 171s — processed=200, failed=0
+[11:03:47] Bulk chunk 110/277 (User) - rows 21801-22000, 200 records
+  Bulk chunk 110/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJkMgQAK (User)
+  Polling job 7509Q00000eJkMgQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJkMgQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJkMgQAK completed in 175s — processed=200, failed=0
+[11:06:49] Bulk chunk 111/277 (User) - rows 22001-22200, 200 records
+  Bulk chunk 111/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJoIDQA0 (User)
+  Polling job 7509Q00000eJoIDQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJoIDQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJoIDQA0 completed in 173s — processed=200, failed=0
+[11:09:47] Bulk chunk 112/277 (User) - rows 22201-22400, 200 records
+  Bulk chunk 112/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgapQAC (User)
+  Polling job 7509Q00000eJgapQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgapQAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgapQAC completed in 172s — processed=200, failed=0
+[11:12:43] Bulk chunk 113/277 (User) - rows 22401-22600, 200 records
+  Bulk chunk 113/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJWMyQAO (User)
+  Polling job 7509Q00000eJWMyQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJWMyQAO — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJWMyQAO completed in 171s — processed=200, failed=0
+[11:15:37] Bulk chunk 114/277 (User) - rows 22601-22800, 200 records
+  Bulk chunk 114/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJN21QAG (User)
+  Polling job 7509Q00000eJN21QAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJN21QAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJN21QAG completed in 172s — processed=200, failed=0
+[11:18:33] Bulk chunk 115/277 (User) - rows 22801-23000, 200 records
+  Bulk chunk 115/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJfreQAC (User)
+  Polling job 7509Q00000eJfreQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJfreQAC — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJfreQAC completed in 179s — processed=200, failed=0
+[11:21:37] Bulk chunk 116/277 (User) - rows 23001-23200, 200 records
+  Bulk chunk 116/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJpPZQA0 (User)
+  Polling job 7509Q00000eJpPZQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJpPZQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJpPZQA0 completed in 173s — processed=200, failed=0
+[11:24:36] Bulk chunk 117/277 (User) - rows 23201-23400, 200 records
+  Bulk chunk 117/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJflDQAS (User)
+  Polling job 7509Q00000eJflDQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJflDQAS — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJflDQAS completed in 191s — processed=200, failed=0
+[11:27:52] Bulk chunk 118/277 (User) - rows 23401-23600, 200 records
+  Bulk chunk 118/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJjzcQAC (User)
+  Polling job 7509Q00000eJjzcQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJjzcQAC — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJjzcQAC completed in 190s — processed=200, failed=0
+[11:31:08] Bulk chunk 119/277 (User) - rows 23601-23800, 200 records
+  Bulk chunk 119/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVtyQAG (User)
+  Polling job 7509Q00000eJVtyQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVtyQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVtyQAG completed in 176s — processed=200, failed=0
+[11:34:09] Bulk chunk 120/277 (User) - rows 23801-24000, 200 records
+  Bulk chunk 120/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJqThQAK (User)
+  Polling job 7509Q00000eJqThQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJqThQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJqThQAK completed in 168s — processed=200, failed=0
+[11:37:02] Bulk chunk 121/277 (User) - rows 24001-24200, 200 records
+  Bulk chunk 121/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJVFiQAO (User)
+  Polling job 7509Q00000eJVFiQAO — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJVFiQAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJVFiQAO completed in 169s — processed=200, failed=0
+[11:39:56] Bulk chunk 122/277 (User) - rows 24201-24400, 200 records
+  Bulk chunk 122/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJpkaQAC (User)
+  Polling job 7509Q00000eJpkaQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJpkaQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJpkaQAC completed in 176s — processed=200, failed=0
+[11:42:55] Bulk chunk 123/277 (User) - rows 24401-24600, 200 records
+  Bulk chunk 123/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJWDHQA4 (User)
+  Polling job 7509Q00000eJWDHQA4 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJWDHQA4 — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJWDHQA4 completed in 189s — processed=200, failed=0
+[11:46:10] Bulk chunk 124/277 (User) - rows 24601-24800, 200 records
+  Bulk chunk 124/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJNjmQAG (User)
+  Polling job 7509Q00000eJNjmQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJNjmQAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJNjmQAG completed in 178s — processed=200, failed=0
+[11:49:13] Bulk chunk 125/277 (User) - rows 24801-25000, 200 records
+  Bulk chunk 125/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJSzGQAW (User)
+  Polling job 7509Q00000eJSzGQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJSzGQAW — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJSzGQAW completed in 170s — processed=200, failed=0
+[11:52:08] Bulk chunk 126/277 (User) - rows 25001-25200, 200 records
+  Bulk chunk 126/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJrrCQAS (User)
+  Polling job 7509Q00000eJrrCQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJrrCQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJrrCQAS completed in 181s — processed=200, failed=0
+[11:55:13] Bulk chunk 127/277 (User) - rows 25201-25400, 200 records
+  Bulk chunk 127/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJs0rQAC (User)
+  Polling job 7509Q00000eJs0rQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJs0rQAC completed in 3966s — processed=200, failed=0
+[13:01:29] Bulk chunk 128/277 (User) - rows 25401-25600, 200 records
+  Bulk chunk 128/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJooZQAS (User)
+  Polling job 7509Q00000eJooZQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJooZQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJooZQAS completed in 180s — processed=200, failed=0
+[13:04:35] Bulk chunk 129/277 (User) - rows 25601-25800, 200 records
+  Bulk chunk 129/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJsDoQAK (User)
+  Polling job 7509Q00000eJsDoQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJsDoQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJsDoQAK completed in 199s — processed=200, failed=0
+[13:08:01] Bulk chunk 130/277 (User) - rows 25801-26000, 200 records
+  Bulk chunk 130/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJb9kQAC (User)
+  Polling job 7509Q00000eJb9kQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJb9kQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJb9kQAC completed in 186s — processed=200, failed=0
+[13:11:12] Bulk chunk 131/277 (User) - rows 26001-26200, 200 records
+  Bulk chunk 131/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJqvCQAS (User)
+  Polling job 7509Q00000eJqvCQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJqvCQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJqvCQAS completed in 187s — processed=200, failed=0
+[13:14:24] Bulk chunk 132/277 (User) - rows 26201-26400, 200 records
+  Bulk chunk 132/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJmYDQA0 (User)
+  Polling job 7509Q00000eJmYDQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJmYDQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJmYDQA0 completed in 184s — processed=200, failed=0
+[13:17:32] Bulk chunk 133/277 (User) - rows 26401-26600, 200 records
+  Bulk chunk 133/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK2OPQA0 (User)
+  Polling job 7509Q00000eK2OPQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK2OPQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK2OPQA0 — 203s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eK2OPQA0 completed in 203s — processed=200, failed=0
+[13:21:01] Bulk chunk 134/277 (User) - rows 26601-26800, 200 records
+  Bulk chunk 134/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK2ufQAC (User)
+  Polling job 7509Q00000eK2ufQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK2ufQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK2ufQAC completed in 182s — processed=200, failed=0
+[13:24:09] Bulk chunk 135/277 (User) - rows 26801-27000, 200 records
+  Bulk chunk 135/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJvGVQA0 (User)
+  Polling job 7509Q00000eJvGVQA0 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJvGVQA0 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJvGVQA0 completed in 188s — processed=200, failed=0
+[13:27:22] Bulk chunk 136/277 (User) - rows 27001-27200, 200 records
+  Bulk chunk 136/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJzf4QAC (User)
+  Polling job 7509Q00000eJzf4QAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzf4QAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzf4QAC — 207s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eJzf4QAC completed in 207s — processed=200, failed=0
+[13:30:55] Bulk chunk 137/277 (User) - rows 27201-27400, 200 records
+  Bulk chunk 137/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK4DLQA0 (User)
+  Polling job 7509Q00000eK4DLQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK4DLQA0 — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK4DLQA0 completed in 177s — processed=200, failed=0
+[13:33:57] Bulk chunk 138/277 (User) - rows 27401-27600, 200 records
+  Bulk chunk 138/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK2rSQAS (User)
+  Polling job 7509Q00000eK2rSQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK2rSQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK2rSQAS completed in 176s — processed=200, failed=0
+[13:36:58] Bulk chunk 139/277 (User) - rows 27601-27800, 200 records
+  Bulk chunk 139/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJqS8QAK (User)
+  Polling job 7509Q00000eJqS8QAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJqS8QAK — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJqS8QAK completed in 176s — processed=200, failed=0
+[13:39:59] Bulk chunk 140/277 (User) - rows 27801-28000, 200 records
+  Bulk chunk 140/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK5MJQA0 (User)
+  Polling job 7509Q00000eK5MJQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK5MJQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK5MJQA0 completed in 177s — processed=200, failed=0
+[13:43:00] Bulk chunk 141/277 (User) - rows 28001-28200, 200 records
+  Bulk chunk 141/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK1kAQAS (User)
+  Polling job 7509Q00000eK1kAQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK1kAQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK1kAQAS completed in 182s — processed=200, failed=0
+[13:46:06] Bulk chunk 142/277 (User) - rows 28201-28400, 200 records
+  Bulk chunk 142/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJw2zQAC (User)
+  Polling job 7509Q00000eJw2zQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJw2zQAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJw2zQAC — 207s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eJw2zQAC completed in 219s — processed=200, failed=0
+[13:49:50] Bulk chunk 143/277 (User) - rows 28401-28600, 200 records
+  Bulk chunk 143/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK3UBQA0 (User)
+  Polling job 7509Q00000eK3UBQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3UBQA0 — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3UBQA0 — 205s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3UBQA0 — 277s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eK3UBQA0 completed in 306s — processed=200, failed=0
+[13:55:01] Bulk chunk 144/277 (User) - rows 28601-28800, 200 records
+  Bulk chunk 144/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKADtQAO (User)
+  Polling job 7509Q00000eKADtQAO — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKADtQAO — 137s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKADtQAO — 207s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKADtQAO — 278s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKADtQAO completed in 278s — processed=200, failed=0
+[13:59:43] Bulk chunk 145/277 (User) - rows 28801-29000, 200 records
+  Bulk chunk 145/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJtUrQAK (User)
+  Polling job 7509Q00000eJtUrQAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJtUrQAK — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJtUrQAK — 206s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJtUrQAK completed in 248s — processed=200, failed=0
+[14:03:57] Bulk chunk 146/277 (User) - rows 29001-29200, 200 records
+  Bulk chunk 146/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJzQdQAK (User)
+  Polling job 7509Q00000eJzQdQAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzQdQAK — 137s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzQdQAK — 208s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eJzQdQAK completed in 208s — processed=200, failed=0
+[14:07:30] Bulk chunk 147/277 (User) - rows 29201-29400, 200 records
+  Bulk chunk 147/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK1kDQAS (User)
+  Polling job 7509Q00000eK1kDQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK1kDQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK1kDQAS — 207s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eK1kDQAS completed in 207s — processed=200, failed=0
+[14:11:01] Bulk chunk 148/277 (User) - rows 29401-29600, 200 records
+  Bulk chunk 148/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJgxQQAS (User)
+  Polling job 7509Q00000eJgxQQAS — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJgxQQAS — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJgxQQAS completed in 188s — processed=200, failed=0
+[14:14:14] Bulk chunk 149/277 (User) - rows 29601-29800, 200 records
+  Bulk chunk 149/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK3vaQAC (User)
+  Polling job 7509Q00000eK3vaQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3vaQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK3vaQAC completed in 185s — processed=200, failed=0
+[14:17:24] Bulk chunk 150/277 (User) - rows 29801-30000, 200 records
+  Bulk chunk 150/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK3UDQA0 (User)
+  Polling job 7509Q00000eK3UDQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3UDQA0 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK3UDQA0 completed in 182s — processed=200, failed=0
+[14:20:31] Bulk chunk 151/277 (User) - rows 30001-30200, 200 records
+  Bulk chunk 151/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK0cvQAC (User)
+  Polling job 7509Q00000eK0cvQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK0cvQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK0cvQAC — 205s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eK0cvQAC completed in 210s — processed=200, failed=0
+[14:24:07] Bulk chunk 152/277 (User) - rows 30201-30400, 200 records
+  Bulk chunk 152/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK62HQAS (User)
+  Polling job 7509Q00000eK62HQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK62HQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK62HQAS completed in 188s — processed=200, failed=0
+[14:27:20] Bulk chunk 153/277 (User) - rows 30401-30600, 200 records
+  Bulk chunk 153/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKExSQAW (User)
+  Polling job 7509Q00000eKExSQAW — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKExSQAW — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKExSQAW — 204s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKExSQAW completed in 204s — processed=200, failed=0
+[14:30:49] Bulk chunk 154/277 (User) - rows 30601-30800, 200 records
+  Bulk chunk 154/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJR7GQAW (User)
+  Polling job 7509Q00000eJR7GQAW — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJR7GQAW — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJR7GQAW completed in 178s — processed=200, failed=0
+[14:33:52] Bulk chunk 155/277 (User) - rows 30801-31000, 200 records
+  Bulk chunk 155/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK3KYQA0 (User)
+  Polling job 7509Q00000eK3KYQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK3KYQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK3KYQA0 completed in 180s — processed=200, failed=0
+[14:36:58] Bulk chunk 156/277 (User) - rows 31001-31200, 200 records
+  Bulk chunk 156/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJtkyQAC (User)
+  Polling job 7509Q00000eJtkyQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJtkyQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJtkyQAC completed in 196s — processed=200, failed=0
+[14:40:20] Bulk chunk 157/277 (User) - rows 31201-31400, 200 records
+  Bulk chunk 157/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJxa4QAC (User)
+  Polling job 7509Q00000eJxa4QAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJxa4QAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJxa4QAC completed in 190s — processed=200, failed=0
+[14:43:35] Bulk chunk 158/277 (User) - rows 31401-31600, 200 records
+  Bulk chunk 158/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKDRvQAO (User)
+  Polling job 7509Q00000eKDRvQAO — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKDRvQAO — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKDRvQAO completed in 202s — processed=200, failed=0
+[14:47:01] Bulk chunk 159/277 (User) - rows 31601-31800, 200 records
+  Bulk chunk 159/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK1lpQAC (User)
+  Polling job 7509Q00000eK1lpQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK1lpQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK1lpQAC completed in 198s — processed=200, failed=0
+[14:50:24] Bulk chunk 160/277 (User) - rows 31801-32000, 200 records
+  Bulk chunk 160/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKHyXQAW (User)
+  Polling job 7509Q00000eKHyXQAW — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKHyXQAW — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKHyXQAW — 203s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eKHyXQAW completed in 239s — processed=200, failed=0
+[14:54:29] Bulk chunk 161/277 (User) - rows 32001-32200, 200 records
+  Bulk chunk 161/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJwfdQAC (User)
+  Polling job 7509Q00000eJwfdQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJwfdQAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJwfdQAC — 207s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJwfdQAC completed in 218s — processed=200, failed=0
+[14:58:12] Bulk chunk 162/277 (User) - rows 32201-32400, 200 records
+  Bulk chunk 162/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJzgqQAC (User)
+  Polling job 7509Q00000eJzgqQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzgqQAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJzgqQAC — 209s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJzgqQAC completed in 244s — processed=200, failed=0
+[15:02:22] Bulk chunk 163/277 (User) - rows 32401-32600, 200 records
+  Bulk chunk 163/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK4znQAC (User)
+  Polling job 7509Q00000eK4znQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK4znQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK4znQAC completed in 181s — processed=200, failed=0
+[15:05:28] Bulk chunk 164/277 (User) - rows 32601-32800, 200 records
+  Bulk chunk 164/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJvgNQAS (User)
+  Polling job 7509Q00000eJvgNQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJvgNQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJvgNQAS completed in 175s — processed=200, failed=0
+[15:08:28] Bulk chunk 165/277 (User) - rows 32801-33000, 200 records
+  Bulk chunk 165/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJmjbQAC (User)
+  Polling job 7509Q00000eJmjbQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJmjbQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJmjbQAC completed in 193s — processed=200, failed=0
+[15:11:46] Bulk chunk 166/277 (User) - rows 33001-33200, 200 records
+  Bulk chunk 166/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKKJhQAO (User)
+  Polling job 7509Q00000eKKJhQAO — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKKJhQAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKKJhQAO completed in 174s — processed=200, failed=0
+[15:14:45] Bulk chunk 167/277 (User) - rows 33201-33400, 200 records
+  Bulk chunk 167/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK6rtQAC (User)
+  Polling job 7509Q00000eK6rtQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK6rtQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK6rtQAC — 206s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eK6rtQAC completed in 223s — processed=200, failed=0
+[15:18:34] Bulk chunk 168/277 (User) - rows 33401-33600, 200 records
+  Bulk chunk 168/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK361QAC (User)
+  Polling job 7509Q00000eK361QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK361QAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK361QAC — 204s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eK361QAC completed in 204s — processed=200, failed=0
+[15:22:02] Bulk chunk 169/277 (User) - rows 33601-33800, 200 records
+  Bulk chunk 169/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK23XQAS (User)
+  Polling job 7509Q00000eK23XQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK23XQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK23XQAS completed in 179s — processed=200, failed=0
+[15:25:06] Bulk chunk 170/277 (User) - rows 33801-34000, 200 records
+  Bulk chunk 170/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKIpmQAG (User)
+  Polling job 7509Q00000eKIpmQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKIpmQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKIpmQAG completed in 181s — processed=200, failed=0
+[15:28:13] Bulk chunk 171/277 (User) - rows 34001-34200, 200 records
+  Bulk chunk 171/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKMGfQAO (User)
+  Polling job 7509Q00000eKMGfQAO — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKMGfQAO — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKMGfQAO completed in 201s — processed=200, failed=0
+[15:31:39] Bulk chunk 172/277 (User) - rows 34201-34400, 200 records
+  Bulk chunk 172/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKMerQAG (User)
+  Polling job 7509Q00000eKMerQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKMerQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKMerQAG completed in 199s — processed=200, failed=0
+[15:35:04] Bulk chunk 173/277 (User) - rows 34401-34600, 200 records
+  Bulk chunk 173/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKHCBQA4 (User)
+  Polling job 7509Q00000eKHCBQA4 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKHCBQA4 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKHCBQA4 completed in 180s — processed=200, failed=0
+[15:38:09] Bulk chunk 174/277 (User) - rows 34601-34800, 200 records
+  Bulk chunk 174/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKM8cQAG (User)
+  Polling job 7509Q00000eKM8cQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKM8cQAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKM8cQAG completed in 190s — processed=200, failed=0
+[15:41:24] Bulk chunk 175/277 (User) - rows 34801-35000, 200 records
+  Bulk chunk 175/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK4QHQA0 (User)
+  Polling job 7509Q00000eK4QHQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK4QHQA0 — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK4QHQA0 completed in 178s — processed=200, failed=0
+[15:44:27] Bulk chunk 176/277 (User) - rows 35001-35200, 200 records
+  Bulk chunk 176/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK5KmQAK (User)
+  Polling job 7509Q00000eK5KmQAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK5KmQAK — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK5KmQAK completed in 170s — processed=200, failed=0
+[15:47:23] Bulk chunk 177/277 (User) - rows 35201-35400, 200 records
+  Bulk chunk 177/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKOQXQA4 (User)
+  Polling job 7509Q00000eKOQXQA4 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKOQXQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKOQXQA4 completed in 185s — processed=200, failed=0
+[15:50:33] Bulk chunk 178/277 (User) - rows 35401-35600, 200 records
+  Bulk chunk 178/277 — 200 records
+  Bulk job ID saved: 7509Q00000eJwUOQA0 (User)
+  Polling job 7509Q00000eJwUOQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eJwUOQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eJwUOQA0 completed in 186s — processed=200, failed=0
+[15:53:44] Bulk chunk 179/277 (User) - rows 35601-35800, 200 records
+  Bulk chunk 179/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKKrcQAG (User)
+  Polling job 7509Q00000eKKrcQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKKrcQAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKKrcQAG completed in 177s — processed=200, failed=0
+[15:56:46] Bulk chunk 180/277 (User) - rows 35801-36000, 200 records
+  Bulk chunk 180/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKJnSQAW (User)
+  Polling job 7509Q00000eKJnSQAW — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKJnSQAW — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKJnSQAW completed in 176s — processed=200, failed=0
+[15:59:47] Bulk chunk 181/277 (User) - rows 36001-36200, 200 records
+  Bulk chunk 181/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKIeWQAW (User)
+  Polling job 7509Q00000eKIeWQAW — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKIeWQAW — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKIeWQAW completed in 181s — processed=200, failed=0
+[16:02:55] Bulk chunk 182/277 (User) - rows 36201-36400, 200 records
+  Bulk chunk 182/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKAInQAO (User)
+  Polling job 7509Q00000eKAInQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKAInQAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKAInQAO — 204s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKAInQAO completed in 204s — processed=200, failed=0
+[16:06:23] Bulk chunk 183/277 (User) - rows 36401-36600, 200 records
+  Bulk chunk 183/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKOaEQAW (User)
+  Polling job 7509Q00000eKOaEQAW — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKOaEQAW — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKOaEQAW completed in 191s — processed=200, failed=0
+[16:09:40] Bulk chunk 184/277 (User) - rows 36601-36800, 200 records
+  Bulk chunk 184/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKRZhQAO (User)
+  Polling job 7509Q00000eKRZhQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKRZhQAO — 138s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKRZhQAO completed in 173s — processed=200, failed=0
+[16:12:39] Bulk chunk 185/277 (User) - rows 36801-37000, 200 records
+  Bulk chunk 185/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKS4LQAW (User)
+  Polling job 7509Q00000eKS4LQAW — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKS4LQAW — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKS4LQAW completed in 174s — processed=200, failed=0
+[16:15:38] Bulk chunk 186/277 (User) - rows 37001-37200, 200 records
+  Bulk chunk 186/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK5vqQAC (User)
+  Polling job 7509Q00000eK5vqQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK5vqQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK5vqQAC completed in 175s — processed=200, failed=0
+[16:18:37] Bulk chunk 187/277 (User) - rows 37201-37400, 200 records
+  Bulk chunk 187/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKUR7QAO (User)
+  Polling job 7509Q00000eKUR7QAO — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKUR7QAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKUR7QAO completed in 193s — processed=200, failed=0
+[16:21:56] Bulk chunk 188/277 (User) - rows 37401-37600, 200 records
+  Bulk chunk 188/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKOf4QAG (User)
+  Polling job 7509Q00000eKOf4QAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKOf4QAG — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKOf4QAG completed in 172s — processed=200, failed=0
+[16:24:53] Bulk chunk 189/277 (User) - rows 37601-37800, 200 records
+  Bulk chunk 189/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKSAoQAO (User)
+  Polling job 7509Q00000eKSAoQAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKSAoQAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKSAoQAO completed in 170s — processed=200, failed=0
+[16:27:50] Bulk chunk 190/277 (User) - rows 37801-38000, 200 records
+  Bulk chunk 190/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKWXlQAO (User)
+  Polling job 7509Q00000eKWXlQAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKWXlQAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKWXlQAO completed in 186s — processed=200, failed=0
+[16:31:01] Bulk chunk 191/277 (User) - rows 38001-38200, 200 records
+  Bulk chunk 191/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKGuVQAW (User)
+  Polling job 7509Q00000eKGuVQAW — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKGuVQAW — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKGuVQAW completed in 169s — processed=200, failed=0
+[16:33:55] Bulk chunk 192/277 (User) - rows 38201-38400, 200 records
+  Bulk chunk 192/277 — 200 records
+  Bulk job ID saved: 7509Q00000eK2mfQAC (User)
+  Polling job 7509Q00000eK2mfQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eK2mfQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eK2mfQAC completed in 170s — processed=200, failed=0
+[16:36:50] Bulk chunk 193/277 (User) - rows 38401-38600, 200 records
+  Bulk chunk 193/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKZ0zQAG (User)
+  Polling job 7509Q00000eKZ0zQAG — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKZ0zQAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKZ0zQAG completed in 171s — processed=200, failed=0
+[16:39:45] Bulk chunk 194/277 (User) - rows 38601-38800, 200 records
+  Bulk chunk 194/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKZLxQAO (User)
+  Polling job 7509Q00000eKZLxQAO — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKZLxQAO — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKZLxQAO completed in 169s — processed=200, failed=0
+[16:42:40] Bulk chunk 195/277 (User) - rows 38801-39000, 200 records
+  Bulk chunk 195/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKZx3QAG (User)
+  Polling job 7509Q00000eKZx3QAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKZx3QAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKZx3QAG completed in 170s — processed=200, failed=0
+[16:45:36] Bulk chunk 196/277 (User) - rows 39001-39200, 200 records
+  Bulk chunk 196/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKaczQAC (User)
+  Polling job 7509Q00000eKaczQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKaczQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKaczQAC completed in 171s — processed=200, failed=0
+[16:48:33] Bulk chunk 197/277 (User) - rows 39201-39400, 200 records
+  Bulk chunk 197/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKbM9QAK (User)
+  Polling job 7509Q00000eKbM9QAK — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKbM9QAK — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKbM9QAK completed in 172s — processed=200, failed=0
+[16:51:29] Bulk chunk 198/277 (User) - rows 39401-39600, 200 records
+  Bulk chunk 198/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKFTmQAO (User)
+  Polling job 7509Q00000eKFTmQAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKFTmQAO — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKFTmQAO completed in 167s — processed=200, failed=0
+[16:54:21] Bulk chunk 199/277 (User) - rows 39601-39800, 200 records
+  Bulk chunk 199/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKc3hQAC (User)
+  Polling job 7509Q00000eKc3hQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKc3hQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKc3hQAC completed in 179s — processed=200, failed=0
+[16:57:26] Bulk chunk 200/277 (User) - rows 39801-40000, 200 records
+  Bulk chunk 200/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKVv4QAG (User)
+  Polling job 7509Q00000eKVv4QAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKVv4QAG — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKVv4QAG completed in 173s — processed=200, failed=0
+[17:00:24] Bulk chunk 201/277 (User) - rows 40001-40200, 200 records
+  Bulk chunk 201/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKXGwQAO (User)
+  Polling job 7509Q00000eKXGwQAO — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKXGwQAO — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKXGwQAO completed in 172s — processed=200, failed=0
+[17:03:22] Bulk chunk 202/277 (User) - rows 40201-40400, 200 records
+  Bulk chunk 202/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKWxbQAG (User)
+  Polling job 7509Q00000eKWxbQAG — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKWxbQAG — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKWxbQAG completed in 172s — processed=200, failed=0
+[17:06:19] Bulk chunk 203/277 (User) - rows 40401-40600, 200 records
+  Bulk chunk 203/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKeNFQA0 (User)
+  Polling job 7509Q00000eKeNFQA0 — 61s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKeNFQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKeNFQA0 completed in 185s — processed=200, failed=0
+[17:09:29] Bulk chunk 204/277 (User) - rows 40601-40800, 200 records
+  Bulk chunk 204/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKedNQAS (User)
+  Polling job 7509Q00000eKedNQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKedNQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKedNQAS completed in 171s — processed=200, failed=0
+[17:12:26] Bulk chunk 205/277 (User) - rows 40801-41000, 200 records
+  Bulk chunk 205/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKHNWQA4 (User)
+  Polling job 7509Q00000eKHNWQA4 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKHNWQA4 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKHNWQA4 completed in 170s — processed=200, failed=0
+[17:15:20] Bulk chunk 206/277 (User) - rows 41001-41200, 200 records
+  Bulk chunk 206/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKbh9QAC (User)
+  Polling job 7509Q00000eKbh9QAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKbh9QAC — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKbh9QAC completed in 173s — processed=200, failed=0
+[17:18:19] Bulk chunk 207/277 (User) - rows 41201-41400, 200 records
+  Bulk chunk 207/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKbNmQAK (User)
+  Polling job 7509Q00000eKbNmQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKbNmQAK — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKbNmQAK completed in 193s — processed=200, failed=0
+[17:21:39] Bulk chunk 208/277 (User) - rows 41401-41600, 200 records
+  Bulk chunk 208/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKa0KQAS (User)
+  Polling job 7509Q00000eKa0KQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKa0KQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKa0KQAS completed in 181s — processed=200, failed=0
+[17:24:44] Bulk chunk 209/277 (User) - rows 41601-41800, 200 records
+  Bulk chunk 209/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKgyXQAS (User)
+  Polling job 7509Q00000eKgyXQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKgyXQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKgyXQAS completed in 168s — processed=200, failed=0
+[17:27:36] Bulk chunk 210/277 (User) - rows 41801-42000, 200 records
+  Bulk chunk 210/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKhY1QAK (User)
+  Polling job 7509Q00000eKhY1QAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKhY1QAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKhY1QAK completed in 169s — processed=200, failed=0
+[17:30:30] Bulk chunk 211/277 (User) - rows 42001-42200, 200 records
+  Bulk chunk 211/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKXjyQAG (User)
+  Polling job 7509Q00000eKXjyQAG — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKXjyQAG — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKXjyQAG completed in 170s — processed=200, failed=0
+[17:33:25] Bulk chunk 212/277 (User) - rows 42201-42400, 200 records
+  Bulk chunk 212/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKi15QAC (User)
+  Polling job 7509Q00000eKi15QAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKi15QAC — 136s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKi15QAC completed in 171s — processed=200, failed=0
+[17:36:21] Bulk chunk 213/277 (User) - rows 42401-42600, 200 records
+  Bulk chunk 213/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKfHmQAK (User)
+  Polling job 7509Q00000eKfHmQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKfHmQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKfHmQAK completed in 187s — processed=200, failed=0
+[17:39:33] Bulk chunk 214/277 (User) - rows 42601-42800, 200 records
+  Bulk chunk 214/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjUzQAK (User)
+  Polling job 7509Q00000eKjUzQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjUzQAK — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKjUzQAK completed in 164s — processed=200, failed=0
+[17:42:22] Bulk chunk 215/277 (User) - rows 42801-43000, 200 records
+  Bulk chunk 215/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjd3QAC (User)
+  Polling job 7509Q00000eKjd3QAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjd3QAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKjd3QAC completed in 171s — processed=200, failed=0
+[17:45:18] Bulk chunk 216/277 (User) - rows 43001-43200, 200 records
+  Bulk chunk 216/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjwPQAS (User)
+  Polling job 7509Q00000eKjwPQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjwPQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKjwPQAS completed in 164s — processed=200, failed=0
+[17:48:06] Bulk chunk 217/277 (User) - rows 43201-43400, 200 records
+  Bulk chunk 217/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKf6TQAS (User)
+  Polling job 7509Q00000eKf6TQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKf6TQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKf6TQAS completed in 177s — processed=200, failed=0
+[17:51:06] Bulk chunk 218/277 (User) - rows 43401-43600, 200 records
+  Bulk chunk 218/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKkndQAC (User)
+  Polling job 7509Q00000eKkndQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKkndQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKkndQAC completed in 178s — processed=200, failed=0
+[17:54:09] Bulk chunk 219/277 (User) - rows 43601-43800, 200 records
+  Bulk chunk 219/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKU4aQAG (User)
+  Polling job 7509Q00000eKU4aQAG — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKU4aQAG — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKU4aQAG completed in 170s — processed=200, failed=0
+[17:57:03] Bulk chunk 220/277 (User) - rows 43801-44000, 200 records
+  Bulk chunk 220/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKkyvQAC (User)
+  Polling job 7509Q00000eKkyvQAC — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKkyvQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKkyvQAC completed in 169s — processed=200, failed=0
+[17:59:57] Bulk chunk 221/277 (User) - rows 44001-44200, 200 records
+  Bulk chunk 221/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKl3lQAC (User)
+  Polling job 7509Q00000eKl3lQAC — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKl3lQAC — 137s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKl3lQAC completed in 178s — processed=200, failed=0
+[18:02:59] Bulk chunk 222/277 (User) - rows 44201-44400, 200 records
+  Bulk chunk 222/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKlWoQAK (User)
+  Polling job 7509Q00000eKlWoQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKlWoQAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKlWoQAK completed in 186s — processed=200, failed=0
+[18:06:09] Bulk chunk 223/277 (User) - rows 44401-44600, 200 records
+  Bulk chunk 223/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjLKQA0 (User)
+  Polling job 7509Q00000eKjLKQA0 — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjLKQA0 — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKjLKQA0 completed in 198s — processed=200, failed=0
+[18:09:31] Bulk chunk 224/277 (User) - rows 44601-44800, 200 records
+  Bulk chunk 224/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKlGgQAK (User)
+  Polling job 7509Q00000eKlGgQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKlGgQAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKlGgQAK completed in 168s — processed=200, failed=0
+[18:12:24] Bulk chunk 225/277 (User) - rows 44801-45000, 200 records
+  Bulk chunk 225/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKatAQAS (User)
+  Polling job 7509Q00000eKatAQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKatAQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKatAQAS completed in 181s — processed=200, failed=0
+[18:15:29] Bulk chunk 226/277 (User) - rows 45001-45200, 200 records
+  Bulk chunk 226/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKmO2QAK (User)
+  Polling job 7509Q00000eKmO2QAK — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKmO2QAK — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKmO2QAK completed in 178s — processed=200, failed=0
+[18:18:33] Bulk chunk 227/277 (User) - rows 45201-45400, 200 records
+  Bulk chunk 227/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKBzeQAG (User)
+  Polling job 7509Q00000eKBzeQAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKBzeQAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKBzeQAG — 202s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKBzeQAG completed in 202s — processed=200, failed=0
+[18:22:00] Bulk chunk 228/277 (User) - rows 45401-45600, 200 records
+  Bulk chunk 228/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKagFQAS (User)
+  Polling job 7509Q00000eKagFQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKagFQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKagFQAS completed in 184s — processed=200, failed=0
+[18:25:09] Bulk chunk 229/277 (User) - rows 45601-45800, 200 records
+  Bulk chunk 229/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKoGAQA0 (User)
+  Polling job 7509Q00000eKoGAQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKoGAQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKoGAQA0 completed in 177s — processed=200, failed=0
+[18:28:11] Bulk chunk 230/277 (User) - rows 45801-46000, 200 records
+  Bulk chunk 230/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKZM3QAO (User)
+  Polling job 7509Q00000eKZM3QAO — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKZM3QAO — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKZM3QAO completed in 193s — processed=200, failed=0
+[18:31:28] Bulk chunk 231/277 (User) - rows 46001-46200, 200 records
+  Bulk chunk 231/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKHs8QAG (User)
+  Polling job 7509Q00000eKHs8QAG — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKHs8QAG — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKHs8QAG completed in 173s — processed=200, failed=0
+[18:34:27] Bulk chunk 232/277 (User) - rows 46201-46400, 200 records
+  Bulk chunk 232/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKCPQQA4 (User)
+  Polling job 7509Q00000eKCPQQA4 — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKCPQQA4 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKCPQQA4 completed in 172s — processed=200, failed=0
+[18:37:25] Bulk chunk 233/277 (User) - rows 46401-46600, 200 records
+  Bulk chunk 233/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKpddQAC (User)
+  Polling job 7509Q00000eKpddQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKpddQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKpddQAC completed in 169s — processed=200, failed=0
+[18:40:17] Bulk chunk 234/277 (User) - rows 46601-46800, 200 records
+  Bulk chunk 234/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKpKIQA0 (User)
+  Polling job 7509Q00000eKpKIQA0 — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKpKIQA0 — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKpKIQA0 completed in 170s — processed=200, failed=0
+[18:43:13] Bulk chunk 235/277 (User) - rows 46801-47000, 200 records
+  Bulk chunk 235/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKm4gQAC (User)
+  Polling job 7509Q00000eKm4gQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKm4gQAC — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKm4gQAC completed in 173s — processed=200, failed=0
+[18:46:10] Bulk chunk 236/277 (User) - rows 47001-47200, 200 records
+  Bulk chunk 236/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKqY5QAK (User)
+  Polling job 7509Q00000eKqY5QAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKqY5QAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKqY5QAK completed in 168s — processed=200, failed=0
+[18:49:04] Bulk chunk 237/277 (User) - rows 47201-47400, 200 records
+  Bulk chunk 237/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKqt3QAC (User)
+  Polling job 7509Q00000eKqt3QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKqt3QAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKqt3QAC completed in 166s — processed=200, failed=0
+[18:51:55] Bulk chunk 238/277 (User) - rows 47401-47600, 200 records
+  Bulk chunk 238/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKqmcQAC (User)
+  Polling job 7509Q00000eKqmcQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKqmcQAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKqmcQAC completed in 166s — processed=200, failed=0
+[18:54:46] Bulk chunk 239/277 (User) - rows 47601-47800, 200 records
+  Bulk chunk 239/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKrM5QAK (User)
+  Polling job 7509Q00000eKrM5QAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKrM5QAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKrM5QAK completed in 179s — processed=200, failed=0
+[18:57:50] Bulk chunk 240/277 (User) - rows 47801-48000, 200 records
+  Bulk chunk 240/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKkUJQA0 (User)
+  Polling job 7509Q00000eKkUJQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKkUJQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKkUJQA0 completed in 179s — processed=200, failed=0
+[19:00:54] Bulk chunk 241/277 (User) - rows 48001-48200, 200 records
+  Bulk chunk 241/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjjXQAS (User)
+  Polling job 7509Q00000eKjjXQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjjXQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjjXQAS — 204s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjjXQAS — 274s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKjjXQAS completed in 332s — processed=200, failed=0
+[19:06:31] Bulk chunk 242/277 (User) - rows 48201-48400, 200 records
+  Bulk chunk 242/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKmSwQAK (User)
+  Polling job 7509Q00000eKmSwQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKmSwQAK — 132s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKmSwQAK — 202s elapsed, state=InProgress, processed=200, failed=0
+  Job 7509Q00000eKmSwQAK completed in 208s — processed=200, failed=0
+[19:10:04] Bulk chunk 243/277 (User) - rows 48401-48600, 200 records
+  Bulk chunk 243/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKsRqQAK (User)
+  Polling job 7509Q00000eKsRqQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKsRqQAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKsRqQAK completed in 185s — processed=200, failed=0
+[19:13:15] Bulk chunk 244/277 (User) - rows 48601-48800, 200 records
+  Bulk chunk 244/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKoJPQA0 (User)
+  Polling job 7509Q00000eKoJPQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKoJPQA0 — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKoJPQA0 completed in 172s — processed=200, failed=0
+[19:16:14] Bulk chunk 245/277 (User) - rows 48801-49000, 200 records
+  Bulk chunk 245/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKtCbQAK (User)
+  Polling job 7509Q00000eKtCbQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKtCbQAK — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKtCbQAK completed in 184s — processed=200, failed=0
+[19:19:22] Bulk chunk 246/277 (User) - rows 49001-49200, 200 records
+  Bulk chunk 246/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKpIhQAK (User)
+  Polling job 7509Q00000eKpIhQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKpIhQAK — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKpIhQAK completed in 172s — processed=200, failed=0
+[19:22:19] Bulk chunk 247/277 (User) - rows 49201-49400, 200 records
+  Bulk chunk 247/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKtsXQAS (User)
+  Polling job 7509Q00000eKtsXQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKtsXQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKtsXQAS completed in 168s — processed=200, failed=0
+[19:25:11] Bulk chunk 248/277 (User) - rows 49401-49600, 200 records
+  Bulk chunk 248/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKu8fQAC (User)
+  Polling job 7509Q00000eKu8fQAC — 66s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKu8fQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKu8fQAC completed in 180s — processed=200, failed=0
+[19:28:17] Bulk chunk 249/277 (User) - rows 49601-49800, 200 records
+  Bulk chunk 249/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKrdsQAC (User)
+  Polling job 7509Q00000eKrdsQAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKrdsQAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKrdsQAC completed in 168s — processed=200, failed=0
+[19:31:09] Bulk chunk 250/277 (User) - rows 49801-50000, 200 records
+  Bulk chunk 250/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKqhmQAC (User)
+  Polling job 7509Q00000eKqhmQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKqhmQAC — 130s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKqhmQAC completed in 171s — processed=200, failed=0
+[19:34:03] Bulk chunk 251/277 (User) - rows 50001-50200, 200 records
+  Bulk chunk 251/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKmuMQAS (User)
+  Polling job 7509Q00000eKmuMQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKmuMQAS — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKmuMQAS completed in 169s — processed=200, failed=0
+[19:36:56] Bulk chunk 252/277 (User) - rows 50201-50400, 200 records
+  Bulk chunk 252/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKqmfQAC (User)
+  Polling job 7509Q00000eKqmfQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKqmfQAC — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKqmfQAC completed in 171s — processed=200, failed=0
+[19:39:50] Bulk chunk 253/277 (User) - rows 50401-50600, 200 records
+  Bulk chunk 253/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKc5PQAS (User)
+  Polling job 7509Q00000eKc5PQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKc5PQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKc5PQAS completed in 182s — processed=200, failed=0
+[19:42:58] Bulk chunk 254/277 (User) - rows 50601-50800, 200 records
+  Bulk chunk 254/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKaoNQAS (User)
+  Polling job 7509Q00000eKaoNQAS — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKaoNQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKaoNQAS completed in 177s — processed=200, failed=0
+[19:46:00] Bulk chunk 255/277 (User) - rows 50801-51000, 200 records
+  Bulk chunk 255/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKhwFQAS (User)
+  Polling job 7509Q00000eKhwFQAS — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKhwFQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKhwFQAS completed in 173s — processed=200, failed=0
+[19:48:58] Bulk chunk 256/277 (User) - rows 51001-51200, 200 records
+  Bulk chunk 256/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKsWjQAK (User)
+  Polling job 7509Q00000eKsWjQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKsWjQAK — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKsWjQAK completed in 178s — processed=200, failed=0
+[19:52:01] Bulk chunk 257/277 (User) - rows 51201-51400, 200 records
+  Bulk chunk 257/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKef5QAC (User)
+  Polling job 7509Q00000eKef5QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKef5QAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKef5QAC completed in 183s — processed=200, failed=0
+[19:55:08] Bulk chunk 258/277 (User) - rows 51401-51600, 200 records
+  Bulk chunk 258/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKewqQAC (User)
+  Polling job 7509Q00000eKewqQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKewqQAC — 130s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKewqQAC — 199s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKewqQAC completed in 199s — processed=200, failed=0
+[19:58:31] Bulk chunk 259/277 (User) - rows 51601-51800, 200 records
+  Bulk chunk 259/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKTF4QAO (User)
+  Polling job 7509Q00000eKTF4QAO — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKTF4QAO — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKTF4QAO completed in 197s — processed=200, failed=0
+[20:01:53] Bulk chunk 260/277 (User) - rows 51801-52000, 200 records
+  Bulk chunk 260/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKyKLQA0 (User)
+  Polling job 7509Q00000eKyKLQA0 — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKyKLQA0 — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKyKLQA0 completed in 185s — processed=200, failed=0
+[20:05:03] Bulk chunk 261/277 (User) - rows 52001-52200, 200 records
+  Bulk chunk 261/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKxHqQAK (User)
+  Polling job 7509Q00000eKxHqQAK — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKxHqQAK — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKxHqQAK completed in 196s — processed=200, failed=0
+[20:08:25] Bulk chunk 262/277 (User) - rows 52201-52400, 200 records
+  Bulk chunk 262/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKy5rQAC (User)
+  Polling job 7509Q00000eKy5rQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKy5rQAC — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKy5rQAC completed in 175s — processed=200, failed=0
+[20:11:24] Bulk chunk 263/277 (User) - rows 52401-52600, 200 records
+  Bulk chunk 263/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKvHgQAK (User)
+  Polling job 7509Q00000eKvHgQAK — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKvHgQAK — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKvHgQAK completed in 177s — processed=200, failed=0
+[20:14:25] Bulk chunk 264/277 (User) - rows 52601-52800, 200 records
+  Bulk chunk 264/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKzwLQAS (User)
+  Polling job 7509Q00000eKzwLQAS — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKzwLQAS — 135s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKzwLQAS completed in 186s — processed=200, failed=0
+[20:17:35] Bulk chunk 265/277 (User) - rows 52801-53000, 200 records
+  Bulk chunk 265/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL0fVQAS (User)
+  Polling job 7509Q00000eL0fVQAS — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL0fVQAS — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL0fVQAS completed in 178s — processed=200, failed=0
+[20:20:37] Bulk chunk 266/277 (User) - rows 53001-53200, 200 records
+  Bulk chunk 266/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL1GbQAK (User)
+  Polling job 7509Q00000eL1GbQAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL1GbQAK — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL1GbQAK completed in 177s — processed=200, failed=0
+[20:23:39] Bulk chunk 267/277 (User) - rows 53201-53400, 200 records
+  Bulk chunk 267/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKwLnQAK (User)
+  Polling job 7509Q00000eKwLnQAK — 61s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKwLnQAK — 129s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKwLnQAK completed in 188s — processed=200, failed=0
+[20:26:52] Bulk chunk 268/277 (User) - rows 53401-53600, 200 records
+  Bulk chunk 268/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL1rhQAC (User)
+  Polling job 7509Q00000eL1rhQAC — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL1rhQAC — 132s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL1rhQAC completed in 195s — processed=200, failed=0
+[20:30:11] Bulk chunk 269/277 (User) - rows 53601-53800, 200 records
+  Bulk chunk 269/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKjmmQAC (User)
+  Polling job 7509Q00000eKjmmQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjmmQAC — 131s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKjmmQAC — 201s elapsed, state=JobComplete, processed=200, failed=0
+  Job 7509Q00000eKjmmQAC completed in 201s — processed=200, failed=0
+[20:33:36] Bulk chunk 270/277 (User) - rows 53801-54000, 200 records
+  Bulk chunk 270/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL3K1QAK (User)
+  Polling job 7509Q00000eL3K1QAK — 64s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL3K1QAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL3K1QAK completed in 190s — processed=200, failed=0
+[20:36:51] Bulk chunk 271/277 (User) - rows 54001-54200, 200 records
+  Bulk chunk 271/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL1WkQAK (User)
+  Polling job 7509Q00000eL1WkQAK — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL1WkQAK — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL1WkQAK completed in 167s — processed=200, failed=0
+[20:39:42] Bulk chunk 272/277 (User) - rows 54201-54400, 200 records
+  Bulk chunk 272/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKkXeQAK (User)
+  Polling job 7509Q00000eKkXeQAK — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKkXeQAK — 130s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKkXeQAK completed in 172s — processed=200, failed=0
+[20:42:38] Bulk chunk 273/277 (User) - rows 54401-54600, 200 records
+  Bulk chunk 273/277 — 200 records
+  Bulk job ID saved: 7509Q00000eKxeQQAS (User)
+  Polling job 7509Q00000eKxeQQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eKxeQQAS — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eKxeQQAS completed in 172s — processed=200, failed=0
+[20:45:36] Bulk chunk 274/277 (User) - rows 54601-54800, 200 records
+  Bulk chunk 274/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL4j7QAC (User)
+  Polling job 7509Q00000eL4j7QAC — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL4j7QAC — 133s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL4j7QAC completed in 184s — processed=200, failed=0
+[20:48:45] Bulk chunk 275/277 (User) - rows 54801-55000, 200 records
+  Bulk chunk 275/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL57KQAS (User)
+  Polling job 7509Q00000eL57KQAS — 63s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL57KQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL57KQAS completed in 180s — processed=200, failed=0
+[20:51:50] Bulk chunk 276/277 (User) - rows 55001-55200, 200 records
+  Bulk chunk 276/277 — 200 records
+  Bulk job ID saved: 7509Q00000eL3qJQAS (User)
+  Polling job 7509Q00000eL3qJQAS — 65s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL3qJQAS — 134s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL3qJQAS completed in 169s — processed=200, failed=0
+[20:54:43] Bulk chunk 277/277 (User) - rows 55201-55378, 178 records
+  Bulk chunk 277/277 — 178 records
+  Bulk job ID saved: 7509Q00000eL02oQAC (User)
+  Polling job 7509Q00000eL02oQAC — 62s elapsed, state=InProgress, processed=0, failed=0
+  Polling job 7509Q00000eL02oQAC — 131s elapsed, state=InProgress, processed=0, failed=0
+  Job 7509Q00000eL02oQAC completed in 154s — processed=178, failed=0

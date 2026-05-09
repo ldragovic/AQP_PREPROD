@@ -1,0 +1,3 @@
+ROW_INDEX;FirstName;LastName;AQP_Codice_Fiscale__c;AQP_Partita_IVA__c;AccountId;Email;AQP_Key_WEB__c;__Status;__Id;__Action;__Errors
+32;Grandioso;Grandioso;2648940753;02648940753;0019Q00000O75lfQAB;_i1_info@ledunesuitehotel.itmigrationtest;Mgrimpfaa264d00251AQP_Impresa2648940753;Failed;;Failed;FIELD_CUSTOM_VALIDATION_EXCEPTION: Lunghezza del Codice Fiscale non valida
+60;Gabriele;Salini;16114821008;16114821008;0019Q00000O9sNtQAJ;_i1_amministrazione@g-rough.commigrationtest;Mgrimp9b24c2f3c25eAQP_Impresa16114821008;Failed;;Failed;FIELD_CUSTOM_VALIDATION_EXCEPTION: Lunghezza del Codice Fiscale non valida

@@ -1,0 +1,126 @@
+<project name="Sample usage of Salesforce Ant tasks" default="test" basedir="." xmlns:sf="antlib:com.salesforce">
+
+  <property file="build.properties" />
+  <property environment="env" />
+
+  <!-- Setting default value for username, password and session id properties to empty string 
+         so unset values are treated as empty. Without this, ant expressions such as ${sf.username}
+         will be treated literally.
+    -->
+  <condition property="sf.username" value="">
+    <not>
+      <isset property="sf.username" />
+    </not>
+  </condition>
+  <condition property="sf.password" value="">
+    <not>
+      <isset property="sf.password" />
+    </not>
+  </condition>
+  <condition property="sf.sessionId" value="">
+    <not>
+      <isset property="sf.sessionId" />
+    </not>
+  </condition>
+
+
+
+<!-- =========================================================================================== -->
+<!--                                                                                             -->
+<!--                               🛠️  D E V - B  (Development)  🛠️                              -->
+<!--                                                                                             -->
+<!-- =========================================================================================== -->
+
+ <target name="retrieveDEVB">
+  <mkdir dir="retrieveUnpackaged" />
+  <sf:retrieve username="${sf.usernameDEVB}" password="${sf.passwordDEVB}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" retrieveTarget="retrieveUnpackaged" unpackaged="unpackaged/package.xml"/>
+</target>
+
+ <target name="TretrieveDEVB">
+  <mkdir dir="retrieveUnpackaged" />
+  <sf:retrieve sessionId="${sf.accesstokenDEVB}" serverurl="${sf.serverurlDevB}" maxPoll="${sf.maxPoll}" retrieveTarget="retrieveUnpackaged" unpackaged="unpackaged/package.xml" apiversion="62.0"/>
+</target>
+
+<target name="validateDEVB">
+  <sf:deploy username="${sf.usernameDEVB}" password="${sf.passwordDEVB}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="campiVerbaleDEVB" rollbackOnError="true" checkOnly="true" />
+</target>
+
+<target name="deployDEVB">
+  <sf:deploy username="${sf.usernameDEVB}" password="${sf.passwordDEVB}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" />
+</target>
+
+<!-- =========================================================================================== -->
+<!--                                                                                             -->
+<!--                                  🎯  U A T  (TESTING)  🎯                                 -->
+<!--                                                                                             -->
+<!-- =========================================================================================== -->
+
+ <target name="retrieveUAT">
+  <mkdir dir="retrieveUnpackaged" />
+  <sf:retrieve username="${sf.usernameUAT}" password="${sf.passwordUAT}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" retrieveTarget="retrieveUnpackaged" unpackaged="unpackaged/package.xml"/>
+</target>
+
+<target name="validateUAT">
+  <sf:deploy username="${sf.usernameUAT}" password="${sf.passwordUAT}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" checkOnly="true" />
+</target>
+
+<target name="deployUAT">
+  <sf:deploy username="${sf.usernameUAT}" password="${sf.passwordUAT}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" />
+</target>
+
+<!-- =========================================================================================== -->
+<!--                                                                                             -->
+<!--                                🚀  P R E - P R O D  🚀                                    -->
+<!--                                                                                             -->
+<!-- =========================================================================================== -->
+
+ <target name="retrievePP">
+  <mkdir dir="retrieveUnpackaged" />
+  <sf:retrieve username="${sf.usernamePP}" password="${sf.passwordPP}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" retrieveTarget="retrieveUnpackaged" unpackaged="unpackaged/package.xml"/>
+</target>
+
+<target name="validatePP">
+  <sf:deploy username="${sf.usernamePP}" password="${sf.passwordPP}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" checkOnly="true" testLevel='NoTestRun' />
+</target>
+
+<target name="deployPP">
+  <sf:deploy username="${sf.usernamePP}" password="${sf.passwordPP}" sessionId="${sf.sessionId}" serverurl="${sf.serverurlSandbox}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" testLevel='NoTestRun' />
+</target>
+
+<!-- =========================================================================================== -->
+<!--                                                                                             -->
+<!--                                      🔥  P R O D  🔥                                      -->
+<!--                                                                                             -->
+<!-- =========================================================================================== -->
+<target name="refreshTokenPROD">
+  <exec executable="powershell.exe">
+    <arg value="-File"/>
+    <arg value="refreshTokenPROD.ps1"/>
+  </exec>
+</target>
+
+<target name="retrievePROD">
+  <mkdir dir="retrieveUnpackaged"/>
+  <sf:retrieve sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" maxPoll="${sf.maxPoll}" retrieveTarget="retrieveUnpackaged" unpackaged="unpackaged/package.xml" apiversion="59.0"/>
+</target>
+
+<target name="validatePROD">
+  <sf:deploy sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" checkOnly="true"  />
+</target>
+
+<target name="QuickDeployProd">
+  <sf:deploy sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" recentValidationId="0AfTy000001BsNt"/>
+</target>
+
+<target name="deployPROD">
+  <sf:deploy sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true"/>
+</target>
+  
+<target name="validatePRODWithTest">
+  <sf:deploy sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" testLevel="RunSpecifiedTests" checkOnly="true" >
+    <runTest>AQP_CreazioneChecklistCaseMigratiBatch_T</runTest>
+  </sf:deploy>
+</target>
+
+
+</project>

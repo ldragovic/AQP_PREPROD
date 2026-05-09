@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import secrets
 import subprocess
 import time
 import urllib.error
@@ -11,7 +12,7 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Callable, Dict, List, Tuple
 
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
@@ -25,6 +26,7 @@ CONTACT_INSERT_FILE = OUTPUT_DIR / "1_contact_insert.csv"
 ACR_INSERT_FILE = OUTPUT_DIR / "2_acr_insert.csv"
 USER_INSERT_FILE = OUTPUT_DIR / "3_user_insert.csv"
 CREATED_CONTACTS_FILE = OUTPUT_DIR / "created_contacts.csv"
+CONTACT_RESULTS_FILE = OUTPUT_DIR / "contact_insert_results.csv"
 CREATED_USERS_FILE = OUTPUT_DIR / "created_users.csv"
 SUMMARY_FILE = OUTPUT_DIR / "riepilogo.txt"
 REJECTS_CONTACT_FILE = REJECTS_DIR / "rejects_contact.csv"
@@ -32,6 +34,7 @@ REJECTS_ACR_FILE = REJECTS_DIR / "rejects_acr.csv"
 REJECTS_USER_FILE = REJECTS_DIR / "rejects_user.csv"
 LAST_BULK_JOB_FILE = OUTPUT_DIR / "_last_bulk_job.json"
 INTEGRATED_JOBS_FILE = OUTPUT_DIR / "_integrated_jobs.json"
+PHASE3_PROGRESS_FILE = OUTPUT_DIR / "_phase3_user_progress.json"
 
 # ── Salesforce constants ───────────────────────────────────────────────────────
 
@@ -63,13 +66,13 @@ PHASE0_QUERY_CHUNK_SIZE = 200
 
 CONTACT_INSERT_HEADERS = [
     "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c",
-    "AccountId", "Email", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId",
+    "AccountId", "Email", "AQP_Key_WEB__c", "AQP_Nazionalita__c", "Phone", "MobilePhone", "RecordTypeId",
 ]
 CONTACT_AUDIT_HEADERS = ["ROW_INDEX"] + CONTACT_INSERT_HEADERS
 
 CREATED_CONTACTS_HEADERS = [
     "ROW_INDEX", "FirstName", "LastName", "AQP_Codice_Fiscale__c", "AQP_CF_dell_account__c",
-    "AccountId", "Email", "__Status", "__Id", "__Action", "__Errors",
+    "AccountId", "Email", "AQP_Key_WEB__c", "__Status", "__Id", "__Action", "__Errors",
 ]
 
 ACR_INSERT_HEADERS = ["AccountId", "ContactId", "AQP_As__c"]
@@ -128,6 +131,21 @@ def log(message: str) -> None:
     print(f"[{datetime.now().strftime('%H:%M:%S')}] {message}", flush=True)
 
 
+def load_json_dict(file_path: Path) -> Dict[str, object]:
+    if file_path.exists():
+        try:
+            data = json.loads(file_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except json.JSONDecodeError:
+            pass
+    return {}
+
+
+def save_json_dict(file_path: Path, payload: Dict[str, object]) -> None:
+    file_path.write_text(json.dumps(payload), encoding="utf-8")
+
+
 def read_csv_rows(file_path: Path) -> Tuple[List[str], List[SourceRow]]:
     last_error: Exception | None = None
     for encoding in ("utf-8-sig", "cp1252", "latin-1"):
@@ -164,6 +182,10 @@ def project_rows(rows: List[Dict[str, str]], headers: List[str]) -> List[Dict[st
     return [{key: row.get(key, "") for key in headers} for row in rows]
 
 
+def filter_succeeded_rows(rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    return [row for row in rows if row.get("__Status") == "Succeeded" and row.get("__Id")]
+
+
 # ── Data helpers ───────────────────────────────────────────────────────────────
 
 def get_value(row: SourceRow, *names: str) -> str:
@@ -177,6 +199,15 @@ def build_alias(first_name: str, last_name: str, row_index: int) -> str:
     alias_base = f"{(first_name[:1])}{last_name}".replace(" ", "").replace("'", "").lower()
     suffix = str(row_index - 1).zfill(5)
     return f"{alias_base[:3]}{suffix}"[:8]
+
+
+def build_aqp_key_web(prefix: str, record_type_name: str, source_fiscal_code: str) -> str:
+    return f"{prefix}{secrets.token_hex(6)}{record_type_name}{source_fiscal_code.strip()}"
+
+
+def to_title_case(value: str) -> str:
+    """Capitalize each word, e.g. 'MARIA pia' -> 'Maria Pia'."""
+    return value.strip().title()
 
 
 def build_reject_row(source_headers: List[str], source_row: SourceRow, motivo: str, dettaglio: str = "") -> Dict[str, str]:
@@ -206,6 +237,7 @@ def get_org_credentials(target_org: str) -> Dict[str, str]:
         "accessToken": result["accessToken"],
         "instanceUrl": result["instanceUrl"],
         "apiVersion": result["apiVersion"],
+        "targetOrg": target_org,
     }
 
 
@@ -216,6 +248,7 @@ def rest_request(
     body: bytes | None = None,
     content_type: str = "application/json",
     accept: str = "application/json",
+    retry_on_invalid_session: bool = True,
 ) -> str:
     url = f"{credentials['instanceUrl']}{request_path}"
     headers = {"Authorization": f"Bearer {credentials['accessToken']}", "Accept": accept}
@@ -227,6 +260,18 @@ def rest_request(
             return response.read().decode("utf-8")
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")
+        if retry_on_invalid_session and "INVALID_SESSION_ID" in detail and credentials.get("targetOrg"):
+            refreshed = get_org_credentials(credentials["targetOrg"])
+            credentials.update(refreshed)
+            return rest_request(
+                credentials,
+                method,
+                request_path,
+                body=body,
+                content_type=content_type,
+                accept=accept,
+                retry_on_invalid_session=False,
+            )
         raise RuntimeError(detail or f"HTTP {error.code} on {request_path}") from error
 
 
@@ -277,6 +322,38 @@ def _mark_job_integrated(job_id: str) -> None:
     INTEGRATED_JOBS_FILE.write_text(json.dumps(sorted(integrated)), encoding="utf-8")
 
 
+def load_phase3_progress() -> Dict[str, object]:
+    return load_json_dict(PHASE3_PROGRESS_FILE)
+
+
+def save_phase3_progress(progress: Dict[str, object]) -> None:
+    save_json_dict(PHASE3_PROGRESS_FILE, progress)
+
+
+def clear_phase3_progress() -> None:
+    if PHASE3_PROGRESS_FILE.exists():
+        PHASE3_PROGRESS_FILE.unlink()
+
+
+def mark_phase3_pending_job(progress: Dict[str, object], job_id: str, next_bulk_offset: int, chunk_size: int) -> None:
+    progress["status"] = "running"
+    progress["nextBulkOffset"] = next_bulk_offset
+    progress["pendingJobId"] = job_id
+    progress["pendingChunkSize"] = chunk_size
+    save_phase3_progress(progress)
+
+
+def complete_phase3_pending_job(job_id: str) -> bool:
+    progress = load_phase3_progress()
+    if not progress or progress.get("pendingJobId") != job_id:
+        return False
+    progress["nextBulkOffset"] = int(progress.get("nextBulkOffset", 0)) + int(progress.get("pendingChunkSize", 0))
+    progress["pendingJobId"] = ""
+    progress["pendingChunkSize"] = 0
+    save_phase3_progress(progress)
+    return True
+
+
 def save_bulk_job_info(job_id: str, sobject: str) -> None:
     LAST_BULK_JOB_FILE.write_text(
         json.dumps({"jobId": job_id, "sobject": sobject, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}),
@@ -320,7 +397,12 @@ def poll_bulk_job(credentials: Dict[str, str], job_id: str, timeout: int = POLL_
         time.sleep(POLL_SECONDS)
 
 
-def bulk_insert(credentials: Dict[str, str], sobject: str, csv_path: Path) -> Dict[str, str]:
+def bulk_insert(
+    credentials: Dict[str, str],
+    sobject: str,
+    csv_path: Path,
+    job_created_hook: Callable[[str], None] | None = None,
+) -> Dict[str, str]:
     api = credentials["apiVersion"]
     job = rest_json(
         credentials,
@@ -330,6 +412,8 @@ def bulk_insert(credentials: Dict[str, str], sobject: str, csv_path: Path) -> Di
     )
     job_id = job["id"]
     save_bulk_job_info(job_id, sobject)
+    if job_created_hook:
+        job_created_hook(job_id)
     csv_body = csv_path.read_text(encoding="utf-8").encode("utf-8")
     rest_request(
         credentials,
@@ -468,16 +552,22 @@ def prepare_contacts(
             motivo = bp_status_map.get(account_lookup_key, "BP_NOT_FOUND_IN_ORG") if account_lookup_key else "BP_NOT_FOUND_IN_ORG"
             rejects.append(build_reject_row(source_headers, source_row, motivo, f"ACCOUNTID={account_lookup_key}"))
             continue
+        fiscal_code = get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C").upper()
         contacts.append(
             {
                 "ROW_INDEX": str(source_row.row_index),
-                "FirstName": get_value(source_row, "FirstName", "FIRSTNAME"),
-                "LastName": get_value(source_row, "LastName", "LASTNAME"),
-                "AQP_Codice_Fiscale__c": get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C"),
-                "AQP_CF_dell_account__c": get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C"),
+                "FirstName": to_title_case(get_value(source_row, "FirstName", "FIRSTNAME")),
+                "LastName": to_title_case(get_value(source_row, "LastName", "LASTNAME")),
+                "AQP_Codice_Fiscale__c": fiscal_code,
+                "AQP_CF_dell_account__c": fiscal_code,
                 "AccountId": account_id,
                 "AccountCF": account_cf,
                 "Email": get_value(source_row, "Email", "EMAIL"),
+                "AQP_Key_WEB__c": build_aqp_key_web(
+                    "Mgrprv",
+                    "AQP_Privato",
+                    get_value(source_row, "AQP_Codice_Fiscale__c", "AQP_CODICE_FISCALE__C"),
+                ),
                 "AQP_Nazionalita__c": AQP_NAZIONALITA,
                 "Phone": get_value(source_row, "MobilePhone", "MOBILEPHONE"),
                 "MobilePhone": get_value(source_row, "MobilePhone", "MOBILEPHONE"),
@@ -508,6 +598,7 @@ def sync_insert_contacts(
                 "AQP_CF_dell_account__c": row["AQP_CF_dell_account__c"],
                 "AccountId": row["AccountId"],
                 "Email": row["Email"],
+                "AQP_Key_WEB__c": row["AQP_Key_WEB__c"],
                 "AQP_Nazionalita__c": row["AQP_Nazionalita__c"],
                 "Phone": row["Phone"],
                 "MobilePhone": row["MobilePhone"],
@@ -523,6 +614,7 @@ def sync_insert_contacts(
                 "AQP_CF_dell_account__c": row["AQP_CF_dell_account__c"],
                 "AccountId": row["AccountId"],
                 "Email": row["Email"],
+                "AQP_Key_WEB__c": row["AQP_Key_WEB__c"],
                 "__Status": "Succeeded" if record_id else "Failed",
                 "__Id": record_id,
                 "__Action": "Inserted" if record_id else "Failed",
@@ -561,6 +653,7 @@ def merge_contact_bulk_results(
                 "AQP_CF_dell_account__c": row.get("AQP_CF_dell_account__c", ""),
                 "AccountId": row.get("AccountId", prepared_row.get("AccountId", "")),
                 "Email": row.get("Email", ""),
+                "AQP_Key_WEB__c": row.get("AQP_Key_WEB__c", prepared_row.get("AQP_Key_WEB__c", "")),
                 "__Status": "Succeeded",
                 "__Id": row.get("sf__Id", ""),
                 "__Action": "Inserted",
@@ -585,6 +678,7 @@ def merge_contact_bulk_results(
                 "AQP_CF_dell_account__c": row.get("AQP_CF_dell_account__c", ""),
                 "AccountId": row.get("AccountId", prepared_row.get("AccountId", "")),
                 "Email": row.get("Email", ""),
+                "AQP_Key_WEB__c": row.get("AQP_Key_WEB__c", prepared_row.get("AQP_Key_WEB__c", "")),
                 "__Status": "Failed",
                 "__Id": "",
                 "__Action": "Failed",
@@ -651,8 +745,8 @@ def prepare_users(created_contact_rows: List[Dict[str, str]], community_nickname
     users: List[Dict[str, str]] = []
     for offset, contact_row in enumerate(created_contact_rows):
         row_index = int(contact_row["ROW_INDEX"])
-        first_name = contact_row["FirstName"]
-        last_name = contact_row["LastName"]
+        first_name = to_title_case(contact_row["FirstName"])
+        last_name = to_title_case(contact_row["LastName"])
         email = contact_row["Email"]
         alias = build_alias(first_name, last_name, row_index)
         community_nickname = f"{COMMUNITY_NICKNAME_PREFIX}{community_nickname_start + offset}"
@@ -726,6 +820,117 @@ def sync_insert_users(
     return created, rejects
 
 
+def parse_user_bulk_results(
+    result: Dict[str, str],
+    source_headers: List[str],
+    source_by_username: Dict[str, SourceRow],
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+    created: List[Dict[str, str]] = []
+    rejects: List[Dict[str, str]] = []
+    for row in parse_csv_text(result["successfulResults"]):
+        created.append({
+            "Email": row.get("Email", ""),
+            "Username": row.get("Username", ""),
+            "Alias": row.get("Alias", ""),
+            "__Status": "Succeeded",
+            "__Id": row.get("sf__Id", ""),
+            "__Action": "Inserted",
+            "__Errors": "",
+        })
+    for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
+        created.append({
+            "Email": row.get("Email", ""),
+            "Username": row.get("Username", ""),
+            "Alias": row.get("Alias", ""),
+            "__Status": "Failed",
+            "__Id": "",
+            "__Action": "Failed",
+            "__Errors": row.get("sf__Error", ""),
+        })
+        source_row = source_by_username.get(row.get("Username", ""))
+        if source_row:
+            rejects.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
+    return created, rejects
+
+
+def write_user_outputs(
+    source_headers: List[str],
+    created_users: List[Dict[str, str]],
+    rejects_users: List[Dict[str, str]],
+) -> None:
+    write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(created_users, CREATED_USERS_HEADERS))
+    write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, rejects_users)
+
+
+def continue_phase3_user_bulk(
+    credentials: Dict[str, str],
+    source_headers: List[str],
+    source_rows: List[SourceRow],
+) -> Tuple[List[Dict[str, str]], List[Dict[str, str]], bool]:
+    progress = load_phase3_progress()
+    if not progress or progress.get("status") == "completed":
+        return [], [], False
+    if not USER_INSERT_FILE.exists():
+        print("  WARNING: Cannot continue User bulk run - 3_user_insert.csv not found")
+        return [], [], False
+
+    user_rows = parse_csv_text(USER_INSERT_FILE.read_text(encoding="utf-8"), ";")
+    sync_count = int(progress.get("syncCount", TEST_LIMIT))
+    next_bulk_offset = int(progress.get("nextBulkOffset", 0))
+    bulk_rows = user_rows[sync_count:]
+    total_bulk_rows = len(bulk_rows)
+    if next_bulk_offset >= total_bulk_rows:
+        progress["status"] = "completed"
+        progress["pendingJobId"] = ""
+        progress["pendingChunkSize"] = 0
+        save_phase3_progress(progress)
+        return [], [], False
+
+    created_users = parse_csv_text(CREATED_USERS_FILE.read_text(encoding="utf-8"), ";") if CREATED_USERS_FILE.exists() else []
+    rejects_users = parse_csv_text(REJECTS_USER_FILE.read_text(encoding="utf-8"), ";") if REJECTS_USER_FILE.exists() else []
+    source_by_row = build_source_by_row(source_rows)
+    source_by_username = {
+        row["Username"]: source_by_row[row["ROW_INDEX"]]
+        for row in user_rows
+        if row.get("ROW_INDEX") in source_by_row and row.get("Username")
+    }
+
+    remaining_rows = bulk_rows[next_bulk_offset:]
+    total_chunks = (total_bulk_rows + USER_BULK_CHUNK_SIZE - 1) // USER_BULK_CHUNK_SIZE if total_bulk_rows else 0
+    for relative_start in range(0, len(remaining_rows), USER_BULK_CHUNK_SIZE):
+        absolute_offset = next_bulk_offset + relative_start
+        chunk_num = absolute_offset // USER_BULK_CHUNK_SIZE + 1
+        chunk = remaining_rows[relative_start : relative_start + USER_BULK_CHUNK_SIZE]
+        start_row = absolute_offset + 1
+        end_row = absolute_offset + len(chunk)
+        log(f"Bulk chunk {chunk_num}/{total_chunks} (User) - rows {start_row}-{end_row}, {len(chunk)} records")
+        print(f"  Bulk chunk {chunk_num}/{total_chunks} — {len(chunk)} records")
+        chunk_path = OUTPUT_DIR / f"_bulk_user_chunk_{chunk_num}.csv"
+        write_csv(chunk_path, USER_INSERT_HEADERS, chunk, delimiter=",")
+        result = bulk_insert(
+            credentials,
+            "User",
+            chunk_path,
+            job_created_hook=lambda job_id, absolute_offset=absolute_offset, chunk_size=len(chunk): mark_phase3_pending_job(
+                progress, job_id, absolute_offset, chunk_size
+            ),
+        )
+        chunk_created, chunk_rejects = parse_user_bulk_results(result, source_headers, source_by_username)
+        created_users.extend(chunk_created)
+        rejects_users.extend(chunk_rejects)
+        write_user_outputs(source_headers, created_users, rejects_users)
+        progress["nextBulkOffset"] = absolute_offset + len(chunk)
+        progress["pendingJobId"] = ""
+        progress["pendingChunkSize"] = 0
+        save_phase3_progress(progress)
+
+    progress["status"] = "completed"
+    progress["pendingJobId"] = ""
+    progress["pendingChunkSize"] = 0
+    save_phase3_progress(progress)
+    return created_users, rejects_users, True
+
+
 # ── Summary ────────────────────────────────────────────────────────────────────
 
 def write_summary(
@@ -752,14 +957,14 @@ def load_contact_map_from_created_contacts() -> Dict[str, str]:
     if not CREATED_CONTACTS_FILE.exists():
         raise RuntimeError(f"Missing file: {CREATED_CONTACTS_FILE}")
     rows = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
-    return {row["Email"]: row["__Id"] for row in rows if row.get("__Status") == "Succeeded" and row.get("Email") and row.get("__Id")}
+    return {row["Email"]: row["__Id"] for row in rows if row.get("Email") and row.get("__Id")}
 
 
 def load_created_contacts_succeeded() -> List[Dict[str, str]]:
     if not CREATED_CONTACTS_FILE.exists():
         raise RuntimeError(f"Missing file: {CREATED_CONTACTS_FILE}")
     rows = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
-    return [row for row in rows if row.get("__Status") == "Succeeded" and row.get("__Id")]
+    return filter_succeeded_rows(rows)
 
 
 # ── Unified phase runners ─────────────────────────────────────────────────────
@@ -811,11 +1016,13 @@ def run_phase1(
             cmap_cf_bulk.update(cc)
 
     all_created = created_sync + created_bulk
+    created_success = filter_succeeded_rows(all_created)
     all_rejects = rejects_phase0 + rejects_sync + rejects_bulk
     contact_map = {**cmap_email, **cmap_email_bulk}
     contact_map_cf = {**cmap_cf, **cmap_cf_bulk}
 
-    write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
+    write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(created_success, CREATED_CONTACTS_HEADERS))
+    write_csv(CONTACT_RESULTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
     write_csv(REJECTS_CONTACT_FILE, source_headers + REJECT_EXTRA_HEADERS, all_rejects)
 
     log(f"Phase 1 - Contact prepared: {len(contact_rows)}")
@@ -894,32 +1101,27 @@ def run_phase3(
     log(f"Phase 3 - sync insert Users: {len(sync_rows)}")
     created_sync, rejects_sync = sync_insert_users(credentials, sync_rows, source_by_row, source_headers)
     log(f"Phase 3 - sync Users done: created={sum(1 for row in created_sync if row['__Status'] == 'Succeeded')}, failed={len(rejects_sync)}")
-    created_bulk: List[Dict[str, str]] = []
-    rejects_bulk: List[Dict[str, str]] = []
+    created_users = list(created_sync)
+    rejects_users = list(rejects_sync)
+    write_user_outputs(source_headers, created_users, rejects_users)
 
     if remaining:
-        for result in bulk_insert_chunked(credentials, "User", project_rows(remaining, USER_INSERT_HEADERS), USER_INSERT_HEADERS, chunk_size=USER_BULK_CHUNK_SIZE):
-            for row in parse_csv_text(result["successfulResults"]):
-                created_bulk.append({
-                    "Email": row.get("Email", ""), "Username": row.get("Username", ""),
-                    "Alias": row.get("Alias", ""), "__Status": "Succeeded",
-                    "__Id": row.get("sf__Id", ""), "__Action": "Inserted", "__Errors": "",
-                })
-            for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
-                created_bulk.append({
-                    "Email": row.get("Email", ""), "Username": row.get("Username", ""),
-                    "Alias": row.get("Alias", ""), "__Status": "Failed",
-                    "__Id": "", "__Action": "Failed", "__Errors": row.get("sf__Error", ""),
-                })
-                source_row = source_by_username.get(row.get("Username", ""))
-                if source_row:
-                    rejects_bulk.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
-
-    created_users = created_sync + created_bulk
-    rejects_users = rejects_sync + rejects_bulk
-
-    write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(created_users, CREATED_USERS_HEADERS))
-    write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, rejects_users)
+        progress = {
+            "status": "running",
+            "syncCount": len(sync_rows),
+            "nextBulkOffset": 0,
+            "pendingJobId": "",
+            "pendingChunkSize": 0,
+            "totalUserRows": len(user_rows),
+            "bulkChunkSize": USER_BULK_CHUNK_SIZE,
+        }
+        save_phase3_progress(progress)
+        created_users, rejects_users, _ = continue_phase3_user_bulk(credentials, source_headers, source_rows)
+        if not created_users and not rejects_users:
+            created_users = list(created_sync)
+            rejects_users = list(rejects_sync)
+    else:
+        clear_phase3_progress()
 
     log(f"Phase 3 - User prepared: {len(user_rows)}")
     log(f"Phase 3 - User rejects: {len(rejects_users)}")
@@ -943,17 +1145,21 @@ def _reconstruct_contact_outputs(
         parse_csv_text(result["unprocessedRecords"]),
     )
     # Append to existing created_contacts.csv if present
-    existing: List[Dict[str, str]] = []
+    existing_success: List[Dict[str, str]] = []
     if CREATED_CONTACTS_FILE.exists():
-        existing = parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";")
-    all_created = existing + created
+        existing_success = filter_succeeded_rows(parse_csv_text(CREATED_CONTACTS_FILE.read_text(encoding="utf-8"), ";"))
+    all_created = existing_success + filter_succeeded_rows(created)
     write_csv(CREATED_CONTACTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(all_created, CREATED_CONTACTS_HEADERS))
+    existing_results: List[Dict[str, str]] = []
+    if CONTACT_RESULTS_FILE.exists():
+        existing_results = parse_csv_text(CONTACT_RESULTS_FILE.read_text(encoding="utf-8"), ";")
+    write_csv(CONTACT_RESULTS_FILE, CREATED_CONTACTS_HEADERS, project_rows(existing_results + created, CREATED_CONTACTS_HEADERS))
     # Append to existing rejects if present
     existing_rejects: List[Dict[str, str]] = []
     if REJECTS_CONTACT_FILE.exists():
         existing_rejects = parse_csv_text(REJECTS_CONTACT_FILE.read_text(encoding="utf-8"), ";")
     write_csv(REJECTS_CONTACT_FILE, source_headers + REJECT_EXTRA_HEADERS, existing_rejects + rejects)
-    print(f"  Reconstructed Contact outputs: {len(created)} created rows, {len(rejects)} rejects")
+    print(f"  Reconstructed Contact outputs: {len(filter_succeeded_rows(created))} created rows, {len(rejects)} rejects")
 
 
 def _reconstruct_user_outputs(
@@ -963,33 +1169,21 @@ def _reconstruct_user_outputs(
     user_rows: List[Dict[str, str]],
 ) -> None:
     source_by_row = build_source_by_row(source_rows)
-    source_by_username = {row["Username"]: source_by_row.get(row["ROW_INDEX"]) for row in user_rows if row.get("ROW_INDEX") in build_source_by_row(source_rows)}
-    created: List[Dict[str, str]] = []
-    rejects: List[Dict[str, str]] = []
-    for row in parse_csv_text(result["successfulResults"]):
-        created.append({
-            "Email": row.get("Email", ""), "Username": row.get("Username", ""),
-            "Alias": row.get("Alias", ""), "__Status": "Succeeded",
-            "__Id": row.get("sf__Id", ""), "__Action": "Inserted", "__Errors": "",
-        })
-    for row in parse_csv_text(result["failedResults"]) + parse_csv_text(result["unprocessedRecords"]):
-        created.append({
-            "Email": row.get("Email", ""), "Username": row.get("Username", ""),
-            "Alias": row.get("Alias", ""), "__Status": "Failed",
-            "__Id": "", "__Action": "Failed", "__Errors": row.get("sf__Error", ""),
-        })
-        source_row = source_by_username.get(row.get("Username", ""))
-        if source_row:
-            rejects.append(build_reject_row(source_headers, source_row, "INSERT_FAILED", row.get("sf__Error", "")))
+    source_by_username = {
+        row["Username"]: source_by_row.get(row["ROW_INDEX"])
+        for row in user_rows
+        if row.get("ROW_INDEX") in source_by_row and row.get("Username")
+    }
+    created, rejects = parse_user_bulk_results(result, source_headers, source_by_username)
     # Append to existing files
     existing: List[Dict[str, str]] = []
     if CREATED_USERS_FILE.exists():
         existing = parse_csv_text(CREATED_USERS_FILE.read_text(encoding="utf-8"), ";")
-    write_csv(CREATED_USERS_FILE, CREATED_USERS_HEADERS, project_rows(existing + created, CREATED_USERS_HEADERS))
+    combined_created = existing + created
     existing_rejects: List[Dict[str, str]] = []
     if REJECTS_USER_FILE.exists():
         existing_rejects = parse_csv_text(REJECTS_USER_FILE.read_text(encoding="utf-8"), ";")
-    write_csv(REJECTS_USER_FILE, source_headers + REJECT_EXTRA_HEADERS, existing_rejects + rejects)
+    write_user_outputs(source_headers, combined_created, existing_rejects + rejects)
     print(f"  Reconstructed User outputs: {len(created)} created rows, {len(rejects)} rejects")
 
 
@@ -1035,14 +1229,16 @@ def run_resume_poll(
     print(f"  Raw results saved to: {results_dir}")
 
     # Guard against double integration
-    if job_id in _load_integrated_jobs():
+    already_integrated = job_id in _load_integrated_jobs()
+    if already_integrated:
         print(f"  Job {job_id} already integrated into output files. Skipping reconstruction.")
         print(f"  To force re-integration, remove {job_id} from {INTEGRATED_JOBS_FILE}")
-        return
 
     # Reconstruct phase outputs if we have source context
     if source_headers and source_rows and sobject:
         if sobject == "Contact":
+            if already_integrated:
+                return
             if CONTACT_INSERT_FILE.exists():
                 contact_rows_from_file = parse_csv_text(CONTACT_INSERT_FILE.read_text(encoding="utf-8"), ";")
                 if contact_rows_from_file:
@@ -1051,6 +1247,23 @@ def run_resume_poll(
                     return
             print("  WARNING: Cannot reconstruct Contact outputs — 1_contact_insert.csv not found")
         elif sobject == "User":
+            if already_integrated:
+                if complete_phase3_pending_job(job_id):
+                    print("  User chunk integrated. Continuing with remaining User chunks...")
+                _, _, continued = continue_phase3_user_bulk(credentials, source_headers, source_rows)
+                return
+            elif USER_INSERT_FILE.exists():
+                user_rows_from_file = parse_csv_text(USER_INSERT_FILE.read_text(encoding="utf-8"), ";")
+                if user_rows_from_file:
+                    _reconstruct_user_outputs(result, source_headers, source_rows, user_rows_from_file)
+                    _mark_job_integrated(job_id)
+                if complete_phase3_pending_job(job_id):
+                    print("  User chunk integrated. Continuing with remaining User chunks...")
+                _, _, continued = continue_phase3_user_bulk(credentials, source_headers, source_rows)
+                return
+            else:
+                print("  WARNING: Cannot reconstruct User outputs - 3_user_insert.csv not found")
+                return
             if USER_INSERT_FILE.exists():
                 user_rows_from_file = parse_csv_text(USER_INSERT_FILE.read_text(encoding="utf-8"), ";")
                 if user_rows_from_file:

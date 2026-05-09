@@ -35,9 +35,21 @@ public without sharing class AQP_Partita_IVA_check {
     private static final String pIvaSkRegex = '(SK|sk)?[0-9]{10}';                              //Slovakia
    
 
-  @AuraEnabled 
-  public static string chechPIVA ( string vatNumber) {
-  system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - vatNumber : '+vatNumber );
+    //START 19/11/2025 AM - BugFix U56
+    @TestVisible
+    private static String chechPIVA(String vatNumber){
+        return chechPIVA(vatNumber, false);
+    }
+    //END 19/11/2025 AM - BugFix U56
+
+
+  @AuraEnabled
+  //START 19/11/2025 AM - BugFix U56
+  /*public static string chechPIVA ( string vatNumber) {*/
+  public static String chechPIVA(String vatNumber, Boolean checkOnlyFormat) {
+      checkOnlyFormat = checkOnlyFormat == null ? false : true;
+      //END 19/11/2025 AM - BugFix U56
+      System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - vatNumber : ' + vatNumber);
   String result = '';
     try {
       /* check digiti (c) is : 
@@ -46,49 +58,56 @@ public without sharing class AQP_Partita_IVA_check {
       Sia T=(X+Y) mod 10 l'unità corrispondente alla somma dei numeri sopra calcolati
       Allora la cifra di controllo C = (10-T) mod 10
       */
-      List<Account> acc = [Select id from Account where AQP_Partita_IVA__c=:vatNumber];
+
+
+          //START 19/11/2025 AM - BugFix U56
+          if(!checkOnlyFormat){
+              List<Account> acc = [SELECT Id FROM Account WHERE AQP_Partita_IVA__c = :vatNumber];
             if(acc.size()>0){
                 return 'Esiste già un\'Account con la seguente partita IVA. Procedere con la ricerca per P.IVA.';
             }
-      integer primacifra  = Integer.valueof(vatNumber.substring(0,1));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - primacifra : '+primacifra );
-      integer secondacrifa  = Integer.valueof(vatNumber.substring(1,2))*2 > 9? Integer.valueof(vatNumber.substring(1,2))*2 -9 : Integer.valueof(vatNumber.substring(1,2))*2;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - secondacrifa : '+secondacrifa );
-      integer terzacifra  = Integer.valueof(vatNumber.substring(2,3));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - terzacifra : '+terzacifra );
-      integer quartacifra  = Integer.valueof(vatNumber.substring(3,4))*2> 9? Integer.valueof(vatNumber.substring(3,4))*2 -9 : Integer.valueof(vatNumber.substring(3,4))*2;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - quartacifra : '+quartacifra );
-      integer quintacifra  = Integer.valueof(vatNumber.substring(4,5));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - quintacifra : '+quintacifra );
-      integer sestacifra  = Integer.valueof(vatNumber.substring(5,6))*2> 9? Integer.valueof(vatNumber.substring(5,6))*2 -9 : Integer.valueof(vatNumber.substring(5,6))*2;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - sestacifra : '+sestacifra );
-      integer settimacifra  = Integer.valueof(vatNumber.substring(6,7));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - settimacifra : '+settimacifra );
-      integer ottavacifra  = Integer.valueof(vatNumber.substring(7,8))*2> 9? Integer.valueof(vatNumber.substring(7,8))*2 -9 : Integer.valueof(vatNumber.substring(7,8))*2;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - ottavacifra : '+ottavacifra );
-      integer nonacifra  = Integer.valueof(vatNumber.substring(8,9));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - nonacifra : '+nonacifra );
-      integer decimacifra  = Integer.valueof(vatNumber.substring(9,10))*2> 9? Integer.valueof(vatNumber.substring(9,10))*2 -9 : Integer.valueof(vatNumber.substring(9,10))*2;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - decimacifra : '+decimacifra );
-      integer checkdigit  = Integer.valueof(vatNumber.substring(10,11));
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - checkdigit : '+checkdigit );
+          }
+          //END 19/11/2025 AM - BugFix U56
       
-      integer x = primacifra + terzacifra + quintacifra + settimacifra + nonacifra;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - x : '+x );
-      integer y = secondacrifa + quartacifra + sestacifra + ottavacifra + decimacifra;
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - y : '+y );
-      integer t = Math.mod(x+y,10);
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - t : '+t );
-      integer c =  Math.mod(10-t,10);
-      system.debug(logginglevel.debug, 'PartitaIVA_Helper - chechPIVA - c : '+c );
-      if (String.valueof(checkdigit).equals(String.Valueof(c)) && vatNumber.length()<=11)
+          Integer primacifra = Integer.valueOf(vatNumber.substring(0, 1));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - primacifra : ' + primacifra);
+          Integer secondacrifa = Integer.valueOf(vatNumber.substring(1, 2)) * 2 > 9 ? Integer.valueOf(vatNumber.substring(1, 2)) * 2 - 9 : Integer.valueOf(vatNumber.substring(1, 2)) * 2;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - secondacrifa : ' + secondacrifa);
+          Integer terzacifra = Integer.valueOf(vatNumber.substring(2, 3));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - terzacifra : ' + terzacifra);
+          Integer quartacifra = Integer.valueOf(vatNumber.substring(3, 4)) * 2 > 9 ? Integer.valueOf(vatNumber.substring(3, 4)) * 2 - 9 : Integer.valueOf(vatNumber.substring(3, 4)) * 2;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - quartacifra : ' + quartacifra);
+          Integer quintacifra = Integer.valueOf(vatNumber.substring(4, 5));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - quintacifra : ' + quintacifra);
+          Integer sestacifra = Integer.valueOf(vatNumber.substring(5, 6)) * 2 > 9 ? Integer.valueOf(vatNumber.substring(5, 6)) * 2 - 9 : Integer.valueOf(vatNumber.substring(5, 6)) * 2;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - sestacifra : ' + sestacifra);
+          Integer settimacifra = Integer.valueOf(vatNumber.substring(6, 7));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - settimacifra : ' + settimacifra);
+          Integer ottavacifra = Integer.valueOf(vatNumber.substring(7, 8)) * 2 > 9 ? Integer.valueOf(vatNumber.substring(7, 8)) * 2 - 9 : Integer.valueOf(vatNumber.substring(7, 8)) * 2;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - ottavacifra : ' + ottavacifra);
+          Integer nonacifra = Integer.valueOf(vatNumber.substring(8, 9));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - nonacifra : ' + nonacifra);
+          Integer decimacifra = Integer.valueOf(vatNumber.substring(9, 10)) * 2 > 9 ? Integer.valueOf(vatNumber.substring(9, 10)) * 2 - 9 : Integer.valueOf(vatNumber.substring(9, 10)) * 2;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - decimacifra : ' + decimacifra);
+          Integer checkdigit = Integer.valueOf(vatNumber.substring(10, 11));
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - checkdigit : ' + checkdigit);
+
+          Integer x = primacifra + terzacifra + quintacifra + settimacifra + nonacifra;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - x : ' + x);
+          Integer y = secondacrifa + quartacifra + sestacifra + ottavacifra + decimacifra;
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - y : ' + y);
+          Integer t = Math.mod(x + y, 10);
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - t : ' + t);
+          Integer c = Math.mod(10 - t, 10);
+          System.debug(LoggingLevel.DEBUG, 'PartitaIVA_Helper - chechPIVA - c : ' + c);
+          if (String.valueOf(checkdigit).equals(String.valueOf(c)))
         return CONSTANT_OK;
       else
         return PIVA_NOT_VALID;
       
     }
     catch(Exception e){
-      system.debug(logginglevel.error, 'Unandled exeption in PartitaIVA_Helper :' +e.getMessage() );
+          System.debug(LoggingLevel.ERROR, 'Unandled exeption in PartitaIVA_Helper :' + e.getMessage());
       return e.getMessage();
     }
   

@@ -10,6 +10,7 @@ public with sharing class AQP_ContactTriggerHandler {
 
         validateEmailUniqueness(triggerNew, null, targetRtId);
         validateFiscalCode(triggerNew, null, targetRtId);
+        validateVatNumber(triggerNew, null, targetRtId);
     }
 
     public static void beforeUpdate(List<Contact> triggerNew, Map<Id, Contact> oldMap) {
@@ -20,6 +21,7 @@ public with sharing class AQP_ContactTriggerHandler {
 
         validateEmailUniqueness(triggerNew, oldMap, targetRtId);
         validateFiscalCode(triggerNew, oldMap, targetRtId);
+        validateVatNumber(triggerNew, oldMap, targetRtId);
     }
 
     private static void validateFiscalCode(List<Contact> contacts, Map<Id, Contact> oldMap, Id targetRtId) {
@@ -113,6 +115,32 @@ public with sharing class AQP_ContactTriggerHandler {
         }
     }
 
+    private static void validateVatNumber(List<Contact> contacts, Map<Id, Contact> oldMap, Id targetRtId) {
+        for (Contact contactRecord : contacts) {
+            if (contactRecord.RecordTypeId != targetRtId) {
+                continue;
+            }
+
+            if (oldMap != null && !hasRelevantChanges(contactRecord, oldMap.get(contactRecord.Id))) {
+                continue;
+            }
+
+            if (!validateRequiredFields(contactRecord)) {
+                continue;
+            }
+
+            if (String.isBlank(contactRecord.AQP_Partita_IVA__c)) {
+                continue;
+            }
+
+            String esito = AQP_Partita_IVA_check.chechPIVA(contactRecord.AQP_Partita_IVA__c, true);
+
+            if (esito != AQP_Partita_IVA_check.CONSTANT_OK) {
+                contactRecord.AQP_Partita_IVA__c.addError(esito);
+            }
+        }
+    }
+
     private static Boolean hasRelevantChanges(Contact newRecord, Contact oldRecord) {
         if (oldRecord == null) {
             return true;
@@ -120,6 +148,7 @@ public with sharing class AQP_ContactTriggerHandler {
 
         return newRecord.RecordTypeId != oldRecord.RecordTypeId ||
             newRecord.AQP_Codice_Fiscale__c != oldRecord.AQP_Codice_Fiscale__c ||
+            newRecord.AQP_Partita_IVA__c != oldRecord.AQP_Partita_IVA__c ||
             newRecord.FirstName != oldRecord.FirstName ||
             newRecord.LastName != oldRecord.LastName;
     }
