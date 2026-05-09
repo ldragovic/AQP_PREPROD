@@ -159,4 +159,92 @@ public with sharing class AQP_SAP_SynchIntegrazioniTest {
         AQP_SAP_SynchIntegrazioni.callGetUnfreezeBP(cf);
         Test.stopTest();
     }
+
+    @IsTest
+    public static void test_getUnfreezeBusinessPartnerRaw() {
+        String cf = 'RSSMRA85M01H501Z';
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new Mock_UnfreezeBp_01());
+        AQP_SAP_SynchIntegrazioni.getUnfreezeBPResponse resp = AQP_SAP_SynchIntegrazioni.getUnfreezeBusinessPartnerRaw(cf);
+        Test.stopTest();
+        System.assertNotEquals(null, resp);
+        System.assertEquals('OK', resp.Status_Code);
+        System.assertEquals('BP1234567890', resp.BUT000_BUSINESS_PARTNER);
+    }
+
+    @IsTest
+    public static void test_applyUnfreezeBusinessPartnerResponse_notOk_returnsNull() {
+        AQP_SAP_SynchIntegrazioni.getUnfreezeBPResponse resp = new AQP_SAP_SynchIntegrazioni.getUnfreezeBPResponse();
+        resp.Status_Code = 'KO';
+        Id bpId = AQP_SAP_SynchIntegrazioni.applyUnfreezeBusinessPartnerResponse(resp, 'test');
+        System.assertEquals(null, bpId);
+    }
+
+    @IsTest
+    public static void test_applyUnfreezeBusinessPartnerResponse_null_returnsNull() {
+        Id bpId = AQP_SAP_SynchIntegrazioni.applyUnfreezeBusinessPartnerResponse(null, 'test');
+        System.assertEquals(null, bpId);
+    }
+
+    @IsTest
+    public static void test_sistemaResponse_replacements() {
+        String body =
+            '{"BUT000_BIRTHDATE":"0000-00-00","FKKVKP_ AZAWE":"X","BUT021_FS_ IND_STANDARD":"S","FKKVKP_ZZFINE_AGEV": "","x":"--"}';
+        String out = AQP_SAP_SynchIntegrazioni.sistemaResponse(body);
+        System.assert(out.contains('"BUT000_BIRTHDATE":null'));
+        System.assert(out.contains('FKKVKP_AZAWE'));
+        System.assert(out.contains('BUT021_FS_IND_STANDARD'));
+        System.assert(out.contains('"FKKVKP_ZZFINE_AGEV": null'));
+    }
+
+    @IsTest
+    public static void test_inserisciIndirizzi_and_inserisciConti_Contrattuali() {
+        AQP_SAP_SynchIntegrazioni.ADDRESSES a = new AQP_SAP_SynchIntegrazioni.ADDRESSES();
+        a.ADRC_ADDRNUMBER = 'ADDR-UNIT-001';
+        a.ADRC_STREET = 'Via Roma';
+        a.ADRC_HOUSE_NUM1 = '10';
+        a.ADRC_CITY1 = 'Bari';
+        a.ADRC_REGION = 'BA';
+        a.ADRC_POST_CODE1 = '70121';
+        a.ADRC_COUNTRY = 'IT';
+
+        Map<String, Id> premiseMap = AQP_SAP_SynchIntegrazioni.inserisciIndirizzi(new List<AQP_SAP_SynchIntegrazioni.ADDRESSES>{ a });
+        System.assertEquals(true, premiseMap.containsKey('ADDR-UNIT-001'));
+        AQP_SAP_SynchIntegrazioni.inserisciConti_Contrattuali(
+            new List<AQP_SAP_SynchIntegrazioni.Conti_Contrattuali>(),
+            null,
+            premiseMap
+        );
+    }
+
+    @IsTest
+    public static void test_applyUnfreezeBusinessPartnerResponse_success() {
+        AQP_SAP_SynchIntegrazioni.getUnfreezeBPResponse resp = new AQP_SAP_SynchIntegrazioni.getUnfreezeBPResponse();
+        resp.Status_Code = 'OK';
+        resp.Status_Message = 'OK';
+        resp.BUT000_BUSINESS_PARTNER = 'BP-UNIT-002';
+        resp.BUT000_BPKIND = 'Z011';
+        resp.BUT000_NAME_ORG1 = 'SPS';
+        resp.BUT000_NAME_FIRST = '';
+        resp.BUT000_NAME_LAST = '';
+        resp.BUT021_FS_ADDRNUMBER = 'ADDR-UNIT-002';
+        resp.ADDRESSES = new List<AQP_SAP_SynchIntegrazioni.ADDRESSES>();
+        resp.Conti_Contrattuali = new List<AQP_SAP_SynchIntegrazioni.Conti_Contrattuali>();
+
+        AQP_SAP_SynchIntegrazioni.ADDRESSES addr = new AQP_SAP_SynchIntegrazioni.ADDRESSES();
+        addr.ADRC_ADDRNUMBER = 'ADDR-UNIT-002';
+        addr.ADRC_STREET = 'Via Test';
+        addr.ADRC_HOUSE_NUM1 = '1';
+        addr.ADRC_CITY1 = 'Bari';
+        addr.ADRC_REGION = 'BA';
+        addr.ADRC_POST_CODE1 = '70100';
+        addr.ADRC_COUNTRY = 'IT';
+        resp.ADDRESSES.add(addr);
+
+        Id bpId = AQP_SAP_SynchIntegrazioni.applyUnfreezeBusinessPartnerResponse(resp, 'test-success');
+        System.assertNotEquals(null, bpId);
+
+        Account bp = [SELECT Id, AQP_Business_Partner__c FROM Account WHERE Id = :bpId LIMIT 1];
+        System.assertEquals('BP-UNIT-002', bp.AQP_Business_Partner__c);
+    }
 }

@@ -2,7 +2,7 @@
 private class AQP_ApexEngineValidationTest {
     @testSetup
     private static void prepareTestData() {
-  
+
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
         .withAttivo(true)
         .withProcesso('Letturazione')
@@ -20,15 +20,44 @@ private class AQP_ApexEngineValidationTest {
         .withAbitato()
         .withDataRichiesta(System.now())
         .withStep(2)
-        .buildAndSave();
-
+        .build();
+        caseLetturazione.AQP_Moroso__c='NO';
+        caseLetturazione.Esito__c='Positivo';
+        caseLetturazione.AQP_Stato_Preventivo__c='PIPPO';
+        caseLetturazione.AQP_DataRispostaScrittaSend__c=Datetime.valueOf('2023-07-14 00:00:00');
+        caseLetturazione.AQP_Lavori_completati__c=true;
+        caseLetturazione.AQP_Oneri_da_addebitare__c='true';
+        caseLetturazione.AQP_Data_Invio_Parere__c=System.today();
+        caseLetturazione.AQP_EsitoAnalisiPDR_CodErr__c='ZRAT_MSG015;ZRAT_MSG018;ZRAT_MSG020;ZRAT_MSG024;ZRAT_MSG026;';
+        caseLetturazione.AQP_Tipologia__c='Dilazione';
+        insert caseLetturazione;
+        AQP_Checklist_Item__c itemCheck = new AQP_Checklist_Item__c();
+        itemCheck.AQP_Codice_Documento__c = '10';
+        itemCheck.AQP_Case__c = caseLetturazione.Id;
+        itemCheck.AQP_Obbligatorio_per_l_accettazione__c = 'Y';
+        insert itemCheck;
+        AQP_Checklist_Item__c itemCheck2 = new AQP_Checklist_Item__c();
+        itemCheck2.AQP_Codice_Documento__c = '10';
+        itemCheck2.AQP_Case__c = caseLetturazione.Id;
+        itemCheck2.AQP_Obbligatorio_per_l_esecuzione__c = 'Y';
+        insert itemCheck2;
         Account testAccount = new AQP_TestDataFactory.AccountBuilder()
             .withName('Test Account')
             .withBusinessPartner('1000037599')
             .withContoContrattuale('200001108657')
             .buildAndSave();
         vlocity_cmt__ServicePoint__c serpo = AQP_TestSetupClass.creaServicePoint();
-
+        List<Fattura__c> fatture = new List<Fattura__c>();
+        fatture.add(new Fattura__c(
+                Case__c = caseLetturazione.Id,
+                RecordTypeId = AQP_Constants.FATTURE_RATEIZZAZIONE_RECORDTYPEID,
+                AQP_CheckedPDR__c = true,
+                AQP_Numero_Fattura__c = 'FAT123',
+                Name = 'Fattura Test 1',
+                AQP_PdrAttivo__c = 'testpdrAttivo',
+                AQP_Tipo_PDR__c = 'Senza Acconto'
+        ));
+        insert fatture;
         vlocity_cmt__ServicePoint__c s = new vlocity_cmt__ServicePoint__c();
         vlocity_cmt__Premises__c prem = new vlocity_cmt__Premises__c();
         prem.vlocity_cmt__UnitNumber__c = '12';
@@ -86,7 +115,7 @@ private class AQP_ApexEngineValidationTest {
 
         AQP_Indicatore_Arera__c indicatore10 = new AQP_TestDataFactory.IndicatoreAreraBuilder('IA10').withDurata(5).withTempoNotificaScadenza(20).withBusinessHours(AQP_TestDataFactory.getBusinessHours('AQP Calendar')).withUnitaDiTempo('Giorni').buildAndSave();
         AQP_Indicatore_Arera__c indicatore05 = new AQP_TestDataFactory.IndicatoreAreraBuilder('IA05CS-IA06CS').withDurata(5).withTempoNotificaScadenza(20).withBusinessHours(AQP_TestDataFactory.getBusinessHours('AQP Calendar')).withUnitaDiTempo('Giorni').buildAndSave();
-    
+
         
         Case tktPadre = new AQP_TestDataFactory.CaseBuilder(AQP_Constants.NUOVO_ALLACCIO_RECORDTYPEID, taxNuovoAllaccio.Id)
             .withAccount(testAccount.Id)
@@ -101,6 +130,8 @@ private class AQP_ApexEngineValidationTest {
             .buildAndSave();
             tktPadre.AQP_Stato_Preventivo__c = 'ULTI';
             tktPadre.AQP_Contatore_Accessibile__c = 'No';
+            tktPadre.AQP_Data_esecuzione_appuntamento__c = Datetime.valueOf('2023-07-14 00:00:00');
+            tktPadre.AQP_Data_appuntamento_concordato__c = Date.valueOf('2023-08-14');
             update tktPadre;
 
         Case caseNuovoAllaccioPadre = new AQP_TestDataFactory.CaseBuilder(Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get(taxNuovoAllaccio.AQP_Record_Type_DeveloperName__c).getRecordTypeId(), taxNuovoAllaccio.Id)
@@ -117,7 +148,9 @@ private class AQP_ApexEngineValidationTest {
             caseNuovoAllaccioPadre.AQP_Stato_Preventivo__c = 'ULTI';
             caseNuovoAllaccioPadre.AQP_Contatore_Accessibile__c = 'No';
             caseNuovoAllaccioPadre.AQP_Tipologia__c = 'Rateizzazione';
-            caseNuovoAllaccioPadre.AQP_Impianto_Padre__c = s.id; 
+            caseNuovoAllaccioPadre.AQP_Impianto_Padre__c = s.id;
+        caseNuovoAllaccioPadre.AQP_Data_esecuzione_appuntamento__c = Datetime.valueOf('2023-07-14 00:00:00');
+        caseNuovoAllaccioPadre.AQP_Data_appuntamento_concordato__c = Date.valueOf('2023-08-14');
             update caseNuovoAllaccioPadre;
 
             Task task = new Task(Subject = 'Task Test', WhatId = tktPadre.Id, Status = 'Open');
@@ -436,9 +469,6 @@ private class AQP_ApexEngineValidationTest {
         String tkPadre = [SELECT AQP_Ticket_ID__c FROM Case WHERE AQP_Processo__c = 'NuovoAllaccio' AND ParentId != null LIMIT 1].id;    
         List<AQP_ApexEngineValidation.Validazione> lsValidazione = new List<AQP_ApexEngineValidation.Validazione>();
         List<String> ls = new List<String>{
-            'verificaCampoStringa',
-            'verificaCampoStringaLookup',
-            'verificaCampoCheckbox',
             'confrontoDate',
             'warningTextEleg',
            // 'maxNumFattureRelatedToCase',
@@ -449,7 +479,7 @@ private class AQP_ApexEngineValidationTest {
         for (String t : ls) {
             AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
             val.Validazione = t;
-            val.Parametri = 'Id#Id#Id';
+            val.Parametri = '';
             lsValidazione.add(val);
         }
         Map<String, Object> inputs = new Map<String, Object>{
@@ -475,15 +505,18 @@ static void invokeMethodTestD() {
         'verificaCampoCheckbox',
         'confrontoDate',
         'warningTextEleg',
+            'controlliAccolloDebitoria',
+            'checkPianoRataStampaPdR',
+            'checkDataInizio',
+            'checkRateizzazioneValidation',
+            'checkPianoRataStampaPdR'
        // 'maxNumFattureRelatedToCase',
-        'checkCaseRecordRelazionati',
-        'campiMutuaEsclusione'
     };
 
     for (String t : ls) {
         AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
         val.Validazione = t;
-        val.Parametri = '';
+        val.Parametri = 'AQP_Causale_Rilevazione_Lettura__c#null#E necessario specificare la rilevazione della lettura in campo, valorizzando obbligatoriamente il campo Causale Rilevazione Lettura';
         lsValidazione.add(val);
     }
     Map<String, Object> inputs = new Map<String, Object>{
@@ -506,11 +539,14 @@ o_(")(")
 
 @isTest
 static void invokeMethodTest() {
-    
-    Id idCase = [SELECT id FROM case WHERE AQP_Macrocategoria__c = 'Letturazione' LIMIT 1].Id;
+    Case c = [SELECT id FROM case WHERE AQP_Macrocategoria__c = 'Letturazione' LIMIT 1];
+    c.ContactId=null;
+    c.AQP_Data_richiesta__c=null;
+    c.Esito__c='Negativo';
+    update c;
     List<AQP_ApexEngineValidation.Validazione> lsValidazione = new List<AQP_ApexEngineValidation.Validazione>();
     List<String> ls = new List<String>{
-        'contrattoPresenteSulCase', 'bpPresenteSulCase', 'caPresenteSulCase', 'contactPresenteSulCase', 'chiusuraCase'
+        'contrattoPresenteSulCase', 'bpPresenteSulCase', 'caPresenteSulCase', 'contactPresenteSulCase', 'chiusuraCase','chiusuraCaseVolturaPositiva','chiusuraCase','dataRichiestaPresenteSulCase','chiusuraNegataEsitoPositivo'
     };
     for (String s : ls) {
         AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
@@ -518,7 +554,7 @@ static void invokeMethodTest() {
         lsValidazione.add(val);
     }
     Map<String, Object> inputs = new Map<String, Object>{
-        'caseId' => idCase,
+        'caseId' => c.Id,
         'ListaValidazioni' => lsValidazione,
         'arguments' => new List<Object>()
     };
@@ -630,7 +666,7 @@ static void invokeMethodTest6() {
     for (String s : ls) {
         AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
         val.Validazione = s;
-        val.Parametri = 'Id#Id#Id';
+        val.Parametri = 'AQP_Causale_Rilevazione_Lettura__c#null#E\' necessario specificare la rilevazione della lettura in campo, valorizzando obbligatoriamente il campo Causale Rilevazione Lettura';
         lsValidazione.add(val);
     }
     Map<String, Object> inputs = new Map<String, Object>{
@@ -763,11 +799,20 @@ static void invokeMethodTest10() {
 
 @isTest
 static void invokeMethodTest11() {
-    
-    Id idCase = [SELECT id FROM case WHERE AQP_Macrocategoria__c = 'Letturazione' LIMIT 1].Id;
+    Account a = new AQP_TestDataFactory.AccountBuilder()
+            .withName('Test3 Account')
+            .withBusinessPartner('100003759d9')
+            .withContoContrattuale('2000055508657')
+            .buildAndSave();
+    Case c = [SELECT id FROM case WHERE AQP_Macrocategoria__c = 'Letturazione' LIMIT 1];
+    Contact cc = new Contact(FirstName = 'Mario', LastName = 'Rossi', Email = 'mario.rossi@example.com', AccountId = a.Id);
+    insert cc;
+    c.ContactId=cc.Id;
+    c.Esito__c=null;
+    update c;
     List<AQP_ApexEngineValidation.Validazione> lsValidazione = new List<AQP_ApexEngineValidation.Validazione>();
     List<String> ls = new List<String>{
-        'numAutorizzazioneScaricoPresenteSulCase', 'oneriDaAddebitarePresenteSulCase', 'itemChecklistObbligatoriAccettazione', 'itemChecklistObbligatoriEsecuzione', 'statoCaseInLavorazione'
+        'numAutorizzazioneScaricoPresenteSulCase', 'oneriDaAddebitarePresenteSulCase', 'itemChecklistObbligatoriAccettazione', 'itemChecklistObbligatoriEsecuzione', 'statoCaseInLavorazione','controlliAccolloDebitoria','chiusuraCasePositiva','chiusuraCaseVolturaNegativa','checkSCMT','checkScaricoMigrato','controlliAccolloDebitoriaSC','checkLetturaValidator','chiusuraCaseVolturaPositiva','checkDataRispostaScritta','statoPreventivoInUlti','contactPresenteSulCase','chiusuraFatturaRateizzazione'
     };
     for (String s : ls) {
         AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
@@ -775,7 +820,7 @@ static void invokeMethodTest11() {
         lsValidazione.add(val);
     }
     Map<String, Object> inputs = new Map<String, Object>{
-        'caseId' => idCase,
+        'caseId' => c.Id,
         'ListaValidazioni' => lsValidazione,
         'arguments' => new List<Object>()
     };
@@ -783,5 +828,71 @@ static void invokeMethodTest11() {
     new AQP_ApexEngineValidation().invokeMethod('Test', inputs, new Map<String, Object>(), new Map<String, Object>());
     Test.stopTest();
 }
+    @isTest
+    static void invokeMethodTest12() {
+        Case c = [SELECT id FROM case WHERE AQP_Macrocategoria__c = 'Letturazione' LIMIT 1];
+        List<AQP_ApexEngineValidation.Validazione> lsValidazione = new List<AQP_ApexEngineValidation.Validazione>();
+        List<String> ls = new List<String>{
+                'contactPresenteSulCase',
+                'chiusuraFatturaRateizzazione',
+                'chiusuraNegataEsitoPositivo',
+                'dataEsecuzioneAppuntamentoPresenteSulCase',
+                'checkPianoRataStampaPdR',
+                'checkDataInizio',
+                'checkRateizzazioneValidation',
+                'checkPianoRataStampaPdR'
+        };
+        for (String s : ls) {
+            AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
+            val.Validazione = s;
+            lsValidazione.add(val);
+        }
+        Map<String, Object> inputs = new Map<String, Object>{
+                'caseId' => c.Id,
+                'ListaValidazioni' => lsValidazione,
+                'arguments' => new List<Object>()
+        };
+        Test.startTest();
+        new AQP_ApexEngineValidation().invokeMethod('Test', inputs, new Map<String, Object>(), new Map<String, Object>());
+        Test.stopTest();
 
+    }
+    @isTest
+    static void invokeMethodTest13() {
+        Case c = [SELECT id FROM case WHERE  AQP_Macrocategoria__c = 'Letturazione' LIMIT 1];
+        List<AQP_ApexEngineValidation.Validazione> lsValidazione = new List<AQP_ApexEngineValidation.Validazione>();
+        List<String> ls = new List<String>{
+                'contactPresenteSulCase'
+        };
+        for (String s : ls) {
+            AQP_ApexEngineValidation.Validazione val = new AQP_ApexEngineValidation.Validazione();
+            val.Validazione = s;
+            lsValidazione.add(val);
+        }
+        Map<String, Object> inputs = new Map<String, Object>();
+        Map<String, Object> nuovoTask = new Map<String, Object>{
+                'Azione' => 'chiamaIntegrazione',
+                'Parametri' => 'chiusuravoltura#altroParametro'
+        };
+        List<Object> dmNuovoTaskList = new List<Object>{ nuovoTask };
+        inputs.put('DM_Nuovo_Task', dmNuovoTaskList);
+        Map<String, Object> drGestisciTaskCase = new Map<String, Object>{
+                'Esito' => AQP_Constants.CASE_ESITO_NEGATIVO,
+                'Causale' => 'Causale di test'
+        };
+        Map<String, Object> drGestisciTaskTask = new Map<String, Object>{
+                'case' => drGestisciTaskCase
+        };
+        Map<String, Object> drGestisciTask = new Map<String, Object>{
+                'task' => drGestisciTaskTask
+        };
+        inputs.put('DR_Gestisci_Task', drGestisciTask);
+        inputs.put('caseId', c.Id);            // Id del case da usare
+        inputs.put('ListaValidazioni', lsValidazione);
+        inputs.put('arguments', new List<Object>());
+        Test.startTest();
+        new AQP_ApexEngineValidation().invokeMethod('Test', inputs, new Map<String, Object>(), new Map<String, Object>());
+        Test.stopTest();
+
+    }
 }

@@ -641,7 +641,9 @@ private with sharing class AQPEngineFlow_Test {
 
     @isTest 
     static void runEngineChiusuraVolturaAccolloDebitoriaTest() {
-        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder().withAttivo(true).withProcesso('Letturazione').withSommarioRichiesta('Lettura').withSottoclasse('Servizi Rilevazione').withTipoRichiesta('Letturazione').withVerbale('Verbale Installazione Lettura Contatore').withName('Letturazione - Servizi Rilevazione - Lettura').buildAndSave();
+        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder().withAttivo(true).withProcesso('Letturazione').withSommarioRichiesta('Lettura').withSottoclasse('Servizi Rilevazione').withTipoRichiesta('Letturazione').withVerbale('Verbale Installazione Lettura Contatore').withName('Letturazione - Servizi Rilevazione - Lettura').build();
+        tassonomia.AQP_Record_Type_DeveloperName__c = 'Voltura';
+        insert tassonomia;
         Case caseLetturazione = new AQP_TestDataFactory.CaseBuilder(AQP_Constants.letturazione_RecordTypeId, tassonomia.Id).withMacroCategoria('Letturazione').withCategoria('Servizi Rilevazione').withSottoCategoria('Lettura')/*.withContract(new AQP_TestDataFactory.ContractBuilder().buildAndSave().Id)*/.build();
         vlocity_cmt__Premises__c premises = new vlocity_cmt__Premises__c();
         insert premises;
@@ -649,7 +651,7 @@ private with sharing class AQPEngineFlow_Test {
         serv.vlocity_cmt__PremisesId__c = premises.Id;
         insert serv;
         caseLetturazione.AQP_Service_Point__c = serv.Id;
-        caseLetturazione.AQP_AccolloDebitoria__c = 'SI';
+        caseLetturazione.AQP_AccolloDebitoria__c = 'NO';
         insert caseLetturazione;
         /*AQP_Motivo_Attesa__c motivoAttesa = new AQP_TestDataFactory.MotivoAttesaBuilder(tassonomia.Id, AQP_Constants.MOTIVO_ATTESA_STATO_ATTIVO, 'Attesa AQP', 'AQP').buildAndSave();
         AQP_Indicatore_Arera__c indicatore = new AQP_TestDataFactory.IndicatoreAreraBuilder('Tipizzazione').withDurata(5).withTempoNotificaScadenza(2).withBusinessHours(AQP_TestDataFactory.getBusinessHours('AQP Calendar')).withUnitaDiTempo('Giorni').buildAndSave();

@@ -1,9 +1,8 @@
-public class AQP_SchedaClienteRequestGenerator {
+public without sharing class AQP_SchedaClienteRequestGenerator {
     //SIMONE PICCINELLI
     public static Boolean onlyBP;
     public static HttpRequest fattureRequest(Id recordId, String contesto, String exbel, String numContratto, String codiceCA) {
         HttpRequest req = new HttpRequest();
-
         try {
             AQP_Integrazioni__c infoIntegrazione = AQP_Integrazioni__c.getInstance('AQP_SAP_Fatture');
             Account bp = getBPfromId(recordId);
@@ -204,7 +203,6 @@ public class AQP_SchedaClienteRequestGenerator {
 
     public static HttpRequest estrattoContoRequest(Id recordId, String contesto, String nDocumento, String faden, String flagParite, String flagTipoPartite, String flagSolleciti, String flagRate, Decimal sogliaMin, Decimal sogliaMax, String codiceCA) {
         HttpRequest req = new HttpRequest();
-
         if (faden == null) {
             /* START MOD 15/11/2023 Author:a.musto@almaviva.it */
             /**
@@ -235,9 +233,9 @@ public class AQP_SchedaClienteRequestGenerator {
                     reqBody.put('I_VKONT', '');
                     reqBody.put('I_VERTRAG', '');
                 } else {
-                    reqBody.put('I_GPART', c.AQP_BP_Uscente__r.AQP_Business_Partner__c);
+                    reqBody.put('I_GPART','');
                     reqBody.put('I_VKONT', c.AQP_CA_Uscente__r.AQP_Conto_Contrattuale__c);
-                    reqBody.put('I_VERTRAG', c.AQP_ContrattoOriginario__r.AQP_Numero_Contratto__c);
+                    reqBody.put('I_VERTRAG', c.AQP_Contract__r.AQP_Numero_Contratto__c);
                 }
             } else {
                 reqBody.put('I_GPART', getCodiceCliente(bp));

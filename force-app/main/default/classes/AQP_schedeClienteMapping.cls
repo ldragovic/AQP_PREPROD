@@ -79,7 +79,7 @@ public class AQP_schedeClienteMapping {
             Map<String, Object> objFiltrata = new Map<String, Object>();
             for (String objKey : obj.keySet()) {
                 if (colonneDevNames.contains(objKey)) {
-                    Object temp = obj.get(objKey) != null ? obj.get(objKey) : '';
+                    Object temp = obj.get(objKey)!=null?obj.get(objKey):'';
                     if (temp.toString().contains('"')) {
                         temp = temp.toString().replace('"', '');
                     }

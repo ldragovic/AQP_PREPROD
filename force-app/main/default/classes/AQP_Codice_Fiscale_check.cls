@@ -282,9 +282,9 @@ public without sharing class AQP_Codice_Fiscale_check {
 
 
     }
-
+ 
     @AuraEnabled
-    public static String CheckFiscalCode(String cf)
+    public static String CheckFiscalCodeOnlyCF(String cf)
     {
         if(!String.isBlank(cf))
         {

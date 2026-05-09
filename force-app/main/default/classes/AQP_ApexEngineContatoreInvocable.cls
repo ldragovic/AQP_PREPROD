@@ -33,7 +33,7 @@ global with sharing class AQP_ApexEngineContatoreInvocable {
         //chiamata IP con fase successiva faseSuccList[input[0].index] e operazione successiva operaSuccList[input[0].index]
 
         String procedureName = 'AQP_Motore_Posiziona';
-        String procedureNameMotoreAuto = 'AQP_Motore_Automatico';
+        String procedureNameMotoreAuto = 'AQPMotoreRecessoN_Automatico';
         Map<String, Object> ipInput = new Map<String, Object>();
         Map<String, Object> ipInputAuto = new Map<String, Object>();
         Map<String, Object> ipOutput = new Map<String, Object>();

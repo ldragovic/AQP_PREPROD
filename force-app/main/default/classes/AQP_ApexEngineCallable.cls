@@ -460,7 +460,7 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
             //            caseList[0].Status = AQP_Constants.CASE_STATO_IN_ATTESA;
             if (!parametriList.isEmpty()) {
                 List<AQP_Motivo_Attesa__c> motAttList = [
-                    SELECT Id, AQP_Tassonomia__c, AQP_Stato__c, AQP_Causale__c, AQP_Responsabilit__c, AQP_Blocca_Mailestone__c,AQP_Attesa_non_operativa__c
+                    SELECT Id, AQP_Tassonomia__c, AQP_Stato__c, AQP_Causale__c, AQP_Responsabilit__c, AQP_Blocca_Mailestone__c, AQP_Attesa_non_operativa__c
                     FROM AQP_Motivo_Attesa__c
                     WHERE AQP_Tassonomia__c = :caseList[0].AQP_Tassonomia__c AND AQP_Stato__c = :AQP_Constants.MOTIVO_ATTESA_STATO_ATTIVO AND AQP_Causale__c = :causale AND AQP_Responsabilit__c = :resp
                     LIMIT 1
@@ -477,10 +477,10 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                     /* END MOD 06/11/2023 Author:a.musto@almaviva.it CR => Adattamento Causali d'attesa*/
                     try {
                         insert caus;
-                        if(!motAttList[0].AQP_Attesa_non_operativa__c){
-                            caseList[0].Status= AQP_Constants.CASE_STATO_IN_ATTESA;
-                            update caseList[0];
-                        }
+                                        if (!motAttList[0].AQP_Attesa_non_operativa__c) {
+                                            caseList[0].Status = AQP_Constants.CASE_STATO_IN_ATTESA;
+                                            update caseList[0];
+                                        }
                         //ritorno.MotivoAttesa = motAttList[0].Id;
                         ritorno.Stato = true;
                         return ritorno;
@@ -906,9 +906,21 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
             //[START MOD FI 12/09/2023]  @Author:f.irrissuto@almaviva.it @Description: CompletamentoDati
             else if ('completamentoDati'.equalsIgnoreCase(nomeIntegrazione)) {
                 AQP_ApexIntegrazioni.completamentoDatiReturn(caseId);
-            }
-            else if ('annullamentoLavoriAQPTech'.equalsIgnoreCase(nomeIntegrazione)){
+            } else if ('annullamentoLavoriAQPTech'.equalsIgnoreCase(nomeIntegrazione)) {
                 AQP_ApexIntegrazioni.annullamentoLavoriAQPTechReturn(caseId);
+            }
+            //Check Lettura
+            else if ('checkLettura'.equalsIgnoreCase(nomeIntegrazione)) {
+                AQP_ApexIntegrazioni.getCheckLetturaReturn(caseId);
+            }
+            //Esegui Voltura
+            else if ('WfSapVoltura'.equalsIgnoreCase(nomeIntegrazione)) {
+                AQP_ApexIntegrazioni.getEseguiVolturaReturn(caseId);
+            }else if ('RegistrazionePdr'.equalsIgnoreCase(nomeIntegrazione)) {
+                AQP_ApexIntegrazioni.getRegistrazionePdRReturn(caseId);
+            }
+            else if ('StampaPDR'.equalsIgnoreCase(nomeIntegrazione)) {
+                AQP_ApexIntegrazioni.getStampaPdRReturn(caseId);
             }
             //[END MOD FI 12/09/2023]  @Author:f.irrissuto@almaviva.it @Description: CompletamentoDati
             //[START MOD FI 14/09/2023]  @Author:Carmine O'Producer @Description: WFSAP
@@ -1006,6 +1018,8 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                 ritornoCond = AQP_ApexCondizioni.necessariaBonifica(caseId);
             } else if ('checkEsitoChiusuraAnticpata'.equalsIgnoreCase(nomeIntegrazione)) {
                 ritornoCond = AQP_ApexCondizioni.checkEsitoChiusuraAnticpata(caseId);
+            }else if ('controlloStatoImpianto'.equalsIgnoreCase(nomeIntegrazione)) {
+                ritornoCond = AQP_ApexCondizioni.controlloStatoImpianto(caseId);
             }
             //[START MOD RM 29/12/2023]  @Author:r.mauriello@almaviva.it @Description: Aggiunta condizione CheckPreventivo
             else if ('checkStatoPreventivo'.equalsIgnoreCase(nomeIntegrazione)) {
@@ -1046,6 +1060,13 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                 ritornoCond = AQP_ApexCondizioni.checkIA66(caseId);
             } else if ('aggiornaUbicazioneImpiantoFiglio'.equalsIgnoreCase(nomeIntegrazione)) {
                 ritornoCond = AQP_ApexCondizioni.aggiornaUbicazioneImpiantoFiglio(caseId);
+            }
+            //[START MOD PP 01/12/2025] aggiunto check rateizzazione
+            else if ('checkRateizzazione'.equalsIgnoreCase(nomeIntegrazione)) {
+                ritornoCond = AQP_ApexCondizioni.checkRateizzazione(caseId);
+                //[END MOD PP 01/12/2025] aggiunto check rateizzazione
+            } else if ('checkDisassocia'.equalsIgnoreCase(nomeIntegrazione)) {
+                ritornoCond = AQP_ApexCondizioni.checkDisassocia(caseId);
             }
 
             if (ritornoCond != null) {
@@ -1568,21 +1589,28 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
         Engine engInput = parseEngine(input);
         String caseId = engInput.ContextId;
         System.debug('creaDocumento - parametri: ' + engInput.Parametri);
+        if (engInput.Parametri != '' && engInput.Parametri == 'stampaLetteraDinamico') {
+            Case c = [SELECT id, AQP_Template_Dinamico__c FROM Case WHERE id = :caseId LIMIT 1];
+            Id documentTemplateIdSingle = [SELECT Id FROM vlocity_cmt__DocumentTemplate__c WHERE Name = :c.AQP_Template_Dinamico__c].Id;
 
-        if (engInput.Parametri != '') {
+            Map<String, Object> response = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('DocumentServiceGateway_DocGeneration', new Map<String, Object>{ 'keepIntermediate' => false, 'objectId' => caseId, 'returnAsPdf' => false, 'templateId' => documentTemplateIdSingle, 'title' => 'Lettera: ' + c.AQP_Template_Dinamico__c, 'outputFileFormat' => 'pdf', 'contextId' => caseId }, new Map<String, Object>());
+
+            AQP_DettagliDocumentGeneration__c dettagli = new AQP_DettagliDocumentGeneration__c(Reference_Object__c = caseId, Title__c = 'Lettera: ' + c.AQP_Template_Dinamico__c, ContextId__c = caseId, Job_Id__c = (String) response.get('jobId'), TemplateId__c = documentTemplateIdSingle);
+            insert dettagli;
+        } else if (engInput.Parametri != '') {
             Id documentTemplateIdSingle = [SELECT Id FROM vlocity_cmt__DocumentTemplate__c WHERE Name = :engInput.Parametri].Id;
             System.debug('documentTemplateIdSingle: ' + documentTemplateIdSingle);
             Map<String, Object> response = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('DocumentServiceGateway_DocGeneration', new Map<String, Object>{ 'keepIntermediate' => false, 'objectId' => caseId, 'returnAsPdf' => false, 'templateId' => documentTemplateIdSingle, 'title' => 'Lettera: ' + engInput.Parametri, 'outputFileFormat' => 'pdf', 'contextId' => caseId }, new Map<String, Object>());
-            //[START MOD RM 16/10/2023] @Author: Carmine Calvanese @Description:Inserimento Record di ribaltamento per la generazione del documento firmato in approvazione lettera
+
             AQP_DettagliDocumentGeneration__c dettagli = new AQP_DettagliDocumentGeneration__c(Reference_Object__c = caseId, Title__c = 'Lettera: ' + engInput.Parametri, ContextId__c = caseId, Job_Id__c = (String) response.get('jobId'), TemplateId__c = documentTemplateIdSingle);
             insert dettagli;
-            //[END MOD RM 16/10/2023] @Author: Carmine Calvanese @Description:
+
             System.debug('creaDocumento - response: ' + response);
         } else {
             ritorno.Stato = false;
             ritorno.Messaggio = 'Paramtri errati';
             return ritorno;
-        } 
+        }
 
         ritorno.Stato = true;
         return ritorno;
@@ -1639,7 +1667,7 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                                     return ritorno;
                                 }
                             } else {
-                                AQP_ErrorLogUtility.createErrorLogForCase('AQP_ApexEngineCallable', 'generaDocumento', '', 'generazione non riuscita (isSuccessfulTransaction' + responseMap.get('isSuccessfulTransaction') + ') - VERBALE ULTIMAZIONE LAVORI ALLACCIO IDRICO SEMPLICE non generato', 'Errore generaDocumento', caseId, 'AQP_Log_RT');
+                                AQP_ErrorLogUtility.createErrorLogForCase('AQP_ApexEngineCallable', 'generaDocumento', '', 'generazione non riuscita ( - Errore Message' + responseMap.get('errorMessage') + ') - VERBALE ULTIMAZIONE LAVORI ALLACCIO IDRICO SEMPLICE non generato', 'Errore generaDocumento', caseId, 'AQP_Log_RT');
                                 ritorno.Messaggio = 'isSuccessfulTransaction ' + responseMap.get('isSuccessfulTransaction');
                             }
                         } else {
@@ -1848,6 +1876,9 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                 when 'AVANZAMOTORE' {
                     ritorno = this.AvanzaMotore(args);
                 }
+                when 'POPOLALETTERA' {
+                    ritorno = this.popolaLettera(args);
+                }
                 /* END MOD 21/03/2024 Author:a.musto@almaviva.it BG-000681*/
                 /* [START MOD] 26/02/2025 Author:f.citro@almaviva.it - Azione aggiorna campo ed archiviazione allegati*/
                 when 'AGGIORNACAMPO' {
@@ -1858,6 +1889,15 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                 }
                 when 'ARCHIVIAZIONEARCO' {
                     ritorno = this.archiviazioneARCO(args);
+                }
+                when 'RIATTIVAINNOVAZIONEDAVOLTURA' {
+                    ritorno = this.riattivaInnovazioneDaVoltura(args);
+                }
+                when 'ASSOCIABP' {
+                    ritorno = this.PC_AssociaBP(args);
+                }
+                when 'DISASSOCIABP' {
+                    ritorno = this.PC_DisassociaBP(args);
                 }
                 /* [END MOD] 26/02/2025 Author:f.citro@almaviva.it - Azione aggiorna campo ed archiviazione allegati*/
                 when else {
@@ -1953,6 +1993,9 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
                 //[END MOD 15/11/2023] @Author:A.A. @Description: Aggiunta azione Invio Comunicazione
                 /* START MOD 21/03/2024 Author:a.musto@almaviva.it BG-000681*/
                 when 'AVANZAMOTORE' {
+                    ritorno = this.AvanzaMotore(args);
+                }
+                when 'GESTIONECONTATORE' {
                     ritorno = this.AvanzaMotore(args);
                 }
                 /* END MOD 21/03/2024 Author:a.musto@almaviva.it BG-000681*/
@@ -2755,6 +2798,176 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
         return ritorno;
     }
     /* END MOD 21/03/2024 Author:a.musto@almaviva.it BG-000681*/
+
+    public RitornoOper popolaLettera(Map<String, Object> input) {
+        RitornoOper ritorno = new RitornoOper();
+        Engine engInput = parseEngine(input);
+        String caseId = engInput.ContextId;
+        String parametri = engInput.parametri;
+        Case c = [SELECT id, AQP_Data_richiesta__c, AQP_Categoria_Tariffa__c, AQP_tipoconsumo__c, AQP_Contract__c, AQP_MCubi__c FROM Case WHERE id = :caseId LIMIT 1];
+        Contract ctr = [SELECT id, AQP_Operando_AQ_CONSANN__c FROM Contract WHERE Id = :c.AQP_Contract__c];
+        AQP_Verbale_Verifica_Contatore__c verb = [SELECT id, AQP_Altro__c, AQP_Motivazioni_non_eseguita_verifica__c, AQP_Esito_Intervento_Inloco__c, AQP_Lettura_Mcubi__c, AQP_Tipo_Intervento_Verbale__c, AQP_Importo_da_addebitare__c, AQP_cliente_Presente_Bancoprova__c, AQP_Funzionamento_Contatore__c, AQP_Data_Eseguita_Verifica__c, AQP_Ricalcolo_Consumi_Dal__c, AQP_Ricalcolo_Consumi_Al__c FROM AQP_Verbale_Verifica_Contatore__c WHERE AQP_Case__c = :c.Id AND AQP_Stato__c = 'Aperto' LIMIT 1];
+        String risultato = '';
+        if (parametri == 'docLettereRegolariF') {
+            String tipoIntervento = verb.AQP_Tipo_Intervento_Verbale__c;
+            DateTime dataRichiesta = c.AQP_Data_richiesta__c;
+
+            if (tipoIntervento == '0') {    risultato = risultato + 'con riferimento all’oggetto ed alla Sua richiesta del ' + dataRichiesta.format('dd-MM-yyyy');
+            } else if (tipoIntervento == '1') {            risultato = risultato + 'facendo seguito alla comunicazione del ' + dataRichiesta.format('dd-MM-yyyy') + ' e con riferimento all’oggetto';
+            } else {          risultato = risultato + '';         }
+            risultato = risultato + ', ';
+            String clientePresente = verb.AQP_cliente_Presente_Bancoprova__c;
+            DateTime dataVerifica = verb.AQP_Data_Eseguita_Verifica__c;
+
+            if (clientePresente == '0') {           risultato = risultato + 'abbiamo provveduto in Sua presenza ad eseguire la verifica del misuratore in data ' + dataVerifica?.format('dd-MM-yyyy') + '.';
+            } else if (clientePresente == '1') {              risultato = risultato + 'abbiamo provveduto in Sua assenza ad eseguire la verifica del misuratore in data ' + dataVerifica?.format('dd-MM-yyyy') + '.';
+            } else {                risultato = risultato + '';            }
+            risultato = risultato + '\nIl misuratore è risultato di regolare funzionamento, come si evince dal Verbale di verifica allegato alla presente.  \n';
+            Decimal importoAddebitare = verb.AQP_Importo_da_addebitare__c;
+            if (tipoIntervento == '0') {                risultato = risultato + 'Il relativo addebito, pari a ' + String.valueOf(importoAddebitare) + ' euro, iva inclusa, come indicato negli Allegati del Regolamento del Servizio Idrico Integrato in base al calibro del misuratore e dagli aggiornamenti tariffari successivi, sarà incluso nella prossima fattura.';
+            } else if (tipoIntervento == '1') {                risultato = risultato + 'Le comunichiamo che ai sensi dell’art. 28 comma 6 del Regolamento del Servizio Idrico Integrato le spese di verifica sono a carico AQP.';
+            } else {                risultato = risultato + '.';            }
+        } else if (parametri == 'docLettereNonRegolariF') {
+            String tipoIntervento = verb.AQP_Tipo_Intervento_Verbale__c;
+            DateTime dataRichiesta = c.AQP_Data_richiesta__c;
+            if (tipoIntervento == '0') {                risultato = risultato + 'con riferimento all’oggetto ed alla Sua richiesta del ' + dataRichiesta.format('dd-MM-yyyy');
+            } else if (tipoIntervento == '1') {                risultato = risultato + 'facendo seguito alla comunicazione del ' + dataRichiesta.format('dd-MM-yyyy') + ' e con riferimento all’oggetto';
+            } else {                risultato = risultato + '';            }
+            risultato = risultato + ', ';
+            String funzionamentoContatore = verb.AQP_Funzionamento_Contatore__c;
+            String clientePresente = verb.AQP_cliente_Presente_Bancoprova__c;
+            DateTime dataVerifica = verb.AQP_Data_Eseguita_Verifica__c;
+            if (funzionamentoContatore == '1') {
+                if (clientePresente == '0') {
+                    risultato = risultato + 'Il misuratore è risultato di funzionamento non regolare a seguito della verifica eseguita in Sua presenza presso il laboratorio in data ' + dataVerifica?.format('dd-MM-yyyy') + ', vedi verbale allegato.';
+                } else if (clientePresente == '1') {
+                    risultato = risultato + 'Il misuratore è risultato di funzionamento non regolare a seguito della verifica eseguita in Sua assenza presso il laboratorio in data ' + dataVerifica?.format('dd-MM-yyyy') + ', vedi verbale allegato.';
+                } else {
+                    risultato = risultato + 'Il misuratore è risultato di funzionamento non regolare a seguito della verifica eseguita in Sua assenza/presenza presso il laboratorio in data ' + dataVerifica?.format('dd-MM-yyyy') + ', vedi verbale allegato.';
+                }
+            } else {
+                risultato = risultato + '';
+            }
+            DateTime dataRicalcolo = verb.AQP_Ricalcolo_Consumi_Dal__c;
+            String dataFormattata = dataRicalcolo != null ? dataRicalcolo.format('dd-MM-yyyy') : '';
+            DateTime dataRicalcoloAl = verb.AQP_Ricalcolo_Consumi_Al__c;
+            String dataFormattata2 = (dataRicalcoloAl != null) ? dataRicalcoloAl.format('dd-MM-yyyy') : '';
+
+            risultato = risultato + '\nPertanto, per il periodo dal ' + dataFormattata + ' al ' + dataFormattata2 + ' abbiamo provveduto alla ricostruzione dei consumi non correttamente misurati, in base a quanto previsto da ARERA (Autorità di Regolazione per Energia Reti e Ambiente) e dalla Carta del Servizio Idrico Integrato in vigore, adottando come consumo di riferimento il consumo medio annuo (Ca) ';
+            String tipoConsumo = c.AQP_tipoconsumo__c;
+            String categoriaTariffa = c.AQP_Categoria_Tariffa__c;
+            Decimal consumoAnnuale = Decimal.valueOf(ctr.AQP_Operando_AQ_CONSANN__c);
+            Integer consumoMCubi = Math.round(consumoAnnuale);                Integer consumoLitriGiorno = Math.round((consumoAnnuale / 365) * 1000);
+            String letturaMcubi = verb.AQP_Lettura_Mcubi__c != null ? String.valueOf((Integer)Math.round(verb.AQP_Lettura_Mcubi__c)) : '';
+            if (tipoConsumo == '1') {                    risultato = risultato + 'calcolato per l’anno corrente pari a metri cubi ' + consumoMCubi + ' ovvero ' + consumoLitriGiorno + ' litri/giorno';
+            } else if (tipoConsumo == '0') {
+                if (categoriaTariffa == 'APD2_NR') {
+                    risultato = risultato + 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + consumoMCubi + ' ovvero ' + consumoLitriGiorno + ' litri/giorno per modulo contrattuale';
+                } else {
+                    risultato = risultato + 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + consumoMCubi + ' ovvero ' + consumoLitriGiorno + ' litri/giorno per ogni componente del nucleo familiare';
+                }
+            } else if (tipoConsumo == '2') {                risultato = risultato + 'della tipologia d’utenza di appartenenza (uso COMMERCIALE) pari a metri cubi ' + consumoMCubi + ' ovvero ' + consumoLitriGiorno + ' litri/giorno per ogni modulo contrattuale';
+            } else {                risultato = risultato + '';            }
+            risultato = risultato + ' Ciò ha determinato il riposizionamento della lettura di sostituzione del contatore da ' + c.AQP_MCubi__c + ' metri cubi a ' + letturaMcubi + ' metri cubi.\n';
+            risultato = risultato + 'Gli importi calcolati sulla base della ricostruzione effettuata saranno considerati nella prossima fattura utile.';
+        } else if (parametri == 'docLettereAnomalieInLoco') {
+            String tipoIntervento = verb.AQP_Tipo_Intervento_Verbale__c;
+            DateTime dataRichiesta = c.AQP_Data_richiesta__c;
+            if (tipoIntervento == '0') {                risultato = risultato + 'con riferimento all’oggetto ed alla Sua richiesta del ' + dataRichiesta.format('dd-MM-yyyy');
+            } else if (tipoIntervento == '1') {            risultato = risultato + 'facendo seguito alla comunicazione del ' + dataRichiesta.format('dd-MM-yyyy') + ' e con riferimento all’oggetto';
+            } else {                risultato = risultato + '';            }
+            risultato = risultato + ', non è stato possibile effettuare la verifica del misuratore presso il Banco Prova ';
+
+            String esitoIntervento = verb.AQP_Esito_Intervento_Inloco__c;
+            if (esitoIntervento == '1') {                risultato += ' perchè in fase di sostituzione il misuratore è risultato fermo';
+            } else if (esitoIntervento == '3') {                risultato += ' perchè in fase di sostituzione è stato riscontrato il sigillo testa a vite/testata rotto';            }
+            // Dichiarazione delle variabili
+            Date ricalcoloConsumiDal = verb.AQP_Ricalcolo_Consumi_Dal__c;
+            String ricalcoloConsumiDalStr = ricalcoloConsumiDal != null ? ricalcoloConsumiDal.format() : '';
+            Date ricalcoloConsumiAl = verb.AQP_Ricalcolo_Consumi_Al__c;
+            String ricalcoloConsumiAlStr = ricalcoloConsumiAl != null ? ricalcoloConsumiAl.format() : '';
+            // Dichiarazione delle variabili
+            String tipoConsumo = c.AQP_tipoconsumo__c;
+            String categoriaTariffa = c.AQP_Categoria_Tariffa__c;
+            Decimal consumoAnnuale = 0;
+            String consumoAnnualeStr = ctr.AQP_Operando_AQ_CONSANN__c;
+            String letturaMcubi = verb.AQP_Lettura_Mcubi__c != null ? String.valueOf((Integer)Math.round(verb.AQP_Lettura_Mcubi__c)) : '';
+            if (String.isNotBlank(consumoAnnualeStr)) {
+                try {
+                    consumoAnnuale = Decimal.valueOf(consumoAnnualeStr);
+                } catch (Exception e) {
+                    System.debug('Errore nella conversione del consumo annuale: ' + e.getMessage());
+                }
+            }
+            String fraseTipoConsumo = '';
+
+            // Logica per determinare la frase del tipo di consumo
+            if (tipoConsumo == '1') {
+                fraseTipoConsumo = 'calcolato per l’anno corrente pari a metri cubi ' + Math.round(consumoAnnuale) + ' ovvero ' + Math.round((consumoAnnuale / 365) * 1000) + ' litri/giorno';
+            } else if (tipoConsumo == '0') {
+                if (categoriaTariffa == 'APD2_NR') {
+                    fraseTipoConsumo = 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + Math.round(consumoAnnuale) + ' ovvero ' + Math.round((consumoAnnuale / 365) * 1000) + ' litri/giorno per modulo contrattuale';
+                } else {
+                    fraseTipoConsumo = 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + Math.round(consumoAnnuale) + ' ovvero ' + Math.round((consumoAnnuale / 365) * 1000) + ' litri/giorno per ogni componente del nucleo familiare';
+                }
+            } else if (tipoConsumo == '2') {
+                fraseTipoConsumo = 'della tipologia d’utenza di appartenenza (uso COMMERCIALE) pari a metri cubi ' + Math.round(consumoAnnuale) + ' ovvero ' + Math.round((consumoAnnuale / 365) * 1000) + ' litri/giorno per ogni modulo contrattuale';
+            }
+
+            // Costruzione del testo
+            risultato += '\nPertanto, al fine di procedere ad un corretto addebito di quanto di Sua pertinenza, ' + 'si comunica che il contatore verrà considerato di non regolare funzionamento ai sensi del vigente regolamento. ' + 'Di conseguenza, per il periodo dal ' + ricalcoloConsumiDalStr + ' al ' + ricalcoloConsumiAlStr + ' abbiamo provveduto alla ricostruzione dei consumi non correttamente misurati, in base a quanto previsto da ' + 'ARERA (Autorità di Regolazione per Energia Reti e Ambiente) e dalla Carta del Servizio Idrico Integrato in vigore, ' + 'adottando come consumo di riferimento il consumo medio annuo (Ca) ' + fraseTipoConsumo + '.';
+            
+            risultato = risultato + ' Ciò ha determinato il riposizionamento della lettura di sostituzione del contatore da ' + c.AQP_MCubi__c + ' metri cubi a ' + letturaMcubi + ' metri cubi.\n';
+            risultato = risultato + 'Gli importi calcolati sulla base della ricostruzione effettuata saranno considerati nella prossima fattura.';
+        } else if (parametri == 'docLettereAnomialieBancoProva') {
+            String tipoIntervento = verb.AQP_Tipo_Intervento_Verbale__c;
+            DateTime dataRichiesta = c.AQP_Data_richiesta__c;
+            String dataEseguitaVerifica = verb.AQP_Data_Eseguita_Verifica__c != null ? verb.AQP_Data_Eseguita_Verifica__c.format('dd-MM-yyyy') : '';
+            String motivazioniNonEseguitaVerifica = '';
+            String tipoConsumo = '';
+            String fraseTipoConsumo = '';
+            Date ricalcoloConsumiDal = verb.AQP_Ricalcolo_Consumi_Dal__c;
+            String ricalcoloConsumiDalStr = ricalcoloConsumiDal != null ? ricalcoloConsumiDal.format() : '';
+            Date ricalcoloConsumiAl = verb.AQP_Ricalcolo_Consumi_Al__c;
+            String ricalcoloConsumiAlStr = ricalcoloConsumiAl != null ? ricalcoloConsumiAl.format() : '';
+            String letturaMcubi = verb.AQP_Lettura_Mcubi__c != null ? String.valueOf((Integer)Math.round(verb.AQP_Lettura_Mcubi__c)) : '';
+            if (tipoIntervento == '0') {                risultato = risultato + 'con riferimento all’oggetto ed alla Sua richiesta del ' + dataRichiesta.format('dd-MM-yyyy');
+            } else if (tipoIntervento == '1') {                risultato = risultato + 'facendo seguito alla comunicazione del ' + dataRichiesta.format('dd-MM-yyyy') + ' e con riferimento all’oggetto';
+            } else {                risultato = risultato + '';            }
+
+            // Logica per la motivazione della verifica non eseguita
+            if (verb.AQP_Motivazioni_non_eseguita_verifica__c == '0') {                motivazioniNonEseguitaVerifica = 'il misuratore è risultato fermo';
+            } else if (verb.AQP_Motivazioni_non_eseguita_verifica__c == '1') {                motivazioniNonEseguitaVerifica = 'perchè il misuratore è risultato privo dell’indice dei litri';
+            } else if (verb.AQP_Motivazioni_non_eseguita_verifica__c == '3') {                motivazioniNonEseguitaVerifica = 'perchè il sigillo di fabbrica è risultato rotto';
+            } else if (verb.AQP_Motivazioni_non_eseguita_verifica__c == '2') {                motivazioniNonEseguitaVerifica = 'perchè il sigillo di fabbrica è risultato mancante';
+            } else if (verb.AQP_Altro__c != null) {                motivazioniNonEseguitaVerifica = verb.AQP_Altro__c;
+            }
+
+            // Logica per il tipo di consumo
+                Double operandoConsumi = Double.valueOf(ctr.AQP_Operando_AQ_CONSANN__c);
+            if (c.AQP_tipoconsumo__c == '1') {                   tipoConsumo = 'calcolato per l’anno corrente pari a metri cubi ' + String.valueOf(Math.round(operandoConsumi)) + ' ovvero ' + String.valueOf(Math.round(((operandoConsumi / 365) * 1000))) + ' litri/giorno';
+            } else if (c.AQP_tipoconsumo__c == '0') {
+                if (c.AQP_Categoria_Tariffa__c == 'APD2_NR') {
+                    tipoConsumo = 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + String.valueOf(Math.round(operandoConsumi)) + ' ovvero ' + String.valueOf(Math.round(((operandoConsumi / 365) * 1000))) + ' litri/giorno per modulo contrattuale';
+                } else {
+                    tipoConsumo = 'della tipologia d’utenza di appartenenza (uso domestico) pari a metri cubi ' + String.valueOf(Math.round(operandoConsumi)) + ' ovvero ' + String.valueOf(Math.round(((operandoConsumi / 365) * 1000))) + ' litri/giorno per ogni componente del nucleo familiare';
+                }
+            } else if (c.AQP_tipoconsumo__c == '2') {
+                tipoConsumo = 'della tipologia d’utenza di appartenenza (uso COMMERCIALE) pari a metri cubi ' + String.valueOf(Math.round(operandoConsumi)) + ' ovvero ' + String.valueOf(Math.round(((operandoConsumi / 365) * 1000))) + ' litri/giorno per ogni modulo contrattuale';
+            }
+
+            // Costruzione del risultato finale
+            risultato += 'non è stato possibile effettuare la verifica del misuratore presso il Banco Prova in data ' + dataEseguitaVerifica + ' ' + motivazioniNonEseguitaVerifica + ', come si evince dal Verbale di verifica allegato alla presente.\n' + 'Pertanto, al fine di procedere ad un corretto addebito di quanto di Sua pertinenza, si comunica che il contatore verrà considerato di non regolare funzionamento ai sensi del vigente regolamento. \n' + 'Di conseguenza, per il periodo dal ' + ricalcoloConsumiDalStr + ' al ' + ricalcoloConsumiAlStr + ' abbiamo provveduto alla ricostruzione dei consumi non correttamente misurati, in base a quanto previsto da ARERA (Autorità di Regolazione per Energia Reti e Ambiente) e dalla Carta del Servizio Idrico Integrato in vigore, ' + 'adottando come consumo di riferimento il consumo medio annuo (Ca) ' + tipoConsumo + '.';
+            
+            risultato = risultato + ' Ciò ha determinato il riposizionamento della lettura di sostituzione del contatore da ' + c.AQP_MCubi__c + ' metri cubi a ' + letturaMcubi + ' metri cubi.\n';
+            risultato = risultato + 'Gli importi calcolati sulla base della ricostruzione effettuata saranno considerati nella prossima fattura utile.';
+        }
+        c.AQP_Testo_Lettera__c = risultato;
+        c.AQP_Template_Dinamico__c = parametri;
+        update c;
+        ritorno.Stato = true;
+        return ritorno;
+    }
     public RitornoOper aggiornaCampo(Map<String, Object> input) {
         System.debug('AQP_ApexEngineCallable.aggiornaValoreField - INIT');
         RitornoOper ritorno = new RitornoOper();
@@ -2858,9 +3071,9 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
 
         try {
             List<AQP_Allegato_Arco__c> allegatiArco = [
-                    SELECT Id, AQP_Stato_Invio_ARCO__c
-                    FROM AQP_Allegato_Arco__c
-                    WHERE AQP_Case__c = :sobjectId
+                SELECT Id, AQP_Stato_Invio_ARCO__c
+                FROM AQP_Allegato_Arco__c
+                WHERE AQP_Case__c = :sobjectId
             ];
 
             if (!allegatiArco.isEmpty()) {
@@ -2888,6 +3101,247 @@ public with sharing class AQP_ApexEngineCallable implements Callable {
         if (!caseList.isEmpty()) {
             caseList[0].AQP_Canale_di_ingresso__c = 'Compartimento Front Office';
             update caseList[0];
+            ritorno.Stato = true;
+            return ritorno;
+        }
+        ritorno.Stato = false;
+        ritorno.Messaggio = 'Case non trovato';
+        return ritorno;
+    }
+
+    public RitornoOper riattivaInnovazioneDaVoltura(Map<String, Object> input) {
+        RitornoOper ritorno = new RitornoOper();
+        Engine engInput = parseEngine(input);
+        String caseId = engInput.ContextId;
+        List<Case> caseList = [SELECT Id, ParentId,Parent.RecordTypeId,AQP_Nuovo_Contratto__c,Esito__c,Parent.AQP_Processo__c,AccountId,AQP_BillingAccount__c FROM Case WHERE Id = :caseId];
+        if (!caseList.isEmpty()) {
+            Integer esitoPositivoCheckInnovazione = AQP_VolturaUtility.checkInnovazione(caseList[0]);
+            System.debug('***Esito Check Innovazione: ' + esitoPositivoCheckInnovazione);
+            if (esitoPositivoCheckInnovazione == -1) {
+                AQP_ErrorLogUtility.createErrorLog('AQP_ApexEngineCallable', 'chiusuraVoltura', 'caseId: ' + caseId, 'Mancato sblocco del case di innovazione', 'check innovazione non andato a buon fine', 'AQP_Log_RT');
+            }
+            if(String.isNotEmpty(caseList[0].ParentId) && caseList[0].Parent.AQP_Processo__c =='InnovazioneVoltura'){
+                Case caseInn = caseList[0].Parent;
+                caseInn.AccountId=caseList[0].AccountId;
+                caseInn.AQP_BillingAccount__c=caseList[0].AQP_BillingAccount__c;
+                update caseInn;
+            }
+            ritorno.Stato = true;
+            return ritorno;
+        }
+        ritorno.Stato = false;
+        ritorno.Messaggio = 'Case non trovato';
+        return ritorno;
+    }
+
+    public RitornoOper PC_AssociaBP(Map<String, Object> input) {
+        RitornoOper ritorno = new RitornoOper();
+        Engine engInput = parseEngine(input);
+        String caseId = engInput.ContextId;
+        List<Case> caseList = [SELECT Id, ContactId, AQP_PC_Input_Parameters__c, AccountId, AQP_Nuovo_Contratto__c, Esito__c FROM Case WHERE Id = :caseId];
+        if (!caseList.isEmpty()) {
+            Map<String, String> codiceAndProfilo = AQP_AssociaBPController.getCFadProfiloByBP(caseList[0].AccountId);
+            if (codiceAndProfilo == null || String.isBlank(codiceAndProfilo.get('profilo'))) {
+                ritorno.Stato = false;
+                ritorno.Messaggio = 'Non è stato possibile ricavare la profilazione del BP selezionato';
+                return ritorno;
+            }
+            //map<string, string> mapParams = (map<string, string>) JSON.deserializeUntyped(caseList[0].AQP_PC_Input_Parameters__c);
+            string profilo = codiceAndProfilo.get('profilo');
+            //string qualifica = codiceAndProfilo.get('qualifica');
+            List<Account> accs = [
+                SELECT Id, Name, RecordType.DeveloperName, AQP_Business_Partner__c, AQP_Partita_IVA__c, AQP_Codice_Fiscale__c, AQP_Classe_Contabile_BP__c
+                FROM Account
+                WHERE Id = :caseList[0].AccountId
+                LIMIT 1
+            ];
+            AccountContactRelation acr = new AccountContactRelation();
+            User u = [SELECT ContactId FROM User WHERE ContactId = :caseList[0].ContactId LIMIT 1];
+            List<AccountContactRelation> acrWithAnagrafica = [
+                SELECT AccountId, Account.AQP_Sesso__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Codice_Fiscale_Numerico__c, Account.AQP_Partita_IVA__c, Account.AQP_Data_di_nascita__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Cognome__c, Account.AQP_Nome__c, Account.AQP_Nazionalita__c
+                FROM AccountContactRelation
+                WHERE ContactId = :u.ContactId AND Account.RecordType.DeveloperName = :AQP_AssociaBPController.PROFILO_TO_RT_WEB.get(profilo)
+                ORDER BY CreatedDate ASC
+                LIMIT 2
+            ];
+            acr.AccountId = accs[0].Id;
+            acr.ContactId = u.ContactId;
+            //acr.AQP_As__c = AQP_AssociaBPController.QUALITA_FE_TO_BE.get(mapParams.get('qualifica'));
+            acr.isActive = true;
+            Contact contToUpdate = new Contact(Id = u.ContactId);
+            Account AccToDelete = new Account();
+
+            if (!acrWithAnagrafica.isEmpty()) {
+                if (acrWithAnagrafica[0].Account.AQP_Codice_Fiscale__c != null) {
+                    contToUpdate.AQP_Codice_Fiscale__c = acrWithAnagrafica[0].Account.AQP_Codice_Fiscale__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Codice_Fiscale_Numerico__c != null) {
+                    contToUpdate.AQP_CF_dell_account__c = acrWithAnagrafica[0].Account.AQP_Codice_Fiscale_Numerico__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Ragione_Sociale__c != null) {
+                    contToUpdate.AQP_Ragione_Sociale__c = acrWithAnagrafica[0].Account.AQP_Ragione_Sociale__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Partita_IVA__c != null) {
+                    contToUpdate.AQP_Partita_IVA__c = acrWithAnagrafica[0].Account.AQP_Partita_IVA__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Nome__c != null) {
+                    contToUpdate.FirstName = acrWithAnagrafica[0].Account.AQP_Nome__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Cognome__c != null) {
+                    contToUpdate.LastName = acrWithAnagrafica[0].Account.AQP_Cognome__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Data_di_nascita__c != null) {
+                    contToUpdate.AQP_Data_di_nascita__c = acrWithAnagrafica[0].Account.AQP_Data_di_nascita__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Sesso__c != null) {
+                    contToUpdate.AQP_Sesso__c = acrWithAnagrafica[0].Account.AQP_Sesso__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Luogo_di_nascita__c != null) {
+                    contToUpdate.AQP_Luogo_di_nascita__c = acrWithAnagrafica[0].Account.AQP_Luogo_di_nascita__c;
+                }
+
+                if (acrWithAnagrafica[0].Account.AQP_Nazionalita__c != null) {
+                    contToUpdate.AQP_Nazionalita_account__c = acrWithAnagrafica[0].Account.AQP_Nazionalita__c;
+                }
+
+                contToUpdate.AccountId = accs[0].Id;
+                AccToDelete.Id = acrWithAnagrafica[0].AccountId;
+            }
+
+            try {
+                insert acr;
+                if (!acrWithAnagrafica.isEmpty()) {
+                    update contToUpdate;
+                    AQP_AssociaBPController.deleteAccountWeb(AccToDelete.Id);
+                }
+            } catch (DmlException dmlEx) {
+                if (dmlEx.getMessage().contains('Questo referente ha già una relazione con questo account')) {
+                    ritorno.Stato = false;
+                    ritorno.Messaggio = 'L\'utenza è già associata col BP inserito.';
+                    return ritorno;
+                } else {
+                    Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => caseList[0].AccountId, 'codice' => '', 'profilo' => profilo, 'qualifica' => '' };
+
+                    AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), dmlEx.getMessage(), String.valueOf(dmlEx.getLineNumber()), 'AQP_Log_RT');
+
+                    ritorno.Stato = false;
+                    ritorno.Messaggio = 'C\'è stato un errore nell\'associazione della tua utena al Codice Cliente';
+                    return ritorno;
+                }
+            } catch (Exception e) {
+                Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => caseList[0].AccountId, 'codice' => '', 'profilo' => profilo, 'qualifica' => '' };
+
+                AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+
+                ritorno.Stato = false;
+                ritorno.Messaggio = 'C\'è stato un errore nell\'associazione della tua utena al Codice Cliente';
+                return ritorno;
+            }
+            ritorno.Stato = true;
+            return ritorno;
+        }
+        ritorno.Stato = false;
+        ritorno.Messaggio = 'Case non trovato';
+        return ritorno;
+    }
+
+    public RitornoOper PC_DisassociaBP(Map<String, Object> input) {
+        RitornoOper ritorno = new RitornoOper();
+        Engine engInput = parseEngine(input);
+        String caseId = engInput.ContextId;
+        List<Case> caseList = [SELECT Id, ContactId, AQP_PC_Input_Parameters__c, AccountId, AQP_Nuovo_Contratto__c, Esito__c FROM Case WHERE Id = :caseId];
+        if (caseList.size() > 0) {
+            List<AccountContactRelation> acrList = [
+                SELECT Id, Contact.Email, Contact.Phone, IsDirect, AccountId, ContactId, Account.AQP_Business_Partner__c
+                FROM AccountContactRelation
+                WHERE AccountId = :caseList[0].AccountId
+            ];
+            if (acrList.isEmpty()) {
+                ritorno.Stato = true;
+                ritorno.Messaggio = 'Nessuna relazione Account-Contact trovata: BP già disassociato';
+                return ritorno;
+            }
+            list<string> contactIds = new List<String>();
+            map<string, AccountContactRelation> acrMapContact = new Map<string, AccountContactRelation>();
+            for (AccountContactRelation acr : acrList) {
+                acrMapContact.put(acr.ContactId, acr);
+                contactIds.add(acr.ContactId);
+            }
+            if (contactIds.isEmpty()) {
+                ritorno.Stato = true;
+                ritorno.Messaggio = 'Nessun contatto associato trovato: BP già disassociato';
+                return ritorno;
+            }
+            // Data Richiesta: 20260410 - 20260410_Dettaglio_ISSUE_10042026.md - Item ID74
+            List<User> users = [
+                SELECT Id, ContactId, Name, LastName, FirstName, Contact.AQP_Forma_Giuridica__c, Contact.AQP_Codice_Fiscale__c, Contact.AQP_Partita_IVA__c, Contact.AQP_Nazionalita_account__c, Contact.AQP_Nazionalita__c, Contact.AQP_Ragione_Sociale__c, Contact.AQP_CF_dell_account__c, Contact.AccountId
+                FROM User
+                WHERE ContactId IN :contactIds
+                LIMIT 1
+            ];
+            if (users.isEmpty()) {
+                ritorno.Stato = true;
+                ritorno.Messaggio = 'Nessun utente trovato: BP già disassociato';
+                return ritorno;
+            }
+            User u = users[0];
+            if (!acrMapContact.containsKey(u.ContactId)) {
+                ritorno.Stato = true;
+                ritorno.Messaggio = 'Nessuna relazione attiva per utente trovato: BP già disassociato';
+                return ritorno;
+            }
+
+            acrList = new List<AccountContactRelation>();
+            acrList.add(acrMapContact.get(u.ContactId));
+
+            Map<String, String> codiceAndProfilo = AQP_AssociaBPController.getCFadProfiloByBP(caseList[0].AccountId);
+
+            if (codiceAndProfilo == null) {
+                ritorno.Stato = false;
+                ritorno.Messaggio = 'Non è stato possibile ricavare la profilazione del BP selezionato';
+                return ritorno;
+            }
+
+            try {
+                // Data Richiesta: 20260410 - 20260410_Dettaglio_ISSUE_10042026.md - Item ID74
+                // Disattivazione servizi prima della dissociazione: collect (solo query), poi callout, poi DML
+                List<String> contractsToDeactivate = new List<String>();
+                Map<Id, Account> billingAccountsToUpdate = new Map<Id, Account>();
+                AQP_MyProfileController.collectBollettaMailAndFortiConsumiUpdates(u, contractsToDeactivate, billingAccountsToUpdate);
+                if (!contractsToDeactivate.isEmpty()) {
+                    try {
+                        AQP_BollettaMailBatchUtil.ResponseWrapper bollResp = AQP_PC_BollettaMail_Controller.disattivazioneBollettaMailBatch(contractsToDeactivate);
+                        if (!AQP_PC_BollettaMail_Controller.isResponseOk(bollResp)) {
+                            AQP_ErrorLogUtility.createErrorLog('AQP_ApexEngineCallable', 'PC_DisassociaBP', JSON.serialize(new Map<String, Object>{ 'caseId' => caseId }), 'KO funzionale disattivazione BollettaMail per utente ' + u.Id, '0', 'AQP_Log_RT');
+                        }
+                    } catch (Exception exBoll) {
+                        AQP_ErrorLogUtility.createErrorLog('AQP_ApexEngineCallable', 'PC_DisassociaBP', JSON.serialize(new Map<String, Object>{ 'caseId' => caseId }), 'Errore callout disattivazione BollettaMail: ' + exBoll.getMessage(), '0', 'AQP_Log_RT');
+                    }
+                }
+                if (!billingAccountsToUpdate.isEmpty()) {
+                    update billingAccountsToUpdate.values();
+                }
+                Map<String, Object> disassocRes = AQP_PC_AdminOpertaionsEngine.disassociateBPDirect(u, acrList[0], acrList[0].Account.AQP_Business_Partner__c, codiceAndProfilo.get('profilo'));
+                Boolean disassocSuccess = (Boolean) disassocRes.get('operationSuccess');
+                if (!disassocSuccess) {
+                    ritorno.Stato = false;
+                    ritorno.Messaggio = 'C\'è stato un errore nella disassociazione del BP.';
+                    return ritorno;
+                }
+            } catch (Exception ex) {
+                ritorno.Stato = false;
+                ritorno.Messaggio = 'Errore: ' + ex.getMessage();
+                return ritorno;
+            }
+
             ritorno.Stato = true;
             return ritorno;
         }

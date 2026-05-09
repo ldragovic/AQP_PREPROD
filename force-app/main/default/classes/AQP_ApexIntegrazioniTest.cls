@@ -105,6 +105,39 @@ private class AQP_ApexIntegrazioniTest {
         AQP_ApexIntegrazioni.chiusuraAnticipataSAP(caseList[0].Id);
         Test.stopTest();
     }
+
+    @isTest
+    public static void testRegistrazionePdROK() {
+        List<Case> caseList = [SELECT Id, AQP_TICKET_ID__c, AQP_BillingAccount__c, AQP_Service_Point__c, ParentId, AQP_Migrato__c, Status, ContactId, AccountId,AQP_MAV_Scaduto__c FROM Case];
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_RegistrazionePdRMockOK());
+        Test.startTest();
+        AQP_ApexIntegrazioni.registrazionePdRReturn(caseList[0].Id);
+        Test.stopTest();
+    }
+    @isTest
+    public static void testRegistrazionePdRKO() {
+        List<Case> caseList = [SELECT Id, AQP_TICKET_ID__c, AQP_BillingAccount__c, AQP_Service_Point__c, ParentId, AQP_Migrato__c, Status, ContactId, AccountId,AQP_MAV_Scaduto__c FROM Case];
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_RegistrazionePdRMockKO());
+        Test.startTest();
+        AQP_ApexIntegrazioni.registrazionePdRReturn(caseList[0].Id);
+        Test.stopTest();
+    }
+    @isTest
+    public static void testStampaPdROK() {
+        List<Case> caseList = [SELECT Id, AQP_TICKET_ID__c, AQP_BillingAccount__c, AQP_Service_Point__c, ParentId, AQP_Migrato__c, Status, ContactId, AccountId,AQP_MAV_Scaduto__c FROM Case];
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_StampaPdRMockOK());
+        Test.startTest();
+        AQP_ApexIntegrazioni.stampaPdRReturn(caseList[0].Id);
+        Test.stopTest();
+    }
+    @isTest
+    public static void testStampaPdRKO() {
+        List<Case> caseList = [SELECT Id, AQP_TICKET_ID__c, AQP_BillingAccount__c, AQP_Service_Point__c, ParentId, AQP_Migrato__c, Status, ContactId, AccountId,AQP_MAV_Scaduto__c FROM Case];
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_StampaPdRMockKO());
+        Test.startTest();
+        AQP_ApexIntegrazioni.stampaPdRReturn(caseList[0].Id);
+        Test.stopTest();
+    }
     @isTest
     public static void testchiusuraAnticipataSAPPrevScaduto() {
         List<Case> caseList = [SELECT Id, AQP_TICKET_ID__c, AQP_BillingAccount__c, AQP_Service_Point__c, ParentId, AQP_Migrato__c, Status, ContactId, AccountId,AQP_MAV_Scaduto__c,AQP_Preventivo_Scaduto__c FROM Case];
@@ -193,6 +226,38 @@ private class AQP_ApexIntegrazioniTest {
         Test.startTest();
         Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_CompletamentoDatiWSOK());
         AQP_ApexIntegrazioni.completamentoDatiReturn(testCase.Id);
+        Test.stopTest();
+    }
+    @isTest
+    static void testCheckLetturaOK() {
+        Case testCase = [SELECT Id FROM Case LIMIT 1];
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_CheckLetturaMockOK());
+        AQP_ApexIntegrazioni.checkLetturareturn(testCase.Id);
+        Test.stopTest();
+    }
+    @isTest
+    static void testEseguiVolturaOK() {
+        Case testCase = [SELECT Id FROM Case LIMIT 1];
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_EseguiLetturaMockOK());
+        AQP_ApexIntegrazioni.eseguiVolturareturn(testCase.Id);
+        Test.stopTest();
+    }
+    @isTest
+    static void testEseguiVolturaKO() {
+        Case testCase = [SELECT Id FROM Case LIMIT 1];
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.AQP_EseguiLetturaMockKO());
+        AQP_ApexIntegrazioni.eseguiVolturareturn(testCase.Id);
+        Test.stopTest();
+    }
+    @isTest
+    static void testAnnullamentoLavori() {
+        Case testCase = [SELECT Id FROM Case LIMIT 1];
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.MockAnnullamentoLavoriAqpTech());
+        AQP_ApexIntegrazioni.annullamentoLavoriAQPTechReturn(testCase.Id);
         Test.stopTest();
     }
 

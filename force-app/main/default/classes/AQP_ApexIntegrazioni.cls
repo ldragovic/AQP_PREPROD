@@ -4,7 +4,9 @@ public without sharing class AQP_ApexIntegrazioni {
         public String Messaggio;
     }
 
-    public static Set<String> idsRecordTypeForIA66 = new Set<String>{ AQP_Constants.VOLTURA_RECORDTYPEID, AQP_Constants.INNOVAZIONE_CON_VOLTURA_RECORDTYPEID, AQP_Constants.INNOVAZIONE_CON_PREVENTIVO_RECORDTYPEID, AQP_Constants.INNOVAZIONE_SENZA_PREVENTIVO_RECORDTYPEID, AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID, AQP_Constants.NUOVO_ALLACCIO_RECORDTYPEID, AQP_Constants.RECESSO_RECORDTYPEID };
+    public static Set<String> idsRecordTypeForIA66 = new Set<String>{
+            AQP_Constants.VOLTURA_RECORDTYPEID, AQP_Constants.INNOVAZIONE_CON_VOLTURA_RECORDTYPEID, AQP_Constants.INNOVAZIONE_CON_PREVENTIVO_RECORDTYPEID, AQP_Constants.INNOVAZIONE_SENZA_PREVENTIVO_RECORDTYPEID, AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID, AQP_Constants.NUOVO_ALLACCIO_RECORDTYPEID, AQP_Constants.RECESSO_RECORDTYPEID
+    };
 
     //[START MOD RM 21/02/2024]  @Author:r.mauriello@almaviva.it @Description:Wrapper Deprecato
     /* public class esitoWrpNuovoAllaccio {
@@ -26,6 +28,14 @@ public without sharing class AQP_ApexIntegrazioni {
 
     public static void getCreazioneLavoroReturn(String caseId) {
         ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'getCreazioneLavoroReturn'));
+    }
+
+    public static void getCheckLetturaReturn(String caseId) {
+        ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'checkLettura'));
+    }
+
+    public static void getEseguiVolturaReturn(String caseId) {
+        ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'WfSapVoltura'));
     }
 
     //# Raffaele Granato: Processo: Domiciliazione - Fase: Chisura Case
@@ -109,9 +119,9 @@ public without sharing class AQP_ApexIntegrazioni {
         } else {
             if (!cases.isEmpty() && cases[0].AQP_MAV_Scaduto__c) {
                 resp = AQP_ChiusuraAnticipataSapWS.chiusuraAnticipataSapBulk(cases, 'F');
-            }else if(!cases.isEmpty() && cases[0].AQP_Preventivo_Scaduto__c){
-            resp = AQP_ChiusuraAnticipataSapWS.chiusuraAnticipataSapBulk(cases, 'P');
-            }else{
+            } else if (!cases.isEmpty() && cases[0].AQP_Preventivo_Scaduto__c) {
+                resp = AQP_ChiusuraAnticipataSapWS.chiusuraAnticipataSapBulk(cases, 'P');
+            } else {
                 return;
             }
         }
@@ -155,10 +165,102 @@ public without sharing class AQP_ApexIntegrazioni {
         System.debug('completamentoDatiReturn - chiamaRiattivaMotore: ' + integrazioneRiattivaMotore);
         ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
     }
-
     public static void annullamentoLavoriAQPTechReturn(String caseId) {
         ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'annullamentoLavoriAQPTechReturn'));
     }
+
+    public static void checkLetturareturn(String caseId) {
+        System.debug('checkLetturareturn - caseId: ' + caseId);
+        Map<String, Object> input = new Map<String, Object>();
+        wrpRitornoIntegrazioni ritornoIntWrapper = new wrpRitornoIntegrazioni();
+        AQP_CheckLetturaService.CheckLetturaOutput resp = AQP_CheckLetturaService.SendLetturaDati(caseId);
+        System.debug('checkLetturareturn - response: ' + resp);
+        Case cs = [SELECT Id, AQP_AccolloDebitoria__c FROM Case WHERE Id = :caseId LIMIT 1];
+        ritornoIntWrapper.Stato = resp.ESITO;
+        if (resp.ESITO == 'OK') {
+            if (cs.AQP_AccolloDebitoria__c != null && (cs.AQP_AccolloDebitoria__c == 'TOTALE' || cs.AQP_AccolloDebitoria__c == 'PARZIALE')) {
+                ritornoIntWrapper.Stato = 'LetturaOKCreaCase';
+            } else {
+                ritornoIntWrapper.Stato = 'OK';
+            }
+        }
+        ritornoIntWrapper.Messaggio = resp.errorMessage;
+        input.put('caseId', caseId);
+        input.put('ritorno', ritornoIntWrapper.Stato);
+        input.put('messaggio', ritornoIntWrapper.Messaggio);
+
+        System.debug('checkLetturareturn - input for integrazioneRiattivaMotore: ' + input);
+
+        Map<String, Object> ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(
+                integrazioneRiattivaMotore, input, new Map<String, Object>());
+    }
+
+
+    public static void eseguiVolturareturn(String caseId) {
+        System.debug('eseguiVolturareturn + caseId: ' + caseId);
+        Map<String, Object> input = new Map<String, Object>();
+        wrpRitornoIntegrazioni ritornoIntWrapper = new wrpRitornoIntegrazioni();
+        AQP_EseguiVolturaService.EseguiVolturaResponse resp = AQP_EseguiVolturaService.sendEseguiVolturaRequest(caseId);
+        System.debug('eseguiVolturareturn - response: ' + resp);
+        if (resp.ESITO.equalsIgnoreCase('KO')) {
+            String esitoInstradamento = recuperaTipoErrore(resp, caseId);
+            if (String.isNotEmpty(esitoInstradamento)) {
+                ritornoIntWrapper.Stato = esitoInstradamento;
+                if(esitoInstradamento.equalsIgnoreCase('KOFunzionale')){
+                    List<Case> caseList = [SELECT Id,OwnerId,CaseNumber FROM Case WHERE Id=:caseId LIMIT 1];
+                    if(!caseList.isEmpty()){
+                        sendCustomNotification(caseList[0].OwnerId,caseList[0]);
+                    }
+                }
+            } else {
+                ritornoIntWrapper.Stato = resp.ESITO;
+            }
+        } else {
+            ritornoIntWrapper.Stato = resp.ESITO;
+        }
+        ritornoIntWrapper.Messaggio = resp.message;
+        input.put('caseId', caseId);
+        input.put('ritorno', ritornoIntWrapper.stato);
+        input.put('messaggio', ritornoIntWrapper.Messaggio);
+        // operazione AQP_Riattiva_Motore
+        Map<String, Object> ipOutputErr = new Map<String, Object>();
+        System.debug('eseguiVolturareturn - chiamaRiattivaMotore: ' + integrazioneRiattivaMotore);
+        ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
+    }
+
+    public static void registrazionePdRReturn(String caseId) {
+        System.debug('registrazionePdRReturn + caseId: ' + caseId);
+        Map<String, Object> input = new Map<String, Object>();
+        wrpRitornoIntegrazioni ritornoIntWrapper = new wrpRitornoIntegrazioni();
+        AQP_RegistrazionePdRWS.RegistrazionePdRResponse resp = AQP_RegistrazionePdRWS.sendRegistrazionePdR(caseId);
+        System.debug('registrazionePdRReturn - response: ' + resp);
+        ritornoIntWrapper.Stato = resp.ESITO;
+        ritornoIntWrapper.Messaggio = resp.message;
+        input.put('caseId', caseId);
+        input.put('ritorno', ritornoIntWrapper.stato);
+        input.put('messaggio', ritornoIntWrapper.Messaggio);
+        Map<String, Object> ipOutputErr = new Map<String, Object>();
+        System.debug('registrazionePdRReturn - chiamaRiattivaMotore: ' + integrazioneRiattivaMotore);
+        ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
+    }
+
+    public static void stampaPdRReturn(String caseId) {
+        System.debug('stampaPdRReturn + caseId: ' + caseId);
+        Map<String, Object> input = new Map<String, Object>();
+        wrpRitornoIntegrazioni ritornoIntWrapper = new wrpRitornoIntegrazioni();
+        AQP_StampaPdRWS.StampaPDRResponse resp = AQP_StampaPdRWS.sendStampaPdR(caseId);
+        System.debug('stampaPdRReturn - response: ' + resp);
+        ritornoIntWrapper.Stato = resp.ESITO;
+        ritornoIntWrapper.Messaggio = resp.message;
+        input.put('caseId', caseId);
+        input.put('ritorno', ritornoIntWrapper.stato);
+        input.put('messaggio', ritornoIntWrapper.Messaggio);
+        Map<String, Object> ipOutputErr = new Map<String, Object>();
+        System.debug('stampaPdRReturn - chiamaRiattivaMotore: ' + integrazioneRiattivaMotore);
+        ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
+    }
+
+
 
     //[END MOD FI 11/07/2022]  @Author:f.irrissuto@almaviva.it @Description: CompletamentoDati
     public static void ConfermaAppuntamento(String caseId) {
@@ -167,6 +269,12 @@ public without sharing class AQP_ApexIntegrazioni {
 
     public static void AppuntamentoAutomatico(string caseId) {
         ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'AppuntamentoAutomatico'));
+    }
+    public static void getRegistrazionePdRReturn(String caseId) {
+        ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'RegistrazionePdr'));
+    }
+    public static void getStampaPdRReturn(String caseId) {
+        ID jobID = System.enqueueJob(new QueueableConfermaAppuntamento(caseId, 'StampaPDR'));
     }
 
     public static void ContrattoAttivo(String caseId) {
@@ -188,13 +296,40 @@ public without sharing class AQP_ApexIntegrazioni {
         } /* else if (processo.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO)) {
             esitoWrp = (esitoWrpNuovoAllaccio) JSON.deserialize(esito, esitoWrpNuovoAllaccio.class);
             System.debug('esitoAQPPP: ' + esitoWrp);
-            */ /** [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1  **/ /*
+            */ /**
+ * [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+ *
+ * @param processo
+ * @param esito
+ * @param caseId
+ * @param nomeIntegrazione
+ *
+ * @return
+ **/ /*
             List<AQP_Config_Esito_GeoCall__c> configList = new List<AQP_Config_Esito_GeoCall__c>();
             String esitoRet;
-            */ /** [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1 **/ /*
+            */ /**
+ * [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+ *
+ * @param processo
+ * @param esito
+ * @param caseId
+ * @param nomeIntegrazione
+ *
+ * @return
+ **/ /*
             //[START MOD CC 24/10/2023] @Author: Carmine Calvanese @Description:Query per la config con l'esito del check esistenza
             if (esitoWrp.azione.containsIgnoreCase('CHECK ESISTENTE')) {
-                */ /** [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1  **/ /*
+                */ /**
+ * [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+ *
+ * @param processo
+ * @param esito
+ * @param caseId
+ * @param nomeIntegrazione
+ *
+ * @return
+ **/ /*
                 configList = [
                     SELECT AQP_Esito__c, AQP_Esito_Changes__c
                     FROM AQP_Config_Esito_GeoCall__c
@@ -205,7 +340,16 @@ public without sharing class AQP_ApexIntegrazioni {
                     esitoRet = esitoWrp.controlloChanges ? configList[0].AQP_Esito_Changes__c : configList[0].AQP_Esito__c;
                 }
                 return esitoRet;
-                */ /** [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1 **/ /*
+                */ /**
+ * [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+ *
+ * @param processo
+ * @param esito
+ * @param caseId
+ * @param nomeIntegrazione
+ *
+ * @return
+ **/ /*
      */ /*return [
                     SELECT AQP_Esito__c
                     FROM AQP_Config_Esito_GeoCall__c
@@ -224,7 +368,16 @@ public without sharing class AQP_ApexIntegrazioni {
                 ]
                 ?.AQP_Esito__c;
             } else {
-                */ /** [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1  **/ /*
+                */ /**
+     * [START MOD FI 12/02/2024-17:16]  @Author:f.irrissuto@almaviva.it @Description:AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+     *
+     * @param processo
+     * @param esito
+     * @param caseId
+     * @param nomeIntegrazione
+     *
+     * @return
+     **/ /*
                 configList = [
                     SELECT AQP_Esito__c, AQP_Esito_Changes__c
                     FROM AQP_Config_Esito_GeoCall__c
@@ -235,7 +388,16 @@ public without sharing class AQP_ApexIntegrazioni {
                     esitoRet = esitoWrp.controlloChanges ? configList[0].AQP_Esito_Changes__c : configList[0].AQP_Esito__c;
                 }
                 return esitoRet;
-                */ /** [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1 **/ /*
+                */ /**
+     * [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: AQP_NewCustomerPlatform_BBP12_Nuovo Allaccio - Evolutive_v1
+     *
+     * @param processo
+     * @param esito
+     * @param caseId
+     * @param nomeIntegrazione
+     *
+     * @return
+     **/ /*
      */ /*return [
                     SELECT AQP_Esito__c
                     FROM AQP_Config_Esito_GeoCall__c
@@ -297,6 +459,14 @@ public without sharing class AQP_ApexIntegrazioni {
                 getContrattoAttivo(caseId);
             } else if (method == 'annullamentoLavoriAQPTechReturn') {
                 annullamentoLavoriAQPTech(caseId);
+            }else if (method == 'RegistrazionePdr') {
+                registrazionePdRReturn(caseId);
+            }else if (method == 'StampaPDR') {
+                stampaPdRReturn(caseId);
+            } else if (method == 'checkLettura') {
+                checkLetturareturn(caseId);
+            } else if (method == 'WfSapVoltura') {
+                eseguiVolturareturn(caseId);
             }
         }
 
@@ -313,7 +483,7 @@ public without sharing class AQP_ApexIntegrazioni {
                 input.put('caseId', caseId);
                 input.put('ritorno', ritornoIntWrapper.stato);
                 input.put('messaggio', ritornoIntWrapper.Messaggio);
-                AQP_ErrorLogUtility.createErrorLog('AQP_ApexIntegrazioni - set annullamento lavori', 'setAnnullamentoLavori', JSON.serialize(caseList[0].AQP_TICKET_ID__c+' - MAV/fattura scaduto'), JSON.serialize(respFromAQPTech), '0', 'AQP_Log_RT');
+                AQP_ErrorLogUtility.createErrorLog('AQP_ApexIntegrazioni - set annullamento lavori', 'setAnnullamentoLavori', JSON.serialize(caseList[0].AQP_TICKET_ID__c + ' - MAV/fattura scaduto'), JSON.serialize(respFromAQPTech), '0', 'AQP_Log_RT');
                 Map<String, Object> ipOutputErr = new Map<String, Object>();
                 System.debug('annullamentoLavoriAQPTechReturn - chiamaRiattivaMotore: ' + integrazioneRiattivaMotore);
                 ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
@@ -345,9 +515,9 @@ public without sharing class AQP_ApexIntegrazioni {
             Map<String, Object> input = new Map<String, Object>();
             //Case caso, aQP_GeoCallSchemaController.FasciaOraria fascia, Boolean isModifica, Boolean isPrimaData
             List<Case> cases = [
-                SELECT id, RecordTypeId, AQP_Macrocategoria__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Posizione_Contatore__c, AQP_Processo__c, CaseNumber, AQP_TICKET_ID__c, Account.AQP_Business_Partner__c, AQP_Contract__c, AQP_Contract__r.AQP_CA__c, ParentId, Parent.AQP_TICKET_ID__c, AQP_Data_richiesta__c, AQP_Tassonomia__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Indirizzo_Residenza__c, Contact.FirstName, Contact.LastName, Account.RecordType.DeveloperName, Account.Name, Account.AQP_Sesso__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Data_di_nascita__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Codice_Fiscale_Numerico__c, Contact.Phone, Contact.AQP_Codice_Fiscale__c, AQP_Service_Point__r.AQP_Codice_Impianto__c, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Email__c, Account.Fax, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Cellulare__c, Account.AQP_Telefono__c, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__City__s, AQP_Data_Appuntamento_Riservato__c
-                FROM Case
-                WHERE Id = :caseId
+                    SELECT id, RecordTypeId, AQP_Macrocategoria__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Posizione_Contatore__c, AQP_Processo__c, CaseNumber, AQP_TICKET_ID__c, Account.AQP_Business_Partner__c, AQP_Contract__c, AQP_Contract__r.AQP_CA__c, ParentId, Parent.AQP_TICKET_ID__c, AQP_Data_richiesta__c, AQP_Tassonomia__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Indirizzo_Residenza__c, Contact.FirstName, Contact.LastName, Account.RecordType.DeveloperName, Account.Name, Account.AQP_Sesso__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Data_di_nascita__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Codice_Fiscale_Numerico__c, Contact.Phone, Contact.AQP_Codice_Fiscale__c, AQP_Service_Point__r.AQP_Codice_Impianto__c, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Email__c, Account.Fax, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Cellulare__c, Account.AQP_Telefono__c, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__City__s, AQP_Data_Appuntamento_Riservato__c,AQP_BillingAccount__r.AQP_Conto_Contrattuale__c
+                    FROM Case
+                    WHERE Id = :caseId
             ];
             Case caso = new Case();
             if (cases.size() == 0) {
@@ -438,9 +608,9 @@ public without sharing class AQP_ApexIntegrazioni {
         public void AppuntamentoAutomatico(string caseId) {
             try {
                 List<Case> cases = [
-                    SELECT id, RecordTypeId, ParentId, Parent.AQP_TICKET_ID__c, Contact.Phone, Contact.LastName, AQP_Service_Point__r.AQP_Posizione_Contatore__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Service_Point__r.AQP_Latitiudine__c, Contact.FirstName, Contact.AQP_Codice_Fiscale__c, CaseNumber, AQP_TICKET_ID__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__c, AQP_Service_Point__r.AQP_Codice_Impianto__c, AQP_Service_Point__c, AQP_Processo__c, AQP_Macrocategoria__c, AQP_Data_richiesta__c, AQP_Contract__r.AQP_CA__c, AQP_Contract__c, AQP_Categoria__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, Account.RecordType.DeveloperName, Account.Name, Account.Fax, Account.AQP_Telefono__c, Account.AQP_Sesso__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Nome__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__City__s, Account.AQP_Indirizzo_Residenza__c, Account.AQP_Email__c, Account.AQP_Data_di_nascita__c, Account.AQP_Cognome__c, Account.AQP_Codice_Fiscale_Numerico__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Cellulare__c, Account.AQP_Business_Partner__c, Parent.ParentId, Parent.Parent.AQP_TICKET_ID__c
-                    FROM Case
-                    WHERE Id = :caseId
+                        SELECT id, RecordTypeId, ParentId, Parent.AQP_TICKET_ID__c, Contact.Phone, Contact.LastName, AQP_Service_Point__r.AQP_Posizione_Contatore__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Service_Point__r.AQP_Latitiudine__c, Contact.FirstName, Contact.AQP_Codice_Fiscale__c, CaseNumber, AQP_TICKET_ID__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__c, AQP_Service_Point__r.AQP_Codice_Impianto__c, AQP_Service_Point__c, AQP_Processo__c, AQP_Macrocategoria__c, AQP_Data_richiesta__c, AQP_Contract__r.AQP_CA__c, AQP_Contract__c, AQP_Categoria__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, Account.RecordType.DeveloperName, Account.Name, Account.Fax, Account.AQP_Telefono__c, Account.AQP_Sesso__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Nome__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__City__s, Account.AQP_Indirizzo_Residenza__c, Account.AQP_Email__c, Account.AQP_Data_di_nascita__c, Account.AQP_Cognome__c, Account.AQP_Codice_Fiscale_Numerico__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Cellulare__c, Account.AQP_Business_Partner__c, Parent.ParentId, Parent.Parent.AQP_TICKET_ID__c
+                        FROM Case
+                        WHERE Id = :caseId
                 ];
                 Case caso = new Case();
                 if (cases.size() != 0) {
@@ -466,9 +636,9 @@ public without sharing class AQP_ApexIntegrazioni {
         public void creaCaseNuovoAllaccioFiglioQueueable(String caseId) {
             try {
                 List<Case> caseNA = [
-                    SELECT Id, Origin, AccountId, AQP_BillingAccount__c, ContactId, ParentId, AQP_Numero_Ricontatto__c, AQP_Email_Ricontatto__c, AQP_Email_di_ricontatto_non_disponibile__c, AQP_Migrato__c, AQP_Data_Preventivo_Ulti__c
-                    FROM Case
-                    WHERE Id = :caseId
+                        SELECT Id, Origin, AccountId, AQP_BillingAccount__c, ContactId, ParentId, AQP_Numero_Ricontatto__c, AQP_Email_Ricontatto__c, AQP_Email_di_ricontatto_non_disponibile__c, AQP_Migrato__c, AQP_Data_Preventivo_Ulti__c
+                        FROM Case
+                        WHERE Id = :caseId
                 ];
                 if (!caseNA.isEmpty()) {
                     String macroCat = 'Contrattualistica';
@@ -506,11 +676,11 @@ public without sharing class AQP_ApexIntegrazioni {
 
                     System.debug('c.AQP_SkipCreaUltDett__c: ' + c.AQP_SkipCreaUltDett__c + ' - ' + caseId + ' - ' + c.ParentId);
                     List<AQP_Ulteriori_Dettagli__c> lstUltDettAllaccio = [
-                        SELECT id, AQP_Di_essere__c, AQP_Titolare__c, AQP_Essere_dal__c, AQP_Immobile__c, AQP_Nr_Concessione_edilizia__c, AQP_Data_rilascio_concessione__c, AQP_ComuneConcessione__c, AQP_Disponibilita_Fonti_Idriche__c, AQP_Nr_Componenti_familiari__c, AQP_Dichiarazione_muro_del_contatore__c, AQP_Nr_Autorizzazione_AUA__c, AQP_Data_rilascio_AUA__c, AQP_Dal_Comune__c, AQP_Sezione_urbana__c, AQP_Foglio_di_mappa__c, AQP_Particella__c, AQP_Subalterno_particella__c, AQP_Non_Accatastato__c, AQP_Non_Accatastabile__c, AQP_Tipo_Allaccio_fogna__c, AQP_Tipo_Somministrazione__c, AQP_Tipo_Richiesta__c, AQP_Tipo_allaccio_da_realizzare__c, AQP_Desc_Tipo_Impianto__c, AQP_Impianto__c, AQP_Tipo_di_scarico__c, AQP_Uso_Servizio__c, AQP_Numero_Moduli_Contrattuali__c, AQP_Codice_Ateco__c, AQP_Descrizione__c, AQP_Non_Disalimentabile__c, AQP_Causale_Non_disalimentabilita__c, AQP_Categoria_Attivita__c, AQP_Descrizione_Categoria_Attivita__c, AQP_Documenti_Aggiuntivi__c, AQP_Domanda_in_Sanatoria_presentata_a__c, AQP_Nr_Domanda_Sanatoria__c, AQP_In_Data__c, AQP_Commerciale_Nr__c, AQP_Pubblico_Nr__c, AQP_Abitativo_Nr__c, AQP_Artig_Agric_Ind_Nr__c, AQP_Presenze_stabili__c, AQP_Fontanine_Idranti_Nr__c, AQP_Nr_Contratto_Affitto__c, AQP_Registrato_il__c, AQP_Tipo_fonte_idrica__c, AQP_Gestore__c, AQP_Altro__c, AQP_Disponibilita_servizi_AQP__c, AQP_Comune__c, AQP_Codice__c, AQP_Tipo_Edificio__c, AQP_Nr_Iscrizione__c, AQP_Data_Iscrizione__c, AQP_Regime_IVA__c, AQP_Nr_Autorizzazione__c, AQP_Il__c, AQP_CUP__c, AQP_CUU__c, AQP_CIG__c, AQP_Data_Determina__c, AQP_Determina_Dirigenziale__c, AQP_Codice_Destinatario__c, AQP_Domiciliazione_bancaria__c, AQP_BIC_SWIFT__c, AQP_Dati_Sensibili__c, AQP_Promo__c, RecordTypeId
-                        FROM AQP_Ulteriori_Dettagli__c
-                        WHERE AQP_Case__c = :caseId
-                        ORDER BY CreatedDate DESC
-                        LIMIT 1
+                            SELECT id, AQP_Di_essere__c, AQP_Titolare__c, AQP_Essere_dal__c, AQP_Immobile__c, AQP_Nr_Concessione_edilizia__c, AQP_Data_rilascio_concessione__c, AQP_ComuneConcessione__c, AQP_Disponibilita_Fonti_Idriche__c, AQP_Nr_Componenti_familiari__c, AQP_Dichiarazione_muro_del_contatore__c, AQP_Nr_Autorizzazione_AUA__c, AQP_Data_rilascio_AUA__c, AQP_Dal_Comune__c, AQP_Sezione_urbana__c, AQP_Foglio_di_mappa__c, AQP_Particella__c, AQP_Subalterno_particella__c, AQP_Non_Accatastato__c, AQP_Non_Accatastabile__c, AQP_Tipo_Allaccio_fogna__c, AQP_Tipo_Somministrazione__c, AQP_Tipo_Richiesta__c, AQP_Tipo_allaccio_da_realizzare__c, AQP_Desc_Tipo_Impianto__c, AQP_Impianto__c, AQP_Tipo_di_scarico__c, AQP_Uso_Servizio__c, AQP_Numero_Moduli_Contrattuali__c, AQP_Codice_Ateco__c, AQP_Descrizione__c, AQP_Non_Disalimentabile__c, AQP_Causale_Non_disalimentabilita__c, AQP_Categoria_Attivita__c, AQP_Descrizione_Categoria_Attivita__c, AQP_Documenti_Aggiuntivi__c, AQP_Domanda_in_Sanatoria_presentata_a__c, AQP_Nr_Domanda_Sanatoria__c, AQP_In_Data__c, AQP_Commerciale_Nr__c, AQP_Pubblico_Nr__c, AQP_Abitativo_Nr__c, AQP_Artig_Agric_Ind_Nr__c, AQP_Presenze_stabili__c, AQP_Fontanine_Idranti_Nr__c, AQP_Nr_Contratto_Affitto__c, AQP_Registrato_il__c, AQP_Tipo_fonte_idrica__c, AQP_Gestore__c, AQP_Altro__c, AQP_Disponibilita_servizi_AQP__c, AQP_Comune__c, AQP_Codice__c, AQP_Tipo_Edificio__c, AQP_Nr_Iscrizione__c, AQP_Data_Iscrizione__c, AQP_Regime_IVA__c, AQP_Nr_Autorizzazione__c, AQP_Il__c, AQP_CUP__c, AQP_CUU__c, AQP_CIG__c, AQP_Data_Determina__c, AQP_Determina_Dirigenziale__c, AQP_Codice_Destinatario__c, AQP_Domiciliazione_bancaria__c, AQP_BIC_SWIFT__c, AQP_Dati_Sensibili__c, AQP_Promo__c, RecordTypeId
+                            FROM AQP_Ulteriori_Dettagli__c
+                            WHERE AQP_Case__c = :caseId
+                            ORDER BY CreatedDate DESC
+                            LIMIT 1
                     ];
                     AQP_Ulteriori_Dettagli__c udRecord = new AQP_Ulteriori_Dettagli__c();
                     if (!lstUltDettAllaccio.isEmpty()) {
@@ -521,10 +691,10 @@ public without sharing class AQP_ApexIntegrazioni {
                         System.debug('dopo aver clonato');
 
                         List<AQP_Ubicazione_Impianto__c> lstUbiImp = [
-                            SELECT id, Name, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c
-                            FROM AQP_Ubicazione_Impianto__c
-                            WHERE AQP_Ulteriori_Dettagli__c = :lstUltDettAllaccio[0].Id
-                            LIMIT 1
+                                SELECT id, Name, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c
+                                FROM AQP_Ubicazione_Impianto__c
+                                WHERE AQP_Ulteriori_Dettagli__c = :lstUltDettAllaccio[0].Id
+                                LIMIT 1
                         ];
 
                         System.debug('creazione ubicazione impianto: ' + lstUbiImp);
@@ -568,28 +738,28 @@ public without sharing class AQP_ApexIntegrazioni {
             Contract contrAttivo = new Contract();
 
             List<Case> caseList = [
-                SELECT Id, Esito__c, AQP_Iban__c, AQP_AccolloDebitoria__c, AQP_DataAccolloDebitoria__c, ParentId, Parent.RecordType.DeveloperName, AQP_BillingAccount__c, AQP_Service_Point__r.Name, AQP_Service_Point__c
-                FROM Case
-                WHERE Id = :caseId
-                LIMIT 1
+                    SELECT Id, Esito__c, AQP_Iban__c, AQP_AccolloDebitoria__c, AQP_DataAccolloDebitoria__c, ParentId, Parent.RecordType.DeveloperName, AQP_BillingAccount__c, AQP_Service_Point__r.Name, AQP_Service_Point__c
+                    FROM Case
+                    WHERE Id = :caseId
+                    LIMIT 1
             ];
 
             if (caseList.size() > 0) {
                 Case caseAttuale = caseList[0];
 
                 List<Task_WFSAP__c> taskInstallo = [
-                    SELECT id, AQP_Case__c, AQP_Nome_WFSAP__c, AQP_idCallout__c
-                    FROM Task_WFSAP__c
-                    WHERE AQP_Case__c = :caseAttuale.Id AND AQP_Nome_WFSAP__c = 'AQP_InstalloEseguito'
-                    LIMIT 1
+                        SELECT id, AQP_Case__c, AQP_Nome_WFSAP__c, AQP_idCallout__c
+                        FROM Task_WFSAP__c
+                        WHERE AQP_Case__c = :caseAttuale.Id AND AQP_Nome_WFSAP__c = 'AQP_InstalloEseguito'
+                        LIMIT 1
                 ];
 
                 if (taskInstallo.size() > 0) {
                     List<Task_WFSAP__c> taskEsitoInstallo = [
-                        SELECT id, AQP_Case__c, AQP_Nome_WFSAP__c, AQP_Request__c
-                        FROM Task_WFSAP__c
-                        WHERE AQP_Case__c = :caseAttuale.Id AND AQP_Nome_WFSAP__c = 'EsitoWfSap' AND AQP_idCallout__c = :taskInstallo[0].AQP_idCallout__c
-                        LIMIT 1
+                            SELECT id, AQP_Case__c, AQP_Nome_WFSAP__c, AQP_Request__c
+                            FROM Task_WFSAP__c
+                            WHERE AQP_Case__c = :caseAttuale.Id AND AQP_Nome_WFSAP__c = 'EsitoWfSap' AND AQP_idCallout__c = :taskInstallo[0].AQP_idCallout__c
+                            LIMIT 1
                     ];
                     if (taskEsitoInstallo.size() > 0) {
                         AQP_EsitoWFSapRestWS.EsitoRequest esitoInstallo = (AQP_EsitoWFSapRestWS.EsitoRequest) JSON.deserialize(taskEsitoInstallo[0].AQP_Request__c, AQP_EsitoWFSapRestWS.EsitoRequest.class);
@@ -679,4 +849,74 @@ public without sharing class AQP_ApexIntegrazioni {
         }
         return esitoReturn;
     }
+
+    @testVisible
+    private static String recuperaTipoErrore(AQP_EseguiVolturaService.EseguiVolturaResponse rspSAP, String caseId) {
+        String esitoReturn = rspSAP.ESITO;
+        List<AQP_EseguiVolturaService.T_MSG> tmsgList = new List<AQP_EseguiVolturaService.T_MSG>();
+        if (rspSAP.T_MSG != null) {
+            tmsgList = rspSAP.T_MSG;
+            if (!tmsgList.isEmpty()) {
+                AQP_EseguiVolturaService.T_MSG tmsg = new AQP_EseguiVolturaService.T_MSG();
+                tmsg = tmsgList[0];
+                if (String.isNotEmpty(tmsg.CODESITO) && String.isNotEmpty((tmsg.MSGNR))) {
+                    List<Gestione_Errori_KO_Voltura__mdt> gestioneErroriSAPList = [SELECT AQP_Tipologia_Errore__c, AQP_Descrizione__c, AQP_CodiceErrore__c, AQP_Codice_Esito__c FROM Gestione_Errori_KO_Voltura__mdt WHERE AQP_CodiceErrore__c = :tmsg.MSGNR AND AQP_Codice_Esito__c = :tmsg.CODESITO LIMIT 1];
+                    if (!gestioneErroriSAPList.isEmpty()) {
+                        esitoReturn = gestioneErroriSAPList[0].AQP_Tipologia_Errore__c;
+                    }
+                }
+            }
+        }
+        return esitoReturn;
+    }
+
+    private static void sendCustomNotification(Id userId ,Case c){
+        CustomNotificationType notificationType = [
+                SELECT Id, DeveloperName
+                FROM CustomNotificationType
+                WHERE DeveloperName = 'AQP_CustomNotificationType'
+        ];
+        String title = 'Errore Funzionale Esegui Voltura';
+        String messageBody = 'Attenzione: errore funzionale da gestire per il ticket ' + c.CaseNumber;
+        Set<String> recipientsIds = new Set<String>();
+        recipientsIds.add(userId);
+        AQP_SendCustomNotificationUtility.notifyUsers(recipientsIds, c.Id, title, messageBody, notificationType.Id);
+    }
+
+    /*public static String recuperaTipoErroreNew(AQP_EseguiVolturaService.EseguiVolturaResponse rspSAP, String caseId) {
+        String esitoReturn = rspSAP.ESITO;
+        Boolean unfreezeBool = false;
+        List<AQP_EseguiVolturaService.T_MSG> tmsgList = new List<AQP_EseguiVolturaService.T_MSG>();
+        if (rspSAP.T_MSG != null) {
+            tmsgList = rspSAP.T_MSG;
+            if (!tmsgList.isEmpty()) {
+                List<Gestione_Errori_KO_Voltura__mdt> gestioneErroriSAPList = [SELECT AQP_Tipologia_Errore__c, AQP_Descrizione__c, AQP_CodiceErrore__c, AQP_Codice_Esito__c FROM Gestione_Errori_KO_Voltura__mdt];
+                if (!gestioneErroriSAPList.isEmpty()) {
+                    Map<String, Gestione_Errori_KO_Voltura__mdt> mdtMap = new Map<String, Gestione_Errori_KO_Voltura__mdt>();
+                    for (Gestione_Errori_KO_Voltura__mdt mdtItem : gestioneErroriSAPList) {
+                        String key = mdtItem.AQP_CodiceErrore__c + mdtItem.AQP_Codice_Esito__c;
+                        mdtMap.put(key, mdtItem);
+                    }
+                    if (!mdtMap.isEmpty()) {
+                        for (integer i = 0; i < tmsgList.size(); i++) {
+                            if (i == 0) {
+                                if (String.isNotEmpty(tmsgList[i].CODESITO) && String.isNotEmpty(tmsgList[i].MSGNR) && mdtMap.containsKey(tmsgList[i].CODESITO + tmsgList[i].MSGNR) ) {
+                                    esitoReturn = mdtMap.get(tmsgList[i].CODESITO + tmsgList[i].MSGNR).AQP_Tipologia_Errore__c;
+                                }
+                            }
+                            if (String.isNotEmpty(tmsgList[i].CODESITO) && String.isNotEmpty((tmsgList[i].MSGNR))) {
+                                if (tmsgList[i].CODESITO.equalsIgnoreCase('144') && tmsgList[i].MSGNR.equalsIgnoreCase('ZNPA_MSG')) {
+                                    unfreezeBool = true;
+                                }
+                            }
+                        }
+                        if (unfreezeBool) {
+                            esitoReturn = esitoReturn + '_UNFREEZE';
+                        }
+                    }
+                }
+            }
+        }
+        return esitoReturn;
+    }*/
 }

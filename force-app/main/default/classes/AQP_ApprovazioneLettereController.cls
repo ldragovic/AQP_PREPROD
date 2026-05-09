@@ -214,7 +214,7 @@ public with sharing class AQP_ApprovazioneLettereController {
             Case thisCase = new Case();
             /* START MOD 05/12/2023 Author:d.basso@almaviva.it approvazione lettera*/
             thisCase = [
-                SELECT id, AccountId, AQP_Email_Ricontatto__c, AQP_Gruppo_Lavorazione__c, AQP_Abitato__r.AQP_Compartmento__c, AQP_Via_Destinatario_lettera_di_chiusura__c, AQP_Nome_Destinatario_lettera_di_chiusur__c, AQP_Provincia_Destinatario_lettera_di_ch__c, AQP_Nazione_Destinatario_lettera_di_chiu__c, AQP_CAP_Destinatario_lettera_di_chiusura__c, AQP_Citt_Destinatario_lettera_di_chiusur__c
+                SELECT id, AccountId, AQP_Email_Ricontatto__c, AQP_Gruppo_Lavorazione__c, AQP_Abitato__r.AQP_Provincia__c, AQP_Abitato__r.AQP_Compartmento__c, AQP_Via_Destinatario_lettera_di_chiusura__c, AQP_Nome_Destinatario_lettera_di_chiusur__c, AQP_Provincia_Destinatario_lettera_di_ch__c, AQP_Nazione_Destinatario_lettera_di_chiu__c, AQP_CAP_Destinatario_lettera_di_chiusura__c, AQP_Citt_Destinatario_lettera_di_chiusur__c
                 FROM Case
                 WHERE id = :recordId
                 LIMIT 1
@@ -226,9 +226,33 @@ public with sharing class AQP_ApprovazioneLettereController {
                 WHERE AQP_Gruppo__c = :thisCase.AQP_Gruppo_Lavorazione__c
             ];
             AQP_Approvatori__c approvatore = new AQP_Approvatori__c();
-            if (thisCase.AQP_Abitato__r.AQP_Compartmento__c != null) {
+            if (thisCase.AQP_Abitato__r.AQP_Provincia__c != null) {
+                string provincia = '';
+                switch on thisCase.AQP_Abitato__r.AQP_Provincia__c {
+                    when 'BA' {
+                        provincia = 'Bari';
+                    }
+                    when 'TA' {
+                        provincia = 'Taranto';
+                    }
+                    when 'LE' {
+                        provincia = 'Lecce';
+                    }
+                    when 'BR' {
+                        provincia = 'Brindisi';
+                    }
+                    when 'AV' {
+                        provincia = 'Calitri';
+                    }
+                    when 'BT' {
+                        provincia = 'Trani';
+                    }
+                    when 'FG' {
+                        provincia = 'Foggia';
+                    }
+                }
                 for (AQP_Approvatori__c approv : approvatori) {
-                    if (approv.AQP_Provincia__c.containsIgnoreCase(thisCase.AQP_Abitato__r.AQP_Compartmento__c)) {
+                    if (approv.AQP_Provincia__c.containsIgnoreCase(provincia)) {
                         approvatore = approv;
                         break;
                     }
@@ -424,7 +448,7 @@ public with sharing class AQP_ApprovazioneLettereController {
         try {
             System.debug('signDocumentGeneration');
             String result = 'OK';
-            Case caseRecord = [SELECT id, AQP_Gruppo_Lavorazione__c, CaseNumber FROM Case WHERE id = :caseId];
+            Case caseRecord = [SELECT id, AQP_Abitato__r.AQP_Provincia__c, AQP_Gruppo_Lavorazione__c, CaseNumber FROM Case WHERE id = :caseId];
 
             AQP_ApprovazioneLettera__c app = [
                 SELECT id, Name, AQP_Stato_Richiesta__c, AQP_Case__c, AQP_Approvatore__c, AQP_Approvatore__r.Name, AQP_Approvatore_Alternativo__c, AQP_Approvatore_Alternativo__r.Name, AQP_Note_Approvatore__c, AQP_Note_Operatore__c, AQP_Userthatsign__c, AQP_Operatore__c, AQP_Operatore__r.Name, AQP_Modalita_Invio_Allegati__c, AQP_Destinatario__c, AQP_Via_Destinatario__c, AQP_Indirizzo_Email_PEC__c, AQP_Provincia_Destinatario__c, AQP_Civico_Destinatario__c, AQP_Nazione_Destinatario__c, AQP_CAP_Destinatario__c, AQP_Citta_Destinatario__c, AQP_Body__c, AQP_CC__c, AQP_EmailFrom__c
@@ -467,19 +491,42 @@ public with sharing class AQP_ApprovazioneLettereController {
             caseRecord.AQP_Approvazione_in_corso__c = false;
             caseRecord.AQP_checkPECLetteraAttached__c = true;
             caseRecord.AQP_DataRispostaScrittaSend__c = Datetime.now();
+            string provincia = '';
+            switch on caseRecord.AQP_Abitato__r.AQP_Provincia__c {
+                when 'BA' {
+                    provincia = 'Bari';
+                }
+                when 'TA' {
+                    provincia = 'Taranto';
+                }
+                when 'LE' {
+                    provincia = 'Lecce';
+                }
+                when 'FG' {
+                    provincia = 'Foggia';
+                }
+                when 'BR' {
+                    provincia = 'Brindisi';
+                }
+                when 'AV' {
+                    provincia = 'Calitri';
+                }
+                when 'BT' {
+                    provincia = 'Trani';
+                }
+            }
             // caseRecord.AQP_UrlFirma__c = 'AQP_' + UserInfo.LastName() + '_Signature';
             // caseRecord.AQP_UrlFirma__c = 'logoEngine';
-
+            provincia = '%' + provincia + '%';
             //[START MOD 12/12/2023] @Author: Carmine Calvanese @Description:Nuova Logica per url Firma
             // caseRecord.AQP_UrlFirma__c = UserInfo.getFirstName() + ' ' + UserInfo.getLastName();
             List<AQP_Approvatori__c> approvatori = [
                 SELECT AQP_Primario__c, AQP_Alternativo__c, AQP_Provincia__c, AQP_Gruppo__c
                 FROM AQP_Approvatori__c
-                WHERE AQP_Gruppo__c = :caseRecord.AQP_Gruppo_Lavorazione__c AND (AQP_Primario__c = :userThatSign OR AQP_Alternativo__c = :userThatSign)
+                WHERE AQP_Gruppo__c = :caseRecord.AQP_Gruppo_Lavorazione__c AND (AQP_Primario__c = :userThatSign OR AQP_Alternativo__c = :userThatSign) AND AQP_Provincia__c LIKE :provincia
             ];
             AQP_Approvatori__c approvatore = approvatori[0];
 
-            //            AQP_Approvatori__c approvatore = AQP_Approvatori__c.getValues(caseREcord.AQP_Gruppo_Lavorazione__c);
             String base = approvatore.AQP_Gruppo__c.replace(' ', '_');
             String compartimento = approvatore.AQP_Provincia__c.replace(',', '').replace(' ', '_');
 

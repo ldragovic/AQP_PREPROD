@@ -41,7 +41,7 @@ private with sharing class AQP_SchedaClienteWrapperControllerTest {
     }
 
     @isTest
-    static void getMashupDataTest_asyncGetDataFatture() {
+    static void getMashupDataTest_asyncGetDataFattureKO() {
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
             .withAttivo(true)
             .withProcesso('Letturazione')
@@ -63,9 +63,39 @@ private with sharing class AQP_SchedaClienteWrapperControllerTest {
         Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, new MockHttpResponseGenerator.MockResponseSchedaClienti().respond(req));
         //Test.invokeContinuationMethod(new AQP_SchedaClienteWrapperController(), continuationTest);
         AQP_SchedaClienteWrapperController.argsWrapper args = new AQP_SchedaClienteWrapperController.argsWrapper();
-        args.nomeScheda = AQP_Constants.FATTURE;
-        args.contesto = '';
+        args.nomeScheda = 'Fatture di Rettifica Case';
+        args.contesto = 'Fatture Reclamo';
         args.annoFattura = '2023';
+        AQP_SchedaClienteWrapperController.asyncGetDataFatture(new List<String>{ AQP_SchedaClienteWrapperController.continuationLabel }, args);
+        Test.stopTest();
+    }
+    @isTest
+    static void getMashupDataTest_asyncGetDataFatture() {
+        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
+                .withAttivo(true)
+                .withProcesso('Letturazione')
+                .withSommarioRichiesta('Lettura')
+                .withSottoclasse('Servizi Rilevazione')
+                .withTipoRichiesta('Letturazione')
+                .withVerbale('Verbale Installazione Lettura Contatore')
+                .withName('Letturazione - Servizi Rilevazione - Lettura')
+                .buildAndSave();
+        Account acc = new AQP_TestDataFactory.AccountBuilder().withContoContrattuale('123456789').buildAndSave();
+        Contract contr = new AQP_TestDataFactory.ContractBuilder(acc.Id).buildAndSave();
+        Case caseLetturazione = new AQP_TestDataFactory.CaseBuilder(acc.Id, AQP_Constants.letturazione_RecordTypeId, tassonomia.Id).withBillingAccount(acc.Id).withMacroCategoria('Letturazione').withCategoria('Servizi Rilevazione').withSottoCategoria('Lettura').withContract(contr.Id).buildAndSave();
+        Test.startTest();
+        //Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.MockResponseSchedaClienti());
+        Continuation continuationTest = (Continuation) AQP_SchedaClienteWrapperController.getMashupData(AQP_Constants.FATTURE, caseLetturazione.Id, '', acc.Id, contr.Id, '123', '2023', null, null, null, false);
+        HttpRequest req = new HTTPRequest();
+        req.setEndpoint('Fatture');
+        AQP_SchedaClienteWrapperController.continuationLabel = 'asyncGetDataFatture';
+        Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, new MockHttpResponseGenerator.MockResponseSchedaClienti().respond(req));
+        //Test.invokeContinuationMethod(new AQP_SchedaClienteWrapperController(), continuationTest);
+        AQP_SchedaClienteWrapperController.argsWrapper args = new AQP_SchedaClienteWrapperController.argsWrapper();
+        args.nomeScheda = 'Fatture di Rettifica Case';
+        args.contesto = 'Fatture Reclamo';
+        args.annoFattura = '2023';
+        args.req = '?I_CONTRACTACCOUNT=1234567890';
         AQP_SchedaClienteWrapperController.asyncGetDataFatture(new List<String>{ AQP_SchedaClienteWrapperController.continuationLabel }, args);
         Test.stopTest();
     }
@@ -99,6 +129,7 @@ private with sharing class AQP_SchedaClienteWrapperControllerTest {
         Test.stopTest();
     }
 
+
     @isTest
     static void getMashupDataTest_asyncGetDataRimborsi() {
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
@@ -125,6 +156,12 @@ private with sharing class AQP_SchedaClienteWrapperControllerTest {
         args.nomeScheda = AQP_Constants.RIMBORSI;
         args.contesto = '';
         AQP_SchedaClienteWrapperController.asyncGetDataRimborsi(new List<String>{ AQP_SchedaClienteWrapperController.continuationLabel }, args);
+        Test.stopTest();
+    }
+    @isTest
+    static void getMashupDataTest_asyncGetDataRimborsiCatch() {
+        Test.startTest();
+        AQP_SchedaClienteWrapperController.asyncGetDataRimborsi(null,null);
         Test.stopTest();
     }
 
@@ -385,7 +422,99 @@ private with sharing class AQP_SchedaClienteWrapperControllerTest {
         AQP_SchedaClienteWrapperController.getFatturaDiRettificaFromList(new List<Object>{ mapfatture }, '1');
         Test.stopTest();
     }
+    @isTest
+    static void scaricaFatturaTest_caricaFatturaDiRettificaEsitoKO() {
+        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
+                .withAttivo(true)
+                .withProcesso('Letturazione')
+                .withSommarioRichiesta('Lettura')
+                .withSottoclasse('Servizi Rilevazione')
+                .withTipoRichiesta('Letturazione')
+                .withVerbale('Verbale Installazione Lettura Contatore')
+                .withName('Letturazione - Servizi Rilevazione - Lettura')
+                .buildAndSave();
+        Account acc = new AQP_TestDataFactory.AccountBuilder().withContoContrattuale('123456789').buildAndSave();
+        Contract contr = new AQP_TestDataFactory.ContractBuilder(acc.Id).buildAndSave();
+        Case caseLetturazione = new AQP_TestDataFactory.CaseBuilder(acc.Id, AQP_Constants.letturazione_RecordTypeId, tassonomia.Id).withBillingAccount(acc.Id).withMacroCategoria('Letturazione').withCategoria('Servizi Rilevazione').withSottoCategoria('Lettura').withContract(contr.Id).buildAndSave();
+        Test.startTest();
+        //Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.MockResponseSchedaClienti());
+        Continuation continuationTest = (Continuation) AQP_SchedaClienteWrapperController.scaricaFattura(caseLetturazione.Id, '123', '', contr.Id, System.Label.dropdownCodeScaricaFatturaDiRettifica);
+        HttpRequest req = new HTTPRequest();
+        req.setEndpoint('Fatture');
+        AQP_SchedaClienteWrapperController.continuationLabel = 'caricaFatturaDiRettifica';
+        //Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, new MockHttpResponseGenerator.MockResponseSchedaClienti().respond(req));
+        //Test.invokeContinuationMethod(new AQP_SchedaClienteWrapperController(), continuationTest);
+        AQP_SchedaClienteWrapperController.argsWrapper args = new AQP_SchedaClienteWrapperController.argsWrapper();
+        args.nomeScheda = AQP_Constants.FATTURE;
+        args.contesto = '';
+        args.annoFattura = '2023';
+        args.recordId = caseLetturazione.Id;
+        Map<String, Object> mapfatture = new Map<String, Object>{ 'BUDAT' => '2023-10-12', 'FAEDN' => '2023-10-12', 'FL_RATA' => '1', 'FL_SOLL' => '1', 'OPBEL' => '1', 'XBLNR' => '1', 'BLART' => '1', 'ZBETRH' => 1.0, 'BETRH' => 1.0 };
+        /*Map<String, Object> mapreturn = new Map<String, Object>{
+            'E_ESITO' => '',
+            'T_EC_ITEMS' => mapfatture
+        };*/
+        HttpResponse res = new HttpResponse();
+        res.setHeader('Content-Type', 'application/json');
+        res.setBody(JSON.serialize(new Map<String, Object>{ 'E_ESITO' => 'KO','E_MSG' =>'Nessun dato estratto', 'T_EC_ITEMS' => mapfatture }));
+        res.setStatusCode(200);
+        Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, res);
+        AQP_SchedaClienteWrapperController.caricaFatturaDiRettifica(new List<String>{ AQP_SchedaClienteWrapperController.continuationLabel }, args);
+        AQP_SchedaClienteWrapperController.getFatturaDiRettificaFromList(new List<Object>{ mapfatture }, '2');
+        AQP_SchedaClienteWrapperController.getFatturaDiRettificaFromList(new List<Object>{ mapfatture }, '1');
+        Test.stopTest();
+    }
 
+    @isTest
+    static void scaricaFatturaTest_caricaFatturaDiRettifica2() {
+        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
+                .withAttivo(true)
+                .withProcesso('Letturazione')
+                .withSommarioRichiesta('Lettura')
+                .withSottoclasse('Servizi Rilevazione')
+                .withTipoRichiesta('Letturazione')
+                .withVerbale('Verbale Installazione Lettura Contatore')
+                .withName('Letturazione - Servizi Rilevazione - Lettura')
+                .buildAndSave();
+        Account acc = new AQP_TestDataFactory.AccountBuilder().withContoContrattuale('123456789').buildAndSave();
+        Contract contr = new AQP_TestDataFactory.ContractBuilder(acc.Id).buildAndSave();
+        Case caseLetturazione = new AQP_TestDataFactory.CaseBuilder(acc.Id, AQP_Constants.letturazione_RecordTypeId, tassonomia.Id).withBillingAccount(acc.Id).withMacroCategoria('Letturazione').withCategoria('Servizi Rilevazione').withSottoCategoria('Lettura').withContract(contr.Id).buildAndSave();
+        Test.startTest();
+        //Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator.MockResponseSchedaClienti());
+        Continuation continuationTest = (Continuation) AQP_SchedaClienteWrapperController.scaricaFattura(caseLetturazione.Id, '123', '', contr.Id, System.Label.dropdownCodeScaricaFatturaDiRettifica);
+        HttpRequest req = new HTTPRequest();
+        req.setEndpoint('Fatture');
+        AQP_SchedaClienteWrapperController.continuationLabel = 'caricaFatturaDiRettifica';
+        //Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, new MockHttpResponseGenerator.MockResponseSchedaClienti().respond(req));
+        //Test.invokeContinuationMethod(new AQP_SchedaClienteWrapperController(), continuationTest);
+        AQP_SchedaClienteWrapperController.argsWrapper args = new AQP_SchedaClienteWrapperController.argsWrapper();
+        args.nomeScheda = AQP_Constants.FATTURE;
+        args.contesto = '';
+        args.annoFattura = '2023';
+        args.recordId = caseLetturazione.Id;
+        Map<String, Object> mapfatture = new Map<String, Object>{ 'BUDAT' => '2023-10-12', 'FAEDN' => '2023-10-12', 'FL_RATA' => '1', 'FL_SOLL' => '1', 'OPBEL' => '1', 'XBLNR' => '1', 'BLART' => '1', 'ZBETRH' => 1.0, 'BETRH' => 1.0 };
+        /*Map<String, Object> mapreturn = new Map<String, Object>{
+            'E_ESITO' => '',
+            'T_EC_ITEMS' => mapfatture
+        };*/
+        HttpResponse res = new HttpResponse();
+        res.setHeader('Content-Type', 'application/json');
+        Map<String, Object> bodyMap = new Map<String, Object>{
+                'ES_RETURN' => new Map<String, Object>{
+                        'TYPE' => 'E'
+                },
+                'ET_LINES_FATTURE' => null,
+                'E_ESITO' => '',
+                'T_EC_ITEMS' => mapfatture
+        };
+        res.setBody(JSON.serialize(bodyMap));
+        res.setStatusCode(200);
+        Test.setContinuationResponse(AQP_SchedaClienteWrapperController.continuationLabel, res);
+        AQP_SchedaClienteWrapperController.caricaFatturaDiRettifica2_0(new List<String>{ AQP_SchedaClienteWrapperController.continuationLabel }, args);
+        AQP_SchedaClienteWrapperController.getFatturaDiRettificaFromList(new List<Object>{ mapfatture }, '2');
+        AQP_SchedaClienteWrapperController.getFatturaDiRettificaFromList(new List<Object>{ mapfatture }, '1');
+        Test.stopTest();
+    }
     @isTest
     static void getObjectTypeTest() {
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()

@@ -464,8 +464,8 @@ global without sharing class AQP_ApexEngine implements vlocity_cmt.VlocityOpenIn
         outMap.put('IntegrationMessage','ERRORS!!');
         return true;*/
 
-        Case c = [SELECT Id, CaseNumber, AQP_Tassonomia__c, Steps__c, AQP_Contract__c, AQP_Contract__r.AQP_Numero_Contratto__c, AQP_BillingAccount__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Ultima_mailAddress_Manuale__c, AQP_isSubmittedToLock__c, AQP_Ultima_Fase_Manuale__c, AQP_Tipologia__c, AQP_Gruppo_Lavorazione__c FROM Case WHERE Id = :caseId LIMIT 1];
-
+        Case c = [SELECT Id, CaseNumber, AQP_Tassonomia__c, Steps__c, AQP_Contract__c, AQP_Contract__r.AQP_Numero_Contratto__c, AQP_BillingAccount__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Ultima_mailAddress_Manuale__c, AQP_isSubmittedToLock__c, AQP_Ultima_Fase_Manuale__c, AQP_Tipologia__c, AQP_Gruppo_Lavorazione__c,AQP_Processo__c FROM Case WHERE Id = :caseId LIMIT 1];
+        System.debug('c.AQP_Ultima_Fase_Manuale__c => ' + c.AQP_Ultima_Fase_Manuale__c);
         c.AQP_isSubmittedToLock__c = (c.AQP_Ultima_Fase_Manuale__c == faseSucc || c.AQP_Ultima_Fase_Manuale__c==null);
         System.debug('c.AQP_isSubmittedToLock__c => ' + c.AQP_isSubmittedToLock__c);
 
@@ -474,8 +474,12 @@ global without sharing class AQP_ApexEngine implements vlocity_cmt.VlocityOpenIn
             System.debug('getBloccoSbloccoConf----------------END-------');
             return true;
         }
-
-        List<Fattura__c> fList = [SELECT Id, AQP_Numero_Fattura__c, Case__c FROM Fattura__c WHERE Case__c = :caseId];
+        List<Fattura__c> fList = new List<Fattura__c>();
+        if(c.AQP_Processo__c.equalsIgnoreCase('Fattura Rateizzazione')){
+            fList = [SELECT Id, AQP_Numero_Fattura__c, Case__c,RecordTypeId,AQP_CheckedPDR__c FROM Fattura__c WHERE Case__c = :caseId AND RecordTypeId=: AQP_Constants.FATTURE_RATEIZZAZIONE_RECORDTYPEID AND AQP_CheckedPDR__c =TRUE];
+        }else{
+            fList = [SELECT Id, AQP_Numero_Fattura__c, Case__c FROM Fattura__c WHERE Case__c = :caseId];
+        }
         Map<String, List<Fattura__c>> mapFattCase = new Map<String, List<Fattura__c>>();
 
         for (Fattura__c f : fList) {

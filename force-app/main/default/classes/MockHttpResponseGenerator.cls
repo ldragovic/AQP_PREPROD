@@ -88,15 +88,38 @@ public class MockHttpResponseGenerator {
         public HTTPResponse respond(HTTPRequest req) {
             // Create a fake response
             HttpResponse res = new HttpResponse();
-            if (req.getEndpoint() == 'https://example.com/apiAdb') {
+            if (req.getEndpoint().indexOf('https://example.com/apiAdb')>=0) {
                 res.setHeader('Content-Type', 'application/json');
                 res.setBody('{"ESITO": "OK","ESITO_MESSAGE": "200","Prezzo_IVA_esclusa": " 98.39","Percentuale_IVA": "0.10","Totale_IVA_Inclusa": "108.23"}');
                 res.setStatusCode(200);
             } else {
                 res.setHeader('Content-Type', 'application/json');
-                res.setBody(
-                    '{"ESITO": "OK","ESITO_MESSAGE": "","CONT_LETT": [{"NUMERO_CONTRATTO": "3871022135","DATA_FINE_VALIDITA": "9999-12-31","desc_stato_lettura": "Attivo","ditta_cnt": "D","tipo_cnt": "2","matricola_cnt": "123","ablestyp": "03","v_zwstand": "34","text40_tipo": "Lettura stimata - SAP","aktiv": "1","stanzvor": "06","info_fermo_contatore": "","anlage": "800223","erdat": "2023-07-07","adat": "2023-07-11"},   {"NUMERO_CONTRATTO": "3871022135","DATA_FINE_VALIDITA": "9999-12-31","desc_stato_lettura": "Attivo","ditta_cnt": "D","tipo_cnt": "2","matricola_cnt": "123","ablestyp": "01","v_zwstand": "64","text40_tipo": "Lettura ricostruzione consumi art. 28","aktiv": "1","stanzvor": "06","info_fermo_contatore": "","anlage": "800223","erdat": "2023-04-20","adat": "2023-04-17"}]}'
-                );
+                String mockJson = '{'+
+                    '"Status":"KO",'+
+                    '"isNowInAlarm":true,'+
+                    '"error" : {"message":"messaggio"},'+
+                    '"readings":[{'+
+                    '"Reading":"12345",'+
+                    '"meterSerialNumber":"MTR001",'+
+                    '"Ciu":"CIU1",'+
+                    '"waterSystemCode":"WS1",'+
+                    '"contractCode":"C123",'+
+                    '"clientCode":"CL001",'+
+                    '"clientName":"Mario Rossi",'+
+                    '"readingDate":"2024-09-01",'+
+                    '"readingType":"34",'+
+                    '"readingTypeDesc":"Automatico",'+
+                    '"readingTypeSAP":"34",'+
+                    '"categoryTypeSAP":"CAT1",'+
+                    '"acquisitionMode":"Remote",'+
+                    '"isInAlarm":false,'+
+                    '"photos":[{'+
+                    '"Name":"foto1.jpg",'+
+                    '"Photo":"YmFzZTY0X2RhdGE="' + // fake base64
+                    '}]'+
+                    '}]'+
+                    '}';
+                res.setBody(mockJson);
                 res.setStatusCode(200);
             }
             return res;
@@ -430,13 +453,76 @@ public class MockHttpResponseGenerator {
     public class MockResponseSchedaClientiAddebitoOK implements HttpCalloutMock {
         public HTTPResponse respond(HTTPRequest req) {
             // Create a fake response
+            // HttpResponse res = new HttpResponse();
+            // Create a fake response
             HttpResponse res = new HttpResponse();
+            if (req.getEndpoint().indexOf('https://example.com/apiAdb')>=0) {
+                res.setHeader('Content-Type', 'application/json');
+                res.setBody('{"ESITO": "OK","ESITO_MESSAGE": "200","Prezzo_IVA_esclusa": " 98.39","Percentuale_IVA": "0.10","Totale_IVA_Inclusa": "108.23"}');
+                res.setStatusCode(200);
+            } else {
             res.setHeader('Content-Type', 'application/json');
-            res.setBody('{"ESITO":"OK","ESITO_MESSAGE":""}');
+                String mockJson = '{'+
+                    '"Status":"OK",'+
+                    '"isNowInAlarm":true,'+
+                    '"error" : {"message":"messaggio"},'+
+                    '"readings":[{'+
+                    '"Reading":"12345",'+
+                    '"meterSerialNumber":"MTR001",'+
+                    '"Ciu":"CIU1",'+
+                    '"waterSystemCode":"WS1",'+
+                    '"contractCode":"C123",'+
+                    '"clientCode":"CL001",'+
+                    '"clientName":"Mario Rossi",'+
+                    '"readingDate":"2024-09-01",'+
+                    '"readingType":"28",'+
+                    '"readingTypeDesc":"Automatico",'+
+                    '"readingTypeSAP":"28",'+
+                    '"categoryTypeSAP":"CAT1",'+
+                    '"acquisitionMode":"Remote",'+
+                    '"isInAlarm":false,'+
+                    '"photos":[{'+
+                    '"Name":"foto1.jpg",'+
+                    '"Photo":"YmFzZTY0X2RhdGE="' + // fake base64
+                    '}]'+
+                    '}]'+
+                    '}';
+                res.setBody(mockJson);
+            res.setStatusCode(200);
+            }
+            return res;
+        }
+    }
+
+      public class MockResponsegetLettura implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            // Create a fake response
+            HttpResponse res = new HttpResponse();
+              String body = '{"Status":"OK","isNowInAlarm":false,"error":null,"readings":[{' +
+                '"Reading":"1500",' +
+                '"meterSerialNumber":"MSN001",' +
+                '"Ciu":"CIU456",' +
+                '"waterSystemCode":"WSC789",' +
+                '"contractCode":"CTR123",' +
+                '"clientCode":"CLT456",' +
+                '"clientName":"Mario Rossi",' +
+                '"readingDate":"2023-06-02",' +
+                '"readingType":"RT02",' +
+                '"readingTypeDesc":"Descrizione Lettura",' +
+                '"readingTypeSAP":"SAP99",' +
+                '"categoryTypeSAP":"CAT-A",' +
+                '"acquisitionMode":"Manual",' +
+                '"isInAlarm":true,' +
+                '"photos":[{"Name":"Photo1","Photo":"base64string"}]' +
+                ']}] }';
+
+            res.setHeader('Content-Type', 'application/json');
+           res.setBody(body);
             res.setStatusCode(200);
             return res;
         }
     }
+
 
     public class MockResponseSchedaClientiAddebitoKO implements HttpCalloutMock {
         public HTTPResponse respond(HTTPRequest req) {
@@ -876,6 +962,190 @@ gps.Quantita_Canne = '';*/
         }
     }
 
+     public class AQP_CheckLetturaMockOK implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(200);
+            res.setStatus('OK');
+
+            AQP_CheckLetturaService.CheckLetturaOutput output = new AQP_CheckLetturaService.CheckLetturaOutput();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.errorMessage = null;
+
+            AQP_CheckLetturaService.T_MSG tmsg = new AQP_CheckLetturaService.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Lettura completata con successo';
+            output.T_MSG = new List<AQP_CheckLetturaService.T_MSG>{ tmsg };
+
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    
+    public class AQP_CheckLetturaMockKO implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(400);
+            res.setStatus('KO');
+
+            AQP_CheckLetturaService.CheckLetturaOutput output = new AQP_CheckLetturaService.CheckLetturaOutput();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.errorMessage = null;
+
+            AQP_CheckLetturaService.T_MSG tmsg = new AQP_CheckLetturaService.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Lettura non completata';
+            output.T_MSG = new List<AQP_CheckLetturaService.T_MSG>{ tmsg };
+
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    
+    public class AQP_EseguiLetturaMockKO implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(400);
+            res.setStatus('KO');
+
+            AQP_EseguiVolturaService.EseguiVolturaResponse output = new AQP_EseguiVolturaService.EseguiVolturaResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_EseguiVolturaService.T_MSG tmsg = new AQP_EseguiVolturaService.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Lettura non completata';
+            output.T_MSG = new List<AQP_EseguiVolturaService.T_MSG>{ tmsg };
+
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+
+     public class AQP_EseguiLetturaMockOK implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(200);
+            res.setStatus('OK');
+
+            AQP_EseguiVolturaService.EseguiVolturaResponse output = new AQP_EseguiVolturaService.EseguiVolturaResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_EseguiVolturaService.T_MSG tmsg = new AQP_EseguiVolturaService.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Lettura completata con successo';
+            output.T_MSG = new List<AQP_EseguiVolturaService.T_MSG>{ tmsg };
+
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    public class AQP_RegistrazionePdRMockOK implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(200);
+            res.setStatus('OK');
+
+            AQP_RegistrazionePdRWS.RegistrazionePdRResponse output = new AQP_RegistrazionePdRWS.RegistrazionePdRResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_RegistrazionePdRWS.T_MSG tmsg = new AQP_RegistrazionePdRWS.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Registrazione completata con successo';
+            output.T_MSG = new List<AQP_RegistrazionePdRWS.T_MSG>{ tmsg };
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    public class AQP_StampaPdRMockOK implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(200);
+            res.setStatus('OK');
+
+            AQP_RegistrazionePdRWS.RegistrazionePdRResponse output = new AQP_RegistrazionePdRWS.RegistrazionePdRResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_RegistrazionePdRWS.T_MSG tmsg = new AQP_RegistrazionePdRWS.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Stampa completata con successo';
+            output.T_MSG = new List<AQP_RegistrazionePdRWS.T_MSG>{ tmsg };
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    public class AQP_RegistrazionePdRMockKO implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(400);
+            res.setStatus('KO');
+
+            AQP_RegistrazionePdRWS.RegistrazionePdRResponse output = new AQP_RegistrazionePdRWS.RegistrazionePdRResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_RegistrazionePdRWS.T_MSG tmsg = new AQP_RegistrazionePdRWS.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Registrazione non completata';
+            output.T_MSG = new List<AQP_RegistrazionePdRWS.T_MSG>{ tmsg };
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+    public class AQP_StampaPdRMockKO implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(400);
+            res.setStatus('KO');
+
+            AQP_RegistrazionePdRWS.RegistrazionePdRResponse output = new AQP_RegistrazionePdRWS.RegistrazionePdRResponse();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ456';
+            output.message = null;
+
+            AQP_RegistrazionePdRWS.T_MSG tmsg = new AQP_RegistrazionePdRWS.T_MSG();
+            tmsg.CODESITO = '200';
+            tmsg.MSGNR = '001';
+            tmsg.TEXT = 'Stampa non completata';
+            output.T_MSG = new List<AQP_RegistrazionePdRWS.T_MSG>{ tmsg };
+            res.setBody(JSON.serialize(output));
+            return res;
+        }
+    }
+
     public class AQP_AvanzamentoLavoriController implements HttpCalloutMock {
         public HTTPResponse respond(HTTPRequest req) {
             HttpResponse res = new HttpResponse();
@@ -1087,4 +1357,42 @@ gps.Quantita_Canne = '';*/
             return res;
         }
     }
+    public class MockResponseCheckLettura implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            AQP_CheckLetturaService.CheckLetturaOutput output = new AQP_CheckLetturaService.CheckLetturaOutput();
+            output.ESITO = 'OK';
+            output.ID_CALLOUT = 'CALL123';
+            output.ID_OGGETTO = 'OBJ123';
+            output.T_MSG = new List<AQP_CheckLetturaService.T_MSG>();
+            output.errorMessage = '';
+            res.setHeader('Content-Type', 'application/json');
+            res.setBody(JSON.serialize(output));
+            res.setStatusCode(200);
+            return res;
+        }
+    }
+
+    public class MockResponseCheckLetturaKO implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            AQP_CheckLetturaService.CheckLetturaOutput output = new AQP_CheckLetturaService.CheckLetturaOutput();
+            output.ESITO = 'KO';
+            output.ID_CALLOUT = 'CALL456';
+            output.ID_OGGETTO = 'OBJ456';
+            AQP_CheckLetturaService.T_MSG tmsg= new AQP_CheckLetturaService.T_MSG();
+            tmsg.CODESITO='1';
+            tmsg.MSGNR='x';
+            tmsg.TEXT='y';
+            List<AQP_CheckLetturaService.T_MSG> ListMs = new List<AQP_CheckLetturaService.T_MSG>();
+            ListMs.add(tmsg);
+            output.T_MSG = ListMs;
+            output.errorMessage = 'Errore simulato';
+            res.setHeader('Content-Type', 'application/json');
+            res.setBody(JSON.serialize(output));
+            res.setStatusCode(200);
+            return res;
+        }
+    }
+
 }

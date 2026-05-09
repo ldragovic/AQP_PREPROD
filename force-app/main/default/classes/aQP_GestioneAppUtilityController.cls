@@ -2,7 +2,9 @@ global without sharing class aQP_GestioneAppUtilityController {
     public static String continuationLabel;
     public static Case ticket;
     public static aQP_GeoCallSchemaController.requestConfermaAppuntamento requestConfApp = new aQP_GeoCallSchemaController.requestConfermaAppuntamento();
-    public static list<String> tipoRichiestaUbicazione = new List<String>{ 'Contrattualistica' };
+    public static list<String> tipoRichiestaUbicazione = new List<String>{
+            'Contrattualistica'
+    };
     public static Boolean isAuto = false;
     public static AQP_Appuntamento__c appDaConf = new AQP_Appuntamento__c();
     public static String tipoServizioStatic;
@@ -28,8 +30,6 @@ global without sharing class aQP_GestioneAppUtilityController {
         public vlocity_cmt__Premises__c indirizzoServicePoint { get; set; }
         @auraEnabled
         public Boolean errorSIT { get; set; }
-        @auraEnabled
-        public Boolean appAnnullabile { get; set; }
     }
 
     @AuraEnabled
@@ -38,9 +38,9 @@ global without sharing class aQP_GestioneAppUtilityController {
             wrapperGestioneApp wrp = new wrapperGestioneApp();
             wrp.errorSIT = false;
             List<Case> cases = [
-                SELECT id, RecordTypeId, AQP_OwnerId_Precedente__c, AQP_Appuntamento_Concordato__c, Parent.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Categoria__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Macrocategoria__c, Status, AQP_Migrato__c, Parent.RecordTypeId, Parent.Status, Parent.AQP_Migrato__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Service_Point__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__c, AQP_Processo__c, CaseNumber, AQP_TICKET_ID__c, Account.AQP_Business_Partner__c, AQP_Contract__c, AQP_Contract__r.AQP_CA__c, ParentId, Parent.AQP_TICKET_ID__c, AQP_Data_richiesta__c, AQP_Tassonomia__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Indirizzo_Residenza__c, Contact.FirstName, Contact.LastName, Account.RecordType.DeveloperName, Account.Name, Account.AQP_Sesso__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Data_di_nascita__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Codice_Fiscale_Numerico__c, Contact.Phone, Contact.AQP_Codice_Fiscale__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Email__c, Account.Fax, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Cellulare__c, Account.AQP_Telefono__c, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__City__s
-                FROM Case
-                WHERE Id = :caseId
+                    SELECT id, RecordTypeId, AQP_Appuntamento_Concordato__c, Parent.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Categoria__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Macrocategoria__c, Status, AQP_Migrato__c, Parent.RecordTypeId, Parent.Status, Parent.AQP_Migrato__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Service_Point__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__c, AQP_Processo__c, CaseNumber, AQP_TICKET_ID__c, Account.AQP_Business_Partner__c, AQP_Contract__c, AQP_Contract__r.AQP_CA__c, ParentId, Parent.AQP_TICKET_ID__c, AQP_Data_richiesta__c, AQP_Tassonomia__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, Account.AQP_Ragione_Sociale__c, Account.AQP_Indirizzo_Residenza__c, Contact.FirstName, Contact.LastName, Account.RecordType.DeveloperName, Account.Name, Account.AQP_Sesso__c, Account.AQP_Luogo_di_nascita__c, Account.AQP_Data_di_nascita__c, Account.AQP_Numero_Identificativo_Iscrizione__c, Account.AQP_Codice_Fiscale__c, Account.AQP_Codice_Fiscale_Numerico__c, Contact.Phone, Contact.AQP_Codice_Fiscale__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, Account.AQP_Indirizzo_Residenza__StateCode__s, Account.AQP_Email__c, Account.Fax, Account.AQP_Indirizzo_Residenza__PostalCode__s, Account.AQP_Cellulare__c, Account.AQP_Telefono__c, Account.AQP_Indirizzo_Residenza__CountryCode__s, Account.AQP_Indirizzo_Residenza__Street__s, Account.AQP_Indirizzo_Residenza__City__s
+                    FROM Case
+                    WHERE Id = :caseId
             ];
             if (cases.size() == 0) {
                 wrp.appuntamenti = new List<AQP_Appuntamento__c>();
@@ -49,10 +49,10 @@ global without sharing class aQP_GestioneAppUtilityController {
                 wrp.ticket = cases[0];
             }
             wrp.appuntamenti = [
-                SELECT Id, AQP_CAUSALE_ESITO_APT__c, AQP_Causale_Esito_Appuntamento__c, AQP_Concordato__c, AQP_Causale__c, Name, AQP_Id_Fascia__c, AQP_TIPO_SERVIZIO__c, AQP_Data_A__c, AQP_Data_Da__c, AQP_Id_Appuntamento__c, AQP_Stato__c, AQP_Riservato__c, AQP_Causale_Esito__c
-                FROM AQP_Appuntamento__c
-                WHERE AQP_Case__c = :caseId
-                ORDER BY AQP_Id_Appuntamento__c DESC
+                    SELECT Id, AQP_CAUSALE_ESITO_APT__c, AQP_Causale_Esito_Appuntamento__c, AQP_Concordato__c, AQP_Causale__c, Name, AQP_Id_Fascia__c, AQP_TIPO_SERVIZIO__c, AQP_Data_A__c, AQP_Data_Da__c, AQP_Id_Appuntamento__c, AQP_Stato__c, AQP_Riservato__c, AQP_Causale_Esito__c
+                    FROM AQP_Appuntamento__c
+                    WHERE AQP_Case__c = :caseId
+                    ORDER BY AQP_Id_Appuntamento__c DESC
             ];
             List<AQP_Configurazione_GeoCall__mdt> confGeoCall = [SELECT AQP_Validazione__c FROM AQP_Configurazione_GeoCall__mdt WHERE AQP_Nome_Processo__c = :wrp.ticket.AQP_Processo__c];
             wrp.allowGeoCall = true;
@@ -70,7 +70,7 @@ global without sharing class aQP_GestioneAppUtilityController {
             }
             System.debug(wrp);
             if (flagRL == null || flagRL == false) {
-                if (!(tipoRichiestaUbicazione.indexOf(wrp.ticket.AQP_Macrocategoria__c) >= 0) || wrp.ticket.AQP_Categoria__c == 'Innovazione' || wrp.ticket.AQP_Processo__c == 'Singolarizzazione') {
+                if (!(tipoRichiestaUbicazione.indexOf(wrp.ticket.AQP_Macrocategoria__c) >= 0) || wrp.ticket.AQP_Categoria__c == 'Innovazione' || wrp.ticket.AQP_Processo__c == 'Singolarizzazione' || wrp.ticket.AQP_Processo__c == 'Voltura' || wrp.ticket.AQP_Processo__c == 'InnovazioneVoltura') {
                     if (wrp.ticket.AQP_Service_Point__r.AQP_Latitiudine__c == null && wrp.ticket.AQP_Service_Point__r.AQP_Latitiudine__c == null && wrp.ticket.AQP_Service_Point__r.vlocity_cmt__PremisesId__c != null) {
                         wrp.indirizzoServicePoint = [SELECT id, vlocity_cmt__StreetAddress__c, vlocity_cmt__City__c FROM vlocity_cmt__Premises__c WHERE id = :wrp.ticket.AQP_Service_Point__r.vlocity_cmt__PremisesId__c LIMIT 1];
                         AQP_SITRestIntegrationWS.gpsResponse resp = AQP_SITRestIntegrationWS.GetGPSCoordinateBySP(wrp.indirizzoServicePoint.vlocity_cmt__City__c, wrp.indirizzoServicePoint.vlocity_cmt__StreetAddress__c);
@@ -82,9 +82,9 @@ global without sharing class aQP_GestioneAppUtilityController {
                             sp.AQP_Longitudine__c = coordinateGPS.X;
                             update sp;
                             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                                SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
-                                FROM AQP_Ulteriori_Dettagli__c
-                                WHERE AQP_Case__c = :wrp.ticket.Id AND AQP_Stato__c = 'Chiuso'
+                                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
+                                    FROM AQP_Ulteriori_Dettagli__c
+                                    WHERE AQP_Case__c = :wrp.ticket.Id AND AQP_Stato__c = 'Chiuso'
                             ];
                             if (ulterioriDettagli.size() > 0) {
                                 List<AQP_Ubicazione_Impianto__c> ubicazioneImpianti = ulterioriDettagli[0].Ubicazione_Impianti__r;
@@ -117,11 +117,6 @@ global without sharing class aQP_GestioneAppUtilityController {
             if (esitoGeoCallT.size() > 0) {
                 wrp.esitoRipianificazione = esitoGeoCallT[0].AQP_Causale_Esito_Appuntamento__c;
             }
-            wrp.appAnnullabile = true;
-            if (UserInfo.getUserType() == 'PowerPartner' && UserInfo.getUserId() != wrp.ticket.AQP_OwnerId_Precedente__c) {
-                wrp.appAnnullabile = false;
-            }
-
             return wrp;
         } catch (Exception e) {
             throw new AuraHandledException('Si è verificato un problema.');
@@ -148,9 +143,9 @@ global without sharing class aQP_GestioneAppUtilityController {
             request.dataTicket = '' + caso.AQP_Data_richiesta__c.year() + addZeroDate(caso.AQP_Data_richiesta__c.month()) + addZeroDate(caso.AQP_Data_richiesta__c.day());
             request.ticketMultiploPadre = caso.ParentId != null ? caso.Parent.AQP_TICKET_ID__c : caso.AQP_TICKET_ID__c;
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
             if (tipoRichiestaUbicazione.indexOf(caso.AQP_Macrocategoria__c) >= 0 && caso.AQP_Processo__c != 'Singolarizzazione') {
                 if (caso.AQP_Categoria__c != 'Innovazione') {
@@ -275,9 +270,9 @@ global without sharing class aQP_GestioneAppUtilityController {
             request.tipoLavoro = caso.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c;
             request.tipoAllaccio = caso.AQP_Tassonomia__r.AQP_Tipo_Allaccio__c;*/
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
             if (tipoRichiestaUbicazione.indexOf(caso.AQP_Macrocategoria__c) >= 0 && caso.AQP_Processo__c != 'Singolarizzazione') {
                 if (caso.AQP_Categoria__c != 'Innovazione') {
@@ -369,31 +364,39 @@ global without sharing class aQP_GestioneAppUtilityController {
             aQP_GeoCallSchemaController.requestGetPrimaData request = new aQP_GeoCallSchemaController.requestGetPrimaData();
             request.CodiceSocieta = 'AQP';
             request.CodiceCA = caso.AQP_BillingAccount__r.AQP_Conto_Contrattuale__c;
-            request.CodiceBP = caso.Account.AQP_Business_Partner__c;
+            if (String.isEmpty(caso.Account.AQP_Business_Partner__c) && caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+                request.CodiceBP = generateBPTempCode();
+            } else {
+                request.CodiceBP = caso.Account.AQP_Business_Partner__c;
+            }
             request.IdTicket = caso.AQP_TICKET_ID__c;
             request.DataTicket = AQP_Utility.da10a8(caso.AQP_Data_richiesta__c);
             request.TicketMultiploPadre = caso.ParentId != null ? caso.Parent.AQP_TICKET_ID__c : caso.AQP_TICKET_ID__c;
 
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
 
             if (caso.AQP_Categoria__c.equalsIgnoreCase('Innovazione') || caso.AQP_Categoria__c.equalsIgnoreCase('Voltura con Innovazione') || caso.AQP_Categoria__c.equalsIgnoreCase('Subentro e Innovazione')) {
                 request.TipoServizio = 'I';
                 AQP_Appuntamento__c esitoAppunt = [
-                    SELECT Id, AQP_Request__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
-                    FROM AQP_Appuntamento__c
-                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'ATTIVITA CONCLUSA' AND AQP_TIPO_SERVIZIO__c = 'P'
-                    ORDER BY CreatedDate DESC
-                    LIMIT 1
+                        SELECT Id, AQP_Request__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
+                        FROM AQP_Appuntamento__c
+                        WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'ATTIVITA CONCLUSA' AND AQP_TIPO_SERVIZIO__c = 'P'
+                        ORDER BY CreatedDate DESC
+                        LIMIT 1
                 ];
 
                 request.TipoAllaccio = esitoAppunt.AQP_TIPO_ALLACCIO_DA_REALIZZARE__c;
             } else {
                 request.TipoServizio = caso.AQP_Tassonomia__r.AQP_Tipo_Servizio__c;
-                request.TipoAllaccio = ulterioriDettagli[0].AQP_Tipo_allaccio_da_realizzare__c;
+                if (caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+                    request.tipoAllaccio = caso.AQP_Tassonomia__r.AQP_Tipo_Allaccio__c;
+                } else {
+                    request.TipoAllaccio = ulterioriDettagli[0].AQP_Tipo_allaccio_da_realizzare__c;
+                }
             }
             Case checkMigratoCase = [SELECT AQP_Sottocategoria__c, Parent.AQP_TICKET_ID__c, AQP_Migrato__c FROM Case WHERE id = :caso.id];
             if (checkMigratoCase.AQP_Migrato__c && checkMigratoCase.AQP_Sottocategoria__c == 'Nuovo Contratto') {
@@ -594,9 +597,9 @@ global without sharing class aQP_GestioneAppUtilityController {
             request.dataTicket = '' + caso.AQP_Data_richiesta__c.year() + addZeroDate(caso.AQP_Data_richiesta__c.month()) + addZeroDate(caso.AQP_Data_richiesta__c.day());
             request.ticketMultiploPadre = caso.ParentId != null ? caso.Parent.AQP_TICKET_ID__c : caso.AQP_TICKET_ID__c;
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c, (SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM Ubicazione_Impianti__r WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico')
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
             if (tipoRichiestaUbicazione.indexOf(caso.AQP_Macrocategoria__c) >= 0 && caso.AQP_Processo__c != 'Singolarizzazione') {
                 if (caso.AQP_Categoria__c != 'Innovazione' && caso.AQP_Processo__c != AQP_Constants.NOME_PROCESSO_INNOVAZIONE_VOLTURA) {
@@ -753,10 +756,10 @@ global without sharing class aQP_GestioneAppUtilityController {
                     if (tipoRichiestaUbicazione.indexOf(caso.AQP_Macrocategoria__c) >= 0) {
                         //List<AQP_AreraMilestoneItem__c> arera24 = [SELECT DataScadenzaIndicatore__c, Indicatore_Arera__r.Name FROM AQP_AreraMilestoneItem__c WHERE Indicatore_Arera__r.Name = 'IA24AP' LIMIT 1];
                         List<AQP_AreraMilestoneItem__c> arera0506 = [
-                            SELECT DataScadenzaIndicatore__c, Indicatore_Arera__r.Name
-                            FROM AQP_AreraMilestoneItem__c
-                            WHERE (Indicatore_Arera__r.Name = 'IA05CS' OR Indicatore_Arera__r.Name = 'IA06CS' OR Indicatore_Arera__r.Name = 'IA05CS-IA06CS') AND Case__c = :caso.Id
-                            LIMIT 1
+                                SELECT DataScadenzaIndicatore__c, Indicatore_Arera__r.Name
+                                FROM AQP_AreraMilestoneItem__c
+                                WHERE (Indicatore_Arera__r.Name = 'IA05CS' OR Indicatore_Arera__r.Name = 'IA06CS' OR Indicatore_Arera__r.Name = 'IA05CS-IA06CS') AND Case__c = :caso.Id
+                                LIMIT 1
                         ];
                         Integer YYYY = Integer.valueOf(appDaConfermare.AQP_Data_A__c.year());
                         Integer MM = Integer.valueOf(appDaConfermare.AQP_Data_A__c.month());
@@ -949,168 +952,172 @@ global without sharing class aQP_GestioneAppUtilityController {
         aQP_GeoCallSchemaController.requestConfermaAppuntamento req = new aQP_GeoCallSchemaController.requestConfermaAppuntamento();
         //INFO CONFERMA APP GENERICHE
         caso = [
-            SELECT
-                id,
-                AQP_ID_Ticket_SOL__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
-                AQP_Abitato__r.AQP_Divisione__c,
-                AQP_Abitato__r.AQP_Magazzino__c,
-                AQP_Contract__r.AQP_Operando_AF_CLI_STA__c,
-                AQP_Processo__c,
-                AQP_Categoria__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Casella_Postale__c,
-                AQP_Tassonomia__r.AQP_Tipo_Servizio__c,
-                Account.AQP_Categoria__c,
-                Account.AQP_Codice_Fiscale_Numerico__c,
-                Account.Name,
-                Account.AQP_Cognome__c,
-                Account.AQP_Nome__c,
-                AQP_Email_Ricontatto__c,
-                AQP_Macrocategoria__c,
-                AQP_Tassonomia__r.AQP_Tipo_Allaccio__c,
-                AQP_Tassonomia__r.AQP_Tipo_Lavoro__c,
-                AQP_BillingAccount__r.name,
-                Account.AQP_Sesso__c,
-                Account.RecordType.DeveloperName,
-                Account.AQP_Luogo_di_nascita__c,
-                Account.AQP_Data_di_nascita__c,
-                Contact.lastname,
-                AQP_Numero_Ricontatto__c,
-                Contact.AQP_codice_fiscale__c,
-                ParentId,
-                Parent.AQP_TICKET_ID__c,
-                Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c,
-                AQP_Service_point__r.AQP_Posizione_Contatore__c,
-                description,
-                AQP_Service_point__r.vlocity_cmt__ServicePointNumber__c,
-                AQP_Contract__r.AQP_Numero_Contratto__c,
-                Contact.firstname,
-                Account.AQP_Tipo_di_tassa__c,
-                Account.AQP_Partita_IVA__c,
-                Account.AQP_Codice_Fiscale__c,
-                Account.AQP_Numero_Identificativo_Iscrizione_Di__c,
-                Account.AQP_Numero_Identificativo_Iscrizione__c,
-                Account.AQP_Ragione_Sociale__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Phone__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Fax__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Phone__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Fax__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                Account.AQP_Regime_IVA__c,
-                Account.AQP_business_partner__c,
-                AQP_ticket_id__c,
-                AQP_Data_Richiesta__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
-                AQP_Contract__r.AQP_Comune_immobile_da_servire__c,
-                AQP_Contract__r.vlocity_cmt__ContractType__c,
-                AQP_Contract__r.AQP_Uso_Servizio__c,
-                AQP_Contract__r.AQP_Settore_Industriale__c,
-                AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
-                AQP_Contract__r.AQP_Operando_AF_MODCO__c,
-                AQP_Contract__r.AQP_Operando_AR_QREFL__c,
-                AQP_Service_point__c,
-                AQP_Abitato__r.AQP_LIVELLOGESTIONESCARICOABITATO__c,
-                AQP_Service_Point__r.AQP_Oggetto_Allacciamento__c,
-                AQP_Nuovo_Allaccio_Figlio__c,
-                AQP_Service_Point__r.AQP_Sede_Allacciamento__c,
-                RecordTypeId,
-                Status,
-                AQP_Migrato__c,
-                Parent.RecordTypeId,
-                Parent.Status,
-                Parent.AQP_Migrato__c,
-                Parent.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c
-            FROM Case
-            WHERE Id = :caso.Id
-            LIMIT 1
+                SELECT
+                        id,
+                        AQP_ID_Ticket_SOL__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
+                        AQP_Abitato__r.AQP_Divisione__c,
+                        AQP_Abitato__r.AQP_Magazzino__c,
+                        AQP_Contract__r.AQP_Operando_AF_CLI_STA__c,
+                        AQP_Processo__c,
+                        AQP_Categoria__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Casella_Postale__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Servizio__c,
+                        Account.AQP_Categoria__c,
+                        Account.AQP_Codice_Fiscale_Numerico__c,
+                        Account.Name,
+                        Account.AQP_Cognome__c,
+                        Account.AQP_Nome__c,
+                        AQP_Email_Ricontatto__c,
+                        AQP_Macrocategoria__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Allaccio__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Lavoro__c,
+                        AQP_BillingAccount__r.name,
+                        Account.AQP_Sesso__c,
+                        Account.RecordType.DeveloperName,
+                        Account.AQP_Luogo_di_nascita__c,
+                        Account.AQP_Data_di_nascita__c,
+                        Contact.lastname,
+                        AQP_Numero_Ricontatto__c,
+                        Contact.AQP_codice_fiscale__c,
+                        ParentId,
+                        Parent.AQP_TICKET_ID__c,
+                        Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c,
+                        AQP_Service_point__r.AQP_Posizione_Contatore__c,
+                        description,
+                        AQP_Service_point__r.vlocity_cmt__ServicePointNumber__c,
+                        AQP_Contract__r.AQP_Numero_Contratto__c,
+                        Contact.firstname,
+                        Account.AQP_Tipo_di_tassa__c,
+                        Account.AQP_Partita_IVA__c,
+                        Account.AQP_Codice_Fiscale__c,
+                        Account.AQP_Numero_Identificativo_Iscrizione_Di__c,
+                        Account.AQP_Numero_Identificativo_Iscrizione__c,
+                        Account.AQP_Ragione_Sociale__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Phone__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Fax__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Phone__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Fax__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        Account.AQP_Regime_IVA__c,
+                        Account.AQP_business_partner__c,
+                        AQP_ticket_id__c,
+                        AQP_Data_Richiesta__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
+                        AQP_Contract__r.AQP_Comune_immobile_da_servire__c,
+                        AQP_Contract__r.vlocity_cmt__ContractType__c,
+                        AQP_Contract__r.AQP_Uso_Servizio__c,
+                        AQP_Contract__r.AQP_Settore_Industriale__c,
+                        AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
+                        AQP_Contract__r.AQP_Operando_AF_MODCO__c,
+                        AQP_Contract__r.AQP_Operando_AR_QREFL__c,
+                        AQP_Service_point__c,
+                        AQP_Abitato__r.AQP_LIVELLOGESTIONESCARICOABITATO__c,
+                        AQP_Service_Point__r.AQP_Oggetto_Allacciamento__c,
+                        AQP_Nuovo_Allaccio_Figlio__c,
+                        AQP_Service_Point__r.AQP_Sede_Allacciamento__c,
+                        RecordTypeId,
+                        Status,
+                        AQP_Migrato__c,
+                        Parent.RecordTypeId,
+                        Parent.Status,
+                        Parent.AQP_Migrato__c,
+                        Parent.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c
+                FROM Case
+                WHERE Id = :caso.Id
+                LIMIT 1
         ];
         //,AQP_Indirizzo_Pec_CC__c
         List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-            SELECT
-                id,
-                AQP_Non_Accatastato__c,
-                AQP_ComuneConcessione__r.Name,
-                AQP_Uso_Servizio__c,
-                AQP_Non_Accatastabile__c,
-                AQP_Nr_Autorizzazione_AUA__c,
-                AQP_Data_rilascio_AUA__c,
-                AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
-                (
-                    SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
-                    FROM Ubicazione_Impianti__r
-                    WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
-                ),
-                AQP_Codice__c,
-                AQP_Foglio_di_mappa__c,
-                AQP_Il__c,
-                AQP_Nr_Componenti_familiari__c,
-                AQP_Nr_Autorizzazione__c,
-                AQP_Comune__r.Name,
-                AQP_Comune_concessione__c,
-                AQP_Data_rilascio_concessione__c,
-                AQP_Nr_Concessione_edilizia__c,
-                AQP_Subalterno_particella__c,
-                AQP_Particella__c,
-                AQP_Sezione_urbana__c,
-                AQP_Tipo_allaccio_da_realizzare__c,
-                AQP_Desc_Tipo_Impianto__c,
-                AQP_Moduli_Impegnativi_Contr_Nr__c,
-                AQP_Tipo_di_scarico__c,
-                AQP_Uso_AQP__c,
-                AQP_Immobile__c
-            FROM AQP_Ulteriori_Dettagli__c
-            WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                SELECT
+                        id,
+                        AQP_Non_Accatastato__c,
+                        AQP_ComuneConcessione__r.Name,
+                        AQP_Uso_Servizio__c,
+                        AQP_Non_Accatastabile__c,
+                        AQP_Nr_Autorizzazione_AUA__c,
+                        AQP_Data_rilascio_AUA__c,
+                        AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
+                        (
+                                SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
+                                FROM Ubicazione_Impianti__r
+                                WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
+                        ),
+                        AQP_Codice__c,
+                        AQP_Foglio_di_mappa__c,
+                        AQP_Il__c,
+                        AQP_Nr_Componenti_familiari__c,
+                        AQP_Nr_Autorizzazione__c,
+                        AQP_Comune__r.Name,
+                        AQP_Comune_concessione__c,
+                        AQP_Data_rilascio_concessione__c,
+                        AQP_Nr_Concessione_edilizia__c,
+                        AQP_Subalterno_particella__c,
+                        AQP_Particella__c,
+                        AQP_Sezione_urbana__c,
+                        AQP_Tipo_allaccio_da_realizzare__c,
+                        AQP_Desc_Tipo_Impianto__c,
+                        AQP_Moduli_Impegnativi_Contr_Nr__c,
+                        AQP_Tipo_di_scarico__c,
+                        AQP_Uso_AQP__c,
+                        AQP_Immobile__c
+                FROM AQP_Ulteriori_Dettagli__c
+                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
         ];
         List<vlocity_cmt__ServicePoint__c> sp = [
-            SELECT
-                id,
-                AQP_Accessibilita_Contatore__c,
-                AQP_Posizione_Contatore__c,
-                vlocity_cmt__ServicePointNumber__c,
-                (
-                    SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
-                    FROM vlocity_cmt__InventoryItems__r
-                    WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
-                ),
-                vlocity_cmt__PremisesId__r.AQP_Frazione__c,
-                AQP_Subparticella_Subparticella__c,
-                AQP_Particella_Catastale__c,
-                AQP_Foglio_Catastale__c,
-                AQP_Sezione_Urbana__c,
-                AQP_Codice_Catastale_Ubicazione__c,
-                vlocity_cmt__InstallationType__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                AQP_Latitiudine__c,
-                AQP_Longitudine__c
-            FROM vlocity_cmt__ServicePoint__c
-            WHERE Id = :caso.AQP_Service_point__c
+                SELECT
+                        id,
+                        AQP_Accessibilita_Contatore__c,
+                        AQP_Posizione_Contatore__c,
+                        vlocity_cmt__ServicePointNumber__c,
+                        (
+                                SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
+                                FROM vlocity_cmt__InventoryItems__r
+                                WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
+                        ),
+                        vlocity_cmt__PremisesId__r.AQP_Frazione__c,
+                        AQP_Subparticella_Subparticella__c,
+                        AQP_Particella_Catastale__c,
+                        AQP_Foglio_Catastale__c,
+                        AQP_Sezione_Urbana__c,
+                        AQP_Codice_Catastale_Ubicazione__c,
+                        vlocity_cmt__InstallationType__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        AQP_Latitiudine__c,
+                        AQP_Longitudine__c
+                FROM vlocity_cmt__ServicePoint__c
+                WHERE Id = :caso.AQP_Service_point__c
         ];
         //AQP_Codice_Ateco__c,AQP_Tipo_lavoro__c,AQP_Tipo_servizio__c
         req.codiceSocieta = 'AQP';
-        req.CodiceCA = caso.AQP_BillingAccount__r.Name;
-        req.CodiceBP = caso.Account.AQP_Business_Partner__c;
+        req.CodiceCA = caso.AQP_BillingAccount__r.AQP_Conto_Contrattuale__c;
+        if (String.isEmpty(caso.Account.AQP_Business_Partner__c) && caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+            req.CodiceBP = generateBPTempCode();
+        } else {
+            req.CodiceBP = caso.Account.AQP_Business_Partner__c;
+        }
         req.IdTicketACS = caso.AQP_TICKET_ID__c;
         req.IdTicketSOL = caso.AQP_ID_Ticket_SOL__c; //LDRAGO per OpCreate
         if (String.isNotBlank(caso.AQP_ID_Ticket_SOL__c)) {
@@ -1220,9 +1227,9 @@ global without sharing class aQP_GestioneAppUtilityController {
                     if (sp.size() > 0) {
                         req.CollocazioneContatore = sp[0].AQP_Posizione_Contatore__c;
                         List<AQP_Stradario__c> stradarioList = [
-                            SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
-                            FROM AQP_Stradario__c
-                            WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITYP_PART__c = :sp[0].vlocity_cmt__PremisesId__r.AQP_Frazione__c
+                                SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
+                                FROM AQP_Stradario__c
+                                WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITYP_PART__c = :sp[0].vlocity_cmt__PremisesId__r.AQP_Frazione__c
                         ];
                         String civico = sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c;
                         if (!stradarioList.isEmpty()) {
@@ -1293,9 +1300,9 @@ global without sharing class aQP_GestioneAppUtilityController {
                 req.SettoreIndustriale = caso.AQP_Contract__r?.AQP_Settore_Industriale__c;
                 req.CollocazioneContatore = sp[0].AQP_Posizione_Contatore__c;
                 List<AQP_Stradario__c> stradarioList = [
-                    SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
-                    FROM AQP_Stradario__c
-                    WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
+                        SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
+                        FROM AQP_Stradario__c
+                        WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
                 ];
                 String civico = sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c;
                 if (!stradarioList.isEmpty()) {
@@ -1358,7 +1365,7 @@ global without sharing class aQP_GestioneAppUtilityController {
         req.CAPRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__PostalCode__c;
         req.CivicoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__UnitNumber__c != null ? caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__UnitNumber__c.left(5) : null;
         req.SottocivicoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__Floor__c;
-        req.DenominazioneRecapitoBollettaCA = caso.Account?.Name != null ? caso.Account?.Name.left(40) : caso.Account?.Name;
+        req.DenominazioneRecapitoBollettaCA = caso.Account.Name;
         req.PressoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.AQP_Presso_c_o__c;
         req.Via2RecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__AlternateStreetAddress__c;
         req.CasellaPostaleRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.AQP_Casella_Postale__c;
@@ -1401,15 +1408,15 @@ global without sharing class aQP_GestioneAppUtilityController {
 
         //UBICAZIONE FOGNA
         ulterioriDettagli = [
-            SELECT
-                id,
-                (
-                    SELECT AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Cod_Ubic_App_Fogna__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
-                    FROM Ubicazione_Impianti__r
-                    WHERE AQP_Tipo_Impianto__c = 'Fognante' OR AQP_Tipo_Impianto__c = 'Integrato'
-                )
-            FROM AQP_Ulteriori_Dettagli__c
-            WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                SELECT
+                        id,
+                        (
+                                SELECT AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Cod_Ubic_App_Fogna__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
+                                FROM Ubicazione_Impianti__r
+                                WHERE AQP_Tipo_Impianto__c = 'Fognante' OR AQP_Tipo_Impianto__c = 'Integrato'
+                        )
+                FROM AQP_Ulteriori_Dettagli__c
+                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
         ];
         if (ulterioriDettagli.size() > 0) {
             List<AQP_Ubicazione_Impianto__c> ubicazioneImpianti = ulterioriDettagli[0].Ubicazione_Impianti__r;
@@ -1591,7 +1598,9 @@ global without sharing class aQP_GestioneAppUtilityController {
                 c.AQP_SkipTrigger__c = true;
                 c.OwnerId = UserInfo.getUserId();
                 update c;
-                Map<String, Object> ipOutput = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('AQP_Riattiva_Motore', new Map<String, Object>{ 'caseId' => appToUpdate.AQP_Case__c, 'ritorno' => 'ANNULLA', 'nomeIntegrazione' => 'default' }, new Map<String, Object>());
+                Map<String, Object> ipOutput = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('AQP_Riattiva_Motore', new Map<String, Object>{
+                        'caseId' => appToUpdate.AQP_Case__c, 'ritorno' => 'ANNULLA', 'nomeIntegrazione' => 'default'
+                }, new Map<String, Object>());
             }
             return resp;
         } catch (Exception e) {
@@ -1755,15 +1764,15 @@ global without sharing class aQP_GestioneAppUtilityController {
 ***********************************************************************************************/
 
             caso = [
-                SELECT id, Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_Service_point__r.AQP_Posizione_Contatore__c, AQP_Nuovo_Allaccio_Figlio__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Sede_Allacciamento__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_ID_Ticket_SOL__c, Parent.AQP_TICKET_ID__c, Account.AQP_business_partner__c, AQP_ticket_id__c, AQP_Data_Richiesta__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Processo__c, AQP_Macrocategoria__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Data_chiusura_Lavori__c
-                FROM Case
-                WHERE Id = :caso.Id
-                LIMIT 1
+                    SELECT id, Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_Service_point__r.AQP_Posizione_Contatore__c, AQP_Nuovo_Allaccio_Figlio__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Sede_Allacciamento__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_ID_Ticket_SOL__c, Parent.AQP_TICKET_ID__c, Account.AQP_business_partner__c, AQP_ticket_id__c, AQP_Data_Richiesta__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Processo__c, AQP_Macrocategoria__c, AQP_Tassonomia__r.AQP_Tipo_Servizio__c, AQP_Tassonomia__r.AQP_Tipo_Lavoro__c, AQP_Tassonomia__r.AQP_Tipo_Allaccio__c, AQP_Data_chiusura_Lavori__c
+                    FROM Case
+                    WHERE Id = :caso.Id
+                    LIMIT 1
             ];
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT id, AQP_Tipo_allaccio_da_realizzare__c
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT id, AQP_Tipo_allaccio_da_realizzare__c
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
             List<AQP_Ubicazione_Impianto__c> ubicazioneImpianti = [SELECT id, AQP_Latitudine__c, AQP_Longitutine__c FROM AQP_Ubicazione_Impianto__c WHERE (AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico') AND AQP_Ulteriori_Dettagli__c = :ulterioriDettagli[0].id];
 
@@ -1874,9 +1883,9 @@ global without sharing class aQP_GestioneAppUtilityController {
     //[START MOD RM 27/12/2023]  @Author:r.mauriello@almaviva.it @Description: Creazione di IdDocumentiConsegnati col nuovo formato
     public static Map<String, String> retrieveChecklistItem(Case caseInfo) {
         List<AQP_Checklist_Item__c> documentiCheckList = [
-            SELECT Id, AQP_Codice_Documento__c, AQP_Acquisito__c, AQP_Obbligatorio_per_l_accettazione__c, AQP_Obbligatorio_per_l_esecuzione__c
-            FROM AQP_Checklist_Item__c
-            WHERE AQP_Case__c = :caseInfo.Id
+                SELECT Id, AQP_Codice_Documento__c, AQP_Acquisito__c, AQP_Obbligatorio_per_l_accettazione__c, AQP_Obbligatorio_per_l_esecuzione__c
+                FROM AQP_Checklist_Item__c
+                WHERE AQP_Case__c = :caseInfo.Id
         ];
 
         String documentiConsegnati = '';
@@ -1896,40 +1905,46 @@ global without sharing class aQP_GestioneAppUtilityController {
         documentiConsegnati = documentiConsegnati.removeEnd(';');
         documentiDaConsegnare = documentiDaConsegnare.removeEnd(';');
 
-        return new Map<String, String>{ 'documentiAcquisti' => documentiConsegnati, 'documentiDaConsegnare' => documentiDaConsegnare };
+        return new Map<String, String>{
+                'documentiAcquisti' => documentiConsegnati, 'documentiDaConsegnare' => documentiDaConsegnare
+        };
     }
 
     public static aQP_GeoCallSchemaController.requestConfermaAppuntamento getDefaultParamsForAppuntamentoAutomatico(Case caso, aQP_GeoCallSchemaController.FasciaOraria fascia, AQP_Appuntamento__c appAperto, String esitoAppGeoId, aQP_GeoCallSchemaController.requestConfermaAppuntamento req) {
         //aQP_GeoCallSchemaController.requestConfermaAppuntamento req = new aQP_GeoCallSchemaController.requestConfermaAppuntamento();
         List<vlocity_cmt__ServicePoint__c> sp = [
-            SELECT
-                id,
-                AQP_Accessibilita_Contatore__c,
-                vlocity_cmt__ServicePointNumber__c,
-                (
-                    SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
-                    FROM vlocity_cmt__InventoryItems__r
-                    WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
-                ),
-                AQP_Subparticella_Subparticella__c,
-                AQP_Particella_Catastale__c,
-                AQP_Foglio_Catastale__c,
-                AQP_Sezione_Urbana__c,
-                AQP_Codice_Catastale_Ubicazione__c,
-                vlocity_cmt__InstallationType__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                AQP_Latitiudine__c,
-                AQP_Longitudine__c
-            FROM vlocity_cmt__ServicePoint__c
-            WHERE Id = :caso.AQP_Service_point__c
+                SELECT
+                        id,
+                        AQP_Accessibilita_Contatore__c,
+                        vlocity_cmt__ServicePointNumber__c,
+                        (
+                                SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
+                                FROM vlocity_cmt__InventoryItems__r
+                                WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
+                        ),
+                        AQP_Subparticella_Subparticella__c,
+                        AQP_Particella_Catastale__c,
+                        AQP_Foglio_Catastale__c,
+                        AQP_Sezione_Urbana__c,
+                        AQP_Codice_Catastale_Ubicazione__c,
+                        vlocity_cmt__InstallationType__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        AQP_Latitiudine__c,
+                        AQP_Longitudine__c
+                FROM vlocity_cmt__ServicePoint__c
+                WHERE Id = :caso.AQP_Service_point__c
         ];
 
         req.codiceSocieta = 'AQP';
-        req.CodiceCA = caso.AQP_BillingAccount__r.Name;
-        req.CodiceBP = caso.Account.AQP_Business_Partner__c;
+        req.CodiceCA = caso.AQP_BillingAccount__r.AQP_Conto_Contrattuale__c;
+        if (String.isEmpty(caso.Account.AQP_Business_Partner__c) && caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+            req.CodiceBP = generateBPTempCode();
+        } else {
+            req.CodiceBP = caso.Account.AQP_Business_Partner__c;
+        }
         req.IdTicketSOL = caso.AQP_ID_Ticket_SOL__c;
         req.tipoLavoro = caso.AQP_Tassonomia__r.AQP_Tipo_Lavoro__c;
         req.IdTicketACS = caso.AQP_TICKET_ID__c;
@@ -1998,7 +2013,7 @@ global without sharing class aQP_GestioneAppUtilityController {
         req.CAPRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__PostalCode__c;
         req.CivicoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__UnitNumber__c != null ? caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__UnitNumber__c.left(5) : null;
         req.SottocivicoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__Floor__c;
-        req.DenominazioneRecapitoBollettaCA = caso.Account?.Name != null ? caso.Account?.Name.left(40) : caso.Account?.Name;
+        req.DenominazioneRecapitoBollettaCA = caso.Account.Name;
         req.PressoRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.AQP_Presso_c_o__c;
         req.Via2RecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.vlocity_cmt__AlternateStreetAddress__c;
         req.CasellaPostaleRecapitoIntestatario = caso.AQP_BillingAccount__r?.vlocity_cmt__PremisesId__r?.AQP_Casella_Postale__c;
@@ -2045,11 +2060,11 @@ global without sharing class aQP_GestioneAppUtilityController {
 
         AQP_EsitoWFSapRestWS.EsitoRequest esitoRequest = new AQP_EsitoWFSapRestWS.EsitoRequest();
         List<Task_WFSAP__c> taskWFSapPIEsito = [
-            SELECT ID, AQP_idCallout__c, AQP_Request__c
-            FROM Task_WFSAP__c
-            WHERE AQP_Case__c = :caso.Id AND AQP_Nome_WFSAP__c = 'EsitoWfSap' //AND AQP_idCallout__c = :taskWFSapPI[0].AQP_idCallout__c
-            ORDER BY CreatedDate DESC
-            LIMIT 1
+                SELECT ID, AQP_idCallout__c, AQP_Request__c
+                FROM Task_WFSAP__c
+                WHERE AQP_Case__c = :caso.Id AND AQP_Nome_WFSAP__c = 'EsitoWfSap' //AND AQP_idCallout__c = :taskWFSapPI[0].AQP_idCallout__c
+                ORDER BY CreatedDate DESC
+                LIMIT 1
         ];
         if (taskWFSapPIEsito.size() > 0) {
             esitoRequest = (AQP_EsitoWFSapRestWS.EsitoRequest) JSON.deserialize(taskWFSapPIEsito[0].AQP_Request__c, AQP_EsitoWFSapRestWS.EsitoRequest.class);
@@ -2089,9 +2104,9 @@ global without sharing class aQP_GestioneAppUtilityController {
         }*/
         if (esitoAppGeoId != null) {
             List<AQP_Ubicazione_Impianto__c> ubicazioneFognaList = [
-                SELECT Id, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c, AQP_Via4__c, Civico__c, Sotto_Civico__c, AQP_Fogna_Consortile_Ubicazione__c, AQP_Latitudine__c, AQP_Longitutine__c, Impianto__c, AQP_Cod_Ubic_App_Fogna__c
-                FROM AQP_Ubicazione_Impianto__c
-                WHERE AQP_Appuntamento__c = :esitoAppGeoId AND RecordTypeId = :AQP_Constants.UBICAZIONE_FOGNA_RECORDTYPEID
+                    SELECT Id, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c, AQP_Via4__c, Civico__c, Sotto_Civico__c, AQP_Fogna_Consortile_Ubicazione__c, AQP_Latitudine__c, AQP_Longitutine__c, Impianto__c, AQP_Cod_Ubic_App_Fogna__c
+                    FROM AQP_Ubicazione_Impianto__c
+                    WHERE AQP_Appuntamento__c = :esitoAppGeoId AND RecordTypeId = :AQP_Constants.UBICAZIONE_FOGNA_RECORDTYPEID
             ];
             if (!ubicazioneFognaList.isEmpty()) {
                 req.UbicazioneFogna = new List<aQP_GeoCallSchemaController.reqUbicazioneFogna>();
@@ -2122,9 +2137,6 @@ global without sharing class aQP_GestioneAppUtilityController {
             req.CodZCOC = caso.AQP_CODICE_ZCOC__c;
             req.IdTicketACS = caso.Parent.AQP_TICKET_ID__c;
         }
-        if (caso.AQP_Migrato__c && caso.AQP_Processo__c == 'Innovazione Con preventivo migrato') {
-            req.CodZCOC = caso.AQP_CODICE_ZCOC__c;
-        }
         /** [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: Fix recupero ubicazioni dall'appuntamento **/
         //UBICAZIONI FOGNA END
         return req;
@@ -2132,99 +2144,99 @@ global without sharing class aQP_GestioneAppUtilityController {
 
     public static Case getInfoCase(Case caso) {
         caso = [
-            SELECT
-                id,
-                AQP_Migrato__c,
-                AQP_CODICE_ZCOC__c,
-                Account.AQP_Categoria__c,
-                AQP_Service_point__c,
-                AQP_ID_Ticket_SOL__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
-                AQP_Abitato__r.AQP_Divisione__c,
-                AQP_Abitato__r.AQP_Magazzino__c,
-                AQP_Contract__r.AQP_Operando_AF_CLI_STA__c,
-                AQP_Processo__c,
-                AQP_Categoria__c,
-                AQP_Sottocategoria__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Casella_Postale__c,
-                AQP_Tassonomia__r.AQP_Tipo_Servizio__c,
-                Account.AQP_Codice_Fiscale_Numerico__c,
-                Account.Name,
-                Account.AQP_Cognome__c,
-                Account.AQP_Nome__c,
-                AQP_Email_Ricontatto__c,
-                AQP_Macrocategoria__c,
-                AQP_Tassonomia__r.AQP_Tipo_Allaccio__c,
-                AQP_Tassonomia__r.AQP_Tipo_Lavoro__c,
-                AQP_BillingAccount__r.name,
-                Account.AQP_Sesso__c,
-                Account.RecordType.DeveloperName,
-                Account.AQP_Luogo_di_nascita__c,
-                Account.AQP_Data_di_nascita__c,
-                Contact.lastname,
-                AQP_Numero_Ricontatto__c,
-                Contact.AQP_codice_fiscale__c,
-                ParentId,
-                Parent.AQP_TICKET_ID__c,
-                Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c,
-                description,
-                AQP_Service_point__r.vlocity_cmt__ServicePointNumber__c,
-                AQP_Service_point__r.AQP_Impianto_Padre__r.vlocity_cmt__ServicePointNumber__c,
-                AQP_Contract__r.AQP_Numero_Contratto__c,
-                Contact.firstname,
-                Account.AQP_Tipo_di_tassa__c,
-                Account.AQP_Partita_IVA__c,
-                Account.AQP_Codice_Fiscale__c,
-                Account.AQP_Numero_Identificativo_Iscrizione_Di__c,
-                Account.AQP_Numero_Identificativo_Iscrizione__c,
-                Account.AQP_Ragione_Sociale__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Phone__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Fax__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
-                AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Phone__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Fax__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
-                Account.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                Account.AQP_Regime_IVA__c,
-                Account.AQP_business_partner__c,
-                AQP_ticket_id__c,
-                AQP_Data_Richiesta__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
-                Account.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
-                AQP_Contract__r.AQP_Comune_immobile_da_servire__c,
-                AQP_Contract__r.vlocity_cmt__ContractType__c,
-                AQP_Contract__r.AQP_Uso_Servizio__c,
-                AQP_Contract__r.AQP_Settore_Industriale__c,
-                AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
-                AQP_Contract__r.AQP_Operando_AF_MODCO__c,
-                AQP_Contract__r.AQP_Operando_AR_QREFL__c,
-                AQP_Abitato__r.AQP_LIVELLOGESTIONESCARICOABITATO__c,
-                AQP_Data_chiusura_Lavori__c,
-                Parent.Parent.AQP_TICKET_ID__c,
-                Parent.ParentId,
-                Parent.AQP_Processo__c,
-                Parent.AQP_Migrato__c,
-                AQP_Service_Point__r.AQP_Longitudine__c,
-                AQP_Service_Point__r.AQP_Latitiudine__c
-            FROM Case
-            WHERE Id = :caso.Id
-            LIMIT 1
+                SELECT
+                        id,
+                        AQP_Migrato__c,
+                        AQP_CODICE_ZCOC__c,
+                        Account.AQP_Categoria__c,
+                        AQP_Service_point__c,
+                        AQP_ID_Ticket_SOL__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
+                        AQP_Abitato__r.AQP_Divisione__c,
+                        AQP_Abitato__r.AQP_Magazzino__c,
+                        AQP_Contract__r.AQP_Operando_AF_CLI_STA__c,
+                        AQP_Processo__c,
+                        AQP_Categoria__c,
+                        AQP_Sottocategoria__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Casella_Postale__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Servizio__c,
+                        Account.AQP_Codice_Fiscale_Numerico__c,
+                        Account.Name,
+                        Account.AQP_Cognome__c,
+                        Account.AQP_Nome__c,
+                        AQP_Email_Ricontatto__c,
+                        AQP_Macrocategoria__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Allaccio__c,
+                        AQP_Tassonomia__r.AQP_Tipo_Lavoro__c,
+                        AQP_BillingAccount__r.name,
+                        Account.AQP_Sesso__c,
+                        Account.RecordType.DeveloperName,
+                        Account.AQP_Luogo_di_nascita__c,
+                        Account.AQP_Data_di_nascita__c,
+                        Contact.lastname,
+                        AQP_Numero_Ricontatto__c,
+                        Contact.AQP_codice_fiscale__c,
+                        ParentId,
+                        Parent.AQP_TICKET_ID__c,
+                        Parent.AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c,
+                        description,
+                        AQP_Service_point__r.vlocity_cmt__ServicePointNumber__c,
+                        AQP_Service_point__r.AQP_Impianto_Padre__r.vlocity_cmt__ServicePointNumber__c,
+                        AQP_Contract__r.AQP_Numero_Contratto__c,
+                        Contact.firstname,
+                        Account.AQP_Tipo_di_tassa__c,
+                        Account.AQP_Partita_IVA__c,
+                        Account.AQP_Codice_Fiscale__c,
+                        Account.AQP_Numero_Identificativo_Iscrizione_Di__c,
+                        Account.AQP_Numero_Identificativo_Iscrizione__c,
+                        Account.AQP_Ragione_Sociale__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Phone__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Fax__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
+                        AQP_BillingAccount__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Phone__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Fax__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__State__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__Country__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__PostalCode__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Presso_c_o__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__AlternateStreetAddress__c,
+                        Account.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        Account.AQP_Regime_IVA__c,
+                        Account.AQP_business_partner__c,
+                        AQP_ticket_id__c,
+                        AQP_Data_Richiesta__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_MobilePhone__c,
+                        Account.vlocity_cmt__PremisesId__r.AQP_Frazione__c,
+                        AQP_Contract__r.AQP_Comune_immobile_da_servire__c,
+                        AQP_Contract__r.vlocity_cmt__ContractType__c,
+                        AQP_Contract__r.AQP_Uso_Servizio__c,
+                        AQP_Contract__r.AQP_Settore_Industriale__c,
+                        AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
+                        AQP_Contract__r.AQP_Operando_AF_MODCO__c,
+                        AQP_Contract__r.AQP_Operando_AR_QREFL__c,
+                        AQP_Abitato__r.AQP_LIVELLOGESTIONESCARICOABITATO__c,
+                        AQP_Data_chiusura_Lavori__c,
+                        Parent.Parent.AQP_TICKET_ID__c,
+                        Parent.ParentId,
+                        Parent.AQP_Processo__c,
+                        Parent.AQP_Migrato__c,
+                        AQP_Service_Point__r.AQP_Longitudine__c,
+                        AQP_Service_Point__r.AQP_Latitiudine__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c
+                FROM Case
+                WHERE Id = :caso.Id
+                LIMIT 1
         ];
 
         return caso;
@@ -2235,81 +2247,86 @@ global without sharing class aQP_GestioneAppUtilityController {
         caso = getInfoCase(caso);
         AQP_Appuntamento__c esitoAppunt;
         List<vlocity_cmt__ServicePoint__c> sp = [
-            SELECT
-                id,
-                AQP_Accessibilita_Contatore__c,
-                AQP_Posizione_Contatore__c,
-                vlocity_cmt__ServicePointNumber__c,
-                (
-                    SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
-                    FROM vlocity_cmt__InventoryItems__r
-                    WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
-                ),
-                AQP_Subparticella_Subparticella__c,
-                AQP_Particella_Catastale__c,
-                AQP_Foglio_Catastale__c,
-                AQP_Sezione_Urbana__c,
-                AQP_Codice_Catastale_Ubicazione__c,
-                vlocity_cmt__InstallationType__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
-                vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                AQP_Latitiudine__c,
-                AQP_Longitudine__c
-            FROM vlocity_cmt__ServicePoint__c
-            WHERE Id = :caso.AQP_Service_point__c
+                SELECT
+                        id,
+                        AQP_Accessibilita_Contatore__c,
+                        AQP_Posizione_Contatore__c,
+                        vlocity_cmt__ServicePointNumber__c,
+                        (
+                                SELECT id, vlocity_cmt__SerialNumber__c, AQP_Sede_Tecnica__c, vlocity_cmt__PremiseId__r.vlocity_cmt__Floor__c, vlocity_cmt__PremiseId__r.vlocity_cmt__UnitNumber__c, vlocity_cmt__PremiseId__r.vlocity_cmt__StreetAddress__c, vlocity_cmt__PremiseId__r.vlocity_cmt__City__c
+                                FROM vlocity_cmt__InventoryItems__r
+                                WHERE vlocity_cmt__Status__c = 'I0100' AND RecordType.DeveloperName = 'AQP_Contatore'
+                        ),
+                        AQP_Subparticella_Subparticella__c,
+                        AQP_Particella_Catastale__c,
+                        AQP_Foglio_Catastale__c,
+                        AQP_Sezione_Urbana__c,
+                        AQP_Codice_Catastale_Ubicazione__c,
+                        vlocity_cmt__InstallationType__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__Floor__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c,
+                        vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
+                        AQP_Latitiudine__c,
+                        AQP_Longitudine__c
+                FROM vlocity_cmt__ServicePoint__c
+                WHERE Id = :caso.AQP_Service_point__c
         ];
 
         if (caso.AQP_Categoria__c != 'Innovazione' && caso.AQP_Categoria__c != 'Voltura con Innovazione' && caso.AQP_Categoria__c != 'Subentro e Innovazione') {
             //LOGICHE APPUNTAMENTO NUOVO CONTRATTO
 
-            esitoAppunt = [
-                SELECT Id, AQP_Request__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
-                FROM AQP_Appuntamento__c
-                WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'ATTIVITA CONCLUSA'
-                ORDER BY CreatedDate DESC
-                LIMIT 1
+            List<AQP_Appuntamento__c>esitoAppuntList = [
+                    SELECT Id, AQP_Request__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
+                    FROM AQP_Appuntamento__c
+                    WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'ATTIVITA CONCLUSA'
+                    ORDER BY CreatedDate DESC
+                    LIMIT 1
             ];
-
+            if (!esitoAppuntList.isEmpty()) {
+                esitoAppunt = esitoAppuntList[0];
+            }
             List<AQP_Ulteriori_Dettagli__c> ulterioriDettagli = [
-                SELECT
-                    id,
-                    AQP_Non_Accatastato__c,
-                    AQP_Uso_Servizio__c,
-                    AQP_ComuneConcessione__r.Name,
-                    AQP_Non_Accatastabile__c,
-                    AQP_Nr_Autorizzazione_AUA__c,
-                    AQP_Data_rilascio_AUA__c,
-                    AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
-                    (
-                        SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
-                        FROM Ubicazione_Impianti__r
-                        WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
-                    ),
-                    AQP_Codice__c,
-                    AQP_Foglio_di_mappa__c,
-                    AQP_Il__c,
-                    AQP_Nr_Componenti_familiari__c,
-                    AQP_Nr_Autorizzazione__c,
-                    AQP_Comune__r.Name,
-                    AQP_Comune_concessione__c,
-                    AQP_Data_rilascio_concessione__c,
-                    AQP_Nr_Concessione_edilizia__c,
-                    AQP_Subalterno_particella__c,
-                    AQP_Particella__c,
-                    AQP_Sezione_urbana__c,
-                    AQP_Tipo_allaccio_da_realizzare__c,
-                    AQP_Desc_Tipo_Impianto__c,
-                    AQP_Moduli_Impegnativi_Contr_Nr__c,
-                    AQP_Tipo_di_scarico__c,
-                    AQP_Uso_AQP__c,
-                    AQP_Immobile__c
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
+                    SELECT
+                            id,
+                            AQP_Non_Accatastato__c,
+                            AQP_Uso_Servizio__c,
+                            AQP_ComuneConcessione__r.Name,
+                            AQP_Non_Accatastabile__c,
+                            AQP_Nr_Autorizzazione_AUA__c,
+                            AQP_Data_rilascio_AUA__c,
+                            AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
+                            (
+                                    SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
+                                    FROM Ubicazione_Impianti__r
+                                    WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
+                            ),
+                            AQP_Codice__c,
+                            AQP_Foglio_di_mappa__c,
+                            AQP_Il__c,
+                            AQP_Nr_Componenti_familiari__c,
+                            AQP_Nr_Autorizzazione__c,
+                            AQP_Comune__r.Name,
+                            AQP_Comune_concessione__c,
+                            AQP_Data_rilascio_concessione__c,
+                            AQP_Nr_Concessione_edilizia__c,
+                            AQP_Subalterno_particella__c,
+                            AQP_Particella__c,
+                            AQP_Sezione_urbana__c,
+                            AQP_Tipo_allaccio_da_realizzare__c,
+                            AQP_Desc_Tipo_Impianto__c,
+                            AQP_Moduli_Impegnativi_Contr_Nr__c,
+                            AQP_Tipo_di_scarico__c,
+                            AQP_Uso_AQP__c,
+                            AQP_Immobile__c
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'Chiuso'
             ];
-
-            req.tipoAllaccio = ulterioriDettagli[0].AQP_Tipo_allaccio_da_realizzare__c;
+            if (caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+                req.tipoAllaccio = caso.AQP_Tassonomia__r.AQP_Tipo_Allaccio__c;
+            } else {
+                req.TipoAllaccio = ulterioriDettagli[0].AQP_Tipo_allaccio_da_realizzare__c;
+            }
             req.tipoServizio = 'I';
             req.TipoImpianto = ulterioriDettagli[0].AQP_Desc_Tipo_Impianto__c; //vlocity_cmt__ServicePoint__c.vlocity_cmt__InstallationType__c
             req.NModuliContrattuali = String.valueOf(Integer.valueof(ulterioriDettagli[0].AQP_Moduli_Impegnativi_Contr_Nr__c)); //Contratto .AQP_Operando_AF_NUMCO__c
@@ -2342,39 +2359,39 @@ global without sharing class aQP_GestioneAppUtilityController {
             List<AQP_Ubicazione_Impianto__c> ubicazioneImpianti = ulterioriDettagli[0].Ubicazione_Impianti__r;
             if (ubicazioneImpianti.isEmpty()) {
                 List<AQP_Ulteriori_Dettagli__c> ulterioriDettagliPadre = [
-                    SELECT
-                        id,
-                        AQP_Non_Accatastato__c,
-                        AQP_Uso_Servizio__c,
-                        AQP_Non_Accatastabile__c,
-                        AQP_Nr_Autorizzazione_AUA__c,
-                        AQP_Data_rilascio_AUA__c,
-                        AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
-                        (
-                            SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
-                            FROM Ubicazione_Impianti__r
-                            WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
-                        ),
-                        AQP_Codice__c,
-                        AQP_Foglio_di_mappa__c,
-                        AQP_Il__c,
-                        AQP_Nr_Componenti_familiari__c,
-                        AQP_Nr_Autorizzazione__c,
-                        AQP_Comune__r.Name,
-                        AQP_Comune_concessione__c,
-                        AQP_Data_rilascio_concessione__c,
-                        AQP_Nr_Concessione_edilizia__c,
-                        AQP_Subalterno_particella__c,
-                        AQP_Particella__c,
-                        AQP_Sezione_urbana__c,
-                        AQP_Tipo_allaccio_da_realizzare__c,
-                        AQP_Desc_Tipo_Impianto__c,
-                        AQP_Moduli_Impegnativi_Contr_Nr__c,
-                        AQP_Tipo_di_scarico__c,
-                        AQP_Uso_AQP__c,
-                        AQP_Immobile__c
-                    FROM AQP_Ulteriori_Dettagli__c
-                    WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'Chiuso'
+                        SELECT
+                                id,
+                                AQP_Non_Accatastato__c,
+                                AQP_Uso_Servizio__c,
+                                AQP_Non_Accatastabile__c,
+                                AQP_Nr_Autorizzazione_AUA__c,
+                                AQP_Data_rilascio_AUA__c,
+                                AQP_Codice_Ateco__r.AQP_Codice_Ateco__c,
+                                (
+                                        SELECT id, AQP_Info_Manto_Stradale__r.AQP_Altro__c, AQP_Reparto__r.AQP_Codice_Zona_Stagionale__c, AQP_Latitudine__c, AQP_Longitutine__c, impianto__c, AQP_Via4__c, AQP_Via__c, AQP_Localita__c, AQP_Provincia__c, Civico__c, Sotto_Civico__c, AQP_Stradario__r.AQP_ID_Codice_Tratto_Via__c
+                                        FROM Ubicazione_Impianti__r
+                                        WHERE AQP_Tipo_Impianto__c = 'Integrato' OR AQP_Tipo_Impianto__c = 'Idrico'
+                                ),
+                                AQP_Codice__c,
+                                AQP_Foglio_di_mappa__c,
+                                AQP_Il__c,
+                                AQP_Nr_Componenti_familiari__c,
+                                AQP_Nr_Autorizzazione__c,
+                                AQP_Comune__r.Name,
+                                AQP_Comune_concessione__c,
+                                AQP_Data_rilascio_concessione__c,
+                                AQP_Nr_Concessione_edilizia__c,
+                                AQP_Subalterno_particella__c,
+                                AQP_Particella__c,
+                                AQP_Sezione_urbana__c,
+                                AQP_Tipo_allaccio_da_realizzare__c,
+                                AQP_Desc_Tipo_Impianto__c,
+                                AQP_Moduli_Impegnativi_Contr_Nr__c,
+                                AQP_Tipo_di_scarico__c,
+                                AQP_Uso_AQP__c,
+                                AQP_Immobile__c
+                        FROM AQP_Ulteriori_Dettagli__c
+                        WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'Chiuso'
                 ];
 
                 if (ulterioriDettagliPadre.size() > 0) {
@@ -2397,9 +2414,9 @@ global without sharing class aQP_GestioneAppUtilityController {
                 if (sp.size() > 0) {
                     req.CollocazioneContatore = sp[0].AQP_Posizione_Contatore__c;
                     List<AQP_Stradario__c> stradarioList = [
-                        SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
-                        FROM AQP_Stradario__c
-                        WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
+                            SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
+                            FROM AQP_Stradario__c
+                            WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
                     ];
                     String civico = sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c;
                     if (!stradarioList.isEmpty()) {
@@ -2421,18 +2438,34 @@ global without sharing class aQP_GestioneAppUtilityController {
                     req.ManomissioneSedeStradale = ubicazioneImpianti[0].AQP_Info_Manto_Stradale__r?.AQP_Altro__c;
                     //[END MOD A.A. 24/11/2023] @Author:a.alberini@almaviva.it @Description:
                 }
-            } else if (caso.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) && caso.Parent.AQP_Migrato__c && String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Longitudine__c) && String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Latitiudine__c)) {
+            } else if (
+                    (
+                            caso.Parent != null &&
+                                    caso.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) &&
+                                    caso.Parent.AQP_Migrato__c &&
+                                    caso.AQP_Service_Point__r != null &&
+                                    String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Longitudine__c) &&
+                                    String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Latitiudine__c)
+                    )
+                            ||
+                            (
+                                    caso.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA) &&
+                                            caso.AQP_Service_Point__r != null &&
+                                            String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Longitudine__c) &&
+                                            String.isNotEmpty(caso.AQP_Service_Point__r.AQP_Latitiudine__c)
+                            )
+            ) {
                 req.LongitudineBooking = caso.AQP_Service_Point__r.AQP_Longitudine__c;
-                req.LatitudineBooking = caso.AQP_Service_Point__r.AQP_Longitudine__c;
+                req.LatitudineBooking = caso.AQP_Service_Point__r.AQP_Latitiudine__c;
             }
         } else {
             //LOGICHE APPUNTAMENTO INNOVAZIONE
             esitoAppunt = [
-                SELECT Id, AQP_Request__c, AQP_COLLOCAZIONE_CONTATORE__c, AQP_LATITUDINE_ACQUA__c, AQP_CONTATORE_DA_SUB_INN__c, AQP_LONGITUDINE_ACQUA__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
-                FROM AQP_Appuntamento__c
-                WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'ATTIVITA CONCLUSA' AND AQP_TIPO_SERVIZIO__c = 'P'
-                ORDER BY CreatedDate DESC
-                LIMIT 1
+                    SELECT Id, AQP_Request__c, AQP_COLLOCAZIONE_CONTATORE__c, AQP_LATITUDINE_ACQUA__c, AQP_CONTATORE_DA_SUB_INN__c, AQP_LONGITUDINE_ACQUA__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_TIPO_IMPIANTO__c, AQP_N_MODULI_CONTRATTUALI__c, AQP_TIPO_SCARICO__c, AQP_TIPO_USO__c, AQP_Tipo_Concessione_Edilizia__c, AQP_Numero_Concessione_Edilizia__c, AQP_DATA_CONCESSIONE_EDILIZIA__c, AQP_COMUNE_CONCESSIONE_EDILIZIA__c, AQP_NUMERO_AUTORIZZAZIONE_SCARICO__c, AQP_DATA_AUTORIZZAZIONE_SCARICO__c, AQP_COMUNE_CATASTALE__c, AQP_CODICE_COMUNE_CATASTALE__c, AQP_SEZIONE_URBANA__c, AQP_FOGLIO__c, AQP_PARTICELLA__c, AQP_SUB__c, AQP_COMPONENTI_NUCLEO__c, AQP_COMUNE_AUTORIZZAZIONE_SCARICO__c, AQP_NON_ACCATASTATO__c, AQP_Non_accatastabile__c, AQP_SETTORE_INDUSTRIALE__c, AQP_LONGITUDINEBOOKING__c, AQP_LATITUDINEBOOKING__c, AQP_VIA_ACQUA__c, AQP_VIA4_ACQUA__c, AQP_CIVICO_ACQUA__c, AQP_SOTTOCIVICO_ACQUA__c, AQP_CLIENTE_STAGIONALE__c, AQP_da_ubicare_acqua__c, AQP_VIA_EDIFICIO__c, AQP_VIA4_EDIFICIO__c, AQP_CIVICO_EDIFICIO__c, AQP_SOTTOCIVICO_EDIFICIO__c, AQP_MANOMISSIONE_SEDE_STRADALE__c
+                    FROM AQP_Appuntamento__c
+                    WHERE AQP_Case__c = :caso.Id AND AQP_Stato__c = 'ATTIVITA CONCLUSA' AND AQP_TIPO_SERVIZIO__c = 'P'
+                    ORDER BY CreatedDate DESC
+                    LIMIT 1
             ];
 
             req.CollocazioneContatore = sp[0].AQP_Posizione_Contatore__c;
@@ -2480,9 +2513,9 @@ global without sharing class aQP_GestioneAppUtilityController {
             //[START MOD A.A. 24/11/2023]  @Author:a.alberini@almaviva.it @Description:
             if (sp.size() > 0) {
                 List<AQP_Stradario__c> stradarioList = [
-                    SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
-                    FROM AQP_Stradario__c
-                    WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
+                        SELECT AQP_ID_Codice_Tratto_Via__c, AQP_HOUSENUM_L__c, AQP_HOUSENUM_H__c
+                        FROM AQP_Stradario__c
+                        WHERE AQP_STREET__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__StreetAddress__c AND AQP_CITY_PART__c = :sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__City__c
                 ];
                 String civico = sp[0].vlocity_cmt__PremisesId__r.vlocity_cmt__UnitNumber__c;
                 if (!stradarioList.isEmpty()) {
@@ -2507,10 +2540,10 @@ global without sharing class aQP_GestioneAppUtilityController {
 
             AQP_Completamento_Dati__c complDati;
             List<AQP_Completamento_Dati__c> complDatiS = [
-                SELECT AQP_Immobile__c, AQP_Comune_concessione__r.Name, AQP_Numero_Concessione__c, AQP_Data_concessione__c, AQP_Comune_concessione__c, AQP_Numero_alla_fogna__c, AQP_Data_alla_fogna__c, AQP_Sezione_Urbana__c, AQP_Foglio__c, AQP_Particella__c, AQP_Subalterno__c, AQP_Numero_componenti__c, AQP_No_Accatastato__c, AQP_Non_accatastabile__c
-                FROM AQP_Completamento_Dati__c
-                WHERE AQP_Case__c = :caso.ParentId
-                LIMIT 1
+                    SELECT AQP_Immobile__c, AQP_Comune_concessione__r.Name, AQP_Numero_Concessione__c, AQP_Data_concessione__c, AQP_Comune_concessione__c, AQP_Numero_alla_fogna__c, AQP_Data_alla_fogna__c, AQP_Sezione_Urbana__c, AQP_Foglio__c, AQP_Particella__c, AQP_Subalterno__c, AQP_Numero_componenti__c, AQP_No_Accatastato__c, AQP_Non_accatastabile__c
+                    FROM AQP_Completamento_Dati__c
+                    WHERE AQP_Case__c = :caso.ParentId
+                    LIMIT 1
             ];
 
             if (complDatiS.size() > 0) {
@@ -2535,10 +2568,21 @@ global without sharing class aQP_GestioneAppUtilityController {
                 req.NonAccatastabile = complDati.AQP_Non_accatastabile__c ? 'S' : 'N';
             }
         }
+        if (esitoAppunt != null) {
+            req = getDefaultParamsForAppuntamentoAutomatico(caso, fascia, appAperto, esitoAppunt.Id, req);
+        } else {
+            req = getDefaultParamsForAppuntamentoAutomatico(caso, fascia, appAperto, null, req);
+        }
 
-        req = getDefaultParamsForAppuntamentoAutomatico(caso, fascia, appAperto, esitoAppunt.Id, req);
 
         req.ConSopralluogo = req.TipoServizio == 'P' ? '1' : '0';
         return req;
+    }
+    public static String generateBPTempCode() {
+        String code;
+        Blob b = Crypto.GenerateAESKey(128);
+        String h = EncodingUtil.ConvertTohex(b);
+        code = h.substring(0, 8);
+        return 'T_' + code;
     }
 }

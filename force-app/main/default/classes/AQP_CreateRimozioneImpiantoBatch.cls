@@ -42,21 +42,23 @@ public with sharing class AQP_CreateRimozioneImpiantoBatch implements Database.B
         //solo per test impostiamo per oggi
         /*dataRimozioneStart = Date.today();
         dataRimozioneEnd = Date.today().addDays(1);
-        dataRimozioneNuovoAllaccio = Date.today();*/
+        */
         //Giorni per la gestione del nuovo allaccio: Sono Y giorni a partire dalla data di invio comunicazione scadenza  DataComunicazione-Y Giorni
         //La data di comunicazione è calcolata nel batch AQP_MailContrattualizzazione come Oggi meno X giorni (dalla data chiusura)
-        dataRimozioneNuovoAllaccio = Date.today().addDays(-Integer.valueOf(giorniDeltaComunicazione));
+        //dataRimozioneNuovoAllaccio = Date.today().addDays(-Integer.valueOf(giorniDeltaComunicazione));
+        dataRimozioneNuovoAllaccio = Date.today();
 
         caseStatus = 'Chiuso';
         esitoPositivoCase = 'Positivo';
         List<String> statiImpiantoDaRimuovere = new List<String>{ AQP_Constants.IMPIANTO_STATO_RECEDUTO }; //GESTIONE DELLA RICONTRATTUALIZZAZIONE
         List<String> statiImpiantoLibero = new List<String>{ AQP_Constants.IMPIANTO_STATO_LIBERO };
+        List<String> excludedInstallationTypeList = new List<String>{'IDMA','IIMA','IDMP','IIMP','FOAL'};
 
         //I campi recuperati nei fields vengono clonati dal deepclone
         String fields = 'Id,ParentId,CaseNumber,AQP_Lettura_Contatore__c, AQP_Service_Point__c,AQP_Processo__c,AQP_Tipologia__c, AQP_Sottocategoria__c, AQP_Categoria__c,';
         String fields2 = 'AQP_Macrocategoria__c, AccountId, ContactId, RecordTypeId, AQP_Skip_Engine__c, AQP_Fase__c, AQP_Contract__c,AQP_BillingAccount__c ';
         // String filters = 'FROM Case WHERE (RecordTypeId=:recessoId OR RecordTypeId=:nuovoAllaccioId) and ClosedDate>=:dataRimozioneUpperLimit AND ClosedDate<=:dataRimozione and Status=:caseStatus AND AQP_Service_Point__r.AQP_STATO__c IN : statiImpiantoDaRimuovere ';
-        String filters = 'FROM Case WHERE (RecordTypeId=:recessoId AND Status=:caseStatus AND ClosedDate>=:dataRimozioneStart AND ClosedDate<:dataRimozioneEnd AND AQP_Service_Point__r.AQP_STATO__c =: statiImpiantoDaRimuovere AND Esito__c=:esitoPositivoCase) OR (RecordTypeId=:nuovoAllaccioId AND AQP_Data_Mail_Ricontrattualizzazione__c=:dataRimozioneNuovoAllaccio AND Status=:caseStatus AND AQP_Service_Point__r.AQP_STATO__c =: statiImpiantoLibero AND Esito__c=:esitoPositivoCase)';
+        String filters = 'FROM Case WHERE (RecordTypeId=:recessoId AND Status=:caseStatus AND ClosedDate>=:dataRimozioneStart AND ClosedDate<:dataRimozioneEnd AND AQP_Service_Point__r.AQP_STATO__c =: statiImpiantoDaRimuovere AND Esito__c=:esitoPositivoCase AND AQP_Service_Point__r.vlocity_cmt__InstallationType__c NOT IN :excludedInstallationTypeList) OR (RecordTypeId=:nuovoAllaccioId AND AQP_Data_Mail_Ricontrattualizzazione__c=:dataRimozioneNuovoAllaccio AND Status=:caseStatus AND AQP_Service_Point__r.AQP_STATO__c =: statiImpiantoLibero AND Esito__c=:esitoPositivoCase AND AQP_Service_Point__r.vlocity_cmt__InstallationType__c NOT IN :excludedInstallationTypeList)';
 
         if (Test.isRunningTest()) {
             filters = 'FROM Case';

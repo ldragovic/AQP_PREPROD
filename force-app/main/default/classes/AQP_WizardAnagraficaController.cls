@@ -3,6 +3,8 @@
  */
 
 public without sharing class AQP_WizardAnagraficaController {
+    public static string nameBP { get; set; }
+
     @AuraEnabled
     public static Case getCaseInfo(String caseId) {
         return [SELECT Id, AccountId, Account.AQP_Tipologia_Cliente__c, vlocity_cmt__BillingAccountId__c, AQP_BillingAccount__c, ContactId, AQP_Macrocategoria__c, AQP_Categoria__c, AQP_Sottocategoria__c, AQP_Processo__c FROM Case WHERE Id = :caseId LIMIT 1];
@@ -538,11 +540,25 @@ public without sharing class AQP_WizardAnagraficaController {
                     }
 
                     List<Contract> contractList = new List<Contract>();
+
+                    if (UserInfo.getUserType() == 'PowerPartner') {
+                        User u = [SELECT AccountId FROM User WHERE id = :UserInfo.getUserId()];
+                        List<vlocity_cmt__Application__c> appComuni = [SELECT id, AQP_Tassonomia__c, AQP_Uso_Servizio__c FROM vlocity_cmt__Application__c WHERE vlocity_cmt__AccountId__c = :u.AccountId AND AQP_Tassonomia__c = :cases[0].AQP_Tassonomia__c];
+                        if (appComuni.size() > 0) {
+                            List<String> listaUsi = appComuni[0].AQP_Uso_Servizio__c.split(';');
+                            contractList = [
+                                    SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                    FROM Contract
+                                    WHERE AQP_Asset__r.vlocity_cmt__ServicePointId__c IN :spIdsSet AND AQP_Uso_Servizio__c IN :listaUsi
+                            ];
+                        }
+                    } else {
                     contractList = [
                         SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
                         FROM Contract
                         WHERE AQP_Asset__r.vlocity_cmt__ServicePointId__c IN :spIdsSet
                     ]; //La query dovrebbe ritornare un singolo risultato;
+                    }
 
                     Map<Id, List<Contract>> mapSpIdListaContratti = new Map<Id, List<Contract>>();
                     if (!contractList.isEmpty()) {
@@ -961,9 +977,20 @@ public without sharing class AQP_WizardAnagraficaController {
         }
         return esitoCheck;
     }
-
+    public static map<string, string> mapCountry;
+    public static map<string, string> mapProvince;
+    public static map<string, string> mapProvinceNomi;
     @AuraEnabled
-    public static Map<String, String> insertBPandCA(String jsonAccount) {
+    public static Map<String, String> insertBPandCA(String jsonAccount, Boolean noBP_CA) {
+        List<AQP_Regioni_Estere__mdt> regEster = getAllMetadata();
+        mapCountry = new Map<string, string>();
+        mapProvince = new Map<string, string>();
+        for (AQP_Regioni_Estere__mdt r_e : regEster) {
+            mapCountry.put(r_e.Sigla_Paese__c, r_e.Nome_Paese__c.toUpperCase());
+            string key = r_e.Sigla_Paese__c + r_e.Sigla_Regione__c;
+            mapProvince.put(key, r_e.Nome_Regione__c.toUpperCase());
+        }
+
         Map<String, Object> mapAccount = new Map<String, Object>();
         Map<String, String> mapIdsToReturn = new Map<String, String>();
         mapAccount = (Map<String, Object>) JSON.deserializeUntyped(jsonAccount);
@@ -1042,18 +1069,22 @@ public without sharing class AQP_WizardAnagraficaController {
             bpa.AQP_Classe_conto__c = String.valueOf(mapAccount.get('AQP_Categoria__c'));
             // Sezione Indirizzi
             Map<String, Object> mapIndirizzoResidenza = (Map<String, Object>) mapAccount.get('Indirizzo');
+            if (String.valueOf(mapIndirizzoResidenza.get('country')) == 'IT') {
             bpa.AQP_Indirizzo_Residenza__City__s = String.valueOf(mapIndirizzoResidenza.get('city'));
             bpa.AQP_Indirizzo_Residenza__Street__s = String.valueOf(mapIndirizzoResidenza.get('street'));
             bpa.AQP_Indirizzo_Residenza__CountryCode__s = String.valueOf(mapIndirizzoResidenza.get('country'));
             bpa.AQP_Indirizzo_Residenza__PostalCode__s = String.valueOf(mapIndirizzoResidenza.get('postalCode'));
             bpa.AQP_Indirizzo_Residenza__StateCode__s = String.valueOf(mapIndirizzoResidenza.get('province'));
+            }
 
             Map<String, Object> mapIndirizzoFatturazione = (Map<String, Object>) mapAccount.get('IndirizzoFatturazione');
+            if (String.valueOf(mapIndirizzoFatturazione.get('country')) == 'IT') {
             bpa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
             bpa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
             bpa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
             bpa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
             bpa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
+            }
 
             /* START MOD 28/02/2024 Author:a.musto@almaviva.it BG-001015*/
             vlocity_cmt__Premises__c resAddress = new vlocity_cmt__Premises__c();
@@ -1067,6 +1098,11 @@ public without sharing class AQP_WizardAnagraficaController {
             resAddress.AQP_Frazione__c = String.valueOf(mapIndirizzoResidenza.get('localita')).toUpperCase();
             resAddress.vlocity_cmt__UnitNumber__c = String.valueOf(mapIndirizzoResidenza.get('numCivico')).toUpperCase();
             resAddress.vlocity_cmt__PremisesIdentifier__c = 'TBD_' + String.valueOf(Datetime.now()) + '_res';
+            if (resAddress.vlocity_cmt__Country__c != 'IT') {
+                string key = resAddress.vlocity_cmt__Country__c + resAddress.vlocity_cmt__State__c;
+                resAddress.vlocity_cmt__State__c = mapProvince.get(key);
+                resAddress.vlocity_cmt__Country__c = mapCountry.get(resAddress.vlocity_cmt__Country__c);
+            }
 
             String concatNameRes = resAddress.vlocity_cmt__StreetAddress__c + ' ' + resAddress.vlocity_cmt__City__c + ' ' + resAddress.vlocity_cmt__State__c + ' ' + resAddress.vlocity_cmt__PostalCode__c + ' ' + resAddress.vlocity_cmt__Country__c;
             String namePremiseRes = (concatNameRes.length() > 80) ? concatNameRes.substring(0, 80) : concatNameRes;
@@ -1080,6 +1116,11 @@ public without sharing class AQP_WizardAnagraficaController {
             fattAddress.AQP_Frazione__c = String.valueOf(mapIndirizzoFatturazione.get('localita')).toUpperCase();
             fattAddress.vlocity_cmt__UnitNumber__c = String.valueOf(mapIndirizzoFatturazione.get('numCivico')).toUpperCase();
             fattAddress.vlocity_cmt__PremisesIdentifier__c = 'TBD_' + String.valueOf(Datetime.now()) + '_fatt';
+            if (fattAddress.vlocity_cmt__Country__c != 'IT') {
+                string key = fattAddress.vlocity_cmt__Country__c + fattAddress.vlocity_cmt__State__c;
+                fattAddress.vlocity_cmt__State__c = mapProvince.get(key);
+                fattAddress.vlocity_cmt__Country__c = mapCountry.get(fattAddress.vlocity_cmt__Country__c);
+            }
 
             String concatNameFatt = fattAddress.vlocity_cmt__StreetAddress__c + ' ' + fattAddress.vlocity_cmt__City__c + ' ' + fattAddress.vlocity_cmt__State__c + ' ' + fattAddress.vlocity_cmt__PostalCode__c + ' ' + fattAddress.vlocity_cmt__Country__c;
             String namePremiseFatt = (concatNameFatt.length() > 80) ? concatNameFatt.substring(0, 80) : concatNameFatt;
@@ -1114,13 +1155,22 @@ public without sharing class AQP_WizardAnagraficaController {
             //bpa.Indirizzo  = String.valueOf(mapAccount.get('Indirizzo '));
             //bpa.IndirizzoFatturazione  = String.valueOf(mapAccount.get('IndirizzoFatturazione '));
             system.debug('Account BP da Inserire: ' + bpa);
+            if (noBP_CA != null && noBP_CA) {
+                nameBP = bpa.Name;
+                bpa.RecordTypeId = AQP_Constants.bozzaAccountRecordTypeId;
+                bpa.AQP_Record_Type_Bozza__c = rtAccount;
+            }
             try {
+                if (noBP_CA != null && noBP_CA) {
+                    insert bpa;
+                } else {
                 upsert bpa AQP_Business_Partner__c;
+                }
                 //upsert bpa;
                 mapIdsToReturn.put('IdBusinessPartner', bpa.Id);
                 mapAccount.put('IdBusinessPartner', bpa.Id);
                 String jsonToCreateCA = JSON.serialize(mapAccount);
-                String idCA = insertCA(jsonToCreateCA);
+                String idCA = insertCA(jsonToCreateCA, noBP_CA);
                 mapIdsToReturn.put('IdBillingAccount', idCA);
             } catch (Exception e) {
                 system.debug('#Wizard inserBPandCA Error: ' + e.getMessage());
@@ -1133,7 +1183,16 @@ public without sharing class AQP_WizardAnagraficaController {
     }
 
     @AuraEnabled
-    public static String insertCA(String jsonAccount) {
+    public static String insertCA(String jsonAccount, Boolean noBP_CA) {
+        List<AQP_Regioni_Estere__mdt> regEster = getAllMetadata();
+        mapCountry = new Map<string, string>();
+        mapProvince = new Map<string, string>();
+        for (AQP_Regioni_Estere__mdt r_e : regEster) {
+            mapCountry.put(r_e.Sigla_Paese__c, r_e.Nome_Paese__c.toUpperCase());
+            string key = r_e.Sigla_Paese__c + r_e.Sigla_Regione__c;
+            mapProvince.put(key, r_e.Nome_Regione__c.toUpperCase());
+        }
+
         Map<String, Object> mapAccount = new Map<String, Object>();
         mapAccount = (Map<String, Object>) JSON.deserializeUntyped(jsonAccount);
         String IdBillingAccount;
@@ -1152,33 +1211,76 @@ public without sharing class AQP_WizardAnagraficaController {
 
         caa.Name = String.valueOf(mapAccount.get('CACodeWS'));
         caa.ParentId = String.valueOf(mapAccount.get('IdBusinessPartner'));
+        if (nameBP == null) {
+            nameBP = [SELECT id, Name FROM Account WHERE Id = :caa.ParentId LIMIT 1].Name;
+        }
 
         caa.AQP_Codice_Univoco_Privati_B2B__c = String.valueOf(mapAccount.get('AQP_Codice_Univoco_Privati_B2B__c'));
         caa.AQP_Codice_Univoco_PA__c = String.valueOf(mapAccount.get('AQP_Codice_Univoco_PA__c'));
         caa.AQP_CIG__c = String.valueOf(mapAccount.get('AQP_CIG__c'));
         caa.AQP_CUP__c = String.valueOf(mapAccount.get('AQP_CUP__c'));
         caa.AQP_Provincia_impianto__c = String.valueOf(mapAccount.get('AQP_Provincia_impianto__c'));
+        caa.AQP_Numero_Determina__c = String.valueOf(mapAccount.get('AQP_Numero_Determina__c'));
+        if (mapAccount.get('AQP_Data_Determina__c') != null) {
+            caa.AQP_Data_Determina__c = getDateFromString(String.valueOf(mapAccount.get('AQP_Data_Determina__c')));
+        }
         caa.AQP_SkipTech__c = true;
+        Map<String, Object> mapIndirizzoFatturazione = (Map<String, Object>) mapAccount.get('IndirizzoFatturazione');
 
         if (!mapAccount.containsKey('vlocity_cmt__PremisesId__c')) {
-            Map<String, Object> mapIndirizzoFatturazione = (Map<String, Object>) mapAccount.get('IndirizzoFatturazione');
+            if (mapIndirizzoFatturazione.get('country') == 'IT') {
             caa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
             caa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
             caa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
             caa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
             caa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
+            }
         } else {
             caa.vlocity_cmt__PremisesId__c = String.valueOf(mapAccount.get('vlocity_cmt__PremisesId__c'));
         }
 
         /* START MOD 28/02/2024 Author:a.musto@almaviva.it BG-001015*/
+        if (mapAccount.get('IdFatturazioneAddress') != null) {
         caa.vlocity_cmt__PremisesId__c = String.valueOf(mapAccount.get('IdFatturazioneAddress'));
+        } else {
+            vlocity_cmt__Premises__c fattAddress = new vlocity_cmt__Premises__c();
+            fattAddress.vlocity_cmt__City__c = String.valueOf(mapIndirizzoFatturazione.get('city')).toUpperCase();
+            fattAddress.vlocity_cmt__StreetAddress__c = String.valueOf(mapIndirizzoFatturazione.get('street')).toUpperCase();
+            fattAddress.vlocity_cmt__Country__c = String.valueOf(mapIndirizzoFatturazione.get('country')).toUpperCase();
+            fattAddress.vlocity_cmt__PostalCode__c = String.valueOf(mapIndirizzoFatturazione.get('postalCode')).toUpperCase();
+            fattAddress.vlocity_cmt__State__c = String.valueOf(mapIndirizzoFatturazione.get('province')).toUpperCase();
+            fattAddress.AQP_Frazione__c = String.valueOf(mapIndirizzoFatturazione.get('localita')).toUpperCase();
+            fattAddress.vlocity_cmt__UnitNumber__c = String.valueOf(mapIndirizzoFatturazione.get('numCivico')).toUpperCase();
+            fattAddress.vlocity_cmt__PremisesIdentifier__c = 'TBD_' + String.valueOf(Datetime.now()) + '_fatt';
+
+            if (fattAddress.vlocity_cmt__Country__c != 'IT') {
+                string key = fattAddress.vlocity_cmt__Country__c + fattAddress.vlocity_cmt__State__c;
+                System.debug('CHIAVE PROVINCIA CA ' + key);
+                fattAddress.vlocity_cmt__State__c = mapProvince.get(key);
+                fattAddress.vlocity_cmt__Country__c = mapCountry.get(fattAddress.vlocity_cmt__Country__c);
+            }
+
+            String concatNameFatt = fattAddress.vlocity_cmt__StreetAddress__c + ' ' + fattAddress.vlocity_cmt__City__c + ' ' + fattAddress.vlocity_cmt__State__c + ' ' + fattAddress.vlocity_cmt__PostalCode__c + ' ' + fattAddress.vlocity_cmt__Country__c;
+            String namePremiseFatt = (concatNameFatt.length() > 80) ? concatNameFatt.substring(0, 80) : concatNameFatt;
+            fattAddress.Name = namePremiseFatt;
+            insert fattAddress;
+            caa.vlocity_cmt__PremisesId__c = fattAddress.Id;
+        }
         /* END MOD 28/02/2024 Author:a.musto@almaviva.it BG-001015*/
 
         system.debug('Billing Account (CA) da inserire: ' + caa);
+        if (noBP_CA != null && noBP_CA) {
+            caa.RecordTypeId = AQP_Constants.bozzaAccountRecordTypeId;
+            caa.AQP_Record_Type_Bozza__c = 'Billing';
+            caa.Name = nameBP + ' - Fatturazione';
+        }
         try {
             //insert caa;
+            if (noBP_CA != null && noBP_CA) {
+                insert caa;
+            } else {
             upsert caa AQP_Conto_Contrattuale__c;
+            }
             IdBillingAccount = caa.Id;
         } catch (Exception e) {
             system.debug('#Wizard inserCA Error: ' + e.getMessage());
@@ -1313,4 +1415,9 @@ public without sharing class AQP_WizardAnagraficaController {
         return mapToRet;
     }
     /* END MOD 04/12/2023 Author:a.musto@almaviva.it */
+
+    @AuraEnabled
+    public static List<AQP_Regioni_Estere__mdt> getAllMetadata() {
+        return [SELECT MasterLabel, Nome_Paese__c, Nome_Regione__c, Sigla_Paese__c, Sigla_Regione__c FROM AQP_Regioni_Estere__mdt];
+    }
 }

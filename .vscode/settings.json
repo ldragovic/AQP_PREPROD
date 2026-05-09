@@ -42,5 +42,25 @@
   "eslint.options": {
     "overrideConfigFile": "c:\\Users\\L.Dragovic\\Documents\\VSCODE\\Almaviva\\AQP\\AQP_PREPROD\\.eslintrc.json"
   },
-  "xml.preferences.showSchemaDocumentationType": "none"
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#e09606",
+    "activityBar.background": "#e09606",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#a2fcde",
+    "activityBarBadge.foreground": "#15202b",
+    "commandCenter.border": "#e7e7e799",
+    "sash.hoverBorder": "#e09606",
+    "statusBar.background": "#ae7505",
+    "statusBar.foreground": "#e7e7e7",
+    "statusBarItem.hoverBackground": "#e09606",
+    "statusBarItem.remoteBackground": "#ae7505",
+    "statusBarItem.remoteForeground": "#e7e7e7",
+    "titleBar.activeBackground": "#ae7505",
+    "titleBar.activeForeground": "#e7e7e7",
+    "titleBar.inactiveBackground": "#ae750599",
+    "titleBar.inactiveForeground": "#e7e7e799"
+  },
+  "peacock.color": "#ae7505"
 }

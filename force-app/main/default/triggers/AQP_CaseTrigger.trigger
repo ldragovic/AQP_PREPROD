@@ -1,4 +1,9 @@
 trigger AQP_CaseTrigger on Case(before insert, after insert, before update, after update) {
+    //RM START MOD 05-09-2025 - DESCRIPTION: SKIP TOTALE PER I CASE BOZZA
+    if (Trigger.new[0].AQP_Draft_Case__c == true) {
+        return;
+    }
+
     if (Trigger.new.size() > 1 || !Trigger.new[0].AQP_SkipTrigger__c) {
         if (Trigger.isBefore && Trigger.isUpdate) {
             AQP_CaseTriggerHandler.beforeUpdate(Trigger.new, Trigger.old);

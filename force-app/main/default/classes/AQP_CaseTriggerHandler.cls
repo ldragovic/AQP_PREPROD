@@ -13,7 +13,6 @@ public without sharing class AQP_CaseTriggerHandler {
         /* START MOD 28/07/2023 Author:a.musto@almaviva.it TSK: Check Case->Contract without Lookup Filter*/
         checkContract(triggerNew);
         /* END MOD 28/07/2023 Author:a.musto@almaviva.it TSK: Check Case->Contract without Lookup Filter*/
-
         /* START MOD 07/09/2023 Author:do.migliaccio@almaviva.it TSK: Check Case->Compilare campi Email&Numero Ricontatto in base al Contact associato al case*/
         checkContactBefUpd(triggerNew, triggerOld);
         /* END MOD 07/09/2023 Author:do.migliaccio@almaviva.it TSK: Check Case->Compilare campi Email&Numero Ricontatto in base al Contact associato al case*/
@@ -34,7 +33,7 @@ public without sharing class AQP_CaseTriggerHandler {
         /* START MOD 25/01/2024 Author:a.musto@almaviva.it TSK -> BG-000462*/
         cleanMotivoRiassagnazioneCase(triggerNew, triggerOld);
         /* END MOD 25/01/2024 Author:a.musto@almaviva.it TSK -> BG-000462*/
-        cleanContractAndCA(triggerNew,triggerOld);
+        cleanContractAndCA(triggerNew, triggerOld);
         /** [START MOD FI 11/12/2023-14:18]  @Author:f.irrissuto@almaviva.it @Description: BG-000505 **/
         checkModificaBP(triggerNew, triggerOld);
         checkModificaCA(triggerNew, triggerOld);
@@ -119,7 +118,7 @@ public without sharing class AQP_CaseTriggerHandler {
         List<Case> caseDataRispostaScrittaInviataMileList = new List<Case>();
         Set<Id> caseCompletaMilestoneIdSet = new Set<Id>();
         /* END MOD 03/08/2023 Author:a.musto@almaviva.it TSK: Reclamo - Anomalie*/
-
+        Set<Id> caseVerContSet = new Set<Id>();
         //[START MOD RM 04/10/2023]  @Author:r.mauriello@almaviva.it @Description:
         List<Case> caseRecessoList = new List<Case>();
         List<Case> caseRecedutiList = new List<Case>();
@@ -210,8 +209,11 @@ public without sharing class AQP_CaseTriggerHandler {
             if (c.Status.equalsIgnoreCase(AQP_Constants.CASE_STATO_CHIUSO) && !c.Status.equalsIgnoreCase(triggerOldMap.get(c.Id).Status)) {
                 caseCompletaMilestoneIdSet.add(c.Id);
             }
-            if(triggerOldMap.get(c.Id).RecordTypeId ==AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID && c.RecordTypeId!=AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID){
+            if (triggerOldMap.get(c.Id).RecordTypeId == AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID && c.RecordTypeId != AQP_Constants.NUOVO_CONTRATTO_RECORDTYPEID) {
                 caseResetNCAQPStatoSPList.add(c);
+            }
+            if ((c.RecordTypeId == AQP_Constants.VERIFICA_CONTATORE_RECORDTYPEID && triggerOldMap.get(c.Id).AQP_Contract__c != c.AQP_Contract__c) || (c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_MONTATO && triggerOldMap.get(c.Id).AQP_Processo__c != AQP_Constants.NOME_PROCESSO_VERIFICA_MONTATO) || (c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_SOSTITUITO && triggerOldMap.get(c.Id).AQP_Processo__c != AQP_Constants.NOME_PROCESSO_VERIFICA_SOSTITUITO)) {
+                caseVerContSet.add(c.Id);
             }
         }
 
@@ -265,7 +267,9 @@ public without sharing class AQP_CaseTriggerHandler {
             completaMilestone(caseContrattualisticaIA66CompletaMileList, 'IA66');
         }*/
         //# Raffaele Granato: IA66
-
+        if (!caseVerContSet.isEmpty()) {
+            System.enqueueJob(new AQP_MatricolaDispatcherQueueable(caseVerContSet));
+        }
         //[START MOD 28/11/2023] @Author: Carmine Calvanese @Description:Metodo per ricalcolare la milestone con la data richiesta nuova
         ricalcolaMilestone(triggerNew, triggerOldMap);
         //[END MOD 28/11/2023] @Author: Carmine Calvanese @Description:Metodo per ricalcolare la milestone con la data richiesta nuova
@@ -287,6 +291,9 @@ public without sharing class AQP_CaseTriggerHandler {
                 List<AQP_Ulteriori_Dettagli__c> ultDett = [SELECT id, (SELECT id FROM Ubicazione_Impianti__r) FROM AQP_Ulteriori_Dettagli__c WHERE AQP_Stato__c = 'Aperto' AND AQP_Case__c = :c.Id];
                 if (ultDett.size() > 0 && c.AQP_Processo__c != 'AutorizzazioneScaricoI07' && c.AQP_Processo__c != 'AutorizzazioneScarico' && c.AQP_Processo__c != AQP_Constants.NOME_PROCESSO_NUOVO_CONTRATTO && c.AQP_Processo__c != AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO && (c.AQP_Contract__c != null || c.AQP_ContrattoOriginario__c != null)) {
                     Boolean isUpdate = false;
+                    if (c.AQP_Processo__c.equalsIgnoreCase('Voltura')) {
+                        ultDett[0] = resetDefaultParUlterioriDettagliVoltura(c, ultDett[0]);
+                    }
                     if (c.AQP_Contract__c != null || c.AQP_ContrattoOriginario__c != null) {
                         isUpdate = true;
                         ultDett[0] = popolaUlterioriDettagliContract(c, ultDett[0]);
@@ -294,6 +301,10 @@ public without sharing class AQP_CaseTriggerHandler {
                     if (c.AQP_Service_point__c != null) {
                         isUpdate = true;
                         ultDett[0] = prepopolaUlterioriDettagliSP(c, ultDett[0]);
+                    }
+                    if (c.AQP_Processo__c.equalsIgnoreCase('Voltura')) {
+                        isUpdate = true;
+                        ultDett[0] = prepopolaDefaultParUlterioriDettagliVoltura(c, ultDett[0]);
                     }
                     if (isUpdate) {
                         ultDett[0].AQP_Skip_Validation__c = true;
@@ -311,7 +322,7 @@ public without sharing class AQP_CaseTriggerHandler {
         }
         checkUnlockBapiBSRecord(triggerNew, triggerOld);
         /* END MOD 17/11/2023 Author:a.musto@almaviva.it CR Blocco Sblocco*/
-        if(!caseIniSportelloList.isEmpty()){
+        if (!caseIniSportelloList.isEmpty()) {
             update caseIniSportelloList;
         }
     }
@@ -454,17 +465,7 @@ public without sharing class AQP_CaseTriggerHandler {
                     c.AQP_Billing_account_Attribuzione_Lavori__c = c.AQP_BillingAccount__c;
                 }
             }
-            if (c.AQP_Macrocategoria__c == 'Manutenzione' && c.AQP_Categoria__c == 'Contatore' && c.AQP_Sottocategoria__c == 'Consumi non in linea') {
-                if (!ServiceResourceSkill.isEmpty()) {
-                    if (c.AQP_Contract__r.Account.AQP_CodiceCA__c == c.AQP_BillingAccount__r.AQP_CodiceCA__c) {
-                        c.AQP_Skip_Lookup_Filter_Contract__c = true;
-                    }
-                    c.AQP_Skip_Engine__c = true;
-                    casesToInsert.add(c);
-                } else {
-                    c.addError('Solo utenti METCM possono inserire case di tipo Manutenzione Contatore');
-                }
-            }
+
             //# Raffaele Granato: Tipizzazione
             //[START MOD RM 23/05/2024]  @Author:r.mauriello@almaviva.it @Description: Commentato Tipizzazione per requisito deprecato
             /* Set<String> originValues = new Set<String>{ 'PEC', 'Fax', 'Posta' };
@@ -522,10 +523,7 @@ public without sharing class AQP_CaseTriggerHandler {
         Set<String> originValues = new Set<String>{ 'PEC', 'Fax', 'Posta' };
 
         for (Case c : triggerNew) {
-            if (c.AQP_Macrocategoria__c == 'Contrattualistica' && c.AQP_Categoria__c == 'Manutenzione') {
-                listaCaseManutenzione.add(c);
-            }
-            if (c.RecordTypeId == AQP_Constants.manutenzioneContatore_RecordTypeId && !c.AQP_Multi_PDF__c && c.AQP_Macrocategoria__c == 'Manutenzione' && c.AQP_Categoria__c == 'Contatore' && c.AQP_Sottocategoria__c == 'Consumi non in linea') {
+            if (c.AQP_PDF_Automatico__c) {
                 listaCaseManutenzione.add(c);
             }
             //# Raffaele Granato: Tipizzazione
@@ -552,7 +550,7 @@ public without sharing class AQP_CaseTriggerHandler {
             creaMilestone(listCaseTipizzazione, 'Tipizzazione');
         }
         if (triggerNew.size() == 1) {
-            createUlterioriDettagli(triggerNew[0],true);
+            createUlterioriDettagli(triggerNew[0], true);
         }
 
         if (!listCaseRecesso.isEmpty()) {
@@ -560,7 +558,7 @@ public without sharing class AQP_CaseTriggerHandler {
         }
     }
 
-    public static void createUlterioriDettagli(Case c,Boolean checkOrigin) {
+    public static void createUlterioriDettagli(Case c, Boolean checkOrigin) {
         try {
             List<AQP_Tassonomia__c> tassonomia = [SELECT id, AQP_Record_Type_Ulteriori_Dettagli__c FROM AQP_Tassonomia__c WHERE Id = :c.AQP_Tassonomia__c];
             if (tassonomia.size() > 0 && String.isNotBlank(tassonomia[0].AQP_Record_Type_Ulteriori_Dettagli__c) && ((c.Origin != 'WEB' && c.Origin != 'APP' && checkOrigin) || !checkOrigin)) {
@@ -574,7 +572,10 @@ public without sharing class AQP_CaseTriggerHandler {
                             udRecord.AQP_Stato__c = 'Aperto';
                             udRecord.AQP_Case__c = c.Id;
                             udRecord.RecordTypeId = rti.getRecordTypeId();
-
+                            Date dataRichiesta = c.AQP_Data_richiesta__c.date();
+                            udRecord.AQP_Data_Fine_Contratto__c = dataRichiesta.addYears(4);
+                            udRecord.AQP_Impianto__c = '1';
+                            udRecord.AQP_Tipo_Richiesta__c = '1';
                             //*[START MOD RM 24/05/2024]  @Author:r.mauriello@almaviva.it @Description:BG-001292
                             try {
                                 System.debug('SuperRAF');
@@ -582,6 +583,7 @@ public without sharing class AQP_CaseTriggerHandler {
                                     udRecord = popolaUlterioriDettagliContract(c, udRecord);
                                     udRecord = prepopolaUlterioriDettagliSP(c, udRecord);
                                     //[START MOD A.A. 23/09/2024]  @Author:a.alberini@almaviva.it @Description: BG-001668
+                                    udRecord = prepopolaDefaultParUlterioriDettagliVoltura(c, udRecord);
                                     if (c.ParentId != null) {
                                         udRecord = recuperaDatiDaParent(c, udRecord);
                                     }
@@ -609,8 +611,7 @@ public without sharing class AQP_CaseTriggerHandler {
                         udRecord.AQP_Tipo_Richiesta__c = '0';
                         insert udRecord;
                     }
-                    /* START MOD 13/02/2024 Author:a.musto@almaviva.it */
-                    else if (c.RecordTypeId == AQP_Constants.SINGOLARIZZAZIONE_RECORDTYPEID) {
+                    /* START MOD 13/02/2024 Author:a.musto@almaviva.it */ else if (c.RecordTypeId == AQP_Constants.SINGOLARIZZAZIONE_RECORDTYPEID) {
                         AQP_Ulteriori_Dettagli__c udRecord = new AQP_Ulteriori_Dettagli__c();
                         udRecord.Name = c.CaseNumber + ' - Ulteriori Dettagli';
                         udRecord.AQP_Stato__c = 'Chiuso';
@@ -653,17 +654,30 @@ public without sharing class AQP_CaseTriggerHandler {
     //[START MOD A.A. 23/09/2024]  @Author:a.alberini@almaviva.it @Description: BG-001668
     public static AQP_Ulteriori_Dettagli__c recuperaDatiDaParent(Case c, AQP_Ulteriori_Dettagli__c udRecord) {
         List<AQP_Ulteriori_Dettagli__c> lstUltDettInnovazione = [
-            SELECT id, AQP_Dettaglio_Uso_Domestico__c, AQP_Moduli_Impegnativi_Contr_Nr__c, AQP_Di_essere__c, AQP_Titolare__c, AQP_Essere_dal__c, AQP_Immobile__c, AQP_Nr_Concessione_edilizia__c, AQP_Data_rilascio_concessione__c, AQP_ComuneConcessione__c, AQP_Disponibilita_Fonti_Idriche__c, AQP_Nr_Componenti_familiari__c, AQP_Dichiarazione_muro_del_contatore__c, AQP_Nr_Autorizzazione_AUA__c, AQP_Data_rilascio_AUA__c, AQP_Dal_Comune__c, AQP_Sezione_urbana__c, AQP_Foglio_di_mappa__c, AQP_Particella__c, AQP_Subalterno_particella__c, AQP_Non_Accatastato__c, AQP_Non_Accatastabile__c, AQP_Tipo_Allaccio_fogna__c, AQP_Tipo_Somministrazione__c, AQP_Tipo_Richiesta__c, AQP_Tipo_allaccio_da_realizzare__c, AQP_Desc_Tipo_Impianto__c, AQP_Impianto__c, AQP_Tipo_di_scarico__c, AQP_Uso_Servizio__c, AQP_Numero_Moduli_Contrattuali__c, AQP_Codice_Ateco__c, AQP_Descrizione__c, AQP_Non_Disalimentabile__c, AQP_Causale_Non_disalimentabilita__c, AQP_Categoria_Attivita__c, AQP_Descrizione_Categoria_Attivita__c, AQP_Documenti_Aggiuntivi__c, AQP_Domanda_in_Sanatoria_presentata_a__c, AQP_Nr_Domanda_Sanatoria__c, AQP_In_Data__c, AQP_Commerciale_Nr__c, AQP_Pubblico_Nr__c, AQP_Abitativo_Nr__c, AQP_Artig_Agric_Ind_Nr__c, AQP_Presenze_stabili__c, AQP_Fontanine_Idranti_Nr__c, AQP_Nr_Contratto_Affitto__c, AQP_Registrato_il__c, AQP_Tipo_fonte_idrica__c, AQP_Gestore__c, AQP_Altro__c, AQP_Disponibilita_servizi_AQP__c, AQP_Comune__c, AQP_Codice__c, AQP_Tipo_Edificio__c, AQP_Nr_Iscrizione__c, AQP_Data_Iscrizione__c, AQP_Regime_IVA__c, AQP_Nr_Autorizzazione__c, AQP_Il__c, AQP_CUP__c, AQP_CUU__c, AQP_CIG__c, AQP_Data_Determina__c, AQP_Determina_Dirigenziale__c, AQP_Codice_Destinatario__c, AQP_Dati_Sensibili__c, AQP_Promo__c, RecordTypeId
+            SELECT id, AQP_Dettaglio_Uso_Domestico__c, AQP_Moduli_Impegnativi_Contr_Nr__c, AQP_Di_essere__c, AQP_Titolare__c, AQP_Essere_dal__c, AQP_Immobile__c, AQP_Nr_Concessione_edilizia__c, AQP_Data_rilascio_concessione__c, AQP_ComuneConcessione__c, AQP_Disponibilita_Fonti_Idriche__c, AQP_Nr_Componenti_familiari__c, AQP_Dichiarazione_muro_del_contatore__c, AQP_Nr_Autorizzazione_AUA__c, AQP_Data_rilascio_AUA__c, AQP_Dal_Comune__c, AQP_Sezione_urbana__c, AQP_Foglio_di_mappa__c, AQP_Particella__c, AQP_Subalterno_particella__c, AQP_Non_Accatastato__c, AQP_Non_Accatastabile__c, AQP_Tipo_Allaccio_fogna__c, AQP_Tipo_Somministrazione__c, AQP_Tipo_Richiesta__c, AQP_Tipo_allaccio_da_realizzare__c, AQP_Desc_Tipo_Impianto__c, AQP_Impianto__c, AQP_Tipo_di_scarico__c, AQP_Uso_Servizio__c, AQP_Numero_Moduli_Contrattuali__c, AQP_Codice_Ateco__c, AQP_Descrizione__c, AQP_Non_Disalimentabile__c, AQP_Causale_Non_disalimentabilita__c, AQP_Categoria_Attivita__c, AQP_Descrizione_Categoria_Attivita__c, AQP_Documenti_Aggiuntivi__c, AQP_Domanda_in_Sanatoria_presentata_a__c, AQP_Nr_Domanda_Sanatoria__c, AQP_In_Data__c, AQP_Commerciale_Nr__c, AQP_Pubblico_Nr__c, AQP_Abitativo_Nr__c, AQP_Artig_Agric_Ind_Nr__c, AQP_Presenze_stabili__c, AQP_Fontanine_Idranti_Nr__c, AQP_Nr_Contratto_Affitto__c, AQP_Registrato_il__c, AQP_Tipo_fonte_idrica__c, AQP_Gestore__c, AQP_Altro__c, AQP_Disponibilita_servizi_AQP__c, AQP_Comune__c, AQP_Codice__c, AQP_Tipo_Edificio__c, AQP_Nr_Iscrizione__c, AQP_Data_Iscrizione__c, AQP_Regime_IVA__c, AQP_Nr_Autorizzazione__c, AQP_Il__c, AQP_CUP__c, AQP_CUU__c, AQP_CIG__c, AQP_Data_Determina__c, AQP_Determina_Dirigenziale__c, AQP_Codice_Destinatario__c, AQP_Dati_Sensibili__c, AQP_Promo__c, RecordTypeId, AQP_Uso_Servizio_Dipendente__c
             FROM AQP_Ulteriori_Dettagli__c
             WHERE AQP_Case__c = :c.ParentId
             ORDER BY CreatedDate DESC
             LIMIT 1
         ];
         udRecord.AQP_Uso_Servizio__c = lstUltDettInnovazione[0].AQP_Uso_Servizio__c;
+        udRecord.AQP_Uso_Servizio_Dipendente__c = lstUltDettInnovazione[0].AQP_Uso_Servizio_Dipendente__c;
         udRecord.AQP_Sezione_Urbana__c = lstUltDettInnovazione[0].AQP_Sezione_Urbana__c;
         udRecord.AQP_Foglio_di_mappa__c = lstUltDettInnovazione[0].AQP_Foglio_di_mappa__c;
         udRecord.AQP_Particella__c = lstUltDettInnovazione[0].AQP_Particella__c;
         udRecord.AQP_Subalterno_particella__c = lstUltDettInnovazione[0].AQP_Subalterno_particella__c;
+        udRecord.AQP_Dettaglio_Uso_Domestico__c = lstUltDettInnovazione[0].AQP_Dettaglio_Uso_Domestico__c;
+        udRecord.AQP_Moduli_Impegnativi_Contr_Nr__c = lstUltDettInnovazione[0].AQP_Moduli_Impegnativi_Contr_Nr__c;
+        udRecord.AQP_Nr_Componenti_familiari__c = lstUltDettInnovazione[0].AQP_Nr_Componenti_familiari__c;
+        udRecord.AQP_Codice_Ateco__c = lstUltDettInnovazione[0].AQP_Codice_Ateco__c;
+        udRecord.AQP_Immobile__c = lstUltDettInnovazione[0].AQP_Immobile__c;
+        udRecord.AQP_Nr_Concessione_edilizia__c = lstUltDettInnovazione[0].AQP_Nr_Concessione_edilizia__c;
+        udRecord.AQP_Data_rilascio_concessione__c = lstUltDettInnovazione[0].AQP_Data_rilascio_concessione__c;
+        udRecord.AQP_ComuneConcessione__c = lstUltDettInnovazione[0].AQP_ComuneConcessione__c;
+        udRecord.AQP_Di_essere__c = lstUltDettInnovazione[0].AQP_Di_essere__c;
+        udRecord.AQP_Titolare__c = lstUltDettInnovazione[0].AQP_Titolare__c;
+        udRecord.AQP_Essere_dal__c = lstUltDettInnovazione[0].AQP_Essere_dal__c;
+        udRecord.AQP_Dichiarazione_muro_del_contatore__c = lstUltDettInnovazione[0].AQP_Dichiarazione_muro_del_contatore__c;
         return udRecord;
     }
     //[END MOD A.A. 23/09/2024] @Author:a.alberini@almaviva.it @Description:
@@ -679,7 +693,7 @@ public without sharing class AQP_CaseTriggerHandler {
             }
             delete ultDettList;
         }
-        createUlterioriDettagli(c,false);
+        createUlterioriDettagli(c, false);
     }
     //[END MOD RM 04/03/2024]  @Author:r.mauriello@almaviva.it @Description: Gestione Ulteriori Dettagli al cambio Tassonomia
     public static void ripristinaStatoImpiantoFiglio(Case c) {
@@ -699,74 +713,24 @@ public without sharing class AQP_CaseTriggerHandler {
      * manutenzione: Metodo per la generazione massiva dei template attraverso il batch per il processo Manutenzione Consumi Non in Linea e per la gestione dei case Contrattualistica Manutenzione Impianti e tronchi
      *
      * @param triggerNew
+     * @param triggerOldMap
      *
      * @author :pi.fiumara@almaviva.it
      **/
     public static void manutenzione(List<Case> triggerNew, Map<Id, Case> triggerOldMap) {
-        Id documentTemplateIdSingle = [SELECT Id FROM vlocity_cmt__DocumentTemplate__c WHERE Name = 'docTemplLettereManutenzioneContatoreV4' FOR UPDATE].Id;
-        Id documentTemplateIdMulti = [SELECT Id FROM vlocity_cmt__DocumentTemplate__c WHERE Name = 'docTemplLettereManutenzioneContatoreMultiV3' FOR UPDATE][0].Id;
-        List<Id> listaCaseManutenzioneImpianto = new List<Id>();
         List<Id> listaCaseManutenzioneConsumi = new List<Id>();
-        List<AQP_Ulteriori_Dettagli__c> ulterioriToInsert = new List<AQP_Ulteriori_Dettagli__c>();
         for (Case c : triggerNew) {
-            System.debug('Case Id' + c.Id);
-            /*if (c.AQP_Macrocategoria__c == 'Contrattualistica' && c.AQP_Categoria__c == 'Manutenzione' && c.AQP_Sottocategoria__c=='Contatore') {
-                listaCaseManutenzioneImpianto.add(c.Id);
-                System.debug('Case Id CMan' + c.Id);
-                if (c.AQP_Customer_account_Attribuzione_Lavori__c == null) {
-                        c.AQP_Customer_account_Attribuzione_Lavori__c = c.AccountId;
-                    }
-                    if (c.AQP_Billing_account_Attribuzione_Lavori__c == null) {
-                        c.AQP_Billing_account_Attribuzione_Lavori__c = c.AQP_BillingAccount__c;
-                    }
-                AQP_Ulteriori_Dettagli__c udRecord = new AQP_Ulteriori_Dettagli__c();
-                udRecord.AQP_Stato__c = 'Aperto';
-                udRecord.AQP_Case__c = c.Id;
-                udRecord.Name = 'UlterioreDettagliManutenzioneContatore';
-                udRecord.AQP_Stato__c = 'Aperto';
-                udRecord.AQP_Immobile__c = 'Sarà realizzato';
-                    udRecord.AQP_Tipo_Richiesta__c = 'Manutenzione';
-                    udRecord.AQP_Tipo_Somministrazione__c = 'Tronco';
-                    udRecord.AQP_Tipo_di_scarico__c = 'TBD';
-                    udRecord.AQP_Impianto__c = 'Ubicato';
-                    udRecord.AQP_Desc_Tipo_Impianto__c = 'TBD';
-                    udRecord.AQP_Tipo_allaccio_da_realizzare__c = 'Fognante';
-                    udRecord.AQP_Potabile__c = 'TBD';
-                ulterioriToInsert.add(udRecord);
-            }*/
-            if (c.RecordTypeId == AQP_Constants.manutenzioneContatore_RecordTypeId && !c.AQP_Multi_PDF__c && c.AQP_Macrocategoria__c == 'Manutenzione' && c.AQP_Categoria__c == 'Contatore' && c.AQP_Sottocategoria__c == 'Consumi non in linea') {
-                listaCaseManutenzioneConsumi.add(c.Id);
-            }
-        }
-        if (ulterioriToInsert.size() > 0) {
-            insert ulterioriToInsert;
+            listaCaseManutenzioneConsumi.add(c.Id);
         }
         if (listaCaseManutenzioneConsumi.size() > 0) {
-            Consumi_non_in_linea_case__c clook = new Consumi_non_in_linea_case__c();
-            insert clook;
             List<Case> caseListPDF = [
-                SELECT CaseNumber, RecordTypeId, AQP_Multi_PDF__c, AQP_Categoria__c, AQP_Macrocategoria__c, AQP_Sottocategoria__c, AQP_Contract__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Service_Point__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c, AQP_Abitato__r.AQP_Tel_Mobile_Caposquadra__c
+                SELECT CaseNumber, AQP_PDF_Automatico__c, AQP_Tassonomia__r.AQP_PDF_Automatico__c, AQP_Tassonomia__r.AQP_PDF_Automatico__r.Name, AQP_Tassonomia__r.AQP_Generazione_Automatica_PDF__c, RecordTypeId, AQP_Multi_PDF__c, AQP_Categoria__c, AQP_Macrocategoria__c, AQP_Sottocategoria__c, AQP_Contract__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Service_Point__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c, AQP_Abitato__r.AQP_Tel_Mobile_Caposquadra__c
                 FROM CASE
                 WHERE Id IN :listaCaseManutenzioneConsumi
                 FOR UPDATE
             ];
 
-            Map<String, List<AsyncApexJob>> classNameAsyncJobList = new Map<String, List<AsyncApexJob>>();
-            classNameAsyncJobList.put('AQP_ManutenzioneConsumiBatch', new List<AsyncApexJob>());
-
-            List<AsyncApexJob> jobs = [
-                SELECT Id, Status, ApexClass.name
-                FROM AsyncApexJob
-                WHERE ApexClass.name = :classNameAsyncJobList.keySet() AND status NOT IN ('Completed', 'Aborted', 'Failed')
-            ];
-            if (jobs.size() == 0) {
-                Id BatchId = Database.executeBatch(new AQP_ManutenzioneConsumiBatch(documentTemplateIdSingle, caseListPDF, 0, caseListPDF.size(), documentTemplateIdMulti, clook), 1);
-            } else {
-                for (Case singleCase : caseListPDF) {
-                    Case caseError = triggerOldMap.get(singleCase.Id);
-                    caseError.addError('Altro inserimento in corso. Riprovare più tardi');
-                }
-            }
+            Id BatchId = Database.executeBatch(new AQP_ManutenzioneConsumiBatch(caseListPDF, 0, caseListPDF.size()), 1);
         }
     }
 
@@ -792,6 +756,9 @@ public without sharing class AQP_CaseTriggerHandler {
                 }
                 if (c.AQP_ContrattoOriginario__c != null) {
                     contractIds.add(c.AQP_ContrattoOriginario__c);
+                }
+                if (c.AQP_Nuovo_Contratto__c != null) {
+                    contractIds.add(c.AQP_Nuovo_Contratto__c);
                 }
 
                 if (!caseMap.containsKey(c.Id)) {
@@ -821,6 +788,7 @@ public without sharing class AQP_CaseTriggerHandler {
                 String bpId = c.AccountId;
                 String contractId = '';
                 String contractOriginId = '';
+                String contractNuovoId = '';
                 Boolean isOriginario = false;
                 if (c.AQP_Contract__c != null) {
                     contractId = c.AQP_Contract__c;
@@ -829,6 +797,9 @@ public without sharing class AQP_CaseTriggerHandler {
                     contractOriginId = c.AQP_ContrattoOriginario__c;
                     isOriginario = true;
                 }
+                if (c.AQP_Nuovo_Contratto__c != null) {
+                    contractNuovoId = c.AQP_Nuovo_Contratto__c;
+                }
 
                 if (String.isBlank(contractId) && contractMap.containsKey(contractId) && String.isBlank(contractOriginId)) {
                     continue;
@@ -836,6 +807,7 @@ public without sharing class AQP_CaseTriggerHandler {
 
                 Contract contr = contractMap.get(contractId);
                 Contract contrOrigin = contractMap.get(contractOriginId);
+                Contract contrNuovo = contractMap.get(contractNuovoId);
 
                 if (contr != null && String.isBlank(bpId) && String.isBlank(caId) && c.AQP_Processo__c != null && !c.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_INNOVAZIONE_VOLTURA) && !c.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
                     c.AQP_BillingAccount__c = contr.AccountId;
@@ -863,12 +835,21 @@ public without sharing class AQP_CaseTriggerHandler {
                     c.AQP_CA_Uscente__c = contr.AccountId;
                     c.AQP_BP_Uscente__c = contr.Account.ParentId;
                 }
+                if (contrNuovo != null && c.AQP_Processo__c != null && (c.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_INNOVAZIONE_VOLTURA) || c.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA))) {
+                    c.AQP_BillingAccount__c = contrNuovo.AccountId;
+                    c.AccountId = contrNuovo.Account.ParentId;
+                }
+
                 c.AQP_Service_Point__c = contr.AQP_Asset__r.vlocity_cmt__ServicePointId__c;
                 servicePointIdList.add(c.AQP_Service_Point__c);
-                if (c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_MONTATO || c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_SOSTITUITO || c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERBALE_SOSTITUZIONE_CONTATORE) {
-                    List<vlocity_cmt__InventoryItem__c> vIt = [SELECT id FROM vlocity_cmt__InventoryItem__c WHERE vlocity_cmt__Status__c = :AQP_Constants.CONTATORE_STATO_ATTIVO AND vlocity_cmt__ServicePointId__c = :c.AQP_Service_Point__c AND RecordTypeId = :AQP_Constants.CONTATORE_RT];
-                    if (vIT.size() > 0) {
-                        c.AQP_Contatore_in_verifica__c = vIt[0].Id;
+                if (c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_MONTATO || c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERIFICA_SOSTITUITO || c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VERBALE_SOSTITUZIONE_CONTATORE || c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VOLTURA) {
+                    List<vlocity_cmt__InventoryItem__c> vIt = [SELECT id, vlocity_cmt__SerialNumber__c FROM vlocity_cmt__InventoryItem__c WHERE vlocity_cmt__Status__c = :AQP_Constants.CONTATORE_STATO_ATTIVO AND vlocity_cmt__ServicePointId__c = :c.AQP_Service_Point__c AND RecordTypeId = :AQP_Constants.CONTATORE_RT];
+                    if (vIt.size() > 0) {
+                        if (c.AQP_Processo__c != AQP_Constants.NOME_PROCESSO_VOLTURA) {
+                            c.AQP_Contatore_in_verifica__c = vIt[0].Id;
+                        } else {
+                            c.AQP_Matricola_Contatore_Da_SP__c = vIt[0].vlocity_cmt__SerialNumber__c;
+                        }
                     }
                 }
                 //}
@@ -893,10 +874,12 @@ public without sharing class AQP_CaseTriggerHandler {
                 Map<String, Id> mapAbitato = new Map<String, Id>();
                 //[START MOD 17/10/2023] @Author:do.migliaccio@almaviva.it @Description: Sostituzione 'AQP_Abitato_ID__c' con 'AQP_Comune__c'
                 //List<AQP_Reparti__c> repartoList = [SELECT Id, AQP_Abitato_ID__c FROM AQP_Reparti__c WHERE AQP_Abitato_ID__c IN :servicePointCityMap.values()]; old
-                List<AQP_Reparti__c> repartoList = [SELECT Id, AQP_Comune__c FROM AQP_Reparti__c WHERE AQP_Comune__c IN :servicePointCityMap.values()];
+                List<AQP_Reparti__c> repartoList = [SELECT Id, AQP_Comune__c, AQP_Comune_SAP__c FROM AQP_Reparti__c WHERE AQP_Comune__c IN :servicePointCityMap.values() OR AQP_Comune_SAP__c IN :servicePointCityMap.values()];
                 for (AQP_Reparti__c reparto : repartoList) {
                     //mapAbitato.put(reparto.AQP_Abitato_ID__c, reparto.Id); old
                     mapAbitato.put(reparto.AQP_Comune__c.toUpperCase(), reparto.Id);
+                    if (reparto.AQP_Comune_SAP__c != null)
+                        mapAbitato.put(reparto.AQP_Comune_SAP__c.toUpperCase(), reparto.Id);
                 }
                 for (Case c : triggerNew) {
                     //if (c.AQP_Abitato__c == null) {
@@ -1064,7 +1047,7 @@ public without sharing class AQP_CaseTriggerHandler {
             Case oldCase = triggerOld[i];
             Case newCase = triggerNew[i];
 
-            if ((oldCase.Data_Scadenza_Indicatore__c == null && newCase.Data_Scadenza_Indicatore__c != null) || (oldCase.Data_Scadenza_Indicatore__c != null && newCase.Data_Scadenza_Indicatore__c != oldCase.Data_Scadenza_Indicatore__c)) {
+            if (oldcase.Origin == 'SCM' || (oldCase.Data_Scadenza_Indicatore__c == null && newCase.Data_Scadenza_Indicatore__c != null) || (oldCase.Data_Scadenza_Indicatore__c != null && newCase.Data_Scadenza_Indicatore__c != oldCase.Data_Scadenza_Indicatore__c)) {
                 continue;
             }
 
@@ -1216,13 +1199,18 @@ public without sharing class AQP_CaseTriggerHandler {
             return;
         }
 
-        List<Fattura__c> fList = [SELECT Id, AQP_Numero_Fattura__c, Case__c FROM Fattura__c WHERE Case__c IN :caseIdList];
+        List<Fattura__c> fList = [SELECT Id, AQP_Numero_Fattura__c, Case__c, AQP_CheckedPDR__c, Case__r.AQP_Processo__c, RecordTypeId FROM Fattura__c WHERE Case__c IN :caseIdList];
         Map<String, List<Fattura__c>> mapFattCase = new Map<String, List<Fattura__c>>();
 
         for (Fattura__c f : fList) {
-            List<Fattura__c> fListTemp = new List<Fattura__c>();
-            if (mapFattCase.get(f.Case__c) != null) {
-                fListTemp = mapFattCase.get(f.Case__c);
+            if ('Fattura Rateizzazione'.equalsIgnoreCase(f.Case__r?.AQP_Processo__c) && !f.AQP_CheckedPDR__c && f.RecordTypeId == AQP_Constants.FATTURE_RATEIZZAZIONE_RECORDTYPEID) {
+                continue;
+            }
+
+            List<Fattura__c> fListTemp = mapFattCase.get(f.Case__c);
+
+            if (fListTemp == null) {
+                fListTemp = new List<Fattura__c>();
             }
 
             fListTemp.add(f);
@@ -1264,7 +1252,8 @@ public without sharing class AQP_CaseTriggerHandler {
         string formato = 0 + ' ' + minutiAft.minute() + ' ' + minutiAft.Hour() + ' ' + minutiAft.day() + ' ' + minutiAft.month() + ' ? ' + minutiAft.year();
 
         AQP_ScheduleBSJob s = new AQP_ScheduleBSJob(bsMap, newCasesList, mapFattCase);
-        System.schedule('Sblocco Scheduled: ' + String.valueOf(Datetime.now()), formato, s);
+        string uuid = String.valueOf(Crypto.getRandomLong());
+        System.schedule('Sblocco Scheduled : ' + uuid.left(10) + ' - ' + String.valueOf(Datetime.now()), formato, s);
         //Id jobId = System.enqueueJob(new AQP_BSBatchCaseQueueable(newCasesList, bsMap, mapFattCase, 'Sblocco'));
 
         /*for (Case c : newCasesList) {
@@ -1496,6 +1485,63 @@ public without sharing class AQP_CaseTriggerHandler {
     }
     //[END MOD A.A. 28/11/2023] @Author:a.alberini@almaviva.it @Description:
 
+    public static AQP_Ulteriori_Dettagli__c prepopolaDefaultParUlterioriDettagliVoltura(Case c, AQP_Ulteriori_Dettagli__c u) {
+        u.AQP_Nr_Componenti_familiari__c = null;
+        u.AQP_Immobile__c = null;
+        u.AQP_Nr_Concessione_edilizia__c = null;
+        u.AQP_ComuneConcessione__c = null;
+        u.AQP_Di_essere__c = null;
+        u.AQP_Titolare__c = null;
+        u.AQP_Essere_dal__c = null;
+        u.AQP_Data_rilascio_concessione__c = null;
+        u.AQP_Tipo_Allaccio_fogna__c = null;
+        return u;
+    }
+
+    public static AQP_Ulteriori_Dettagli__c resetDefaultParUlterioriDettagliVoltura(Case c, AQP_Ulteriori_Dettagli__c u) {
+        u.AQP_Tipo_Somministrazione_Dipendente__c = null;
+        u.AQP_Dettaglio_Uso_Domestico__c = null;
+        u.AQP_Desc_Tipo_Impianto__c = null;
+        u.AQP_Uso_Servizio_Dipendente__c = null;
+        u.AQP_Tipo_di_scarico__c = null;
+        u.AQP_Non_Disalimentabile__c = null;
+        u.AQP_Causale_Non_disalimentabilita__c = null;
+        u.AQP_Moduli_Impegnativi_Contr_Nr__c = null;
+        //u.AQP_Data_Fine_Contratto__c = null;
+        u.AQP_Codice_Ateco__c = null;
+        u.AQP_Documenti_Aggiuntivi__c = null;
+        u.AQP_Nr_Domanda_Sanatoria__c = null;
+        u.AQP_In_Data__c = null;
+        u.AQP_Domanda_in_Sanatoria_presentata_a__c = null;
+        u.AQP_Abitativo_Nr__c = null;
+        u.AQP_Commerciale_Nr__c = null;
+        u.AQP_Pubblico_Nr__c = null;
+        u.AQP_Disponibilita_Fonti_Idriche__c = null;
+        u.AQP_Tipo_fonte_idrica__c = null;
+        u.AQP_Gestore__c = null;
+        u.AQP_Altro__c = null;
+        u.AQP_Dichiarazione_muro_del_contatore__c = null;
+        u.AQP_Nr_Contratto_Affitto__c = null;
+        u.AQP_Registrato_il__c = null;
+        u.AQP_Dal_Comune__c = null;
+        u.AQP_Il__c = null;
+        u.AQP_Nr_Autorizzazione__c = null;
+        u.AQP_Nr_Autorizzazione_AUA__c = null;
+        u.AQP_Data_rilascio_AUA__c = null;
+        u.AQP_Comune__c = null;
+        u.AQP_Codice__c = null;
+        u.AQP_Sezione_urbana__c = null;
+        u.AQP_Foglio_di_mappa__c = null;
+        u.AQP_Particella__c = null;
+        u.AQP_Subalterno_particella__c = null;
+        u.AQP_Tipo_Edificio__c = null;
+        u.AQP_Dati_Sensibili__c = null;
+        u.AQP_Promo__c = null;
+        u.AQP_Domiciliazione_bancaria__c = null;
+        u.AQP_BIC_SWIFT__c = null;
+        return u;
+    }
+
     /* START MOD 06/12/2023 Author:a.musto@almaviva.it TSK -> BG-000542*/
     public static void checkDettagliRichiestaCase(List<Case> triggerNew, List<Case> triggerOld) {
         Integer caseSizesList = triggerNew.size();
@@ -1636,29 +1682,33 @@ public without sharing class AQP_CaseTriggerHandler {
 
     /* START MOD 19/01/2024 Author:d.basso@almaviva.it */
     public static void checkCaseNuovoContrattoCambioParent(List<Case> triggerNew, List<Case> triggerOld) {
-        Integer sizeList = triggerNew.size();
-        //        List<String> profileIdList = new List<String>();
-        //        for (Profile p : [SELECT Id FROM Profile WHERE Name IN ('AQP Operatore')]) {
-        //            profileIdList.add(p.Id);
-        //        }
-        //        String userProfileId = UserInfo.getProfileId();
-        //        String userId = UserInfo.getUserId();
-
-        //        if (!profileIdList.contains(userProfileId)) {
-        //            return;
-        //        }
-
-        for (Integer i = 0; i < sizeList; i++) {
-            //            Case oldCase = triggerOld[i];
-            //            Case newCase = triggerNew[i];
-
-            if (triggerNew[i].AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto')) {
-                if (triggerOld[i].ParentId != triggerNew[i].ParentId) {
+        Set<Id> parentIds = new Set<Id>();
+        for (Integer i = 0; i < triggerNew.size(); i++) {
+            if (triggerNew[i].AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto') && triggerOld[i].ParentId != triggerNew[i].ParentId && triggerNew[i].ParentId != null) {
+                parentIds.add(triggerNew[i].ParentId);
+            }
+        }
+        if (!parentIds.isEmpty()) {
+            Map<Id, Case> parentCaseMap = new Map<Id, Case>(
+                [
+                    SELECT AQP_Service_Point__c, AQP_Abitato__c, AQP_Service_Point__r.AQP_Stato__c
+                    FROM Case
+                    WHERE Id IN :parentIds
+                ]
+            );
+            for (Integer i = 0; i < triggerNew.size(); i++) {
+                if (triggerNew[i].AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto') && triggerOld[i].ParentId != triggerNew[i].ParentId) {
                     if (triggerNew[i].ParentId != null) {
-                        Case caseNA = [SELECT AQP_Service_Point__c, AQP_Abitato__c FROM CASE WHERE id = :triggerNew[i].ParentId LIMIT 1];
-                        triggerNew[i].AQP_Service_Point__c = caseNA == null ? null : caseNA.AQP_Service_Point__c;
-                        triggerNew[i].AQP_Abitato__c = caseNA == null ? null : caseNA.AQP_Abitato__c;
-                        system.debug('caseTriggerHandler - update service point: ' + triggerNew[i].AQP_Service_Point__c);
+                        Case caseNA = parentCaseMap.get(triggerNew[i].ParentId);
+                        if (caseNA != null) {
+                            if (!triggerNew[i].AQP_Case_creato_automaticamente__c && !caseNA.AQP_Service_Point__r.AQP_Stato__c.equalsIgnoreCase(AQP_Constants.IMPIANTO_STATO_LIBERO)) {
+                                triggerNew[i].addError('Non è possibile associare un impianto non libero');
+                            } else {
+                                triggerNew[i].AQP_Service_Point__c = caseNA.AQP_Service_Point__c;
+                                triggerNew[i].AQP_Abitato__c = caseNA.AQP_Abitato__c;
+                                System.debug('caseTriggerHandler - update service point: ' + triggerNew[i].AQP_Service_Point__c);
+                            }
+                        }
                     } else {
                         triggerNew[i].AQP_Service_Point__c = null;
                     }
@@ -1685,7 +1735,7 @@ public without sharing class AQP_CaseTriggerHandler {
         }
     }
     /* END MOD 25/01/2024 Author:a.musto@almaviva.it TSK -> BG-000462*/
-    public static void cleanContractAndCA(List<Case> triggerNew,List<Case> triggerOld) {
+    public static void cleanContractAndCA(List<Case> triggerNew, List<Case> triggerOld) {
         Integer listSize = triggerNew.size();
         for (Integer i = 0; i < listSize; i++) {
             Case newCase = triggerNew[i];
@@ -1693,25 +1743,10 @@ public without sharing class AQP_CaseTriggerHandler {
             if ((newCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Allaccio')) && (newCase.AQP_Step__c == 1) && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Allaccio'))) {
                 newCase.AQP_Service_Point__c = null;
                 newCase.AQP_Contract__c = null;
-                newCase.AQP_BillingAccount__c=null;
-            }else if(((
-                    newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Servizio') &&
-                            !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Servizio'))
-            )
-                    ||
-                    (
-                            newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con innovazione senza preventivo') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con innovazione senza preventivo'))
-                    )
-                    ||
-                    (
-                            newCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto'))
-                    )
-                    ||
-                    (
-                            newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura con Innovazione') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con preventivo') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura con Innovazione') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con preventivo'))
-                    ))
-                    && newCase.AQP_Step__c == 1){
-                newCase.AQP_BillingAccount__c=null;
+                newCase.AQP_BillingAccount__c = null;
+            } else if ((newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Servizio') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Servizio'))) || (newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con innovazione senza preventivo') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con innovazione senza preventivo'))) || (newCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Nuova Somministrazione') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Nuovo Contratto'))) || (newCase.AQP_Categoria__c.equalsIgnoreCase('Voltura con Innovazione') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con preventivo') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Voltura con Innovazione') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Con preventivo'))) || (newCase.AQP_Categoria__c.equalsIgnoreCase('Fattura') && newCase.AQP_Sottocategoria__c.equalsIgnoreCase('Rateizzazione') && !(oldCase.AQP_Categoria__c.equalsIgnoreCase('Fattura') && oldCase.AQP_Sottocategoria__c.equalsIgnoreCase('Rateizzazione'))) && newCase.AQP_Step__c == 1) {
+                newCase.AQP_Contract__c = null;
+                newCase.AQP_BillingAccount__c = null;
             }
         }
     }

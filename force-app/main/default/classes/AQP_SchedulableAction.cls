@@ -195,7 +195,7 @@ global with sharing class AQP_SchedulableAction implements Database.Batchable<SO
                     ipOutputErr = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService(integrazioneRiattivaMotore, input, new Map<String, Object>());
                     return;
                 }
-                if ('SI'.equalsIgnoreCase(c.AQP_AccolloDebitoria__c)) {
+                if ('TOTALE'.equalsIgnoreCase(c.AQP_AccolloDebitoria__c)) {
                     string IdTicketRC = AQP_VolturaUtility.createTicketRecuperoCrediti(c);
                 }
                 /** [START MOD FI 07/11/2023-16:29]  @Author:f.irrissuto@almaviva.it @Description: chiamata al checkInnovazione **/

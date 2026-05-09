@@ -21,7 +21,7 @@ public with sharing class AQP_CompletamentoDatiWS {
         public String NumConc { get; set; }
         public Date DataConc { get; set; }
         public String ComuneConc { get; set; }
-        public String FontiAlternative { get; set; }
+        public String FontiAlternative { get; set; } 
         public Integer NumComponenti { get; set; }
         public String PropMuro { get; set; }
         public String AllaccioFogna { get; set; }

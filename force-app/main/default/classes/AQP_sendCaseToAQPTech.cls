@@ -38,6 +38,15 @@ public class AQP_sendCaseToAQPTech {
         public Integer ID_APPUNTAMENTO;
         public String SEGNALAZIONE_PRECEDENTE;
         public String EMAIL_CHIAMANTE;
+        //CR Voltura 26/11/2025
+        public String TIPO_IMPIANTO;
+        public String UBICAZIONE_IMPIANTO ;
+        public String TIPOLOGIA_USO;
+        public String SOTTOTIPOLOGIA_USO;
+        public String TAXCODE;
+        public String DENOMINAZIONE_RICHIEDENTE;
+        public String CODFISCALE_RICHIEDENTE;
+        public String TEL_RICHIEDENTE;
     }
 
     //# Raffaele Granato: Processo: Domiciliazione - Fase: Chisura Case
@@ -72,7 +81,9 @@ public class AQP_sendCaseToAQPTech {
         public String errorType;
     }
 
-    private static final Set<String> RESPONSE_SUCCESS_DOMICILIAZIONE = new Set<String>{ 'IBAN inserito con successo', 'Modifica CA effettuata correttamente', 'IBAN inserito con successo Modifica CA effettuata correttamente', 'IBAN già presente Modifica CA effettuata correttamente' };
+    private static final Set<String> RESPONSE_SUCCESS_DOMICILIAZIONE = new Set<String>{
+            'IBAN inserito con successo', 'Modifica CA effettuata correttamente', 'IBAN inserito con successo Modifica CA effettuata correttamente', 'IBAN già presente Modifica CA effettuata correttamente'
+    };
     //# Raffaele Granato: Processo: Domiciliazione - Fase: Chisura Case
 
     public static String messageCustomError = 'Informazioni necessarie per la comunicazione con AQPTech non trovate';
@@ -168,10 +179,10 @@ public class AQP_sendCaseToAQPTech {
 
     private static CaseWrapper retriveWrapperInformation(String caseId) {
         List<Case> caseList = [
-            SELECT Account.AQP_Business_Partner__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Abitato__r.AQP_Abitato_ID__c, AQP_Abitato__r.AQP_Ambito__c, AQP_Abitato__r.AQP_CAP__c, AQP_Abitato__r.AQP_Comprensorio__c, AQP_Abitato__r.AQP_Comune__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.AQP_Indirizzo__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Contract__r.AQP_Numero_Contratto__c, Description, AQP_TICKET_ID__c, CreatedDate, AQP_Tipologia_Chiamante__c, AQP_Testo_Tassonomia__c, AQP_Tipo_Lavorazione__c, AQP_Indirizzo_Tronco_Text__c, CaseNumber, AQP_Chiamante__c, AQP_Numero_Ricontatto__c, AQP_Riferimento_Pratica_di_Sostituzione__c, AQP_Email_Ricontatto__c
-            FROM Case
-            WHERE Id = :caseId
-            LIMIT 1
+                SELECT Account.AQP_Business_Partner__c, AQP_Service_Point__c, AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Service_Point__r.AQP_Longitudine__c, AQP_Abitato__r.AQP_Abitato_ID__c, AQP_Abitato__r.AQP_Ambito__c, AQP_Abitato__r.AQP_CAP__c, AQP_Abitato__r.AQP_Comprensorio__c, AQP_Abitato__r.AQP_Comune__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.AQP_Indirizzo__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Contract__r.AQP_Numero_Contratto__c, Description, AQP_TICKET_ID__c, CreatedDate, AQP_Tipologia_Chiamante__c, AQP_Testo_Tassonomia__c, AQP_Tipo_Lavorazione__c, AQP_Indirizzo_Tronco_Text__c, CaseNumber, AQP_Chiamante__c, AQP_Numero_Ricontatto__c, AQP_Riferimento_Pratica_di_Sostituzione__c, AQP_Email_Ricontatto__c, AQP_Data_richiesta__c, AQP_Processo__c, AQP_Service_Point__r.AQP_transcodifica_InstallationType__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.Name, AQP_BP_Uscente__r.AQP_Partita_IVA__c, AQP_BP_Uscente__r.AQP_Codice_Fiscale__c, Account.Name, Account.AQP_Partita_IVA__c, Account.AQP_Codice_Fiscale__c,AQP_BP_Uscente__r.AQP_Business_Partner__c,AQP_BP_Uscente__r.Name,AQP_BP_Uscente__r.AQP_Telefono__c
+                FROM Case
+                WHERE Id = :caseId
+                LIMIT 1
         ];
         Case c = new Case();
         if (caseList.isEmpty()) {
@@ -185,10 +196,10 @@ public class AQP_sendCaseToAQPTech {
         List<vlocity_cmt__InventoryItem__c> iList = new List<vlocity_cmt__InventoryItem__c>();
         if (spId != null) {
             iList = [
-                SELECT Id, AQP_Matricola_Contatore__c, vlocity_cmt__ServicePointId__c, vlocity_cmt__SerialNumber__c
-                FROM vlocity_cmt__InventoryItem__c
-                WHERE RecordTypeId = :AQP_Constants.CONTATORE_RT AND vlocity_cmt__Status__c = :AQP_Constants.CONTATORE_STATO_ATTIVO AND vlocity_cmt__ServicePointId__c = :spId
-                ORDER BY vlocity_cmt__InstallDate__c DESC
+                    SELECT Id, AQP_Matricola_Contatore__c, vlocity_cmt__ServicePointId__c, vlocity_cmt__SerialNumber__c
+                    FROM vlocity_cmt__InventoryItem__c
+                    WHERE RecordTypeId = :AQP_Constants.CONTATORE_RT AND vlocity_cmt__Status__c = :AQP_Constants.CONTATORE_STATO_ATTIVO AND vlocity_cmt__ServicePointId__c = :spId
+                    ORDER BY vlocity_cmt__InstallDate__c DESC
             ];
         }
         AQP_Appuntamento__c app = null;
@@ -205,10 +216,10 @@ public class AQP_sendCaseToAQPTech {
             /** [START MOD FI 24/01/2024-12:10]  @Author:f.irrissuto@almaviva.it @Description: BG-000813 **/
             if (c.AQP_Testo_Tassonomia__c != AQP_Constants.TASSONOMIA_VCS) {
                 List<AQP_Appuntamento__c> appList = [
-                    SELECT AQP_Data_Da__c, AQP_Data_A__c, AQP_Id_Appuntamento__c
-                    FROM AQP_Appuntamento__c
-                    WHERE AQP_Case__c = :c.Id AND AQP_Stato__c NOT IN (:AQP_Constants.APPUNTAMENTO_STATO_CHIUSO, :AQP_Constants.APPUNTAMENTO_STATO_ANNULLATO)
-                    LIMIT 1
+                        SELECT AQP_Data_Da__c, AQP_Data_A__c, AQP_Id_Appuntamento__c
+                        FROM AQP_Appuntamento__c
+                        WHERE AQP_Case__c = :c.Id AND AQP_Stato__c NOT IN (:AQP_Constants.APPUNTAMENTO_STATO_CHIUSO, :AQP_Constants.APPUNTAMENTO_STATO_ANNULLATO)
+                        LIMIT 1
                 ];
 
                 app = new AQP_Appuntamento__c();
@@ -251,8 +262,11 @@ public class AQP_sendCaseToAQPTech {
             caseData.DES_SEGNALAZIONE = c.Description != null ? c.Description : '';
             caseData.DES_TICKETSEGNALAZIONE = c.AQP_TICKET_ID__c != null ? c.AQP_TICKET_ID__c : c.CaseNumber;
             //caseData.DTAInserimento = System.now();
-            caseData.DTA_SEGNALAZIONE = c.CreatedDate;
-
+            if (c.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_VOLTURA)) {
+                caseData.DTA_SEGNALAZIONE = c.AQP_Data_richiesta__c;
+            } else {
+                caseData.DTA_SEGNALAZIONE = c.CreatedDate;
+            }
             /* START MOD 15/12/2023 Author:a.musto@almaviva.it Richiesta nome chiamante e email chiamante*/
             caseData.DES_COGNOMECHIAMANTE = c.AQP_Chiamante__c;
             caseData.TEL_CHIAMANTE = c.AQP_Numero_Ricontatto__c;
@@ -330,6 +344,47 @@ public class AQP_sendCaseToAQPTech {
                 } else {
                     caseData.CLASSIFICAZIONE_GUASTO_ORIG = 65;
                 }
+            }
+            if (c.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_VOLTURA) {
+                caseData.DES_SEGNALAZIONE = c.AQP_Testo_Tassonomia__c;
+                if(String.isNotEmpty(c.Description)) {
+                    caseData.DES_SEGNALAZIONE +=' - '+c.Description;
+                }
+                caseData.IND_CLASSEINTERVENTO = 4;
+                caseData.IND_SOTTOCLASSEINTERVENTO = 6;
+                caseData.IND_SERVIZIOINTERVENTO = 'A';
+                caseData.CLASSIFICAZIONE_GUASTO_ORIG = 57;
+                caseData.TIPO_IMPIANTO = c.AQP_Service_Point__r.AQP_transcodifica_InstallationType__c;
+                caseData.UBICAZIONE_IMPIANTO = c.AQP_Service_Point__r.vlocity_cmt__PremisesId__r.Name;
+                if (String.isNotEmpty(c.AQP_BP_Uscente__r.AQP_Codice_Fiscale__c)) {
+                    caseData.TAXCODE = c.AQP_BP_Uscente__r.AQP_Codice_Fiscale__c;
+                } else if (String.isNotEmpty(c.AQP_BP_Uscente__r.AQP_Partita_IVA__c)) {
+                    caseData.TAXCODE = c.AQP_BP_Uscente__r.AQP_Partita_IVA__c;
+                }
+                caseData.DENOMINAZIONE_RICHIEDENTE = c.Account.Name;
+                if (String.isNotEmpty(c.Account.AQP_Codice_Fiscale__c)) {
+                    caseData.CODFISCALE_RICHIEDENTE = c.Account.AQP_Codice_Fiscale__c;
+                } else if (String.isNotEmpty(c.Account.AQP_Partita_IVA__c)) {
+                    caseData.CODFISCALE_RICHIEDENTE = c.Account.AQP_Partita_IVA__c;
+                }
+                caseData.TEL_RICHIEDENTE = c.AQP_Numero_Ricontatto__c;
+                List<AQP_Ulteriori_Dettagli__c> udList = [SELECT Id, AQP_Uso_Servizio_Dipendente__c FROM AQP_Ulteriori_Dettagli__c WHERE AQP_Case__c = :c.Id AND AQP_Stato__c = 'Chiuso' LIMIT 1];
+                if (!udList.isEmpty()) {
+                    if (String.isNotEmpty(udList[0].AQP_Uso_Servizio_Dipendente__c)) {
+                        Map<String, String> usoMap = getPicklistValueLabelMap(AQP_Ulteriori_Dettagli__c.SObjectType, 'AQP_Uso_Servizio_Dipendente__c');
+                        if (usoMap.containsKey(udList[0].AQP_Uso_Servizio_Dipendente__c)) {
+                            caseData.SOTTOTIPOLOGIA_USO = usoMap.get(udList[0].AQP_Uso_Servizio_Dipendente__c);
+                        }
+                        if (udList[0].AQP_Uso_Servizio_Dipendente__c == '010_DOMESTICO' || udList[0].AQP_Uso_Servizio_Dipendente__c == '011_DOMESTICO_NR' || udList[0].AQP_Uso_Servizio_Dipendente__c == '012_DOMESTICO_COND') {
+                            caseData.TIPOLOGIA_USO = 'DOMESTICO';
+                        } else {
+                            caseData.TIPOLOGIA_USO = 'DIVERSO DAL DOMESTICO';
+                        }
+                    }
+                }
+                caseData.BP=c.AQP_BP_Uscente__r?.AQP_Business_Partner__c;
+                caseData.DES_COGNOMECHIAMANTE=c.AQP_BP_Uscente__r?.Name;
+                caseData.TEL_CHIAMANTE = c.AQP_BP_Uscente__r?.AQP_Telefono__c;
             }
         }
 
@@ -409,7 +464,9 @@ public class AQP_sendCaseToAQPTech {
             return new List<CaseDomiciliazioneWrapper>();
         }
 
-        return new List<CaseDomiciliazioneWrapper>{ buildCaseDomiciliazioneWrapper(listCase.get(0)) };
+        return new List<CaseDomiciliazioneWrapper>{
+                buildCaseDomiciliazioneWrapper(listCase.get(0))
+        };
     }
 
     static CaseDomiciliazioneWrapper buildCaseDomiciliazioneWrapper(Case caseDomiciliazione) {
@@ -433,4 +490,13 @@ public class AQP_sendCaseToAQPTech {
         return wrp;
     }
     //# Raffaele Granato: Processo: Domiciliazione - Fase: Chisura Case
+    public static Map<String, String> getPicklistValueLabelMap(SObjectType objType, String fieldApiName) {
+        Map<String, Schema.SObjectField> fieldMap = objType.getDescribe().fields.getMap();
+        Schema.DescribeFieldResult dfr = fieldMap.get(fieldApiName).getDescribe();
+        Map<String, String> valueLabelMap = new Map<String, String>();
+        for (Schema.PicklistEntry pe : dfr.getPicklistValues()) {
+            valueLabelMap.put(pe.getValue(), pe.getLabel());
+        }
+        return valueLabelMap;
+    }
 }

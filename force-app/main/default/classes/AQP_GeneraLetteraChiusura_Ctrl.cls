@@ -67,7 +67,7 @@ public with sharing class AQP_GeneraLetteraChiusura_Ctrl {
                     String dataConsumiDalStr = dataConsumiDal != null ? dataConsumiDal.format() : '';
                     String dataConsumiAlStr = dataConsumiAl != null ? dataConsumiAl.format() : '';
 
-                    messaggio = 'Questa Azienda ha rilevato, in sede di controlli preliminari alla fatturazione ed a seguito delle periodiche letture accertate, un forte consumo nel periodo dal ' + dataConsumiDalStr + ' (lettura ' + (letturaMCubiDal != null ? letturaMCubiDal : 0) + ' metri cubi) al ' + dataConsumiAlStr + ' (lettura ' + (letturaMCubiAl != null ? letturaMCubiAl : 0) + ' metri cubi) pari ad una media di ' + (mediaMCubi != 'null' ? mediaMCubi : '') + ' litri per giorno.\n' + fraseRiscontro + 'In relazione all’accaduto, La invitiamo a verificare la Sua rete di distribuzione idrica interna a valle del contatore AQP.\n' + 'I relativi addebiti dei consumi saranno inclusi nella prossima fattura che potrà eventualmente richiedere di rateizzare.\n' + 'In ogni caso i nostri Uffici Commerciali restano a Sua completa disposizione per qualsiasi chiarimento in ordine alla situazione fattuale ivi compresa la valutazione di una eventuale perdita interna.';
+                    messaggio = 'Questa Azienda ha rilevato, in sede di controlli preliminari alla fatturazione ed a seguito delle periodiche letture accertate, un forte consumo nel periodo dal ' + dataConsumiDalStr + ' (lettura ' + (letturaMCubiDal != null ? letturaMCubiDal : 0) + ' metri cubi) al ' + dataConsumiAlStr + ' (lettura ' + (letturaMCubiAl != null ? letturaMCubiAl : 0) + ' metri cubi) pari ad una media di ' + (mediaMCubi != null ? mediaMCubi : '0') + ' litri per giorno.\n' + fraseRiscontro + 'In relazione all’accaduto, La invitiamo a verificare la Sua rete di distribuzione idrica interna a valle del contatore AQP.\n' + 'I relativi addebiti dei consumi saranno inclusi nella prossima fattura che potrà eventualmente richiedere di rateizzare.\n' + 'In ogni caso i nostri Uffici Commerciali restano a Sua completa disposizione per qualsiasi chiarimento in ordine alla situazione fattuale ivi compresa la valutazione di una eventuale perdita interna.';
                 } else if (cList[0].AQP_Tassonomia__r.AQP_Template_Chiusura__r.name == 'Chiusura Verifica Livello Pressione') {
                     // Recuperiamo i dati per la formattazione
                     String dataRicezione = caseRec.AQP_Data_richiesta__c != null ? caseRec.AQP_Data_richiesta__c.format('dd/MM/yyyy') : '';
@@ -102,46 +102,45 @@ public with sharing class AQP_GeneraLetteraChiusura_Ctrl {
                 caseRec.AQP_Testo_Lettera__c = messaggio;
                 caseRec.AQP_Template_Dinamico__c = cList[0].AQP_Tassonomia__r.AQP_Template_Chiusura__r.name;
                 update caseRec;
-            } else {
-                Id documentTemplateIdSingle = [
-                    SELECT Id
-                    FROM vlocity_cmt__DocumentTemplate__c
-                    WHERE Name = :cList[0].AQP_Tassonomia__r.AQP_Template_Chiusura__r.Name AND vlocity_cmt__IsActive__c = TRUE
-                ]
-                .Id;
-                System.debug('cList: ' + cList);
-                System.debug('cList: ' + documentTemplateIdSingle);
-                if (!cList.isEmpty()) {
-                    Map<String, Object> response = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('DocumentServiceGateway_DocGeneration', new Map<String, Object>{ 'keepIntermediate' => false, 'objectId' => cList[0].Id, 'returnAsPdf' => false, 'templateId' => documentTemplateIdSingle, 'title' => 'Lettera di Chiusura: ' + cList[0].CaseNumber, 'outputFileFormat' => 'pdf', 'contextId' => cList[0].Id }, new Map<String, Object>());
-                    System.debug('Response ' + response);
-                    System.debug('Parameters ' + cList[0].Id + ' ' + cList[0].CaseNumber + ' ' + documentTemplateIdSingle);
-                    if (response.get('isSuccessfulTransaction') == true || Test.isRunningTest()) {
-                        AQP_DettagliDocumentGeneration__c dettagli = new AQP_DettagliDocumentGeneration__c(Reference_Object__c = caseId, Title__c = 'Lettera di Chiusura: ' + cList[0].CaseNumber, ContextId__c = caseId, Job_Id__c = (String) response.get('jobId'), TemplateId__c = documentTemplateIdSingle);
-                        insert dettagli;
-                        List<ContentDocumentLink> linkOfDocument = [
-                            SELECT id, ContentDocument.createdDate, ContentDocument.FileExtension, ContentDocument.Title, LinkedEntityId, ShareType, ContentDocumentId, ContentDocument.LatestPublishedVersionId, ContentDocument.LatestPublishedVersion.ContentId__c
-                            FROM ContentDocumentLink
-                            WHERE LinkedEntityId = :caseId AND contentDocument.Title = :dettagli.Title__c
-                        ];
-                        ContentDocument cd = new ContentDocument();
-                        DateTime tempDT;
-                        for (ContentDocumentLink cdl : linkOfDocument) {
-                            if (cd.Id == null) {
+            }
+            Id documentTemplateIdSingle = [
+                SELECT Id
+                FROM vlocity_cmt__DocumentTemplate__c
+                WHERE Name = :cList[0].AQP_Tassonomia__r.AQP_Template_Chiusura__r.Name AND vlocity_cmt__IsActive__c = TRUE
+            ]
+            .Id;
+            System.debug('cList: ' + cList);
+            System.debug('cList: ' + documentTemplateIdSingle);
+            if (!cList.isEmpty()) {
+                Map<String, Object> response = (Map<String, Object>) vlocity_cmt.IntegrationProcedureService.runIntegrationService('DocumentServiceGateway_DocGeneration', new Map<String, Object>{ 'keepIntermediate' => false, 'objectId' => cList[0].Id, 'returnAsPdf' => false, 'templateId' => documentTemplateIdSingle, 'title' => 'Lettera di Chiusura: ' + cList[0].CaseNumber, 'outputFileFormat' => 'pdf', 'contextId' => cList[0].Id }, new Map<String, Object>());
+                System.debug('Response ' + response);
+                System.debug('Parameters ' + cList[0].Id + ' ' + cList[0].CaseNumber + ' ' + documentTemplateIdSingle);
+                if (response.get('isSuccessfulTransaction') == true || Test.isRunningTest()) {
+                    AQP_DettagliDocumentGeneration__c dettagli = new AQP_DettagliDocumentGeneration__c(Reference_Object__c = caseId, Title__c = 'Lettera di Chiusura: ' + cList[0].CaseNumber, ContextId__c = caseId, Job_Id__c = (String) response.get('jobId'), TemplateId__c = documentTemplateIdSingle);
+                    insert dettagli;
+                    List<ContentDocumentLink> linkOfDocument = [
+                        SELECT id, ContentDocument.createdDate, ContentDocument.FileExtension, ContentDocument.Title, LinkedEntityId, ShareType, ContentDocumentId, ContentDocument.LatestPublishedVersionId, ContentDocument.LatestPublishedVersion.ContentId__c
+                        FROM ContentDocumentLink
+                        WHERE LinkedEntityId = :caseId AND contentDocument.Title = :dettagli.Title__c
+                    ];
+                    ContentDocument cd = new ContentDocument();
+                    DateTime tempDT;
+                    for (ContentDocumentLink cdl : linkOfDocument) {
+                        if (cd.Id == null) {
+                            cd.Id = cdl.ContentDocumentId;
+                            tempDT = cdl.ContentDocument.createdDate;
+                        } else {
+                            if (tempDT < cdl.ContentDocument.createdDate) {
                                 cd.Id = cdl.ContentDocumentId;
-                                tempDT = cdl.ContentDocument.createdDate;
-                            } else {
-                                if (tempDT < cdl.ContentDocument.createdDate) {
-                                    cd.Id = cdl.ContentDocumentId;
-                                }
                             }
                         }
-                        if (cd.Id != null) {
-                            //delete cd;
-                            futuredeletefile(cd.Id);
-                        }
-                    } else {
-                        return (String) response.get('errorMessage');
                     }
+                    if (cd.Id != null) {
+                        //delete cd;
+                        futuredeletefile(cd.Id);
+                    }
+                } else {
+                    return (String) response.get('errorMessage');
                 }
             }
 

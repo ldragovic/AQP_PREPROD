@@ -6,6 +6,11 @@
 public with sharing class AQP_ManutenzioneConsumiBatchTest {
     @TestSetup
     public static void makeData(){
+        vlocity_cmt__DocumentTemplate__c dt = new vlocity_cmt__DocumentTemplate__c();
+        dt.Name = 'Lettera CA';
+        dt.vlocity_cmt__Type__c = 'Type Example';
+        dt.vlocity_cmt__IsActive__c = true;
+        insert dt;
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder()
                 .withAttivo(true)
                 .withProcesso('Manutenzione-Contatore-Consumi Non In Linea')
@@ -14,6 +19,9 @@ public with sharing class AQP_ManutenzioneConsumiBatchTest {
                 .withSommarioRichiesta('Consumi non in linea')
                 .withName('Manutenzione-Contatore-Consumi Non In Linea')
                 .buildAndSave();
+        tassonomia.AQP_PDF_Automatico__c = dt.Id;
+        tassonomia.AQP_Generazione_Automatica_PDF__c = true; 
+        update tassonomia;
 
 
         Consumi_non_in_linea_case__c cnl = new Consumi_non_in_linea_case__c(
@@ -77,10 +85,10 @@ public with sharing class AQP_ManutenzioneConsumiBatchTest {
 
     @IsTest
     public static void test_batch(){
-        List<Case> caseList = new List<Case>([SELECT Id, AQP_Multi_PDF__c, AQP_Macrocategoria__c,AQP_Categoria__c,AQP_Sottocategoria__c,CaseNumber, RecordTypeId,AQP_Contract__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Abitato__c FROM CASE]);
+        List<Case> caseList = new List<Case>([SELECT Id,AQP_PDF_Automatico__c,AQP_Tassonomia__r.AQP_Generazione_Automatica_PDF__c, AQP_Tassonomia__r.AQP_PDF_Automatico__c ,AQP_Multi_PDF__c, AQP_Macrocategoria__c,AQP_Categoria__c,AQP_Sottocategoria__c,CaseNumber, RecordTypeId,AQP_Contract__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Abitato__c FROM CASE]);
         Consumi_non_in_linea_case__c cnl = [SELECT Id, AQP_Counter_Tecnico__c FROM Consumi_non_in_linea_case__c LIMIT 1];
         Test.startTest();
-        Id batchId = Database.executeBatch(new AQP_ManutenzioneConsumiBatch('test',caselist,0,200,'testMulti',cnl), 200);
+        Id batchId = Database.executeBatch(new AQP_ManutenzioneConsumiBatch(caselist,0,200), 200);
         Test.stopTest();
     }
 }

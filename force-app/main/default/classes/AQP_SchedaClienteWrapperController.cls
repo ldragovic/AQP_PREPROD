@@ -1,4 +1,4 @@
-public class AQP_SchedaClienteWrapperController {
+public without sharing class AQP_SchedaClienteWrapperController {
     //SIMONE PICCINELI
     @TestVisible
     private static String continuationLabel;
@@ -57,16 +57,27 @@ public class AQP_SchedaClienteWrapperController {
                 con.continuationMethod = 'asyncGetDataPreventivi';
                 req = AQP_SchedaClienteRequestGenerator.preventivoRequest(recordId, contesto, numPreventivo, null, codiceCA);
             }
+            //[START MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+            //Ho separato la gestione tra Fatture di Rettifica ed Estratto Conto su base contesto "Fatture Reclamo" per non impattare il flusso della scheda clienti di Account
             if (scheda == AQP_Constants.ESTRATTOCONTO || scheda == AQP_Constants.ESTRATTOCONTO_MOR) {
-                con.continuationMethod = 'asyncGetDataEstrattoConto';
-                string faden = null;
-                if (scheda == AQP_Constants.ESTRATTOCONTO_MOR) {
-                    faden = System.now().year() + '-' + System.now().month() + '-' + System.now().day();
-                    AQP_SchedaClienteRequestGenerator.onlyBP = onlyBP;
+                if(contesto == 'Fatture Reclamo'){
+                    argWrapper.nomeScheda = 'Fatture di Rettifica Case';
+                    con.continuationMethod = 'asyncGetDataFatture';
+                    argWrapper.annoFattura = annoFattura;
+                    req = AQP_SchedaClienteRequestGenerator.fattureRequest(recordId, contesto, numFattura, numContratto, codiceCA);
+                }else{
+                    con.continuationMethod = 'asyncGetDataEstrattoConto';
+                    String faden = null;
+                    if (scheda == AQP_Constants.ESTRATTOCONTO_MOR) {
+                        faden = System.now().year() + '-' + System.now().month() + '-' + System.now().day();
+                        AQP_SchedaClienteRequestGenerator.onlyBP = onlyBP;
+                    }
+                    req = AQP_SchedaClienteRequestGenerator.estrattoContoRequest(recordId, contesto, numCE, faden, null, null, null, null, null, null, codiceCA);
                 }
-                req = AQP_SchedaClienteRequestGenerator.estrattoContoRequest(recordId, contesto, numCE, faden, null, null, null, null, null, null, codiceCA);
             }
-            //[START MOD 29/11/2023] @Author: Carmine Calvanese @Description:ASYNC METHOD GET TICKET ACS
+            //[END MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+
+            //[END MOD 29/11/2023] @Author: Carmine Calvanese @Description:ASYNC METHOD GET TICKET ACS
             if (scheda == AQP_Constants.TICKET_ACS) {
                 con.continuationMethod = 'asyncGetTicketACS';
                 req = AQP_SchedaClienteRequestGenerator.ticketACSRequest(recordId, contesto);
@@ -139,6 +150,37 @@ public class AQP_SchedaClienteWrapperController {
         try {
             List<Map<String, Object>> resList = AQP_SAPUtility.prepareResult(labels);
             result = AQP_schedeClienteMapping.fattureMapping(resList, AQP_SAPUtility.getStatusCode(labels), args.nomeScheda, args.contesto, args.annoFattura, args.req);
+
+            //[START MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+            if(args.nomeScheda == 'Fatture di Rettifica Case' && args.contesto == 'Fatture Reclamo'){
+                // Ricavo il contractAccount da inserire nei dati della tabella dalla request
+                // Prendo solo la parte dopo il punto interrogativo
+                String queryString = args.req.split('\\?').size() > 1 ? args.req.split('\\?')[1] : '';
+                if (queryString.contains(',')) {
+                    queryString = queryString.split(',')[0];
+                }
+                List<String> parametri = queryString.split('&');
+                String contractAccount = null;
+                for (String p : parametri) {
+                    if (p.startsWith('I_CONTRACTACCOUNT=')) {
+                        contractAccount = p.split('=')[1];
+                        break;
+                    }
+                }
+                System.debug('I_CONTRACTACCOUNT = ' + contractAccount);
+
+                //Aggiungo ai dati elaborati dal metodo di mapping, anche il VKONT (in quanto non ritornato dalla response)
+                Map<String, Object> jsonMap = (Map<String, Object>) JSON.deserializeUntyped(result);
+                List<Object> datiList = (List<Object>) jsonMap.get('dati');
+                for (Object item : datiList) {
+                    Map<String, Object> record = (Map<String, Object>) item;
+                    record.put('VKONT', contractAccount);
+                }
+                jsonMap.put('dati', datiList);
+                result = JSON.serialize(jsonMap);
+                System.debug('result aggiornato: ' + result);
+            }
+            //[END MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
         } catch (Exception e) {
             AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'asyncGetDataFatture', '', e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
             System.debug('errore nella deserialize: ' + e.getMessage());
@@ -297,11 +339,17 @@ public class AQP_SchedaClienteWrapperController {
                 req = AQP_SchedaClienteRequestGenerator.fattureRequest(recordId, contesto, numeroFattura, null, null);
             }
             if (dropdownCode == System.Label.dropdownCodeScaricaFatturaDiRettifica) {
-                con.ContinuationMethod = 'caricaFatturaDiRettifica';
-                req = AQP_SchedaClienteRequestGenerator.estrattoContoRequest(recordId, contesto, numeroFattura, null, null, null, null, null, null, null, null);
+                System.debug('ALLEGA FATTURA FABRY');
+                //con.ContinuationMethod = 'caricaFatturaDiRettifica';
+                con.ContinuationMethod = 'caricaFatturaDiRettifica2_0';
+                //[START MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+                //req = AQP_SchedaClienteRequestGenerator.estrattoContoRequest(recordId, contesto, numeroFattura, null, null, null, null, null, null, null, null);
+                req = AQP_SchedaClienteRequestGenerator.fattureRequest(recordId, contesto, numeroFattura, null, null);
+                //[END MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
             }
 
             con.addHttpRequest(req);
+            System.debug('continuation: ' + con);
             return con;
         } catch (Exception e) {
             AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'scaricaFattura', JSON.serializePretty(args), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Integration_Log');
@@ -328,7 +376,7 @@ public class AQP_SchedaClienteWrapperController {
         List<Map<String, Object>> resList = AQP_SAPUtility.prepareResult(labels);
         Map<String, Object> returnMap = new Map<String, Object>();
         try {
-            System.debug('resList Scarica Fattura: ' + resList);
+            System.debug('resList Scarica Fattura: ' + JSON.serializePretty(resList));
             /* START MOD 13/12/2023 Author:a.musto@almaviva.it BUG => BG-000594*/
             if (maxFatture != null && numFatture >= maxFatture) {
                 returnMap.put('esitoSF', 'KO');
@@ -338,7 +386,7 @@ public class AQP_SchedaClienteWrapperController {
             /* END MOD 13/12/2023 Author:a.musto@almaviva.it BUG => BG-000594*/
             //perchè ne è una sola
             Map<String, Object> result = resList[0];
-            System.debug('result: ' + result);
+            System.debug('result: ' + JSON.serializePretty(result));
 
             if (!result.containsKey('E_ESITO')) {
                 returnMap.put('esitoSF', 'KO');
@@ -391,6 +439,108 @@ public class AQP_SchedaClienteWrapperController {
             return returnMap;
         }
     }
+
+    //[START MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+    @AuraEnabled
+    public static Object caricaFatturaDiRettifica2_0(List<String> labels, Object state) {
+        //END CONTINUATION
+        System.debug('CONTINUATION Scarica Fattura');
+        argsWrapper args = (argsWrapper) state;
+        String contesto = args.contesto;
+        String recordId = args.recordId;
+        Id selectedContract = args.selectedContract;
+        Integer numFatture = getNumFattureAllegate(recordId);
+        Integer maxFatture = getMaxNumFatture(recordId);
+        /* START MOD 14/02/2024 Author:a.musto@almaviva.it BG-000596*/
+        Case c = [SELECT Id, AQP_Tassonomia__r.Processo_picklist__c, AQP_Step__c FROM Case WHERE Id = :recordId LIMIT 1];
+        /* END MOD 14/02/2024 Author:a.musto@almaviva.it BG-000596*/
+        System.debug('labels: ' + labels);
+        List<Map<String, Object>> resList = AQP_SAPUtility.prepareResult(labels);
+        Map<String, Object> returnMap = new Map<String, Object>();
+        try {
+            /* START MOD 14/02/2024 Author:a.musto@almaviva.it BG-000596*/
+            if (AQP_Constants.LISTA_PROCESSI_RECLAMO_ANOMALIE.contains(c.AQP_Tassonomia__r.Processo_picklist__c) && c.AQP_Step__c != 1) {
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Per questo processo è possibile allegare Fatture solo al primo step!');
+                return returnMap;
+            }
+            /* END MOD 14/02/2024 Author:a.musto@almaviva.it BG-000596*/
+            if (maxFatture != null && numFatture >= maxFatture) {
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Il numero massimo di fatture allegabili a questo caso è ' + maxFatture);
+                return returnMap;
+            }
+            System.debug('resList Scarica Fattura: ' + resList);
+            //perchè ne è una sola
+            Map<String, Object> result = resList[0];
+            System.debug('result: ' + result);
+            if (!result.containsKey('ES_RETURN')) {
+                AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'caricaFattura', JSON.serializePretty(resList), 'ERRORE NELLA BAPI FATTURE', '0', 'AQP_Integration_Log');
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Errore nel recupero della fattura');
+                return returnMap;
+            }
+            Map<String, Object> resStatus = (Map<String, Object>) result.get('ES_RETURN');
+            System.debug('resStatus: ' + resStatus);
+            if (!resStatus.containsKey('TYPE')) {
+                AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'caricaFattura', JSON.serializePretty(resList), 'ERRORE NELLA BAPI FATTURE', '0', 'AQP_Integration_Log');
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Errore nel recupero della fattura');
+                return returnMap;
+            }
+            System.debug('resStatus.TYPE: ' + resStatus.get('TYPE'));
+            if ((String) resStatus.get('TYPE') == 'E') {
+                System.debug('Erorre tipo E');
+                AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'caricaFattura', JSON.serializePretty(resList), 'ERRORE NELLA BAPI FATTURE', '0', 'AQP_Integration_Log');
+
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Errore nel recupero della fattura');
+                return returnMap;
+                //throw new AuraHandledException('Errore nel recupero della fattura');
+            }
+            Map<String, Object> fattura = new Map<String, Object>();
+            if (!result.containsKey('ET_LINES_FATTURE')) {
+                System.debug('RAMO NOT CONTAINS KEY');
+                AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'caricaFattura', JSON.serializePretty(resList), 'ERRORE NELLA BAPI FATTURE', '0', 'AQP_Integration_Log');
+                returnMap.put('esitoSF', 'KO');
+                returnMap.put('messaggio', 'Errore nel recupero della fattura');
+                return returnMap;
+                //throw new AuraHandledException('Errore nel recupero della fattura');
+            }
+
+            Object fattureStruct = result.get('ET_LINES_FATTURE');
+            Boolean instanceofMap = fattureStruct instanceof Map<String, Object>;
+            Boolean instanceofList = fattureStruct instanceof List<Object>;
+            System.debug('insance of map: ' + instanceofMap);
+            System.debug('instance of List: ' + instanceofList);
+            if (instanceofMap) {
+                System.debug('RAMO INSTANCE OF MAP');
+                fattura = (Map<String, Object>) result.get('ET_LINES_FATTURE');
+            } else if (instanceofList) {
+                System.debug('RAMO INSTANCE OF LIST');
+                fattura = (Map<String, Object>) ((List<Object>) result.get('ET_LINES_FATTURE'))[0];
+            }
+            System.debug('fattura in carica: ' + fattura);
+
+            returnWrapper res = creaFatturaDiRettifica(fattura, recordId, contesto, selectedContract);
+            /*if (res.esito == 'KO') {
+                resStatus.put('esitoSF', 'KO');
+                resStatus.put('messaggio', res.messaggio);
+                return resStatus;
+            }*/
+
+            returnMap.put('esitoSF', res.esito);
+            returnMap.put('messaggio', res.messaggio);
+            return returnMap;
+        } catch (Exception e) {
+            AQP_ErrorLogUtility.createErrorLog('AQP_SchedaClienteWrapperController', 'caricaFattura', JSON.serializePretty(resList), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Integration_Log');
+            returnMap.put('esitoSF', 'KO');
+            returnMap.put('messaggio', 'Errore nel recupero della fattura');
+            return returnMap;
+            //throw new AuraHandledException(e.getMessage());
+        }
+    }
+    //[END MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
 
     /* START MOD 16/02/2024 Author:a.musto@almaviva.it BG-000598*/
     public static Map<String, Object> getFatturaDiRettificaFromList(List<Object> fattList, String numeroFattura) {
@@ -538,18 +688,26 @@ public class AQP_SchedaClienteWrapperController {
             if (fattura.containsKey('OPBEL') && fattura.get('OPBEL') != null) {
                 fatturaToInsert.AQP_N_Documento_DiStampa_Sap__c = (String) fattura.get('OPBEL');
             }
-            if (fattura.containsKey('XBLNR') && fattura.get('XBLNR') != null) {
+            /*if (fattura.containsKey('XBLNR') && fattura.get('XBLNR') != null) {
                 fatturaToInsert.AQP_Numero_Fattura__c = (String) fattura.get('XBLNR');
+            }*/
+            if (fattura.containsKey('EXBEL') && fattura.get('EXBEL') != null) {
+                fatturaToInsert.AQP_Numero_Fattura__c = (String) fattura.get('EXBEL');
             }
-            if (fattura.containsKey('BLART') && fattura.get('BLART') != null) {
+            /*if (fattura.containsKey('BLART') && fattura.get('BLART') != null) {
                 fatturaToInsert.AQP_Ufficio_Emittente__c = (String) fattura.get('BLART');
-            }
+            }*/
+            fatturaToInsert.AQP_Ufficio_Emittente__c = 'BO';
             if (fattura.containsKey('ZBETRH') && fattura.get('ZBETRH') != null) {
                 fatturaToInsert.AQP_Importo_Residuo__c = Decimal.valueOf(String.valueOf(fattura.get('ZBETRH')));
                 importoCalcolabile++;
             }
-            if (fattura.containsKey('BETRH') && fattura.get('BETRH') != null) {
+            /*if (fattura.containsKey('BETRH') && fattura.get('BETRH') != null) {
                 fatturaToInsert.AQP_Importo_Totale__c = Decimal.valueOf(String.valueOf(fattura.get('BETRH')));
+                importoCalcolabile++;
+            }*/
+            if (fattura.containsKey('TOTAL_AMNT') && fattura.get('TOTAL_AMNT') != null) {
+                fatturaToInsert.AQP_Importo_Totale__c = Decimal.valueOf(String.valueOf(fattura.get('TOTAL_AMNT')));
                 importoCalcolabile++;
             }
 
@@ -774,7 +932,7 @@ public class AQP_SchedaClienteWrapperController {
                 }
                 bpId = caseList[0].AccountId != null ? caseList[0].AccountId : null;
                 if (caseList[0].AQP_BillingAccount__c != null) {
-                    caMap = new Map<Id, Account>([SELECT Id, Name FROM Account WHERE Id = :caseList[0].AQP_BillingAccount__c]);
+                    caMap = new Map<Id, Account>([SELECT Id, Name FROM Account WHERE Id = :caseList[0].AQP_BillingAccount__c AND RecordTypeId!= :AQP_Constants.bozzaAccountRecordTypeId]);
                 }
                 /* START MOD 18/04/2024 Author:a.musto@almaviva.it BG-001260*/
                 else {
@@ -796,7 +954,7 @@ public class AQP_SchedaClienteWrapperController {
             System.debug('caMap isEmpty: ' + caMap.isEmpty());
 
             if (caMap.isEmpty()) {
-                caMap = new Map<Id, Account>([SELECT Id, Name FROM Account WHERE ParentId = :bpId]);
+                caMap = new Map<Id, Account>([SELECT Id, Name FROM Account WHERE ParentId = :bpId AND RecordTypeId!= :AQP_Constants.bozzaAccountRecordTypeId]);
             }
 
             System.debug('caMap: ' + caMap);

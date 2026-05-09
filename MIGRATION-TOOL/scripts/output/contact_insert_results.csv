@@ -1,0 +1,3 @@
+ROW_INDEX;FirstName;LastName;AQP_Codice_Fiscale__c;AQP_Partita_IVA__c;AccountId;Email;AQP_Key_WEB__c;__Status;__Id;__Action;__Errors
+32;Grandioso;Grandioso;2648940753;02648940753;001Ty00000GVbvtIAD;info@ledunesuitehotel.it;Mgrimp7797e028730cAQP_Impresa2648940753;Succeeded;003Ty00000m5EGrIAM;Inserted;
+60;Gabriele;Salini;16114821008;16114821008;001Ty00000GYXNkIAP;amministrazione@g-rough.com;Mgrimp60ea64701bfaAQP_Impresa16114821008;Succeeded;003Ty00000m56ikIAA;Inserted;

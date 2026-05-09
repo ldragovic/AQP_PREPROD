@@ -152,17 +152,7 @@ public class AQP_SAPUtility {
             return null;
         }
         List<Case> caseList = [
-            SELECT
-                Id,
-                CaseNumber,
-                AQP_Processo__c,
-                AQP_Ticket_ID_ACS__c,
-                AQP_BillingAccount__r.AQP_Conto_Contrattuale__c,
-                AQP_Contract__r.AQP_Numero_Contratto__c,
-                AQP_ContrattoOriginario__r.AQP_Numero_Contratto__c,
-                AQP_BP_Uscente__r.AQP_Business_Partner__c,
-                AQP_CA_Uscente__r.AQP_Conto_Contrattuale__c,
-                Account.AQP_Business_Partner__c
+            SELECT Id, CaseNumber, AQP_Processo__c, AQP_Ticket_ID_ACS__c, AQP_Contract__c, AQP_BillingAccount__r.AQP_Conto_Contrattuale__c, AQP_Contract__r.AQP_Numero_Contratto__c, AQP_ContrattoOriginario__r.AQP_Numero_Contratto__c, AQP_BP_Uscente__r.AQP_Business_Partner__c, AQP_CA_Uscente__r.AQP_Conto_Contrattuale__c, Account.AQP_Business_Partner__c
             FROM Case
             WHERE Id = :recordId
         ];
@@ -177,17 +167,17 @@ public class AQP_SAPUtility {
         return c != null ? c.AQP_Contract__r.AQP_Numero_Contratto__c : null;
     }
 
+    public static String getIdContrattoFromRecordId(Id recordId) {
+        if (getObjectTypeFromId(recordId) != 'Case') {
+            return null;
+        }
+        Case c = getCaseFromId(recordId);
+        return c != null ? c.AQP_Contract__c : null;
+    }
+
     public static Case getSPFieldsFromCaseId(Id recordId) {
         List<Case> caseList = [
-            SELECT
-                AQP_Service_Point__c,
-                AQP_Contatore_in_verifica__r.AQP_Matricola_Contatore_Cliente__c,
-                AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c,
-                AQP_Service_Point__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c,
-                AQP_Abitato__r.AQP_Regione__c,
-                AQP_Service_Point__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c,
-                AQP_BillingAccount__r.Name,
-                Account.AQP_Business_Partner__c
+            SELECT AQP_Service_Point__c, AQP_Contatore_in_verifica__r.AQP_Matricola_Contatore_Cliente__c, AQP_Service_Point__r.vlocity_cmt__ServicePointNumber__c, AQP_Service_Point__r.vlocity_cmt__PremisesId__r.vlocity_cmt__City__c, AQP_Abitato__r.AQP_Regione__c, AQP_Service_Point__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_BillingAccount__r.Name, Account.AQP_Business_Partner__c
             FROM Case
             WHERE Id = :recordId
         ];

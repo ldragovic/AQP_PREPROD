@@ -44,16 +44,16 @@ public with sharing class AQP_ChiusuraSapBatch implements Database.Batchable<sOb
             List<Case> caseKOList = new List<Case>();
             Set<Id> caseIdSet = new Set<Id>();
             Set<Id> tassonomieIdSet = new Set<Id>();
-                for (Case c : caseList) {
-                    if (!caseNumberCaseMap.containsKey(c.AQP_TICKET_ID__c)) {
-                        caseNumberCaseMap.put(c.AQP_TICKET_ID__c, c);
-                    }
-                    }
+            for (Case c : caseList) {
+                if (!caseNumberCaseMap.containsKey(c.AQP_TICKET_ID__c)) {
+                    caseNumberCaseMap.put(c.AQP_TICKET_ID__c, c);
+                }
+            }
 
             List<Case> caseToUpdate = new List<Case>();
-                    System.debug('ResponseSAP: ' + JSON.serializePretty(responseList));
-                    for (AQP_ChiusuraAnticipataSapWS.chiusuraResponse cResp : responseList.ChiusuraResponse) {
-                        if (cResp.ESITO != null && caseNumberCaseMap.containsKey(cResp.CaseNumber)) {
+            System.debug('ResponseSAP: ' + JSON.serializePretty(responseList));
+            for (AQP_ChiusuraAnticipataSapWS.chiusuraResponse cResp : responseList.ChiusuraResponse) {
+                if (cResp.ESITO != null && caseNumberCaseMap.containsKey(cResp.CaseNumber)) {
                     caseIdSet.add(caseNumberCaseMap.get(cResp.CaseNumber).Id);
                     if (!tassonomieIdSet.contains(caseNumberCaseMap.get(cResp.CaseNumber).AQP_Tassonomia__c)) {
                         tassonomieIdSet.add(caseNumberCaseMap.get(cResp.CaseNumber).AQP_Tassonomia__c);
@@ -61,19 +61,19 @@ public with sharing class AQP_ChiusuraSapBatch implements Database.Batchable<sOb
                     if (cResp.ESITO.equalsIgnoreCase('OK')) {
                         caseOKList.add(caseNumberCaseMap.get(cResp.CaseNumber));
                     } else if (cResp.ESITO.equalsIgnoreCase('KO')) {
-                                caseKOList.add(caseNumberCaseMap.get(cResp.CaseNumber));
-                            }
-                        }
+                        caseKOList.add(caseNumberCaseMap.get(cResp.CaseNumber));
                     }
+                }
+            }
             if (!caseIdSet.isEmpty() && !caseKOList.isEmpty()) {
                 chiudiTask(caseIdSet);
-                        instradaMotore(caseKOList, 'KO');
-                    }
+                instradaMotore(caseKOList, 'KO');
+            }
             if (!caseIdSet.isEmpty() && !caseOKList.isEmpty() && !tassonomieIdSet.isEmpty()) {
                 chiudiTask(caseIdSet);
                 creaCausaliAttesaWF(caseOKList, tassonomieIdSet);
                 instradaMotore(caseOKList, 'OK');
-                }
+            }
 
             if (!caseToUpdate.isEmpty()) {
                 update caseToUpdate;
@@ -98,9 +98,9 @@ public with sharing class AQP_ChiusuraSapBatch implements Database.Batchable<sOb
 
     public static void creaCausaliAttesaWF(List<Case> cList, Set<Id> tassIdSet) {
         List<AQP_Motivo_Attesa__c> motAttList = [
-            SELECT Id, AQP_Tassonomia__c, AQP_Stato__c, AQP_Causale__c, AQP_Responsabilit__c, AQP_Blocca_Mailestone__c
-            FROM AQP_Motivo_Attesa__c
-            WHERE AQP_Tassonomia__c IN :tassIdSet AND AQP_Stato__c = :AQP_Constants.MOTIVO_ATTESA_STATO_ATTIVO AND AQP_Causale__c = 'In attesa Esito WF SAP' AND AQP_Responsabilit__c = 'AQP'
+                SELECT Id, AQP_Tassonomia__c, AQP_Stato__c, AQP_Causale__c, AQP_Responsabilit__c, AQP_Blocca_Mailestone__c
+                FROM AQP_Motivo_Attesa__c
+                WHERE AQP_Tassonomia__c IN :tassIdSet AND AQP_Stato__c = :AQP_Constants.MOTIVO_ATTESA_STATO_ATTIVO AND AQP_Causale__c = 'In attesa Esito WF SAP' AND AQP_Responsabilit__c = 'AQP'
         ];
         if (!motAttList.isEmpty()) {
             Map<Id, AQP_Motivo_Attesa__c> motAttMap = new Map<Id, AQP_Motivo_Attesa__c>();

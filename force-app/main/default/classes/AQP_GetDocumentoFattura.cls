@@ -1,4 +1,5 @@
 public class AQP_GetDocumentoFattura {
+    public static final String TEMP_DOWNLOAD_MARKER = 'AQP_ESTRATTO_TMP_DOWNLOAD';
     //LDRAGO per recuperare il doc di una fattura
     public class RequestGetFattura {
         public String cliente;
@@ -23,6 +24,7 @@ public class AQP_GetDocumentoFattura {
 
     @AuraEnabled(continuation=true)
     public static Object createRequestGetDocumentoFattura(String recordId, string fattura, string contratto) {
+        System.debug('createRequestGetDocumentoFattura - INIT');
         ResponseGetFattura res = new ResponseGetFattura();
         string codCliente;
         string nContratto;
@@ -98,6 +100,61 @@ public class AQP_GetDocumentoFattura {
         }
     }
 
+    @AuraEnabled
+    public static String createTemporaryDownloadDocument(String fileName, String base64Data) {
+        if (String.isBlank(base64Data)) {
+            throw new AuraHandledException('Contenuto documento mancante');
+        }
+
+        Blob fileBlob;
+        try {
+            fileBlob = EncodingUtil.base64Decode(base64Data);
+        } catch (Exception ex) {
+            throw new AuraHandledException('Contenuto documento non valido');
+        }
+
+        String normalizedName = normalizeFileName(fileName);
+        String title = normalizedName;
+        Integer dotIndex = normalizedName.lastIndexOf('.');
+        if (dotIndex > 0) {
+            title = normalizedName.substring(0, dotIndex);
+        }
+
+        if (title.length() > 255) {
+            title = title.substring(0, 255);
+        }
+
+        ContentVersion contentVersion = new ContentVersion(
+            Title = title,
+            PathOnClient = '/' + normalizedName,
+            Description = TEMP_DOWNLOAD_MARKER,
+            VersionData = fileBlob
+        );
+        insert contentVersion;
+
+        ContentVersion insertedVersion = [
+            SELECT ContentDocumentId
+            FROM ContentVersion
+            WHERE Id = :contentVersion.Id
+            LIMIT 1
+        ];
+
+        return insertedVersion.ContentDocumentId;
+    }
+
+    private static String normalizeFileName(String fileName) {
+        String result = String.isBlank(fileName) ? 'Documento.pdf' : fileName.trim();
+        result = result.replaceAll('[\\\\/:*?"<>|]+', '_');
+        if (!result.toLowerCase().endsWith('.pdf')) {
+            result += '.pdf';
+        }
+        if (result.length() > 255) {
+            String ext = '.pdf';
+            result = result.substring(0, 255 - ext.length()) + ext;
+        }
+        return result;
+    }
+
     /*public static ResponseGetFattura createRequestGetDocumentoFattura(String fattura, String codCliente, String nContratto) {
         ResponseGetFattura res = new ResponseGetFattura();
         try {
@@ -145,7 +202,8 @@ public class AQP_GetDocumentoFattura {
         }
     }*/
 
-    static map<string, string> buildGetFattura(String fattura, String codCliente, String nContratto) {
+    @TestVisible
+    private static Map<String, String> buildGetFattura(String fattura, String codCliente, String nContratto) {
         map<string, string> requestList = new Map<string, string>();
         requestList.put('cliente', codCliente);
         requestList.put('contratto', nContratto);

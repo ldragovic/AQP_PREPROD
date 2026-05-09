@@ -14,9 +14,9 @@ global with sharing class AQP_ScadenzaPreventivoScheduler implements Schedulable
         classNameAsyncJobList.put(AQP_Constants.BATCH_SCADENZA_PREVENTIVO, new List<AsyncApexJob>());
 
         List<AsyncApexJob> jobs = [
-            SELECT Id, Status, ApexClass.name
-            FROM AsyncApexJob
-            WHERE ApexClass.name = :classNameAsyncJobList.keySet() AND status NOT IN ('Completed', 'Aborted', 'Failed')
+                SELECT Id, Status, ApexClass.name
+                FROM AsyncApexJob
+                WHERE ApexClass.name = :classNameAsyncJobList.keySet() AND status NOT IN ('Completed', 'Aborted', 'Failed')
         ];
 
         if (jobs.size() > 0) {

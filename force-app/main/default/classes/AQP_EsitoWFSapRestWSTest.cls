@@ -17,7 +17,6 @@ private class AQP_EsitoWFSapRestWSTest {
         caseNuovoContratto.AQP_BillingAccount__c=acc.Id;
         caseNuovoContratto.AQP_Service_Point__c=s.Id;
         caseNuovoContratto.AQP_Migrato__c=true;
-
         insert caseNuovoContratto;
         Task_WFSAP__c taskWF = new Task_WFSAP__c();
         taskWF.AQP_Case__c=caseNuovoContratto.Id;
@@ -37,6 +36,26 @@ private class AQP_EsitoWFSapRestWSTest {
                 AQP_Blocca_Milestone__c = true
         );
         insert causaleTest;
+        AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder().withAttivo(true).withProcesso('Voltura').withSommarioRichiesta('Servizio').withSottoclasse('Voltura').withTipoRichiesta('Contrattualistica').withName('Contrattualistica - Voltura - Servizio').buildAndSave();
+        Case c = new AQP_TestDataFactory.CaseBuilder(AQP_Constants.VOLTURA_RECORDTYPEID, tassonomia.Id).withMacroCategoria('Contrattualistica').withCategoria('Voltura').withSottoCategoria('Servizio').withProcesso('Voltura').build();
+        Account accBPBozza = new AQP_TestDataFactory.AccountBuilder()
+                .withName('BP_OK')
+                .withBusinessPartner('005')
+                .withContoContrattuale('005').withRecordType('Account Bozza').build();
+        insert accBPBozza;
+        c.AccountId=accBPBozza.Id;
+        Account accCABozza = new AQP_TestDataFactory.AccountBuilder()
+                .withName('CA_OK')
+                .withBusinessPartner('CA1')
+                .withContoContrattuale('006').withRecordType('Account Bozza').build();
+        accCABozza.AQP_Conto_Contrattuale__c='006';
+        insert accCABozza;
+        c.AQP_BillingAccount__c = accCABozza.Id;
+        c.AQP_Gruppo_Lavorazione__c = 'AQP AMS CRM';
+        Contact cc = new Contact(FirstName = 'Mario', LastName = 'Rossi', Email = 'mario.rossi@example.com', AccountId = accBPBozza.Id);
+        insert cc;
+        c.ContactId=cc.Id;
+        insert c;
     }
     @isTest
     static void testPostSuccessNuovoAllaccioGruppo1() {
@@ -176,6 +195,146 @@ private class AQP_EsitoWFSapRestWSTest {
             System.assertEquals('KO', response.ESITO);
             System.assertEquals('IdCalloutTest', response.CODESITO);
             System.assertEquals('Il sistema non è riuscito a recuperare nessun ticket di Nuovo Contratto associato al ticket: '+request.CaseNumber, response.MESSAGGIO);
+        }
+    }
+    @isTest
+    static void testPostSuccessVoltura() {
+        List<Case> caseList = [SELECT Id,CaseNumber FROM Case WHERE AQP_Processo__c='Voltura' LIMIT 1];
+        if(!caseList.isEmpty()){
+            AQP_EsitoWFSapRestWS.EsitoRequest request = new AQP_EsitoWFSapRestWS.EsitoRequest();
+            request.CaseNumber = caseList[0].CaseNumber;
+            request.IdCallout = '12345678910';
+            request.Numero_Preventivo = '001;002';
+            request.Numero_OdV = '001';
+            request.Numero_Fattura = '001';
+            request.Numero_Fattura_Unica = '001';
+            request.Codice_Impianto = '001';
+            request.ADRNUMBER = '001';
+            request.GruppoSAP = '1';
+            request.DataRegistrazioneFattura = date.today();
+            request.ContrattoAttivato = 'SI';
+            request.ESITO = 'OK';
+            request.CODESITO = '200';
+            request.MESSAGGIO = 'messText';
+            request.BP = '005';
+            request.CA = '006';
+            request.FederationId = 'pippofed';
+            RestRequest req = new RestRequest();
+            req.requestBody = Blob.valueOf(JSON.serialize(request));
+            RestContext.request = req;
+            AQP_EsitoWFSapRestWS.EsitoResponse response = AQP_EsitoWFSapRestWS.post();
+        }
+    }
+    @isTest
+    static void testPostVolturaKO() {
+        List<Case> caseList = [SELECT Id,CaseNumber FROM Case WHERE AQP_Processo__c='Voltura' LIMIT 1];
+        If(!caseList.isEmpty()){
+            AQP_EsitoWFSapRestWS.EsitoRequest request = new AQP_EsitoWFSapRestWS.EsitoRequest();
+            request.CaseNumber = caseList[0].CaseNumber;
+            request.IdCallout = '12345678910';
+            request.Numero_Preventivo = '001;002';
+            request.Numero_OdV = '001';
+            request.Numero_Fattura = '001';
+            request.Numero_Fattura_Unica = '001';
+            request.Codice_Impianto = '001';
+            request.ADRNUMBER = '001';
+            request.GruppoSAP = '1';
+            request.DataRegistrazioneFattura = date.today();
+            request.ContrattoAttivato = 'SI';
+            request.ESITO = 'KO';
+            request.CODESITO = '200';
+            request.MESSAGGIO = 'messText';
+            RestRequest req = new RestRequest();
+            req.requestBody = Blob.valueOf(JSON.serialize(request));
+            RestContext.request = req;
+            AQP_EsitoWFSapRestWS.EsitoResponse response = AQP_EsitoWFSapRestWS.post();
+        }
+    }
+    @isTest
+    static void testPostSuccessVolturaNoBPCA() {
+        List<Case> caseList = [SELECT Id,CaseNumber FROM Case WHERE AQP_Processo__c='Voltura' LIMIT 1];
+        if(!caseList.isEmpty()){
+            AQP_EsitoWFSapRestWS.EsitoRequest request = new AQP_EsitoWFSapRestWS.EsitoRequest();
+            request.CaseNumber = caseList[0].CaseNumber;
+            request.IdCallout = '12345678910';
+            request.Numero_Preventivo = '001;002';
+            request.Numero_OdV = '001';
+            request.Numero_Fattura = '001';
+            request.Numero_Fattura_Unica = '001';
+            request.Codice_Impianto = '001';
+            request.ADRNUMBER = '001';
+            request.GruppoSAP = '1';
+            request.DataRegistrazioneFattura = date.today();
+            request.ContrattoAttivato = 'SI';
+            request.ESITO = 'OK';
+            request.CODESITO = '200';
+            request.MESSAGGIO = 'messText';
+            request.BP = '115';
+            request.CA = '116';
+            RestRequest req = new RestRequest();
+            req.requestBody = Blob.valueOf(JSON.serialize(request));
+            RestContext.request = req;
+            AQP_EsitoWFSapRestWS.EsitoResponse response = AQP_EsitoWFSapRestWS.post();
+        }
+    }
+    @isTest
+    static void testPostKORecCrediti() {
+        List<Case> caseList = [SELECT Id,CaseNumber FROM Case WHERE AQP_Processo__c='Voltura' LIMIT 1];
+        if(!caseList.isEmpty()){
+            caseList[0].AQP_Processo__c=AQP_Constants.NOME_PROCESSO_RECUPERO_CREDITI_ACCOLLO;
+            update caseList[0];
+            AQP_EsitoWFSapRestWS.EsitoRequest request = new AQP_EsitoWFSapRestWS.EsitoRequest();
+            request.CaseNumber = caseList[0].CaseNumber;
+            request.IdCallout = '12345678910';
+            request.Numero_Preventivo = '001;002';
+            request.Numero_OdV = '001';
+            request.Numero_Fattura = '001';
+            request.Numero_Fattura_Unica = '001';
+            request.Codice_Impianto = '001';
+            request.ADRNUMBER = '001';
+            request.GruppoSAP = '1';
+            request.DataRegistrazioneFattura = date.today();
+            request.ContrattoAttivato = 'SI';
+            request.ESITO = 'KO';
+            request.CODESITO = '200';
+            request.MESSAGGIO = 'messText';
+            request.BP = '115';
+            request.CA = '116';
+            RestRequest req = new RestRequest();
+            req.requestBody = Blob.valueOf(JSON.serialize(request));
+            RestContext.request = req;
+            AQP_EsitoWFSapRestWS.EsitoResponse response = AQP_EsitoWFSapRestWS.post();
+        }
+    }
+    @isTest
+    static void testPostKONuovoContratto() {
+        List<Case> caseList = [SELECT Id,CaseNumber FROM Case WHERE AQP_Processo__c='Nuovo Contratto' LIMIT 1];
+        If(!caseList.isEmpty()){
+            AQP_EsitoWFSapRestWS.EsitoRequest request = new AQP_EsitoWFSapRestWS.EsitoRequest();
+            request.CaseNumber = caseList[0].CaseNumber;
+            request.IdCallout = '12345678910';
+            request.Numero_Preventivo = '001;002';
+            request.Numero_OdV = '001';
+            request.Numero_Fattura = '001';
+            request.Numero_Fattura_Unica = '001';
+            request.Codice_Impianto = '001';
+            request.ADRNUMBER = '001';
+            request.GruppoSAP = '1';
+            request.DataRegistrazioneFattura = date.today();
+            request.ESITO = 'OK';
+            request.CODESITO = '200';
+            request.MESSAGGIO = 'messText';
+            request.Codice_ZCOC = '005';
+            AQP_EsitoWFSapRestWS.UbicazioneApparecchiatura ubi = new AQP_EsitoWFSapRestWS.UbicazioneApparecchiatura();
+            ubi.ID_Apparecchiatura='001';
+            ubi.ID_Ubicazione='002';
+            List<AQP_EsitoWFSapRestWS.UbicazioneApparecchiatura> ubiList = new List<AQP_EsitoWFSapRestWS.UbicazioneApparecchiatura>();
+            ubiList.add(ubi);
+            request.Ubicazioni_Apparecchiature=ubiList;
+            RestRequest req = new RestRequest();
+            req.requestBody = Blob.valueOf(JSON.serialize(request));
+            RestContext.request = req;
+            AQP_EsitoWFSapRestWS.EsitoResponse response = AQP_EsitoWFSapRestWS.post();
         }
     }
 }

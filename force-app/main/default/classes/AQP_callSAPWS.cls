@@ -44,10 +44,17 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
 
     //[START MOD 11/12/2023] @Author:do.migliaccio@almaviva.it @Description:
     @AuraEnabled
-    public static wrapperChiamateSAP createBPfromFlow(String input) {
+    public static wrapperChiamateSAP createBPfromFlow(String input, string caseId) {
         wrapperChiamateSAP wrp = new wrapperChiamateSAP();
         String BPCode;
         try {
+            List<Case> cases = [SELECT id, AQP_Processo__c FROM Case WHERE id = :caseId];
+            if (cases.size() > 0) {
+                if (cases[0].AQP_Processo__c == 'Voltura' || cases[0].AQP_Processo__c == 'InnovazioneVoltura') {
+                    wrp.esito = cases[0].AQP_Processo__c;
+                    return wrp;
+                }
+            }
             Map<String, Object> inputMap = new Map<String, Object>();
             inputMap = (Map<String, Object>) Json.deserializeUntyped(input);
             BPCode = callCreateBPWSSapStatic(inputMap); //input
@@ -105,7 +112,7 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
             SAPBPRequest bpReq = new SAPBPRequest();
 
             /* START MOD 21/12/2023 Author:a.musto@almaviva.it => se Indirizzo Residenza = Indirizzo Fatt inviare solo un indirizzo a SAP*/
-            String isResidenzaDifferentFatturazione = input.get('isResidenzaDifferentFatturazione')==null?'N':String.valueOf(input.get('isResidenzaDifferentFatturazione'));
+            String isResidenzaDifferentFatturazione = input.get('isResidenzaDifferentFatturazione') == null ? 'N' : String.valueOf(input.get('isResidenzaDifferentFatturazione'));
             /* END MOD 21/12/2023 Author:a.musto@almaviva.it */
 
             IndirizzoResidenza ire = new IndirizzoResidenza();
@@ -181,7 +188,8 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
             System.debug('Response: ' + res.getBody());
 
             if (!String.isEmpty(bpResponse.RISPOSTA)) {
-                AQP_ErrorLogUtility.createErrorLog('AQP_callSAPWS', 'callCreateBPWSSapStatic - OK', req.getBody(), res.getBody(), '', 'AQP_Log_RT');
+                // Disabled success-log insert to avoid pending DML before subsequent admin callout
+                // AQP_ErrorLogUtility.createErrorLog('AQP_callSAPWS', 'callCreateBPWSSapStatic - OK', req.getBody(), res.getBody(), '', 'AQP_Log_RT');
                 return bpResponse.RISPOSTA;
             } else {
                 //[START MOD 08/01/2024] @Author:do.migliaccio@almaviva.it @Description: Per richiamare UnfreezeBP, controllo risposta e descEsito
@@ -202,10 +210,17 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
     }
 
     @AuraEnabled
-    public static wrapperChiamateSAP createCAFromFlow(String input, String BPCode) {
+    public static wrapperChiamateSAP createCAFromFlow(String input, String BPCode, string caseId) {
         String CACode;
         wrapperChiamateSAP wrp = new wrapperChiamateSAP();
         try {
+            List<Case> cases = [SELECT id, AQP_Processo__c FROM Case WHERE id = :caseId];
+            if (cases.size() > 0) {
+                if (cases[0].AQP_Processo__c == 'Voltura' || cases[0].AQP_Processo__c == 'InnovazioneVoltura') {
+                    wrp.esito = cases[0].AQP_Processo__c;
+                    return wrp;
+                }
+            }
             System.debug('camcbp => ' + BPCode);
             Map<String, Object> inputMap = new Map<String, Object>();
             inputMap = (Map<String, Object>) Json.deserializeUntyped(input);
@@ -286,6 +301,15 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
                 caReq.LOCALITA = prm.vlocity_cmt__City__c;
                 caReq.PAESE = prm.vlocity_cmt__Country__c;
                 caReq.REGIONE = prm.vlocity_cmt__State__c;
+            } else if (input.get('IndirizzoFatturazione') != null) {
+                Map<String, Object> mapIndirizzoFatturazione = (Map<String, Object>) input.get('IndirizzoFatturazione');
+                caReq.VIA = String.valueOf(mapIndirizzoFatturazione.get('street'))?.toUpperCase();
+                caReq.CIVICO = String.valueOf(mapIndirizzoFatturazione.get('numCivico'))?.toUpperCase();
+                caReq.CAP = String.valueOf(mapIndirizzoFatturazione.get('postalCode'))?.toUpperCase();
+                caReq.LOCALITA = String.valueOf(mapIndirizzoFatturazione.get('city'))?.toUpperCase();
+                caReq.PAESE = String.valueOf(mapIndirizzoFatturazione.get('country'))?.toUpperCase();
+                caReq.REGIONE = String.valueOf(mapIndirizzoFatturazione.get('province'))?.toUpperCase();
+                caReq.FrazioneCA = String.valueOf(mapIndirizzoFatturazione.get('localita'))?.toUpperCase();
             } else {
                 caReq.VIA = String.valueOf(input.get('newAccFatturazioneStreet'))?.toUpperCase();
                 caReq.CIVICO = String.valueOf(input.get('newAccfatturazioneNcivico'))?.toUpperCase();
@@ -293,23 +317,33 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
                 caReq.LOCALITA = String.valueOf(input.get('newAccFatturazioneCity'))?.toUpperCase();
                 caReq.PAESE = String.valueOf(input.get('newAccFatturazioneCountry'))?.toUpperCase();
                 caReq.REGIONE = String.valueOf(input.get('newAccFatturazioneProvince'))?.toUpperCase();
+                caReq.FrazioneCA = String.valueOf(input.get('newAccfatturazioneLocalita'))?.toUpperCase();
             }
             /* END MOD 22/09/2023 Author:a.musto@almaviva.it */
             caReq.BP = BPCode;
             //caReq.PROVINCIA_IMPIANTO=String.valueOf(input.get('newAccProvImpianto'));
             caReq.PROVINCIA_IMPIANTO = String.valueOf(input.get('newAccProvImpianto'))?.toUpperCase();
 
-            caReq.CUP = String.valueOf(input.get('newAccCUP'))?.toUpperCase();
-            caReq.CIG = String.valueOf(input.get('newAccCIG'))?.toUpperCase();
-            caReq.IPA_B2B = String.valueOf(input.get('newAccIPA_B2B'))?.toUpperCase();
-            caReq.IPA_B2G = String.valueOf(input.get('newAccIPA_B2G'))?.toUpperCase();
+            // Data Richiesta: 20260409 - 20260409_Dettaglio_ISSUE_09042026.md - Item 60
+            // String.valueOf(null) restituisce la stringa 'null': uso null-safe per campi facoltativi
+            // Data Richiesta: 20260429 - Fix flusso PA Nuovo Allaccio: i campi PA arrivano dal LWC come stringa vuota
+            // (non null), per cui il vecchio check != null lasciava passare DataDetermina:"" e Mule risponde 400
+            // ("/DataDetermina expected: null, found: String"). Allineamento al payload OK di createCAFromFlow:
+            // campi PA omessi (null) quando non valorizzati. Uso String.isNotBlank per coprire null e blank.
+            caReq.CUP = String.isNotBlank((String) input.get('newAccCUP')) ? String.valueOf(input.get('newAccCUP')).toUpperCase() : null;
+            caReq.CIG = String.isNotBlank((String) input.get('newAccCIG')) ? String.valueOf(input.get('newAccCIG')).toUpperCase() : null;
+            caReq.IPA_B2B = String.isNotBlank((String) input.get('newAccIPA_B2B')) ? String.valueOf(input.get('newAccIPA_B2B')).toUpperCase() : null;
+            caReq.IPA_B2G = String.isNotBlank((String) input.get('newAccIPA_B2G')) ? String.valueOf(input.get('newAccIPA_B2G')).toUpperCase() : null;
+            caReq.DataDetermina = String.isNotBlank((String) input.get('newAcc_dataDetermina')) ? String.valueOf(input.get('newAcc_dataDetermina')) : null;
+            caReq.NumeroDetermina = String.isNotBlank((String) input.get('newAcc_numeroDetermina')) ? String.valueOf(input.get('newAcc_numeroDetermina')) : null;
 
             caReq.DestSollAltern = null;
             caReq.SWIFT_BIC = null;
             caReq.IBAN = null;
             caReq.MODALITA_PAGAMENTO = null;
             caReq.Inizio_FEPA = String.valueOf(Datetime.now().format('yyyy-MM-dd'));
-            req.setBody(JSON.serialize(caReq));
+            // Data Richiesta: 20260420 - analisi-rework-segnalazioni-bsn.md - Item R13
+            req.setBody(JSON.serialize(caReq, true));
             System.debug('Request: ' + req.getBody());
 
             res = h.send(req);
@@ -544,9 +578,12 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
             caReq.DestSollAltern = null;
             caReq.SWIFT_BIC = null;
             caReq.IBAN = null;
+            caReq.DataDetermina = String.valueOf(input.get('newAcc_dataDetermina'));
+            caReq.NumeroDetermina = String.valueOf(input.get('newAcc_numeroDetermina'));
             caReq.MODALITA_PAGAMENTO = null;
             caReq.Inizio_FEPA = String.valueOf(Datetime.now().format('yyyy-MM-dd'));
-            req.setBody(JSON.serialize(caReq));
+            // Data Richiesta: 20260420 - analisi-rework-segnalazioni-bsn.md - Item R13
+            req.setBody(JSON.serialize(caReq, true));
             System.debug('Request: ' + req.getBody());
 
             res = h.send(req);
@@ -668,6 +705,9 @@ global without sharing class AQP_callSAPWS implements vlocity_cmt.VlocityOpenInt
         public String IBAN;
         public String MODALITA_PAGAMENTO;
         public String Inizio_FEPA;
+        public String DataDetermina;
+        public String NumeroDetermina;
+        public String FrazioneCA;
     }
 
     /* START MOD 07/11/2023 Author:a.musto@almaviva.it */

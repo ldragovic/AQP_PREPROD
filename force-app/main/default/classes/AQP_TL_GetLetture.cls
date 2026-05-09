@@ -1,4 +1,11 @@
-public with sharing class AQP_TL_GetLetture {
+/**
+ * @description       : 
+ * @author            : s.piccinelli@almaviva.it
+ * @group             : 
+ * @last modified on  : 10-21-2025
+ * @last modified by  : s.piccinelli@almaviva.it
+**/
+public without sharing class AQP_TL_GetLetture {
 
     public class getLetture{
         @AuraEnabled
@@ -67,6 +74,8 @@ public with sharing class AQP_TL_GetLetture {
         public boolean isInAlarm { get; set; }
         @AuraEnabled
         public List<getLetturePhotosOutput> photos { get; set; }
+        @AuraEnabled
+        public Boolean billed { get; set; }
     }
 
     public class getLetturePhotosOutput {
@@ -75,35 +84,55 @@ public with sharing class AQP_TL_GetLetture {
         @AuraEnabled
         public string Photo { get; set; }
     }
+    @AuraEnabled
+    public static getLettureOutput callGetLetture(String contractCode, String startingDate, String endingDate, String readingTypeSAP) {
+        HttpResponse response;
+        String requestJson = null;
+        String resBody = null;
 
-    @auraEnabled
-    public static getLettureOutput callGetLetture(string contractCode, string startingDate, string endingDate, string readingTypeSAP) {
-        HttpResponse response = new HttpResponse();
+        System.debug('contractCode: ' + contractCode);
+
         try {
-            Contract ctr = [Select id,AQP_Numero_Contratto__c from Contract where id=:contractCode];
+            // Recupero contratto SF per ottenere il numero contratto AQP
+            Contract ctr = [
+                SELECT Id, AQP_Numero_Contratto__c 
+                FROM Contract 
+                WHERE Id = :contractCode
+            ];
+
+            // Costruzione request per Mule
             getLettureInput request = new getLettureInput();
             request.contractCode = ctr.AQP_Numero_Contratto__c;
-            if(startingDate!=null && startingDate!='')
-            {
-                string data = startingDate.split('-')[2] + '-' + startingDate.split('-')[1] + '-' + startingDate.split('-')[0];
+
+            if (startingDate != null && startingDate != '') {
+                String data = startingDate.split('-')[2] + '-' + startingDate.split('-')[1] + '-' + startingDate.split('-')[0];
                 request.startingDate = data;
-            }else{
+            } else {
                 request.startingDate = '';
             }
-             if(endingDate!=null && endingDate!='') 
-            {
-                string data = endingDate.split('-')[2] + '-' + endingDate.split('-')[1] + '-' + endingDate.split('-')[0];
+
+            if (endingDate != null && endingDate != '') {
+                String data = endingDate.split('-')[2] + '-' + endingDate.split('-')[1] + '-' + endingDate.split('-')[0];
                 request.endingDate = data;
-            }else{
+            } else {
                 request.endingDate = '';
             }
-            request.readingTypeSAP = readingTypeSAP!=null?readingTypeSAP : '';
+
+            request.readingTypeSAP = (readingTypeSAP != null) ? readingTypeSAP : '';
+
             getLetture inp = new getLetture();
             inp.requestData = request;
+
+            // Serializzo una sola volta così la uso sia per il body che per il log
+            requestJson = JSON.serialize(inp);
+            System.debug('REQUEST JSON AQP_TL_GetLetture: ' + requestJson);
+
+            // Configurazione integrazione
             HttpRequest req = new HttpRequest();
             AQP_Integrazioni__c settings = AQP_Integrazioni__c.getInstance('AQP_TL_GetLettura');
             req.setTimeout(Integer.valueOf(settings.AQP_Timeout__c));
             req.setMethod(settings.AQP_Method__c);
+
             if (settings.isMock__c) {
                 req.setEndpoint(settings.MockEndpoint__c);
                 req.setHeader('x-mock-response-name', settings.mockResponseName__c);
@@ -114,17 +143,61 @@ public with sharing class AQP_TL_GetLetture {
                 req.setHeader('client_secret', settings.AQP_Client_Secret__c);
             }
 
-            req.setBody(JSON.serialize(inp));
-            System.debug(JSON.serialize(inp));
+            req.setBody(requestJson);
 
             Http http = new Http();
-            //Invoco il primaData
             response = http.send(req);
-            System.debug('RES : ' + response.getBody());
 
-            getLettureOutput resp = (getLettureOutput) JSON.deserialize(response.getBody(), getLettureOutput.class);
+            Integer statusCode = response.getStatusCode();
+            String statusText = response.getStatus();
+            resBody = response.getBody();
+
+            System.debug('RES STATUS AQP_TL_GetLetture: ' + statusCode + ' - ' + statusText);
+            System.debug('RES BODY AQP_TL_GetLetture: ' + resBody);
+
+            // Log di integrazione stile AQP_PC_AutoLettura_Controller
+            if (statusCode >= 200 && statusCode < 300) {
+                // RESPONSE_OK
+                AQP_ErrorLogUtility.createErrorLog(
+                    'AQP_TL_GetLetture',
+                    'callGetLetture [RESPONSE_OK ' + String.valueOf(statusCode) + ' ' + statusText + ']',
+                    requestJson,
+                    'OK',
+                    '0',
+                    'AQP_Log_RT',
+                    JSON.serialize(resBody)
+                );
+            } else {
+                // RESPONSE_KO HTTP
+                String errMsg = 'HTTP ' + String.valueOf(statusCode) + ' - ' + statusText;
+
+                AQP_ErrorLogUtility.createErrorLog(
+                    'AQP_TL_GetLetture',
+                    'callGetLetture [RESPONSE_KO]',
+                    requestJson,
+                    errMsg,
+                    '0',
+                    'AQP_Log_RT',
+                    JSON.serialize(resBody)
+                );
+            }
+
+            // Deserializzo comunque il body come prima
+            getLettureOutput resp = (getLettureOutput) JSON.deserialize(resBody, getLettureOutput.class);
             return resp;
+
         } catch (Exception e) {
+            // Gestione errore log + output KO
+            AQP_ErrorLogUtility.createErrorLog(
+                'AQP_TL_GetLetture',
+                'callGetLetture [REQUEST_ERROR]',
+                requestJson,
+                e.getMessage(),
+                String.valueOf(e.getLineNumber()),
+                'AQP_Log_RT',
+                null
+            );
+
             getLettureOutput resp = new getLettureOutput();
             resp.error = new getLettureErrorOutput();
             resp.error.code = 'KO';
@@ -133,4 +206,5 @@ public with sharing class AQP_TL_GetLetture {
             return resp;
         }
     }
+
 }

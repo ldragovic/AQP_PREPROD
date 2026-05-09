@@ -32,9 +32,14 @@ private with sharing class AQP_CaseTriggerHandler_Test {
 
     @isTest
     static void creaMilestoneTest() {
-        new AQP_TestDataFactory.IndicatoreAreraBuilder('IA65').withDurata(5).withTempoNotificaScadenza(2).withBusinessHours(AQP_TestDataFactory.getBusinessHours('AQP Calendar')).withUnitaDiTempo('Giorni').buildAndSave();
+        AQP_Indicatore_Arera__c indicatore = new AQP_TestDataFactory.IndicatoreAreraBuilder('IA65').withDurata(5).withTempoNotificaScadenza(2).withBusinessHours(AQP_TestDataFactory.getBusinessHours('AQP Calendar')).withUnitaDiTempo('Giorni').buildAndSave();
         AQP_Tassonomia__c tassonomia = new AQP_TestDataFactory.TassonomiaBuilder().withAttivo(true).withProcesso('Manutenzione Tronchi').withSommarioRichiesta('Tronchi').withSottoclasse('Manutenzione').withTipoRichiesta('Contrattualistica').withName('Contrattualistica - Manutenzione - Tronchi').buildAndSave();
         Case caseLetturazione = new AQP_TestDataFactory.CaseBuilder(AQP_Constants.richiestaInformazioniScrittaIA65_RecordTypeId, tassonomia.Id).withMacroCategoria('Contrattualistica').withCategoria('Manutenzione').withSottoCategoria('Tronchi').withContract(new AQP_TestDataFactory.ContractBuilder().buildAndSave().Id).buildAndSave();
+        AQP_AreraMilestoneItem__c milestone = new AQP_AreraMilestoneItem__c();
+        milestone.Case__c = caseLetturazione.Id;
+        milestone.Indicatore_Arera__c = indicatore.Id;
+        milestone.Active__c = true;
+        insert milestone;
         Test.startTest();
         caseLetturazione.AQP_Data_Ricezione_PEC_Da_Comune_IA65__c = DateTime.now();
         update caseLetturazione;
@@ -230,6 +235,8 @@ private with sharing class AQP_CaseTriggerHandler_Test {
         AQP_Ulteriori_Dettagli__c ultdett = [SELECT Id FROM AQP_Ulteriori_Dettagli__c LIMIT 1];
         Test.startTest();
         AQP_CaseTriggerHandler.popolaUlterioriDettagliContract(c, ultdett);
+        AQP_CaseTriggerHandler.resetDefaultParUlterioriDettagliVoltura(c, ultdett);
+        AQP_CaseTriggerHandler.prepopolaDefaultParUlterioriDettagliVoltura(c, ultdett);
         Test.stopTest();
     }
 

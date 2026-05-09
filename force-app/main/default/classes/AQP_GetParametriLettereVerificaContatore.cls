@@ -1,7 +1,7 @@
 public class AQP_GetParametriLettereVerificaContatore {
     public static AQP_SAPUtility.retWrapper aggiornaVerbale(Id recordId) {
         //metodo che chiama il getParmas e ne usa i risultati per aggiornare il verbale
-        String numContratto = AQP_SAPUtility.getNumeroContrattoFromRecordId(recordId);
+        String numContratto = AQP_SAPUtility.getIdContrattoFromRecordId(recordId);
         AQP_SAPUtility.retWrapper result = new AQP_SAPUtility.retWrapper();
         result.esito = 'OK';
 

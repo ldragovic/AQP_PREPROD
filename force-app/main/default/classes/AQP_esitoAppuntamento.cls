@@ -39,8 +39,8 @@ global class AQP_esitoAppuntamento {
     }
 
     //[START MOD CC 24/10/2023] @Author: Carmine Calvanese @Description:Lista dei campi da controllare nei Changes
-    public static List<String> campiToCheck = new List<String>{};
-    public static List<String> campiToCheckInnovazioneWeb = new List<String>{};
+    public static List<String> campiToCheck = new List<String>{ 'PROVINCIA_RECAPITO_BOLLETTA', 'P_IVA', 'LUOGO_NASCITA', 'INDIRIZZO_RECAPITO_BOLLETTA', 'EMAIL', 'COD_FISCALE', 'EMAIL_PEC', 'DENOM_RECAPITO_BOLLETTA', 'CODICE_BP', 'CODICE_CA', 'CIVICO_RECAPITO_BOLLETTA', 'CAP_RECAPITO_BOLLETTA', 'SOTTOCIVICO_RECAPITO_BOLLETTA', 'PROVINCIA_RECAPITO_BOLLETTA', 'PRESSO_RECAPITO_BOLLETTA', 'LOCALITA_RECAPITO_BOLLETTA', 'COMUNE_RECAPITO_BOLLETTA', 'CASELLA_RECAPITO_BOLLETTA', 'SETTORE_INDUSTRIALE', 'RAG_SOC_INT', 'SESSO', 'PERSONA_FISICA_GIURIDICA', 'NUMERO_DI_REGISTRO_IMPRESA', 'LUOGO_REGISTRAZIONE_IMPRESA', 'COMUNE_AMMINISTRATIVO', 'TEL_INT', 'TEL_2_INT', 'SOTTOCIVICO_INT', 'NOME_INT', 'NAZIONE_INT', 'INDIRIZZO_INT', 'COMUNE_INT', 'COGNOME_INT', 'CIVICO_INT', 'CAP_INT' };
+    public static List<String> campiToCheckInnovazioneWeb = new List<String>{ 'P_IVA', 'LUOGO_NASCITA', 'EMAIL', 'COD_FISCALE', 'EMAIL_PEC', 'CODICE_BP', 'CODICE_CA', 'SETTORE_INDUSTRIALE', 'RAG_SOC_INT', 'SESSO', 'PERSONA_FISICA_GIURIDICA', 'NUMERO_DI_REGISTRO_IMPRESA', 'LUOGO_REGISTRAZIONE_IMPRESA', 'COMUNE_AMMINISTRATIVO', 'TEL_INT', 'TEL_2_INT', 'SOTTOCIVICO_INT', 'NOME_INT', 'NAZIONE_INT', 'INDIRIZZO_INT', 'COMUNE_INT', 'COGNOME_INT', 'CIVICO_INT', 'CAP_INT' };
     //[END MOD CC 24/10/2023] @Author: Carmine Calvanese @Description:Lista dei campi da controllare nei Changes
     public static List<String> processiInvioComunicazioniPECSMSList = new List<String>{ AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO };
 
@@ -582,7 +582,7 @@ global class AQP_esitoAppuntamento {
             listaCampiDaVerificare = campiToCheck;
         }
         if (changesWr != null) {
-            if (changesWr.CAMPOMODIFICATO != null && !listaCampiDaVerificare.isEmpty()) {
+            if (changesWr.CAMPOMODIFICATO != null) {
                 for (String field : listaCampiDaVerificare) {
                     if (changesWr.CAMPOMODIFICATO.containsIgnoreCase(field)) {
                         changesRet = true;
@@ -648,10 +648,6 @@ global class AQP_esitoAppuntamento {
                         if (dataInvioPreventivo != null && esitoInfoTick.firmaPreventivo == 'SI') {
                             caso.AQP_Data_Invio_Preventivo__c = dataInvioPreventivo;
                             caso.AQP_Data_Scadenza_Preventivo__c = dataInvioPreventivo.addDays(Integer.valueOf(configBatch.Giorni_Scadenza_Preventivo__c));
-                            if(esitoInfoTick.docVincolante!=null && esitoInfoTick.docVincolante =='NO'){
-                                caso.AQP_Check_Scadenza_Preventivo__c = true;
-                            }
-                        }else if(esitoInfoTick.firmaPreventivo!=null && esitoInfoTick.firmaPreventivo == 'NO'){
                             caso.AQP_Check_Scadenza_Preventivo__c = true;
                         }
                     }

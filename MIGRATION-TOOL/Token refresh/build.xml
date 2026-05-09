@@ -118,7 +118,8 @@
   
 <target name="validatePRODWithTest">
   <sf:deploy sessionId="${sf.accesstokenPROD}" serverurl="${sf.serverurlProd}" maxPoll="${sf.maxPoll}" deployRoot="retrieveUnpackaged" rollbackOnError="true" testLevel="RunSpecifiedTests" checkOnly="true" >
-    <runTest>AQP_CreazioneChecklistCaseMigratiBatch_T</runTest>
+    <runTest>AQP_ContactTriggerHandlerTest</runTest>
+    <runTest>AQP_Partita_IVA_check_Test</runTest>
   </sf:deploy>
 </target>
 

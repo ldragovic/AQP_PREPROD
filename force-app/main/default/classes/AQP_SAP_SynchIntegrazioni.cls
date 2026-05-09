@@ -157,6 +157,133 @@ public class AQP_SAP_SynchIntegrazioni {
         return response;
     }
 
+    public static getUnfreezeBPResponse getUnfreezeBusinessPartnerRaw(String FiscalData) {
+        Map<String, String> reqBody = new Map<String, String>();
+        reqBody.put('CODICE_FISCALE_PIVA', FiscalData);
+
+        getUnfreezeBPResponse response = new getUnfreezeBPResponse();
+        Http h = new Http();
+        HttpRequest req = new HttpRequest();
+        AQP_Integrazioni__c serviceInfo = AQP_Integrazioni__c.getValues('AQP_GetUnfreezeBP');
+        req.setMethod(serviceInfo.AQP_Method__c);
+        req.setTimeout(Integer.valueOf(serviceInfo.AQP_Timeout__c));
+        req.setHeader('client_id', serviceInfo.AQP_Client_Id__c);
+        req.setHeader('client_secret', serviceInfo.AQP_Client_Secret__c);
+        String endpoint = serviceInfo.AQP_Path__c + AQP_SAPUtility.buildQueryString(reqBody);
+        req.setEndpoint(endpoint);
+        HttpResponse res = h.send(req);
+
+        if (res.getStatusCode() == 400 || res.getStatusCode() == 500) {
+            system.debug('Error: ' + res.getBody());
+            AQP_ErrorLogUtility.createErrorLog('AQP_SAP_SynchIntegrazioni', 'getUnfreezeBusinessPartnerRaw', JSON.serialize(response), 'Errore http:' + res.getStatusCode(), '0', 'AQP_Log_RT');
+        } else if (res.getStatusCode() >= 200 && res.getStatusCode() <= 299) {
+            System.debug('RESPONSE RAW : ' + res.getBody());
+            String sanitizedBody = sistemaResponse(res.getBody());
+            response = (getUnfreezeBPResponse) JSON.deserialize(sanitizedBody, getUnfreezeBPResponse.class);
+        }
+        return response;
+    }
+
+    public static Id applyUnfreezeBusinessPartnerResponse(getUnfreezeBPResponse response, String logContext) {
+        if (response == null || response.Status_Code != 'OK') {
+            return null;
+        }
+
+        Savepoint sp = Database.setSavepoint();
+        Map<String, ID> indSFDCMap = new Map<String, ID>();
+        try {
+            indSFDCMap = inserisciIndirizzi(response.ADDRESSES);
+        } catch (exception e) {
+            AQP_ErrorLogUtility.createErrorLog('AQP_SAP_SynchIntegrazioni', 'UnfreezeBP - inserisciIndirizzi', logContext, JSON.serialize(response) + 'EXCEPTION --> ' + e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+            Database.rollback(sp);
+            return null;
+        }
+
+        Account Business_Partner = new Account(AQP_Business_Partner__c = response.BUT000_BUSINESS_PARTNER);
+
+        String rt;
+        if (response.BUT000_BPKIND == 'Z010') {
+            rt = 'AQP_Privato';
+        } else if ((response.BUT000_BPKIND == 'Z011') || (response.BUT000_BPKIND == 'Z012') || (response.BUT000_BPKIND == 'Z014') || (response.BUT000_BPKIND == 'Z099')) {
+            rt = 'AQP_Impresa';
+        } else if ((response.BUT000_BPKIND == 'Z006') || (response.BUT000_BPKIND == 'Z007') || (response.BUT000_BPKIND == 'Z008') || (response.BUT000_BPKIND == 'Z009')) {
+            rt = 'AQP_Condominio';
+        } else if ((response.BUT000_BPKIND == 'Z001') || (response.BUT000_BPKIND == 'Z002') || (response.BUT000_BPKIND == 'Z003') || (response.BUT000_BPKIND == 'Z004') || (response.BUT000_BPKIND == 'Z005') || (response.BUT000_BPKIND == 'Z013')) {
+            rt = 'AQP_PA';
+        } else {
+            rt = 'AQP_Impresa';
+        }
+        Business_Partner.recordTypeId = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = :rt LIMIT 1].Id;
+
+        Business_Partner.Name = response.BUT000_NAME_ORG1 + ' ' + response.BUT000_NAME_FIRST + ' ' + response.BUT000_NAME_LAST;
+        Business_Partner.AQP_SkipTech__c = true;
+        if (String.isNotBlank(response.BUT000_XSEXU)) {
+            Business_Partner.AQP_Sesso__c = '';
+        } else if (String.isNotBlank(response.BUT000_XSEXM)) {
+            Business_Partner.AQP_Sesso__c = 'M';
+        } else {
+            Business_Partner.AQP_Sesso__c = 'F';
+        }
+
+        if (String.isNotBlank(response.EKUN_BUPINFOREL)) {
+            AQP_Rilascio_Info__mdt privacyMap = AQP_Rilascio_Info__mdt.getInstance(response.EKUN_BUPINFOREL);
+            if (privacyMap != null) {
+                Business_Partner.AQP_Consenso_Qualit__c = privacyMap.AQP_Qualita__c == 'S' ? true : false;
+                Business_Partner.AQP_Consenso_Promo__c = privacyMap.AQP_Comunicazione__c == 'S' ? true : false;
+                Business_Partner.AQP_Consenso_Dati_Sensibili__c = privacyMap.AQP_Societa_terzi__c == 'S' ? true : false;
+            }
+        }
+        Business_Partner.AQP_Cognome__c = response.BUT000_NAME_LAST;
+        Business_Partner.AQP_Nome__c = response.BUT000_NAME_FIRST;
+        Business_Partner.AQP_Nome_Gruppo_1_SAP__c = response.BUT000_NAME_GRP1;
+        Business_Partner.AQP_Nome_Gruppo_2_SAP__c = response.BUT000_NAME_GRP2;
+        Business_Partner.AQP_Ragione_Sociale__c = response.BUT000_NAME_ORG1;
+        Business_Partner.AQP_Ragione_Sociale_2__c = response.BUT000_NAME_ORG2;
+        Business_Partner.AQP_Luogo_di_nascita__c = response.BUT000_BIRTH_PLACE;
+        Business_Partner.AQP_Cittadinanza__c = response.BUT000_NATIO;
+        Business_Partner.AQP_Stato_Civile__c = response.BUT000_MARST;
+        Business_Partner.AQP_Desc_Tipologia_Cliente__c = response.TB004_BPKINDT;
+        Business_Partner.AQP_Codice_Fiscale__c = response.DFKKBPTAXNUM_COD_FISCALE;
+        Business_Partner.AQP_Partita_IVA__c = response.DFKKBPTAXNUM_PARTITA_IVA;
+        Business_Partner.AQP_Tipo_di_tassa__c = response.DFKKBPTAXNUM_TAXTYPE;
+        Business_Partner.AQP_Cliente_VIP__c = response.EKUN_VIP == 'X' ? true : false;
+        Business_Partner.AQP_Classe_Contabile_BP__c = response.EKUN_KTOKLASSE;
+        Business_Partner.AQP_Descr_Classe_Contabile_BP__c = response.EKUN_KTOTX;
+        Business_Partner.AQP_Raggruppamento_BP__c = response.BUT050_RELTYP;
+        Business_Partner.AQP_Tipo_Registro__c = response.BUT0ID_TYPE;
+        Business_Partner.AQP_Numero_Identificativo_Iscrizione_Di__c = response.BUT0ID_INSTITUTE;
+        Business_Partner.AQP_Numero_Identificativo_Iscrizione__c = response.BUT0ID_IDNUMBER;
+        Business_Partner.AQP_Id_Tipo_Registro__c = response.TB039B_DESCR_TIPO_ID;
+        Business_Partner.AQP_FlagMorosita__c = response.FLAG_MOROSITA == 'S' ? true : false;
+        Business_Partner.AQP_Flag_Fornitore__c = response.FLAG_FORNITORE == 'S' ? true : false;
+        Business_Partner.vlocity_cmt__PremisesId__c = indSFDCMap.get(response.BUT021_FS_ADDRNUMBER);
+        Business_Partner.AQP_CL_modello__c = response.EKUND_MASTER_KUN;
+        Business_Partner.AQP_Appoggio_Bancario__c = response.TIBAN_IBAN;
+        Business_Partner.AQP_Cod_Forma_Giuridica__c = response.BUT000_LEGAL_ENTY;
+        Business_Partner.AQP_Forma_giuridica__c = response.LEGAL_ENTY_DESC;
+        Business_Partner.AQP_Regime_IVA__c = response.KNVI_TAXKD;
+
+        try {
+            upsert Business_Partner AQP_Business_Partner__c;
+            System.debug('BP Inserito');
+        } catch (exception e) {
+            AQP_ErrorLogUtility.createErrorLog('AQP_SAP_SynchIntegrazioni', 'UnfreezeBP - upsertBP', logContext, JSON.serialize(response) + 'EXCEPTION --> ' + e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+            Database.rollback(sp);
+            return null;
+        }
+
+        Business_Partner = [SELECT Id, AQP_Business_Partner__c FROM Account WHERE Id = :Business_Partner.Id LIMIT 1];
+        try {
+            inserisciConti_Contrattuali(response.Conti_Contrattuali, Business_Partner.Id, indSFDCMap);
+        } catch (exception e) {
+            AQP_ErrorLogUtility.createErrorLog('AQP_SAP_SynchIntegrazioni', 'UnfreezeBP - inserisciConti_Contrattuali', logContext, JSON.serialize(response) + 'EXCEPTION --> ' + e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+            Database.rollback(sp);
+            return null;
+        }
+
+        return Business_Partner.Id;
+    }
+
     public static void inserisciConti_Contrattuali(List<Conti_Contrattuali> caSapList, Id idOfBP, Map<String, ID> premiseOnSfdcMap) {
         List<Account> caToUpsert = new List<Account>();
         for (Conti_Contrattuali sapCA : caSapList) {

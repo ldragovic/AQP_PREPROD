@@ -52,7 +52,8 @@ public with sharing class AQP_Constants {
     public static final String UBICAZIONE_FOGNA_RECORDTYPEID = Schema.SObjectType.AQP_Ubicazione_Impianto__c.getRecordTypeInfosByDeveloperName().get('AQP_Ubicazione_Fogna').getRecordTypeId();
     public static final String UBICAZIONE_INSEDIAMENTO_RECORDTYPEID = Schema.SObjectType.AQP_Ubicazione_Impianto__c.getRecordTypeInfosByDeveloperName().get('AQP_Ubicazione_Insediamento').getRecordTypeId();
     //[END MOD RM 27/03/2024] @Author:r.mauriello@almaviva.it @Description: BG-1003
-
+    public static final String FATTURE_RATEIZZAZIONE_RECORDTYPEID = Schema.SObjectType.Fattura__c.getRecordTypeInfosByDeveloperName().get('AQP_Fatture_Rateizzazione').getRecordTypeId();
+    public static final String PDR_RATEIZZAZIONE_RECORDTYPEID = Schema.SObjectType.Fattura__c.getRecordTypeInfosByDeveloperName().get('AQP_PdR_Rateizzazione').getRecordTypeId();
     //ACCOUNT RecordType
     public static final String customerAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Consumer').getRecordTypeId();
     public static final String billingAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Billing').getRecordTypeId();
@@ -61,6 +62,8 @@ public with sharing class AQP_Constants {
     public static final String paAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('AQP_PA').getRecordTypeId();
     public static final String condominioAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('AQP_Condominio').getRecordTypeId();
     public static final String impresaAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('AQP_Impresa').getRecordTypeId();
+
+    public static final String bozzaAccountRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('AQP_Account_Bozza').getRecordTypeId();
 
     //TASSONOMIE
     public static final String TASSONOMIA_VCM = 'Verifica - Contatore - Montato';
@@ -90,6 +93,7 @@ public with sharing class AQP_Constants {
     public static final String NOME_PROCESSO_VERIFICA_MONTATO = 'Verifica Contatore Montato';
     public static final String NOME_PROCESSO_VERIFICA_SOSTITUITO = 'Verifica Contatore Sostituito';
     public static final String NOME_PROCESSO_VERBALE_SOSTITUZIONE_CONTATORE = 'VerbaleSostituzioneContatore';
+    public static final String NOME_PROCESSO_RECUPERO_CREDITI_ACCOLLO = 'RecuperoCreditiAccollo';
     public static final List<String> LISTA_PROCESSI_DIGITARE_FATTURE_SD = new List<String>{ 'VerificaIncassi', 'FatturazioneImpropri', 'FatturazioneLegittimi' };
     /* START MOD 14/02/2024 Author:a.musto@almaviva.it BG-000596*/
     public static final List<String> LISTA_PROCESSI_RECLAMO_ANOMALIE = new List<String>{ 'Reclamo - Anomalie', 'Reclamo - AnomalieAC', 'Richiesta - Prescrizione' };
@@ -186,11 +190,13 @@ public with sharing class AQP_Constants {
     public static final String ESITO_WF_SAP_KO_CEC = 'KO CEC';
     public static final String ESITO_WF_SAP_KO_CONT = 'KO CONT';
     public static final String ESITO_WF_ATTESA = 'Attesa ESITO WF';
+    public static final String ESITO_WFPdR_ATTESA = 'Attesa EsitoWFPdr';
     public static final String AVVENUTO_PAGAMENTO = 'AvvenutoPagamento';
     public static final String AUTORIZZAZIONE_LAVORI = 'AutorizzazioneLavori';
     public static final String AUTORIZZAZIONE_LAVORI_IMPIANTO_SEMPLICE = 'AutorizzazioneLavori-IdricoSemplice';
     public static final String AUTORIZZAZIONE_LAVORI_IMPIANTO_COMPLESSO = 'AutorizzazioneLavori-IdricoComplesso';
     public static final String ESITO_CHIUSURA_LAVORI = 'ChisuraLavori';
+    public static final String ESITO_AQP_TECH = 'GetEsitoAQPTECH';
     public static final String ATTIVAZIONE_DA_VOLTURA = 'Attivazione da Voltura';
     //AQP NOMI INTEGRATION PROCEDURE
     public static final String AQP_RIATTIVA_MOTORE_IP = 'AQP_Riattiva_Motore';

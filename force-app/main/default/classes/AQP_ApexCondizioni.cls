@@ -9,7 +9,7 @@ public class AQP_ApexCondizioni {
         RitornoCond rit = new RitornoCond();
         try {
             List<Case> cases = [
-                SELECT Id, AQP_TICKET_ID__c, AQP_Processo__c, Esito__c, AQP_Sottocategoria__c, AQP_Abitato__r.AQP_Conto_Terzi_Idrico__c, AQP_Abitato__r.AQP_Conto_Terzi_Fogna__c, AQP_Abitato__r.AQP_PEC_Comunicazione_Idrico__c, AQP_Abitato__r.AQP_PEC_Comunicazione_Fogna__c, AQP_Abitato__r.AQP_Comune__c, AQP_ContrattoOriginario__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_Contract__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, Contact.Name, AQP_Contract__r.AQP_Numero_Contratto__c, AQP_ContrattoOriginario__r.AQP_Numero_Contratto__c, toLabel(AQP_Contract__r.AQP_Categoria_tariffa__c), AQP_Service_Point__r.vlocity_cmt__PremisesId__r.Name, AQP_Contract__r.StartDate, AQP_Contract__r.EndDate, AQP_Email_Ricontatto__c, AQP_Nuovo_Contratto__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_Data_Avvio_Indicatore_IA66__c,AQP_Service_Point__r.vlocity_cmt__InstallationType__c,AQP_Service_Point__c
+                SELECT Id, AQP_TICKET_ID__c, AQP_Processo__c, Esito__c, AQP_Sottocategoria__c, AQP_Abitato__r.AQP_Conto_Terzi_Idrico__c, AQP_Abitato__r.AQP_Conto_Terzi_Fogna__c, AQP_Abitato__r.AQP_PEC_Comunicazione_Idrico__c, AQP_Abitato__r.AQP_PEC_Comunicazione_Fogna__c, AQP_Abitato__r.AQP_Comune__c, AQP_ContrattoOriginario__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_Contract__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, Contact.Name, AQP_Contract__r.AQP_Numero_Contratto__c, AQP_ContrattoOriginario__r.AQP_Numero_Contratto__c, toLabel(AQP_Contract__r.AQP_Categoria_tariffa__c), AQP_Service_Point__r.vlocity_cmt__PremisesId__r.Name, AQP_Contract__r.StartDate, AQP_Contract__r.EndDate, AQP_Email_Ricontatto__c, AQP_Nuovo_Contratto__r.AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_Data_Avvio_Indicatore_IA66__c, AQP_Service_Point__r.vlocity_cmt__InstallationType__c, AQP_Service_Point__c
                 FROM Case
                 WHERE id = :caseId
             ];
@@ -121,27 +121,27 @@ public class AQP_ApexCondizioni {
         }
     }
 
-    public static RitornoCond aggiornaUbicazioneImpiantoFiglio(String caseId){
+    public static RitornoCond aggiornaUbicazioneImpiantoFiglio(String caseId) {
         RitornoCond rit = new RitornoCond();
         List<AQP_Ulteriori_Dettagli__c> ultDettagliCaseFiglio = [
-                SELECT id, AQP_Case__r.ParentId, AQP_Case__r.AQP_Nuovo_Allaccio_Figlio__c,AQP_Case__r.Parent.AQP_Processo__c
-                FROM AQP_Ulteriori_Dettagli__c
-                WHERE AQP_Case__c = :caseId
+            SELECT id, AQP_Case__r.ParentId, AQP_Case__r.AQP_Nuovo_Allaccio_Figlio__c, AQP_Case__r.Parent.AQP_Processo__c
+            FROM AQP_Ulteriori_Dettagli__c
+            WHERE AQP_Case__c = :caseId
         ];
         if (!ultDettagliCaseFiglio.isEmpty()) {
             String ParentId = ultDettagliCaseFiglio[0].AQP_Case__r.ParentId;
             if (String.isNotBlank(ParentId)) {
                 List<AQP_Ubicazione_Impianto__c> ubImpiantoCasePadreList = [
-                        SELECT id, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Longitudine__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c, AQP_Id_Ubicazione__c, AQP_Data_Attivazione_Allacciamento__c, AQP_Cod_Ubic_App_Fogna__c, AQP_cod_ubicazione_apparecchiatura_SAP__c,AQP_Reparto__r.Name
-                        FROM AQP_Ubicazione_Impianto__c
-                        WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :ParentId AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
+                    SELECT id, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Longitudine__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c, AQP_Id_Ubicazione__c, AQP_Data_Attivazione_Allacciamento__c, AQP_Cod_Ubic_App_Fogna__c, AQP_cod_ubicazione_apparecchiatura_SAP__c, AQP_Reparto__r.Name
+                    FROM AQP_Ubicazione_Impianto__c
+                    WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :ParentId AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
                 ];
 
                 if (!ubImpiantoCasePadreList.isEmpty()) {
                     List<AQP_Ubicazione_Impianto__c> ubImpiantoList = [
-                            SELECT id, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Longitudine__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c, AQP_Id_Ubicazione__c, AQP_Data_Attivazione_Allacciamento__c, AQP_Cod_Ubic_App_Fogna__c, AQP_cod_ubicazione_apparecchiatura_SAP__c,AQP_Reparto__r.Name
-                            FROM AQP_Ubicazione_Impianto__c
-                            WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :caseId AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
+                        SELECT id, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Longitudine__c, AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__r.AQP_Latitiudine__c, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, Impianto__c, AQP_Latitudine__c, AQP_Longitutine__c, AQP_Impianto_multiplo__c, AQP_Provincia__c, AQP_Localita__c, AQP_CAP__c, AQP_Via__c, Civico__c, Sotto_Civico__c, AQP_Via4__c, AQP_Premise__c, AQP_Info_Manto_Stradale__c, AQP_Quantita_Canne__c, AQP_Rastrelliera__c, AQP_Numero_Canne_Disponibili__c, AQP_Stradario__c, AQP_Indirizzo_Stradario_Ricercato__c, AQP_Indirizzo_Sit_Ricercato__c, AQP_Reparto__c, AQP_Localita_Abitato__c, AQP_Provincia_Reparto__c, AQP_Cap_Reparto__c, AQP_Appuntamento__c, AQP_Id_Ubicazione__c, AQP_Data_Attivazione_Allacciamento__c, AQP_Cod_Ubic_App_Fogna__c, AQP_cod_ubicazione_apparecchiatura_SAP__c, AQP_Reparto__r.Name
+                        FROM AQP_Ubicazione_Impianto__c
+                        WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :caseId AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
                     ];
 
                     AQP_Ubicazione_Impianto__c ubAggiornato = new AQP_Ubicazione_Impianto__c();
@@ -155,11 +155,11 @@ public class AQP_ApexCondizioni {
                     if (!ubImpiantoList.isEmpty()) {
                         ubAggiornato.Id = ubImpiantoList[0].Id;
                     }
-                    List<AQP_Ubicazione_Impianto__c> ubList = [SELECT Id, AQP_Reparto__c,AQP_Reparto__r.Name FROM AQP_Ubicazione_Impianto__c WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :caseId AND RecordTypeId = :AQP_Constants.UBICAZIONE_FOGNA_RECORDTYPEID];
-                    if(!ubList.isEmpty()){
-                        if(ubList[0].AQP_Reparto__c!=ubAggiornato.AQP_Reparto__c){
+                    List<AQP_Ubicazione_Impianto__c> ubList = [SELECT Id, AQP_Reparto__c, AQP_Reparto__r.Name FROM AQP_Ubicazione_Impianto__c WHERE AQP_Ulteriori_Dettagli__r.AQP_Case__c = :caseId AND RecordTypeId = :AQP_Constants.UBICAZIONE_FOGNA_RECORDTYPEID];
+                    if (!ubList.isEmpty()) {
+                        if (ubList[0].AQP_Reparto__c != ubAggiornato.AQP_Reparto__c) {
                             rit.valore = 'KO';
-                            rit.messaggio = 'Coerenza tra abitati delle ubicazioni non rispettata: abitato ubicazione/i presente/i su allaccio figlio: '+ubList[0].AQP_Reparto__r.Name + ', abitato da ubicazione allaccio padre: '+ubAggiornato.AQP_Reparto__r.Name;
+                            rit.messaggio = 'Coerenza tra abitati delle ubicazioni non rispettata: abitato ubicazione/i presente/i su allaccio figlio: ' + ubList[0].AQP_Reparto__r.Name + ', abitato da ubicazione allaccio padre: ' + ubAggiornato.AQP_Reparto__r.Name;
                             rit.errore = true;
                             return rit;
                         }
@@ -167,9 +167,9 @@ public class AQP_ApexCondizioni {
                     upsert ubAggiornato;
                     //Leghiamo un service point figlio libero al case e lo settiamo in stato nuovo allaccio figlio in corso
                     List<vlocity_cmt__ServicePoint__c> impiantiFigliList = [
-                            SELECT id, AQP_Stato__c
-                            FROM vlocity_cmt__ServicePoint__c
-                            WHERE AQP_Impianto_Padre__c = :ubImpiantoCasePadreList[0].AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c AND AQP_Stato__c = :AQP_Constants.IMPIANTO_STATO_LIBERO
+                        SELECT id, AQP_Stato__c
+                        FROM vlocity_cmt__ServicePoint__c
+                        WHERE AQP_Impianto_Padre__c = :ubImpiantoCasePadreList[0].AQP_Ulteriori_Dettagli__r.AQP_Case__r.AQP_Service_Point__c AND AQP_Stato__c = :AQP_Constants.IMPIANTO_STATO_LIBERO
                     ];
                     if (!impiantiFigliList.isEmpty()) {
                         impiantiFigliList[0].AQP_Stato__c = AQP_Constants.IMPIANTO_STATO_NUOVO_ALLACCIO_FIGLIO_IN_CORSO;
@@ -185,7 +185,7 @@ public class AQP_ApexCondizioni {
                         rit.messaggio = '';
                         rit.errore = false;
                         return rit;
-                    }else if(String.isNotEmpty(ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c) && (ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) || ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase('Nuova Somministrazione'))) {
+                    } else if (String.isNotEmpty(ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c) && (ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) || ultDettagliCaseFiglio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase('Nuova Somministrazione'))) {
                         Case c = new Case();
                         c.Id = caseId;
                         c.AQP_Nuovo_Allaccio_Figlio__c = true;
@@ -194,7 +194,7 @@ public class AQP_ApexCondizioni {
                         rit.messaggio = '';
                         rit.errore = false;
                         return rit;
-                    }else {
+                    } else {
                         rit.valore = 'KO';
                         rit.messaggio = 'Impianti figli liberi non trovati';
                         rit.errore = true;
@@ -202,7 +202,7 @@ public class AQP_ApexCondizioni {
                     }
                 }
             }
-        }else{
+        } else {
             rit.valore = 'KO';
             rit.messaggio = 'Ulteriori dettagli non trovato';
             rit.errore = true;
@@ -214,14 +214,13 @@ public class AQP_ApexCondizioni {
         return rit;
     }
 
-
     public static RitornoCond checkDomiciliazione(String caseId) {
         System.debug('checkDomiciliazione: ' + caseId);
         RitornoCond rit = new RitornoCond();
         try {
-            List<Case> cases = [SELECT id, AQP_Migrato__c FROM Case WHERE id = :caseId];
+            List<Case> cases = [SELECT id, AQP_Migrato__c, Status, Esito__c FROM Case WHERE id = :caseId];
             if (cases.size() > 0) {
-                if (cases[0].AQP_Migrato__c) {
+                if (cases[0].AQP_Migrato__c || (cases[0].Status == AQP_Constants.CASE_STATO_CHIUSO && cases[0].Esito__c == AQP_Constants.CASE_ESITO_NEGATIVO)) {
                     rit.valore = 'NO';
                     rit.messaggio = '';
                     rit.errore = false;
@@ -298,11 +297,11 @@ public class AQP_ApexCondizioni {
                             }
                         }
                         List<AQP_Appuntamento__c> lstEsitoAppunt = [
-                                SELECT Id, AQP_TIPO_IMPIANTO__c,AQP_TIPO_ALLACCIO_DA_REALIZZARE__c,AQP_Request__c
-                                FROM AQP_Appuntamento__c
-                                WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'ATTIVITA CONCLUSA'
-                                ORDER BY CreatedDate DESC
-                                LIMIT 1
+                            SELECT Id, AQP_TIPO_IMPIANTO__c, AQP_TIPO_ALLACCIO_DA_REALIZZARE__c, AQP_Request__c
+                            FROM AQP_Appuntamento__c
+                            WHERE AQP_Case__c = :caso.ParentId AND AQP_Stato__c = 'ATTIVITA CONCLUSA'
+                            ORDER BY CreatedDate DESC
+                            LIMIT 1
                         ];
                         udRecord.Name = caso.CaseNumber + ' - Ulteriori Dettagli';
                         udRecord.AQP_Impianto__c = '1';
@@ -310,11 +309,11 @@ public class AQP_ApexCondizioni {
                         udRecord.AQP_Desc_Tipo_Impianto__c = lstEsitoAppunt[0].AQP_TIPO_IMPIANTO__c;
                         udRecord.AQP_Tipo_Somministrazione_Dipendente__c = AQP_Utility.getTipoSomministrazioneFromDescImpianto(udRecord.AQP_Desc_Tipo_Impianto__c); //LDRAGO 20240326
                         udRecord.AQP_Tipo_Somministrazione__c = udRecord.AQP_Tipo_Somministrazione_Dipendente__c;
-                        if(!lstEsitoAppunt.isEmpty()){
-                            if(String.isNotEmpty(lstEsitoAppunt[0].AQP_TIPO_ALLACCIO_DA_REALIZZARE__c)){
-                                udRecord.AQP_Tipo_allaccio_da_realizzare_Dipend__c =lstEsitoAppunt[0].AQP_TIPO_ALLACCIO_DA_REALIZZARE__c;
-                            }else if(String.isNotEmpty(udRecordPadre.AQP_Tipo_allaccio_da_realizzare__c)){
-                                udRecord.AQP_Tipo_allaccio_da_realizzare_Dipend__c=udRecordPadre.AQP_Tipo_allaccio_da_realizzare__c;
+                        if (!lstEsitoAppunt.isEmpty()) {
+                            if (String.isNotEmpty(lstEsitoAppunt[0].AQP_TIPO_ALLACCIO_DA_REALIZZARE__c)) {
+                                udRecord.AQP_Tipo_allaccio_da_realizzare_Dipend__c = lstEsitoAppunt[0].AQP_TIPO_ALLACCIO_DA_REALIZZARE__c;
+                            } else if (String.isNotEmpty(udRecordPadre.AQP_Tipo_allaccio_da_realizzare__c)) {
+                                udRecord.AQP_Tipo_allaccio_da_realizzare_Dipend__c = udRecordPadre.AQP_Tipo_allaccio_da_realizzare__c;
                             }
                         }
                         udRecord.AQP_Tipo_allaccio_da_realizzare__c = udRecord.AQP_Tipo_allaccio_da_realizzare_Dipend__c;
@@ -925,6 +924,91 @@ public class AQP_ApexCondizioni {
         return rit;
     }
 
+    //[START MOD PP 01/12/2025] aggiunto check rateizzazione
+    public static RitornoCond checkRateizzazione(String caseId) {
+        RitornoCond rit = new RitornoCond();
+
+        try {
+            List<Case> cList = [SELECT Id, AQP_RateizzazioneAutomatica__c, AQP_EsitoAnalisiPDR_CodErr__c, AQP_Fatture_in_mora__c, Origin FROM Case WHERE Id = :caseId LIMIT 1];
+
+            rit.valore = 'NonDeterminabile';
+            rit.messaggio = 'Case del piano di rateizzazione non trovato';
+            rit.errore = false;
+
+            if (cList.size() > 0) {
+                Case c = cList[0];
+                List<Fattura__c> fatture = [SELECT Id, AQP_Tipo_PDR__c FROM Fattura__c WHERE Case__c = :c.Id AND AQP_CheckedPDR__c = TRUE];
+
+                rit.valore = 'NonDeterminabile';
+                rit.messaggio = 'Fatture del piano di rateizzazione non trovate';
+                rit.errore = false;
+
+                if (fatture.size() > 0) {
+                    String codErr = c.AQP_EsitoAnalisiPDR_CodErr__c;
+                    Set<String> codiciUnici = new Set<String>();
+                    if (String.isNotBlank(codErr)) {
+                        for (String cod : codErr.split(';')) {
+                            String codTrimmed = cod?.trim();
+                            if (String.isNotBlank(codTrimmed)) {
+                                codiciUnici.add(codTrimmed);
+                            }
+                        }
+                    }
+
+                    List<AQP_ErroriSAP_AnalisPDR__mdt> listMsg = [
+                        SELECT AQP_CodiceErrore__c, AQP_Origine__c, AQP_Messaggio__c, AQP_Bloccante__c
+                        FROM AQP_ErroriSAP_AnalisPDR__mdt
+                        WHERE AQP_Origine__c = :c.Origin AND AQP_CodiceErrore__c IN :codiciUnici AND AQP_Bloccante__c = TRUE
+                        LIMIT 1
+                    ];
+
+                    //Boolean esitoPopolato = String.isNotBlank(c.AQP_EsitoAnalisiPDR_CodErr__c);
+                    Boolean esitoPopolato = listMsg.size() > 0;
+                    Boolean esisteAcconto = false;
+                    Boolean tutteSenzaAcconto = true;
+                    Boolean fattureInMora = c.AQP_Fatture_in_mora__c;
+
+                    for (Fattura__c f : fatture) {
+                        if (f.AQP_Tipo_PDR__c == 'Acconto')
+                            esisteAcconto = true;
+                        //check specifico per senza acconto per eventuali valorizzazioni aggiunte diverse da Acconto
+                        if (f.AQP_Tipo_PDR__c != 'Senza Acconto')
+                            tutteSenzaAcconto = false;
+                    }
+
+                    // STANDARD
+                    if (esitoPopolato || esisteAcconto || fattureInMora) {
+                        rit.valore = 'RateizzazioneStandard';
+                        rit.messaggio = '';
+                        rit.errore = false;
+                    }
+                    // AUTOMATICA
+                    else if (tutteSenzaAcconto && !esitoPopolato) {
+                        rit.valore = 'RateizzazioneAutomatica';
+                        rit.messaggio = '';
+                        rit.errore = false;
+                        c.AQP_RateizzazioneAutomatica__c = true;
+                        update c;
+                    }
+                    // NON DETERMINABILE
+                    else {
+                        rit.valore = 'NonDeterminabile';
+                        rit.messaggio = 'Non è stato possibile determinare automaticamente il tipo di rateizzazione';
+                        rit.errore = false;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            // KO - eventualmente si potrebbe creare log errore
+            rit.valore = 'KO';
+            rit.messaggio = e.getMessage();
+            rit.errore = true;
+        }
+
+        return rit;
+    }
+    //[END MOD PP 01/12/2025] aggiunto check rateizzazione
+
     public static RitornoCond checkEsitoChiusuraAnticpata(String caseId) {
         RitornoCond rit = new RitornoCond();
         List<Case> caseList = [SELECT id, AQP_MAV_Scaduto__c, AQP_Preventivo_Scaduto__c FROM Case WHERE Id = :caseId];
@@ -1016,6 +1100,19 @@ public class AQP_ApexCondizioni {
         } catch (Exception e) {
             AQP_ErrorLogUtility.createErrorLog('AQP_ApexCondizioni', 'checkContrattoFirmato', '', e.getMessage(), 'Errore Grave', 'AQP_Log_RT');
             return condizioniReturnHandler('default', '', true);
+        }
+    }
+
+    public static RitornoCond controlloStatoImpianto(String caseId) {
+        List<Case> caseList = [SELECT Id, AQP_Service_Point__r.vlocity_cmt__Status__c FROM Case WHERE Id = :caseId LIMIT 1];
+        if (!caseList.isEmpty() && String.isNotEmpty(caseList[0].AQP_Service_Point__r.vlocity_cmt__Status__c)) {
+            if (caseList[0].AQP_Service_Point__r.vlocity_cmt__Status__c.equalsIgnoreCase('00')) {
+                return condizioniReturnHandler('Coerente', '', false);
+            } else {
+                return condizioniReturnHandler('Anomalo', '', false);
+            }
+        } else {
+            return condizioniReturnHandler('KO', '', false);
         }
     }
 
@@ -1365,13 +1462,13 @@ public class AQP_ApexCondizioni {
         RitornoCond rit = new RitornoCond();
         try {
             List<String> valoriImpiantoMultiplo = new List<String>{ 'IDMA', 'IIMA' };
-            List<Case> caseList = [SELECT Id,AQP_Nuovo_Allaccio_Figlio__c FROM Case WHERE Id=:caseId];
-            if(!caseList.isEmpty()){
+            List<Case> caseList = [SELECT Id, AQP_Nuovo_Allaccio_Figlio__c FROM Case WHERE Id = :caseId];
+            if (!caseList.isEmpty()) {
                 //Recupero il record di ulteriori dettagli
                 List<AQP_Ulteriori_Dettagli__c> ulterioriDettagliAllaccio = [
-                        SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c
-                        FROM AQP_Ulteriori_Dettagli__c
-                        WHERE AQP_Case__c = :caseId
+                    SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c
+                    FROM AQP_Ulteriori_Dettagli__c
+                    WHERE AQP_Case__c = :caseId
                 ];
                 if (!ulterioriDettagliAllaccio.isEmpty()) {
                     if (valoriImpiantoMultiplo.contains(ulterioriDettagliAllaccio[0].AQP_Desc_Tipo_Impianto__c)) {
@@ -1381,7 +1478,7 @@ public class AQP_ApexCondizioni {
                         rit = condizioniReturnHandler('NuovoAllaccio', 'Scenario Nuovo Allaccio', false);
                     }
                 }
-                caseList[0].AQP_Nuovo_Allaccio_Figlio__c=false;
+                caseList[0].AQP_Nuovo_Allaccio_Figlio__c = false;
                 update caseList[0];
             }
             return rit;
@@ -1744,4 +1841,28 @@ public class AQP_ApexCondizioni {
         }
     }
     /** [END MOD FI]  @Author:f.irrissuto@almaviva.it @Description: BG-001132 **/
+
+    public static RitornoCond checkDisassocia(String caseId) {
+        System.debug('checkEseguitaVerificaAlBanco: ' + caseId);
+        RitornoCond rit = new RitornoCond();
+        try {
+            List<Case> cases = [SELECT Id, AQP_Testo_Tassonomia__c, Esito__c FROM case WHERE id = :caseId];
+            if (cases.isEmpty()) {
+                return condizioniReturnHandler('OK', 'Case non trovato - checkDisassocia non bloccante', false);
+            }
+            String tassonomia = String.isBlank(cases[0].AQP_Testo_Tassonomia__c) ? '' : cases[0].AQP_Testo_Tassonomia__c;
+            if (cases[0].Esito__c == AQP_Constants.CASE_ESITO_NEGATIVO || tassonomia.indexOf('Assegnazione Codice Cliente') >= 0) {
+                return condizioniReturnHandler('CHIUDI', '', false);
+            }
+            if (tassonomia.indexOf('Contestazione') >= 0) {
+                return condizioniReturnHandler('OK', '', false);
+            } else {
+                return condizioniReturnHandler('OK', 'Nessun elemento da disassociare', false);
+            }
+        } catch (Exception e) {
+            AQP_ErrorLogUtility.createErrorLog('AQP_ApexCondizioni', 'checkDisassocia', '', e.getMessage(), 'Errore Grave', 'AQP_Log_RT');
+
+            return condizioniReturnHandler('KO', e.getMessage(), true);
+        }
+    }
 }

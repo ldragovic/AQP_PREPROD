@@ -38,7 +38,9 @@ PHASE3_PROGRESS_FILE = OUTPUT_DIR / "_phase3_user_progress.json"
 
 # ── Salesforce constants ───────────────────────────────────────────────────────
 
-PROFILE_ID = "00e9Q000007RKwHQAW"
+DEFAULT_PROFILE_ID = "00e9Q000007RKwHQAW"
+PROD_PROFILE_ID = "00eTy00000aUrOlIAK"
+PROFILE_ID = DEFAULT_PROFILE_ID
 USERNAME_SUFFIX = ".pcaqp"
 COMMUNITY_NICKNAME_SUFFIX = ".MyAQP"
 COMMUNITY_NICKNAME_PREFIX = "MyAQP_A_"
@@ -49,7 +51,9 @@ EMAIL_ENCODING = "UTF-8"
 LANGUAGE = "it"
 IS_ACTIVE = False
 AQP_INIZIALI_OPERATORE = "Migrato da AQPFacile"
-CONTACT_RECORD_TYPE_ID = "0129Q00000BOYQTQA5"
+DEFAULT_CONTACT_RECORD_TYPE_ID = "0129Q00000BOYQTQA5"
+PROD_CONTACT_RECORD_TYPE_ID = "012Ty00000Xh9OVIAZ"
+CONTACT_RECORD_TYPE_ID = DEFAULT_CONTACT_RECORD_TYPE_ID
 AQP_NAZIONALITA = "IT"
 ACR_ROLE = "Titolare del contratto domestico"
 
@@ -229,8 +233,14 @@ def build_source_by_row(source_rows: List[SourceRow]) -> Dict[str, SourceRow]:
 
 
 def configure_auth_mode(auth_mode: str) -> None:
-    global AUTH_MODE
+    global AUTH_MODE, PROFILE_ID, CONTACT_RECORD_TYPE_ID
     AUTH_MODE = auth_mode
+    if auth_mode == "jwt":
+        PROFILE_ID = PROD_PROFILE_ID
+        CONTACT_RECORD_TYPE_ID = PROD_CONTACT_RECORD_TYPE_ID
+    else:
+        PROFILE_ID = DEFAULT_PROFILE_ID
+        CONTACT_RECORD_TYPE_ID = DEFAULT_CONTACT_RECORD_TYPE_ID
 
 
 # ── Salesforce CLI / REST ──────────────────────────────────────────────────────

@@ -9,7 +9,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         String caseId = (String) inputs.get('caseId');
         List<Map<String, Object>> risultati = new List<Map<String, Object>>();
         List<Validazione> listaValidazioni = parseValidazione((Map<String, Object>) inputs);
-        List<String> azioniSkipValidazioni = new List<String>{ 'chiusuravoltura', 'chiudicase' };
+        List<String> azioniSkipValidazioni = new List<String>{
+                'chiusuravoltura', 'chiudicase'
+        };
 
         // verifica se è presente la chiave DM_Nuovo_Task in input
         List<Object> dm_Nuovi_Task = (List<Object>) inputs.get('DM_Nuovo_Task');
@@ -79,6 +81,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 risultati.add(contactPresenteSulCase(caseId));
             } else if (valid.Validazione == 'chiusuraCase') {
                 risultati.add(chiusuraCase(caseId));
+            } else if (valid.Validazione == 'chiusuraCaseVolturaNegativa') {
+                risultati.add(chiusuraCaseVolturaNegativa(caseId));
+            } else if (valid.Validazione == 'chiusuraCaseVolturaPositiva') {
+                risultati.add(chiusuraCaseVolturaPositiva(caseId));
+            } else if (valid.Validazione == 'chiusuraCasePositiva') {
+                risultati.add(chiusuraCasePositiva(caseId));
+            } else if (valid.Validazione == 'checkRateizzazioneValidation') {
+                risultati.add(checkRateizzazioneValidation(caseId));
             } else if (valid.Validazione == 'esistenzaAltroCaseSuBP') {
                 risultati.add(esistenzaAltroCaseSuBP(caseId));
             } else if (valid.Validazione == 'esistenzaAltroCaseSuBPTipoRic') {
@@ -145,28 +155,25 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 risultati.add(verificaCampoStringa(caseId, valid.Parametri));
             } else if (valid.Validazione == 'verificaCampoStringaLookup') {
                 risultati.add(verificaCampoStringaLookup(caseId, valid.Parametri));
+            } else if (valid.Validazione == 'checkSCMT') {
+                risultati.add(checkSCMT(caseId));
             }
-            /* START MOD 09/01/2024 Author:a.musto@almaviva.it */
-            else if (valid.Validazione == 'verificaCampoCheckbox') {
+            /* START MOD 09/01/2024 Author:a.musto@almaviva.it */ else if (valid.Validazione == 'verificaCampoCheckbox') {
                 risultati.add(verificaCampoCheckbox(caseId, valid.Parametri));
             }
             /* END MOD 09/01/2024 Author:a.musto@almaviva.it */
-            /* START MOD 11/01/2024 Author:a.musto@almaviva.it BUG BG-000654*/
-            else if (valid.Validazione == 'verificaDigitareFattureSD') {
+            /* START MOD 11/01/2024 Author:a.musto@almaviva.it BUG BG-000654*/ else if (valid.Validazione == 'verificaDigitareFattureSD') {
                 risultati.add(verificaDigitareFattureSD(caseId));
             }
             /* END MOD 11/01/2024 Author:a.musto@almaviva.it BUG BG-000654*/
-            /* START MOD 18/01/2024 Author:a.musto@almaviva.it BG-000578*/
-            else if (valid.Validazione == 'checkTipologiaCaseField') {
+            /* START MOD 18/01/2024 Author:a.musto@almaviva.it BG-000578*/ else if (valid.Validazione == 'checkTipologiaCaseField') {
                 risultati.add(checkTipologiaCaseField(caseId));
             }
             /* END MOD 18/01/2024 Author:a.musto@almaviva.it BG-000578*/
-            /* START MOD 31/01/2024 Author:a.musto@almaviva.it BG-000663*/
-            else if (valid.Validazione == 'checkCategoriaContrattoSingolarizzazione') {
+            /* START MOD 31/01/2024 Author:a.musto@almaviva.it BG-000663*/ else if (valid.Validazione == 'checkCategoriaContrattoSingolarizzazione') {
                 risultati.add(checkCategoriaContrattoSingolarizzazione(caseId));
             }
-            /* START MOD 31/01/2024 Author:a.musto@almaviva.it BG-000663*/
-            else if (valid.Validazione == 'chiusuraFatturaRateizzazione') {
+            /* START MOD 31/01/2024 Author:a.musto@almaviva.it BG-000663*/ else if (valid.Validazione == 'chiusuraFatturaRateizzazione') {
                 risultati.add(chiusuraFatturaRateizzazione(caseId));
             } else if (valid.Validazione == 'chiusuraNegataEsitoPositivo') {
                 risultati.add(chiusuraNegataEsitoPositivo(caseId));
@@ -185,13 +192,11 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             } else if (valid.Validazione == 'checkScaricoMigrato') {
                 risultati.add(checkScaricoMigrato(caseId));
             }
-            /* START MOD 06/12/2023 Author:a.musto@almaviva.it BUG -> BG-000556*/
-            else if (valid.Validazione == 'bpOrLeadPresenteSulCase') {
+            /* START MOD 06/12/2023 Author:a.musto@almaviva.it BUG -> BG-000556*/ else if (valid.Validazione == 'bpOrLeadPresenteSulCase') {
                 risultati.add(bpOrLeadPresenteSulCase(caseId));
             }
             /* END MOD 06/12/2023 Author:a.musto@almaviva.it */
-            /* START MOD 15/01/2024 Author:a.musto@almaviva.it BUG BG-000651*/
-            else if (valid.Validazione == 'warningTextEleg') {
+            /* START MOD 15/01/2024 Author:a.musto@almaviva.it BUG BG-000651*/ else if (valid.Validazione == 'warningTextEleg') {
                 //Eleggibilità
                 risultati.add(warningTextEleg(caseId, valid.Parametri));
             }
@@ -202,6 +207,8 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 risultati.add(emissioneFatturaRequired(caseId));
             } else if (valid.Validazione == 'checkPECLetteraOnClousure') {
                 risultati.add(checkPECLetteraOnClousure(caseId));
+            }else if (valid.Validazione == 'checkPianoRataStampaPdR') {
+                risultati.add(checkPianoRataStampaPdR(caseId));
             }
             /* END MOD 25/07/2023 Author:a.musto@almaviva.it TSK: Reclamo - Anomalie*/ else if (valid.Validazione == 'checkComuniPerContoTerzi') {
                 //D.M. - Eleggibilità
@@ -254,6 +261,12 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 risultati.add(checkViaUbicazioneImpianto(caseId));
             } else if (valid.Validazione == 'checkImpiantoAttivo') {
                 risultati.add(checkImpiantoAttivo(caseId));
+            } else if (valid.Validazione == 'controlliAccolloDebitoria') {//MMAGNA 20251605
+                risultati.add(controlliAccolloDebitoria(caseId));
+            } else if (valid.Validazione == 'controlliAccolloDebitoriaSC') {//MMAGNA 20251605
+                risultati.add(controlliAccolloDebitoriaSC(caseId));
+            }else if (valid.Validazione == 'checkDataInizio') {
+                risultati.add(checkDataInizio(caseId));
             }
             //[START MOD RM 12/02/2024]  @Author:r.mauriello@almaviva.it @Description: CR Modifiche Controlli Esito
             else if (valid.Validazione == 'checkEsitoNuovoAllaccio') {
@@ -281,6 +294,8 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 risultati.add(checkEsistenzaUbicazioneInsediamento(caseId));
             } else if (valid.Validazione == 'checkStatoImpiantoLiberoNuovoContratto') {
                 risultati.add(checkStatoImpiantoLiberoNuovoContratto(caseId));
+            } else if (valid.Validazione == 'checkLetturaValidator') {
+                risultati.add(checkLetturaValidator(caseId));
             }
             //[START MOD RM 02/05/2024]  @Author:r.mauriello@almaviva.it @Description:BG-001202
             else if (valid.Validazione == 'coerenzaAbitatoUbicazioneImpianto') {
@@ -372,7 +387,7 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         result.put('Validazione', 'chiusuraFatturaRateizzazione');
         caricaCase(caseId);
         if (caso.Esito__c == 'Positivo') {
-            return verificaCampoStringa(caseId, 'AQP_Numero_Piano_Rate__c#null#Compilare il Numero Piano Rate');
+            return verificaCampoStringa(caseId, 'AQP_Numero_Piano_Rata_Testo__c#null#Compilare il Numero Piano Rate');
         }
         result.put('result', 'true');
         return result;
@@ -481,6 +496,95 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         return result;
     }
 
+    //MMAGNA 20250516 START - Voltura
+    Map<String, String> controlliAccolloDebitoria(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('controlliAccolloDebitoria');
+        result.put('Validazione', 'controlliAccolloDebitoria');
+        caricaCase(caseId);
+        if (UserInfo.getUserType() != 'PowerPartner') {
+            //Moroso non valorizzato
+            if (String.isBlank(caso.AQP_Moroso__c)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Il campo Moroso è obbligatorio.');
+            }
+            //Se Moroso = NO allora AccolloDebitoria e DataAccollo devono essere vuoti
+            else if ('NO'.equalsIgnoreCase(caso.AQP_Moroso__c)
+                    && (String.isNotBlank(caso.AQP_AccolloDebitoria__c)
+                    || caso.AQP_DataAccolloDebitoria__c != null)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per i non morosi, i campi Accollo Debitoria e Data Accollo devono rimanere vuoti.');
+            }
+            //Se Moroso = SI allora AccolloDebitoria è obbligatorio
+            else if ('SI'.equalsIgnoreCase(caso.AQP_Moroso__c)
+                    && String.isBlank(caso.AQP_AccolloDebitoria__c)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per i morosi, il campo Accollo Debitoria è obbligatorio.');
+            }
+            //Se AccolloDebitoria = PARZIALE allora DataAccollo è obbligatoria
+            else if ('PARZIALE'.equalsIgnoreCase(caso.AQP_AccolloDebitoria__c)
+                    && caso.AQP_DataAccolloDebitoria__c == null) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per Accollo Debitoria PARZIALE, la Data Accollo (Campo "Dal") è obbligatoria.');
+            }
+            //AccolloDebitoria ≠ PARZIALE allora DataAccollo NON deve essere valorizzata
+            else if (!'PARZIALE'.equalsIgnoreCase(caso.AQP_AccolloDebitoria__c)
+                    && caso.AQP_DataAccolloDebitoria__c != null) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Se Accollo Debitoria non è PARZIALE, la Data Accollo (Campo "Dal") deve rimanere vuota.');
+            } else {
+                result.put('result', 'true');
+            }
+
+            return result;
+        } else {
+            result.put('result', 'true');
+            return result;
+        }
+    }//MMAGNA END 20250516
+
+    Map<String, String> controlliAccolloDebitoriaSC(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('controlliAccolloDebitoriaSC');
+        result.put('Validazione', 'controlliAccolloDebitoriaSC');
+        caricaCase(caseId);
+        if (UserInfo.getUserType() == 'PowerPartner') {
+            if (String.isBlank(caso.AQP_Moroso__c)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Il campo Moroso è obbligatorio.');
+            } else if ('SI'.equalsIgnoreCase(caso.AQP_Moroso__c)
+                    && String.isBlank(caso.AQP_AccolloDebitoria__c)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per i morosi, il campo Accollo Debitoria è obbligatorio.');
+            } else if ('PARZIALE'.equalsIgnoreCase(caso.AQP_AccolloDebitoria__c) || 'NO'.equalsIgnoreCase(caso.AQP_AccolloDebitoria__c)) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per Accollo Debitoria "PARZIALE" o "NO", è necessario riclassificare il case con una tassonomia di “Informazione” e chiuderlo');
+            } else {
+                result.put('result', 'true');
+            }
+        } else {
+            result.put('result', 'true');
+        }
+        return result;
+    }
+
+    Map<String, String> checkDataInizio(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('checkDataInizio');
+        result.put('Validazione', 'checkDataInizio');
+        caricaCase(caseId);
+        if (UserInfo.getUserType() != 'PowerPartner') {
+            if (caso.AQP_Data_Inizio__c == null) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Per poter proseguire è necessario censire la Data Inizio');
+            } else {
+                result.put('result', 'true');
+            }
+        } else {
+            result.put('result', 'true');
+        }
+        return result;
+    }
     Map<String, String> nuovoAllaccioPresenteSulCase(Id caseId) {
         Map<String, String> result = new Map<String, String>();
         System.debug('nuovoAllaccioPresenteSulCase');
@@ -930,16 +1034,19 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         //        result.put('result', 'true');
 
         caricaCase(caseId);
-
+        if(caso.Origin=='WEB' || caso.Origin=='APP'){            
+                result.put('result', 'true');
+                return result;
+        }
         if (caso.ContactId == null) {
             result.put('result', 'false');
             result.put('DescrErrore', 'Referente non valorizzato\n');
         } else {
             result.put('result', 'true');
             AggregateResult[] acr = [
-                SELECT count(id) conta
-                FROM AccountContactRelation
-                WHERE AccountId = :caso.AccountId AND contactId = :caso.ContactId
+                    SELECT count(id) conta
+                    FROM AccountContactRelation
+                    WHERE AccountId = :caso.AccountId AND contactId = :caso.ContactId 
             ];
             Integer conta = (Integer) acr[0].get('conta');
             if (conta == 0) {
@@ -967,6 +1074,165 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             result.put('DescrErrore', 'Il campo Causale Chiusura deve essere valorizzato\n');
         } else {
             result.put('result', 'true');
+        }
+        return result;
+    }
+    Map<String, String> chiusuraCaseVolturaPositiva(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('chiusuraCaseVolturaPositiva');
+        result.put('Validazione', 'chiusuraCaseVolturaPositiva');
+        caricaCase(caseId);
+        if (caso.Esito__c == null) {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Il campo Esito deve essere valorizzato\n');
+            return result;
+        } else if ((caso.Esito__c.equalsIgnoreCase('Positivo'))) {
+            if (caso.AQP_Nuovo_Contratto__c == null) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'E necessario valorizzare il Nuovo Contratto per chiudere il case con esito Positivo');
+                return result;
+            }
+            if (caso.AQP_Contract__c == caso.AQP_Nuovo_Contratto__c) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Errore nella selezione del contratto: scegliere un Nuovo Contratto Uscente diverso dal Contratto Entrante');
+                return result;
+            }
+            if (String.isNotEmpty(caso.AQP_Service_Point__c) && String.isNotEmpty(caso.AQP_Nuovo_Contratto__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c)) {
+                Boolean checkImpianto = caso.AQP_Service_Point__c != caso.AQP_Nuovo_Contratto__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c;
+                if (checkImpianto) {
+                    result.put('result', 'false');
+                    result.put('DescrErrore', 'Errore nella selezione del contratto: l\'impianto presente sul case non corrisponde all\'impianto presente sul Nuovo Contratto inserito');
+                    return result;
+                }
+            } else {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Attenzione non è possibile associare il contratto per mancanza dell\'impianto sul case o dell\'impianto sul Nuovo Contratto');
+                return result;
+            }
+            result.put('result', 'true');
+            return result;
+        } else {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'E necessario valorizzare valorizzare l Esito Positivo per chiudere il case');
+            return result;
+        }
+    }
+    Map<String, String> chiusuraCaseVolturaNegativa(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('chiusuraCaseVolturaNegativa');
+        result.put('Validazione', 'chiusuraCaseVolturaNegativa');
+        caricaCase(caseId);
+        if (caso.Esito__c == null) {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Il campo Esito deve essere valorizzato\n');
+            return result;
+        } else if ((caso.Esito__c.equalsIgnoreCase('Negativo'))) {
+            if (caso.Causale_chiusura__c == null) {
+                result.put('result', 'false');
+                result.put('DescrErrore', 'Il campo Causale Chiusura deve essere valorizzato\n');
+                return result;
+            }
+            result.put('result', 'true');
+            return result;
+        } else {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'E necessario valorizzare valorizzare l Esito Negativo e la causale di chiusura per chiudere il case');
+            return result;
+        }
+    }
+    Map<String, String> chiusuraCasePositiva(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('chiusuraCasePositiva');
+        result.put('Validazione', 'chiusuraCasePositiva');
+        caricaCase(caseId);
+        if (caso.Esito__c == null) {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Il campo Esito deve essere valorizzato con Accolta\n');
+            return result;
+        } else if ((caso.Esito__c.equalsIgnoreCase('Positivo'))) {
+            result.put('result', 'true');
+            return result;
+        } else {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'E necessario valorizzare valorizzare l\'Esito Positivo per chiudere il case');
+            return result;
+        }
+    }
+
+    Map<String, String> checkRateizzazioneValidation(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('checkRateizzazioneValidation');
+        result.put('Validazione', 'checkRateizzazioneValidation');
+        caricaCase(caseId);
+        result.put('result', 'false');
+        result.put('DescrErrore', 'Impossibile verificare la rateizzazione: Case non trovato.');
+        if (caso != null) {
+            List<Fattura__c> fatture = [SELECT Id, AQP_Tipo_PDR__c FROM Fattura__c WHERE Case__c = :caseId AND AQP_CheckedPDR__c = true];
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Nessuna fattura selezionata per il piano di rateizzazione, selezionare almeno una fattura e riprovare');
+            if (fatture.size() > 0) {
+                String codErr = caso.AQP_EsitoAnalisiPDR_CodErr__c;
+                Set<String> codiciUnici = new Set<String>();
+                if (String.isNotBlank(codErr)) {
+                    for (String cod : codErr.split(';')) {
+                        String codTrimmed = cod?.trim();
+                        if (String.isNotBlank(codTrimmed)) {
+                            codiciUnici.add(codTrimmed);
+                        }
+                    }
+                }
+                List<AQP_ErroriSAP_AnalisPDR__mdt> listMsg = [
+                        SELECT AQP_CodiceErrore__c, AQP_Origine__c, AQP_Messaggio__c, AQP_Bloccante__c
+                        FROM AQP_ErroriSAP_AnalisPDR__mdt
+                        WHERE AQP_Origine__c = :caso.Origin AND AQP_CodiceErrore__c IN :codiciUnici AND AQP_Bloccante__c = true LIMIT 1
+                ];
+                Boolean esitoPopolato = listMsg.size() > 0;
+                Boolean esisteAcconto = false;
+                Boolean tutteSenzaAcconto = true;
+                Boolean fattureInMora = caso.AQP_Fatture_in_mora__c;
+                for (Fattura__c f : fatture) {
+                    if (f.AQP_Tipo_PDR__c == 'Acconto') esisteAcconto = true;
+                    //check specifico per senza acconto per eventuali valorizzazioni aggiunte diverse da Acconto
+                    if (f.AQP_Tipo_PDR__c != 'Senza Acconto') tutteSenzaAcconto = false;
+                }
+                // STANDARD
+                if (esitoPopolato || esisteAcconto || fattureInMora) {
+                    if (UserInfo.getUserType() == 'PowerPartner') {
+                        result.put('result', 'false');
+                        result.put('DescrErrore', 'È necessario riclassificare il case con tassonomia informazione e invitare il cliente a recarsi presso le strutture AQP');
+                        return result;
+                    }
+                    if(String.isEmpty(caso.AQP_Tipologia__c)){
+                        result.put('result', 'false');
+                        result.put('DescrErrore', 'Rateizzazione Standard: è necessario censire il campo Tipologia');
+                        return result;
+                    }
+                    result.put('result', 'true');
+                    return result;
+                }
+                // AUTOMATICA
+                else if (tutteSenzaAcconto && !esitoPopolato) {
+                    if(String.isNotEmpty(caso.AQP_Tipologia__c)){
+                        result.put('result', 'false');
+                        result.put('DescrErrore', 'Rateizzazione Automatica: rimuovere la valorizzazione del campo Tipologia');
+                        return result;
+                    }
+                    if (UserInfo.getUserType() != 'PowerPartner') {
+                        if (caso.AQP_Data_Inizio__c == null) {
+                            result.put('result', 'false');
+                            result.put('DescrErrore', 'Rateizzazione Automatica: è necessario censire la Data Inizio');
+                            return result;
+                        }
+                    }
+                    result.put('result', 'true');
+                    return result;
+                }
+                // NON DETERMINABILE
+                else {
+                    result.put('result', 'false');
+                    result.put('DescrErrore', 'Configurazione fatture non coerente: non è possibile determinare se la rateizzazione è Standard o Automatica');
+                }
+            }
         }
         return result;
     }
@@ -1062,9 +1328,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         result.put('Validazione', 'verificaAppuntamento');
         //    caricaCase(caseId);
         AggregateResult[] aggrCase = [
-            SELECT count(Id) contaAppunt
-            FROM AQP_Appuntamento__c
-            WHERE AQP_Stato__c = 'APERTO' AND AQP_Case__c = :caseId
+                SELECT count(Id) contaAppunt
+                FROM AQP_Appuntamento__c
+                WHERE AQP_Stato__c = 'APERTO' AND AQP_Case__c = :caseId
         ];
 
         Integer countAppunt = (Integer) aggrCase[0].get('contaAppunt');
@@ -1106,14 +1372,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         result.put('Validazione', 'esistenzaAltroCaseSuAccount');
         if (!String.isBlank(caso.AccountId)) {
             AggregateResult[] aggrCase = [
-                SELECT count(Id) contaCasi
-                FROM CASE
-                WHERE
-                    AQP_Macrocategoria__c LIKE :String.escapeSingleQuotes(tipoRichiesta)
-                    AND AQP_Categoria__c LIKE :String.escapeSingleQuotes(sottoClasse)
-                    AND AQP_Sottocategoria__c LIKE :String.escapeSingleQuotes(sommario)
-                    AND AccountId = :caso.AccountId
-                    AND Status != :AQP_Constants.CASE_STATO_CHIUSO
+                    SELECT count(Id) contaCasi
+                    FROM CASE
+                    WHERE
+                            AQP_Macrocategoria__c LIKE :String.escapeSingleQuotes(tipoRichiesta)
+                            AND AQP_Categoria__c LIKE :String.escapeSingleQuotes(sottoClasse)
+                            AND AQP_Sottocategoria__c LIKE :String.escapeSingleQuotes(sommario)
+                            AND AccountId = :caso.AccountId
+                            AND Status != :AQP_Constants.CASE_STATO_CHIUSO
             ];
 
             Integer countCase = (Integer) aggrCase[0].get('contaCasi');
@@ -1136,12 +1402,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         result.put('result', 'true');
 
         //START MOD[16/02/2024] r.mauriello@almaviva.it Description: Controllo da skippare per Nuovo Allaccio Figlio
-        List<String> valoriImpiantoMultiplo = new List<String>{ 'IDMA', 'IIMA' };
+        List<String> valoriImpiantoMultiplo = new List<String>{
+                'IDMA', 'IIMA'
+        };
         //Recupero il record di ulteriori dettagli
         List<AQP_Ulteriori_Dettagli__c> ulterioriDettagliAllaccio = [
-            SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c
-            FROM AQP_Ulteriori_Dettagli__c
-            WHERE AQP_Case__c = :caseId
+                SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c
+                FROM AQP_Ulteriori_Dettagli__c
+                WHERE AQP_Case__c = :caseId
         ];
         //** Quando sono in scenario di nuovo allaccio figlio l'ubicazione impianto è creata in automatico > skippo controllo */
         if (!ulterioriDettagliAllaccio.isEmpty()) {
@@ -1186,6 +1454,29 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         }
         return result;
     }
+
+    private Map<String, String> checkPianoRataStampaPdR(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        result.put('Validazione', 'checkPianoRataStampaPdR');
+        result.put('result', 'true');
+        caricaCase(caseId);
+        List<Case> caseList = [
+                SELECT Id
+                FROM Case
+                WHERE
+                        AQP_Processo__c = 'StampaPDR'
+                        AND AQP_Contract__c = :caso.AQP_Contract__c
+                        AND Status != :AQP_Constants.CASE_STATO_CHIUSO
+                        AND AQP_Numero_Piano_Rata_Testo__c =:caso.AQP_Numero_Piano_Rata_Testo__c
+                        AND Id != :caseId
+        ];
+        if(!caseList.isEmpty()){
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Esiste già un altro ticket aperto con la stessa tassonomia e lo stesso piano di rateizzazione.');
+        }
+        return result;
+    }
+
     private Map<String, String> checkUbicazioneImpianto(Id caseId) {
         Map<String, String> result = new Map<String, String>();
         result.put('Validazione', 'checkUbicazioneImpianto');
@@ -1194,12 +1485,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         //List<AQP_Ulteriori_Dettagli__c> ulterioriDettList = [SELECT Id, AQP_Tipo_Somministrazione__c FROM AQP_Ulteriori_Dettagli__c WHERE AQP_Case__c = :caseId LIMIT 1];
 
         //START MOD[16/02/2024] r.mauriello@almaviva.it Description: Controllo da skippare per Nuovo Allaccio Figlio
-        List<String> valoriImpiantoMultiplo = new List<String>{ 'IDMA', 'IIMA' };
+        List<String> valoriImpiantoMultiplo = new List<String>{
+                'IDMA', 'IIMA'
+        };
         //Recupero il record di ulteriori dettagli
         List<AQP_Ulteriori_Dettagli__c> ulterioriDettList = [
-            SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c, AQP_Tipo_Somministrazione__c
-            FROM AQP_Ulteriori_Dettagli__c
-            WHERE AQP_Case__c = :caseId
+                SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c, AQP_Tipo_Somministrazione__c
+                FROM AQP_Ulteriori_Dettagli__c
+                WHERE AQP_Case__c = :caseId
         ];
         //** Quando sono in scenario di nuovo allaccio figlio l'ubicazione impianto è creata in automatico > skippo controllo */
         if (!ulterioriDettList.isEmpty()) {
@@ -1225,8 +1518,8 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                     result.put('result', 'true');
                     return result;
                 } else if (
-                    (ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '0' || ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '4' || ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '2') &&
-                    (ubiImpiantoAggrResultMap.get('Integrato') > 0 || (ubiImpiantoAggrResultMap.get('Idrico')) == 1 && ubiImpiantoAggrResultMap.get('Fognante') > 0)
+                        (ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '0' || ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '4' || ulterioriDettList[0].AQP_Tipo_Somministrazione__c == '2') &&
+                                (ubiImpiantoAggrResultMap.get('Integrato') > 0 || (ubiImpiantoAggrResultMap.get('Idrico')) == 1 && ubiImpiantoAggrResultMap.get('Fognante') > 0)
                 ) {
                     result.put('result', 'true');
                     return result;
@@ -1293,25 +1586,25 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             List<AQP_Ulteriori_Dettagli__c> ulterDettListCaseCorrente = [SELECT Id, AQP_Case__c FROM AQP_Ulteriori_Dettagli__c WHERE AQP_Case__c = :caseId];
             if (!ulterDettListCaseCorrente.isEmpty()) {
                 List<AQP_Ubicazione_Impianto__c> ubiListCaseCorrente = [
-                    SELECT Id, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, AQP_Stradario__c
-                    FROM AQP_Ubicazione_Impianto__c
-                    WHERE AQP_Ulteriori_Dettagli__c = :ulterDettListCaseCorrente[0].Id AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
+                        SELECT Id, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, AQP_Stradario__c
+                        FROM AQP_Ubicazione_Impianto__c
+                        WHERE AQP_Ulteriori_Dettagli__c = :ulterDettListCaseCorrente[0].Id AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
                 ];
                 if (!ubiListCaseCorrente.isEmpty()) {
                     stradarioIdDaControllare = ubiListCaseCorrente[0].AQP_Stradario__c != null ? ubiListCaseCorrente[0].AQP_Stradario__c : null;
                     if (stradarioIdDaControllare != null) {
                         List<Case> caseList = [
-                            SELECT Id, Status, AccountId, RecordTypeId
-                            FROM CASE
-                            WHERE RecordTypeId = :caso.RecordTypeId AND AccountId = :caso.AccountId AND Status != :AQP_Constants.CASE_STATO_CHIUSO AND Id != :caseId
+                                SELECT Id, Status, AccountId, RecordTypeId
+                                FROM CASE
+                                WHERE RecordTypeId = :caso.RecordTypeId AND AccountId = :caso.AccountId AND Status != :AQP_Constants.CASE_STATO_CHIUSO AND Id != :caseId
                         ];
                         if (!caseList.isEmpty()) {
                             List<AQP_Ulteriori_Dettagli__c> ulterDettList = [SELECT Id, AQP_Case__c FROM AQP_Ulteriori_Dettagli__c WHERE AQP_Case__c IN :caseList];
                             if (!ulterDettList.isEmpty()) {
                                 List<AQP_Ubicazione_Impianto__c> ubiImpList = [
-                                    SELECT Id, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, AQP_Stradario__c
-                                    FROM AQP_Ubicazione_Impianto__c
-                                    WHERE AQP_Ulteriori_Dettagli__c IN :ulterDettList AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
+                                        SELECT Id, AQP_Ulteriori_Dettagli__c, AQP_Tipo_Impianto__c, AQP_Stradario__c
+                                        FROM AQP_Ubicazione_Impianto__c
+                                        WHERE AQP_Ulteriori_Dettagli__c IN :ulterDettList AND (AQP_Tipo_Impianto__c = :'Idrico' OR AQP_Tipo_Impianto__c = :'Integrato')
                                 ];
                                 if (!ubiImpList.isEmpty()) {
                                     for (AQP_Ubicazione_Impianto__c ubiImp : ubiImpList) {
@@ -1354,9 +1647,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         Map<String, String> result = new Map<String, String>();
         result.put('Validazione', 'completamentoDatiPresenteEChiuso');
         AggregateResult[] aggrCompletamentoDati = [
-            SELECT count(Id) contaRecordCompletamentoDati
-            FROM AQP_Completamento_Dati__c
-            WHERE AQP_Case__c = :caseId AND AQP_Stato__c = :AQP_Constants.COMPLETAMENTODATI_STATO_CHIUSO
+                SELECT count(Id) contaRecordCompletamentoDati
+                FROM AQP_Completamento_Dati__c
+                WHERE AQP_Case__c = :caseId AND AQP_Stato__c = :AQP_Constants.COMPLETAMENTODATI_STATO_CHIUSO
         ];
 
         Integer countRecCompletamentoDati = (Integer) aggrCompletamentoDati[0].get('contaRecordCompletamentoDati');
@@ -1391,11 +1684,11 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         Map<String, String> result = new Map<String, String>();
         result.put('Validazione', 'contrattoFirmatoCompletamentoDati');
         List<AQP_Appuntamento__c> taskEsitiGeoCall = [
-            SELECT Id, AQP_ContrattoObbligatorio__c
-            FROM AQP_Appuntamento__c
-            WHERE AQP_Case__c = :caseId
-            ORDER BY CreatedDate DESC
-            LIMIT 1
+                SELECT Id, AQP_ContrattoObbligatorio__c
+                FROM AQP_Appuntamento__c
+                WHERE AQP_Case__c = :caseId
+                ORDER BY CreatedDate DESC
+                LIMIT 1
         ];
         List<AQP_Completamento_Dati__c> complDatiList = [SELECT Id, AQP_Contratto_firmato__c FROM AQP_Completamento_Dati__c WHERE AQP_Case__c = :caseId LIMIT 1];
 
@@ -1760,14 +2053,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             result.put('result', 'true');
         } else {
             AggregateResult[] aggrCase = [
-                SELECT count(Id) contaCasi
-                FROM CASE
-                WHERE
-                    AQP_Macrocategoria__c LIKE :String.escapeSingleQuotes(tipoRichiesta)
-                    AND AQP_Categoria__c LIKE :String.escapeSingleQuotes(sottoClasse)
-                    AND AQP_Sottocategoria__c LIKE :String.escapeSingleQuotes(sommario)
-                    AND AQP_Contract__c = :caso.AQP_Contract__c
-                    AND Status != :AQP_Constants.CASE_STATO_CHIUSO
+                    SELECT count(Id) contaCasi
+                    FROM CASE
+                    WHERE
+                            AQP_Macrocategoria__c LIKE :String.escapeSingleQuotes(tipoRichiesta)
+                            AND AQP_Categoria__c LIKE :String.escapeSingleQuotes(sottoClasse)
+                            AND AQP_Sottocategoria__c LIKE :String.escapeSingleQuotes(sommario)
+                            AND AQP_Contract__c = :caso.AQP_Contract__c
+                            AND Status != :AQP_Constants.CASE_STATO_CHIUSO
             ];
 
             Integer countCase = (Integer) aggrCase[0].get('contaCasi');
@@ -1812,8 +2105,8 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                     //Significa che ho messo sul contratto legato al case un comune per contro di terzi
                     result.put('result', 'false');
                     result.put(
-                        'DescrErrore',
-                        'Attenzione! \n' + 'Se la presente richiesta riguarda la componente “fognario” è necessario procedere con le nuove tassonomie “Richiesta Scritta - IA64 - Da utente a comune gestore fogn/dep ”, “Richiesta Scritta - IA65 - Da comune gestore fogn/dep a utente”. \n'
+                            'DescrErrore',
+                            'Attenzione! \n' + 'Se la presente richiesta riguarda la componente “fognario” è necessario procedere con le nuove tassonomie “Richiesta Scritta - IA64 - Da utente a comune gestore fogn/dep ”, “Richiesta Scritta - IA65 - Da comune gestore fogn/dep a utente”. \n'
                     );
                 } else {
                     result.put('result', 'true');
@@ -1878,9 +2171,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
 
         if (!String.isBlank(caso.AQP_Contract__c)) {
             AggregateResult[] aggrCase = [
-                SELECT count(Id) contaCasi
-                FROM CASE
-                WHERE RecordTypeId = :recordTypeCaseDaVerificareDevName AND AQP_Contract__c = :caso.AQP_Contract__c AND Status != :AQP_Constants.CASE_STATO_CHIUSO AND Id != :caseId AND Id != :caso.parentId
+                    SELECT count(Id) contaCasi
+                    FROM CASE
+                    WHERE RecordTypeId = :recordTypeCaseDaVerificareDevName AND AQP_Contract__c = :caso.AQP_Contract__c AND Status != :AQP_Constants.CASE_STATO_CHIUSO AND Id != :caseId AND Id != :caso.parentId
             ];
 
             Integer countCase = (Integer) aggrCase[0].get('contaCasi');
@@ -1909,74 +2202,75 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         if (!casoCaricato) {
             System.debug('caricaCase Riuscito');
             caso = [
-                SELECT
-                    Id,
-                    AQP_Case_creato_automaticamente__c,
-                    AQP_Abitato__c,
-                    AQP_DataRispostaScrittaSend__c,
-                    AQP_CA_Uscente__r.ParentId,
-                    AQP_CA_Uscente__c,
-                    AQP_BP_Uscente__c,
-                    ParentId,
-                    Status,
-                    AQP_Processo__c,
-                    AQP_MCubi__c,
-                    AQP_ContrattoOriginario__c,
-                    AQP_Lettura_Illegibile__c,
-                    Description,
-                    AccountId,
-                    AQP_BillingAccount__c,
-                    AQP_BillingAccount__r.ParentId,
-                    AQP_Contract__c,
-                    ContactId,
-                    AQP_Lead__c,
-                    Esito__c,
-                    Causale_chiusura__c,
-                    AQP_Macrocategoria__c,
-                    AQP_Categoria__c,
-                    AQP_Sottocategoria__c,
-                    AQP_Contrattualizzato__c,
-                    AQP_Data_richiesta__c,
-                    AQP_Tassonomia__r.Verbale__c,
-                    AQP_Data_Invio_Parere__c,
-                    AQP_Tipologia_Autorizzazione__c,
-                    AQP_Stato_Richiesta_Autorizzazione__c,
-                    AQP_Num_Autorizzazione_Sca__c,
-                    AQP_Oneri_da_addebitare__c,
-                    AQP_Indirizzo_Ubicazione__City__s,
-                    AQP_Indirizzo_Ubicazione__CountryCode__s,
-                    AQP_Numero_m3_richiesti__c,
-                    AQP_Indirizzo_Ubicazione__PostalCode__s,
-                    AQP_Indirizzo_Ubicazione__StateCode__s,
-                    AQP_Indirizzo_Ubicazione__Street__s,
-                    AQP_Preventivo_inviato__c,
-                    AQP_Preventivo_firmato__c,
-                    AQP_Lavori_completati__c,
-                    AQP_Service_Point__c,
-                    AQP_Pagamento_avvenuto__c,
-                    AQP_Data_PEC_A_Comune_IA64__c,
-                    AQP_Data_Ricezione_PEC_Da_Comune_IA65__c,
-                    AQP_Data_Invio_Pec_Cliente_IA65__c,
-                    AQP_Service_Point__r.vlocity_cmt__PremisesId__c,
-                    AQP_Emissione_Fattura_di_rettifica__c,
-                    AQP_Data_Invio_Preventivo__c,
-                    AQP_Data_preventivo__c,
-                    AQP_checkPECLetteraAttached__c,
-                    RecordTypeId,
-                    AQP_Contatore_Accessibile__c,
-                    AQP_Data_esecuzione_appuntamento__c,
-                    AQP_Data_appuntamento_concordato__c,
-                    AQP_Email_Ricontatto__c,
-                    AQP_Email_di_ricontatto_non_disponibile__c,
-                    AQP_Migrato__c,
-                    Parent.AQP_Migrato__c,
-                    AQP_Digitare_fatture_SD__c,
-                    AQP_Tipologia__c,
-                    AQP_Contract__r.AQP_Categoria_tariffa__c,
-                    AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
-                    AQP_Stato_Preventivo__c
-                FROM CASE
-                WHERE Id = :caseId AND Status != :AQP_Constants.CASE_STATO_CHIUSO
+                    SELECT
+                            Id,
+                            AQP_Case_creato_automaticamente__c,
+                            AQP_Abitato__c,
+                            AQP_DataRispostaScrittaSend__c,
+                            AQP_CA_Uscente__r.ParentId,
+                            AQP_CA_Uscente__c,
+                            AQP_BP_Uscente__c,
+                            ParentId,
+                            Status,
+                            AQP_Processo__c,
+                            AQP_MCubi__c,
+                            AQP_ContrattoOriginario__c,
+                            AQP_Lettura_Illegibile__c,
+                            Description,
+                            AccountId,
+                            AQP_BillingAccount__c,
+                            AQP_BillingAccount__r.ParentId,
+                            AQP_Contract__c,
+                            ContactId,
+                            AQP_Lead__c,
+                            Esito__c,
+                            Causale_chiusura__c,
+                            AQP_Macrocategoria__c,
+                            AQP_Categoria__c,
+                            AQP_Sottocategoria__c,
+                            AQP_Contrattualizzato__c,
+                            AQP_Data_richiesta__c,
+                            AQP_Tassonomia__r.Verbale__c,
+                            AQP_Data_Invio_Parere__c,
+                            AQP_Tipologia_Autorizzazione__c,
+                            AQP_Stato_Richiesta_Autorizzazione__c,
+                            AQP_Num_Autorizzazione_Sca__c,
+                            AQP_Oneri_da_addebitare__c,
+                            AQP_Indirizzo_Ubicazione__City__s,
+                            AQP_Indirizzo_Ubicazione__CountryCode__s,
+                            AQP_Numero_m3_richiesti__c,
+                            AQP_Indirizzo_Ubicazione__PostalCode__s,
+                            AQP_Indirizzo_Ubicazione__StateCode__s,
+                            AQP_Indirizzo_Ubicazione__Street__s,
+                            AQP_Preventivo_inviato__c,
+                            AQP_Preventivo_firmato__c,
+                            AQP_Lavori_completati__c,
+                            AQP_Service_Point__c,
+                            AQP_Pagamento_avvenuto__c,
+                            AQP_Data_PEC_A_Comune_IA64__c,
+                            AQP_Data_Ricezione_PEC_Da_Comune_IA65__c,
+                            AQP_Data_Invio_Pec_Cliente_IA65__c,
+                            AQP_Service_Point__r.vlocity_cmt__PremisesId__c,
+                            AQP_Emissione_Fattura_di_rettifica__c,
+                            AQP_Data_Invio_Preventivo__c,
+                            AQP_Data_preventivo__c,
+                            AQP_checkPECLetteraAttached__c,
+                            RecordTypeId,
+                            AQP_Contatore_Accessibile__c,
+                            AQP_Data_esecuzione_appuntamento__c,
+                            AQP_Data_appuntamento_concordato__c,
+                            AQP_Email_Ricontatto__c,
+                            AQP_Email_di_ricontatto_non_disponibile__c,
+                            AQP_Migrato__c,
+                            Parent.AQP_Migrato__c,
+                            AQP_Digitare_fatture_SD__c,
+                            AQP_Tipologia__c,
+                            AQP_Contract__r.AQP_Categoria_tariffa__c,
+                            AQP_Contract__r.AQP_Operando_AF_NUMCO__c,
+                            AQP_Moroso__c, AQP_AccolloDebitoria__c, AQP_DataAccolloDebitoria__c,//MMAGNA 20251605 - Voltura
+                            AQP_Stato_Preventivo__c, AQP_Matricola_Contatore_Sub__c, AQP_Causale_Rilevazione_Lettura__c, AQP_Nuovo_Contratto__c, AQP_Nuovo_Contratto__r.AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_EsitoAnalisiPDR_CodErr__c,AQP_Numero_Piano_Rata_Testo__c,Origin,AQP_Fatture_in_mora__c,AQP_Data_Inizio__c
+                    FROM CASE
+                    WHERE Id = :caseId AND Status != :AQP_Constants.CASE_STATO_CHIUSO
             ];
             casoCaricato = true;
         }
@@ -2079,16 +2373,16 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
 
         if (!String.isBlank(caso.AQP_Contract__c)) {
             AggregateResult[] aggrCase = [
-                SELECT count(Id) contaCasi
-                FROM CASE
-                WHERE
-                    (RecordTypeId = :AQP_Constants.INNOVAZIONE_CON_PREVENTIVO_RECORDTYPEID
-                    OR RecordTypeId = :AQP_Constants.INNOVAZIONE_SENZA_PREVENTIVO_RECORDTYPEID
-                    OR RecordTypeId = :AQP_Constants.INNOVAZIONE_CON_VOLTURA_RECORDTYPEID)
-                    AND AQP_Contract__c = :caso.AQP_Contract__c
-                    AND Status != :AQP_Constants.CASE_STATO_CHIUSO
-                    AND Id != :caseId
-                    AND Id != :caso.parentId
+                    SELECT count(Id) contaCasi
+                    FROM CASE
+                    WHERE
+                            (RecordTypeId = :AQP_Constants.INNOVAZIONE_CON_PREVENTIVO_RECORDTYPEID
+                            OR RecordTypeId = :AQP_Constants.INNOVAZIONE_SENZA_PREVENTIVO_RECORDTYPEID
+                            OR RecordTypeId = :AQP_Constants.INNOVAZIONE_CON_VOLTURA_RECORDTYPEID)
+                            AND AQP_Contract__c = :caso.AQP_Contract__c
+                            AND Status != :AQP_Constants.CASE_STATO_CHIUSO
+                            AND Id != :caseId
+                            AND Id != :caso.parentId
             ];
             Integer countCase = (Integer) aggrCase[0].get('contaCasi');
             if (countCase > 0) {
@@ -2303,20 +2597,20 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         Map<String, String> result = new Map<String, String>();
         try {
             List<Case> caseDaTicketList = [
-                SELECT id, AQP_Impianto_Padre__c, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
-                FROM Case
-                WHERE Id = :caseId
-                LIMIT 1
+                    SELECT id, AQP_Impianto_Padre__c, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
+                    FROM Case
+                    WHERE Id = :caseId
+                    LIMIT 1
             ];
 
             //Il sistema verificherà che il case di nuovo allaccio inserito dall’operatore abbia:
             if (!caseDaTicketList.isEmpty()) {
                 if (caseDaTicketList.get(0).ParentId != null) {
                     List<Case> caseNuovoAllaccioCorrelato = [
-                        SELECT id, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
-                        FROM Case
-                        WHERE Id = :caseDaTicketList.get(0).ParentId
-                        LIMIT 1
+                            SELECT id, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
+                            FROM Case
+                            WHERE Id = :caseDaTicketList.get(0).ParentId
+                            LIMIT 1
                     ];
                     if (!caseNuovoAllaccioCorrelato.isEmpty()) {
                         //*Controllo 1 Tassonomia Nuovo Allaccio
@@ -2352,9 +2646,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 else if (caseDaTicketList.get(0).AQP_Impianto_Padre__c != null) {
                     //*CERCO SE IMPIANTO PADRE HA TICKET
                     List<Case> ticketImpiantoPadreList = [
-                        SELECT Id, CaseNumber
-                        FROM Case
-                        WHERE AQP_Service_Point__c = :caseDaTicketList.get(0).AQP_Impianto_Padre__c AND AQP_Processo__c = :AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO AND Status = :AQP_Constants.CASE_STATO_CHIUSO AND AQP_Abitato__c = :caseDaTicketList.get(0).AQP_Abitato__c
+                            SELECT Id, CaseNumber
+                            FROM Case
+                            WHERE AQP_Service_Point__c = :caseDaTicketList.get(0).AQP_Impianto_Padre__c AND AQP_Processo__c = :AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO AND Status = :AQP_Constants.CASE_STATO_CHIUSO AND AQP_Abitato__c = :caseDaTicketList.get(0).AQP_Abitato__c
                     ];
 
                     if (!ticketImpiantoPadreList.isEmpty()) {
@@ -2383,12 +2677,14 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
     //[START MOD RM 15/02/2024]  @Author:r.mauriello@almaviva.it @Description: Validazione per verificare i valori di ult dettagli allaccio figlio
     Map<String, String> checkCasePadreNuovoAllaccioFiglio(Id caseId) {
         Map<String, String> result = new Map<String, String>();
-        List<String> valoriImpiantoMultiplo = new List<String>{ 'IDMA', 'IIMA' };
+        List<String> valoriImpiantoMultiplo = new List<String>{
+                'IDMA', 'IIMA'
+        };
         //Recupero il record di ulteriori dettagli
         List<AQP_Ulteriori_Dettagli__c> ulterioriDettagliAllaccio = [
-            SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c, AQP_Case__r.Parent.AQP_Abitato__c, AQP_Case__r.AQP_Abitato__c, AQP_Case__r.Parent.Status
-            FROM AQP_Ulteriori_Dettagli__c
-            WHERE AQP_Case__c = :caseId
+                SELECT Id, AQP_Desc_Tipo_Impianto__c, AQP_Case__r.ParentId, AQP_Case__r.Parent.AQP_Processo__c, AQP_Case__r.Parent.AQP_Service_Point__c, AQP_Case__r.Parent.AQP_Abitato__c, AQP_Case__r.AQP_Abitato__c, AQP_Case__r.Parent.Status
+                FROM AQP_Ulteriori_Dettagli__c
+                WHERE AQP_Case__c = :caseId
         ];
 
         if (!ulterioriDettagliAllaccio.isEmpty()) {
@@ -2397,8 +2693,8 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
                 if (ulterioriDettagliAllaccio[0].AQP_Case__r.ParentId != null) {
                     //*Condizione 2 - Verifico se il ticket associato è di nuovo allaccio chiuso e service point presente
                     if ((ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO) || ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) || ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase('Nuova Somministrazione')) &&
-                        ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Service_Point__c != null &&
-                        ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.Status.equalsIgnoreCase(AQP_Constants.CASE_STATO_CHIUSO)
+                            ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Service_Point__c != null &&
+                            ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.Status.equalsIgnoreCase(AQP_Constants.CASE_STATO_CHIUSO)
                     ) {
                         List<vlocity_cmt__ServicePoint__c> impiantiFigliList = [SELECT id, AQP_Stato__c FROM vlocity_cmt__ServicePoint__c WHERE AQP_Impianto_Padre__c = :ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Service_Point__c AND AQP_Stato__c = :AQP_Constants.IMPIANTO_STATO_LIBERO];
                         if (!impiantiFigliList.isEmpty() || ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase(AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO_MIGRATO) || ulterioriDettagliAllaccio[0].AQP_Case__r.Parent.AQP_Processo__c.equalsIgnoreCase('Nuova Somministrazione')) {
@@ -2434,20 +2730,20 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
     Map<String, String> checkCasePadreNuovoAllaccioFiglioStepBackOffice(Id caseId) {
         Map<String, String> result = new Map<String, String>();
         List<Case> caseDaTicketList = [
-            SELECT id, AQP_Case_Nuovo_Allaccio__c, AQP_Impianto_Padre__c, AQP_Service_Point__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c, Parent.AQP_Service_Point__c, Parent.AQP_Processo__c
-            FROM Case
-            WHERE Id = :caseId
-            LIMIT 1
+                SELECT id, AQP_Case_Nuovo_Allaccio__c, AQP_Impianto_Padre__c, AQP_Service_Point__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c, Parent.AQP_Service_Point__c, Parent.AQP_Processo__c
+                FROM Case
+                WHERE Id = :caseId
+                LIMIT 1
         ];
 
         //Il sistema verificherà che il case di nuovo allaccio inserito dall’operatore abbia:
         if (!caseDaTicketList.isEmpty()) {
             if (caseDaTicketList.get(0).ParentId != null) {
                 List<Case> caseNuovoAllaccioCorrelato = [
-                    SELECT id, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
-                    FROM Case
-                    WHERE Id = :caseDaTicketList.get(0).ParentId
-                    LIMIT 1
+                        SELECT id, AQP_Case_Nuovo_Allaccio__c, ParentId, AQP_Abitato__c, AQP_Processo__c, Status, AQP_Service_Point__r.AQP_Stato__c
+                        FROM Case
+                        WHERE Id = :caseDaTicketList.get(0).ParentId
+                        LIMIT 1
                 ];
                 if (!caseNuovoAllaccioCorrelato.isEmpty()) {
                     //*Controllo 1 Tassonomia Nuovo Allaccio
@@ -2494,9 +2790,9 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             else if (caseDaTicketList.get(0).AQP_Impianto_Padre__c != null) {
                 //*CERCO SE IMPIANTO PADRE HA TICKET
                 List<Case> ticketImpiantoPadreList = [
-                    SELECT Id, CaseNumber
-                    FROM Case
-                    WHERE AQP_Service_Point__c = :caseDaTicketList.get(0).AQP_Impianto_Padre__c AND AQP_Processo__c = :AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO AND Status = :AQP_Constants.CASE_STATO_CHIUSO AND AQP_Abitato__c = :caseDaTicketList.get(0).AQP_Abitato__c
+                        SELECT Id, CaseNumber
+                        FROM Case
+                        WHERE AQP_Service_Point__c = :caseDaTicketList.get(0).AQP_Impianto_Padre__c AND AQP_Processo__c = :AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO AND Status = :AQP_Constants.CASE_STATO_CHIUSO AND AQP_Abitato__c = :caseDaTicketList.get(0).AQP_Abitato__c
                 ];
 
                 if (!ticketImpiantoPadreList.isEmpty()) {
@@ -2572,6 +2868,22 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
         }
     }
 
+    Map<String, String> checkSCMT(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        System.debug('checkSCMT');
+        result.put('Validazione', 'checkSCMT');
+        List<AQP_Scheda_Manutenzione_Impianto_Tronchi__c> smitList = [SELECT Id, AQP_Stato__c, AQP_Case__c FROM AQP_Scheda_Manutenzione_Impianto_Tronchi__c WHERE AQP_Stato__c = 'Chiuso' AND AQP_Case__c = :caseId];
+        if (smitList.isEmpty()) {
+            result.put('result', 'false');
+            result.put('DescrErrore', 'Attenzione, non è possibile avanzare allo step successivo senza aver generato la Scheda Manutenzione');
+            return result;
+        } else {
+            result.put('result', 'true');
+            return result;
+        }
+    }
+
+
     //[START MOD RM 08/03/2024]  @Author:r.mauriello@almaviva.it @Description: BG-001082 - Gestione nuovo allaccio/Nuovo Contratto
     // NUOVO CONTRATTO A MANO PUO' ESSERE APERTO SOLO SU IMPIANTO PADRE
     Map<String, String> checkTicketNuovoContrattoManuale(Id caseId) {
@@ -2631,7 +2943,27 @@ global with sharing class AQP_ApexEngineValidation implements vlocity_cmt.Vlocit
             return validationResultHandler(result, false, 'Si è verificato un problema nel controllo checkStatoImpiantoLiberoNuovoContratto');
         }
     }
+    Map<String, String> checkLetturaValidator(Id caseId) {
+        Map<String, String> result = new Map<String, String>();
+        try {
+            System.debug('checkLetturaValidator');
+            result.put('Validazione', 'checkLetturaValidator');
+            List<Case> caseList = [SELECT Id, AQP_Matricola_Contatore_Volt__c, AQP_Lettura_Volt__c, AQP_Service_Point__r.AQP_Codice_Impianto__c FROM Case WHERE Id = :caseId];
+            if (!caseList.isEmpty()) {
+                if (String.isNotEmpty(caseList[0].AQP_Matricola_Contatore_Volt__c) && String.isNotEmpty(caseList[0].AQP_Lettura_Volt__c) && caseList[0].AQP_Service_Point__r != null && String.isNotEmpty(caseList[0].AQP_Service_Point__r.AQP_Codice_Impianto__c) && caseList[0].AQP_Matricola_Contatore_Volt__c.length() == 8) {
+                    return validationResultHandler(result, true, null);
+                } else {
+                    return validationResultHandler(result, false, 'Per poter eseguire correttamente la verifica della lettura è necessario che siano valorizzati i campi Lettura Volt, Matricola Contatore Volt (8 caratteri) e che al Case sia associato un impianto.');
+                }
+            } else {
+                return validationResultHandler(result, false, 'Si è verificato un problema nel recuperare il ticket in checkLetturaValidator');
+            }
 
+        } catch (Exception e) {
+            System.debug('Exception : ' + e.getMessage() + ' at line : ' + e.getLineNumber());
+            return validationResultHandler(result, false, 'Si è verificato un problema nel controllo checkLetturaValidator');
+        }
+    }
     //[START MOD RM 22/04/2024]  @Author:r.mauriello@almaviva.it @Description:Controllo esistenza record ubicazione insediamento
     Map<String, String> checkEsistenzaUbicazioneInsediamento(Id caseId) {
         Map<String, String> result = new Map<String, String>();
