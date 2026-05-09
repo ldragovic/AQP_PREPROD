@@ -15,7 +15,7 @@ $header = @{
 }
 
 $expirationDate = (Get-Date).ToUniversalTime().AddMinutes(10)
-$exp = [math]::Floor([DateTimeOffset]$expirationDate).ToUnixTimeSeconds()
+$exp = ([DateTimeOffset]$expirationDate).ToUnixTimeSeconds()
 
 $payload = @{
     iss = $consumerKey
