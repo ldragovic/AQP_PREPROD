@@ -27,6 +27,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Migratore Community Imprese")
     parser.add_argument("--input", default=str(DEFAULT_INPUT_FILE))
     parser.add_argument("--target-org", default="l.dragovic@aqp.it.preprod")
+    parser.add_argument("--auth-mode", choices=["sf", "jwt"], default="sf")
     parser.add_argument(
         "--phase",
         choices=[
@@ -63,8 +64,7 @@ def phase0_account_lookup(target_org: str, source_rows: List[base.SourceRow]) ->
             "FROM Account "
             f"WHERE AQP_Business_Partner__c IN ({quoted})"
         )
-        response = base.sf_json(["data", "query", "--target-org", target_org, "--query", query])
-        records = response.get("result", {}).get("records", [])
+        records = base.query_soql(target_org, query)
         records_found += len(records)
         for record in records:
             bp = (record.get("AQP_Business_Partner__c") or "").strip()

@@ -51,6 +51,11 @@ Lo script supporta gli stessi argomenti del migratore Privati:
 - `--target-org`
   Default: `l.dragovic@aqp.it.preprod`
 
+- `--auth-mode`
+  Valori ammessi:
+  - `sf`
+  - `jwt`
+
 - `--phase`
   Valori ammessi:
   - `phase0`
@@ -71,6 +76,35 @@ Lo script supporta gli stessi argomenti del migratore Privati:
 Modalita' di default:
 
 - `phase1-test`
+
+## Autenticazione
+
+Lo script supporta 2 modalita':
+
+- `--auth-mode sf`
+  usa la sessione Salesforce CLI dell'org indicata da `--target-org`
+
+- `--auth-mode jwt`
+  usa autenticazione JWT per la produzione senza login `sf` interattivo
+
+In modalita' `jwt` il token viene ottenuto e rinnovato tramite:
+
+- `MIGRATION-TOOL/refreshTokenPROD.ps1`
+
+Comportamento pratico della modalita' `jwt`:
+
+1. il migrator invoca `refreshTokenPROD.ps1`
+2. lo script PowerShell genera un JWT firmato a runtime
+3. chiama `/services/oauth2/token`
+4. restituisce `accessToken` e `instanceUrl`
+5. il migrator aggiorna le credenziali in memoria
+
+Note importanti:
+
+- non viene piu' usata una JWT assertion statica hardcoded
+- il refresh e' proattivo durante il run, soprattutto sui chunk User
+- il retry su `INVALID_SESSION_ID` resta comunque attivo
+- in modalita' `jwt`, per la Prod, `--target-org` non e' necessario per autenticarsi
 
 ## Costanti applicative fissate nel codice
 
@@ -300,6 +334,12 @@ python MIGRATION-TOOL/scripts/migrator_imprese.py --phase phase1-test --limit 5 
 python MIGRATION-TOOL/scripts/migrator_imprese.py --phase all --input <file.csv>
 ```
 
+### Esecuzione completa in produzione con JWT
+
+```bash
+python MIGRATION-TOOL/scripts/migrator_imprese.py --auth-mode jwt --phase all --input <file.csv>
+```
+
 ### Ripartenza da Contact gia' creati
 
 ```bash
@@ -312,6 +352,12 @@ python MIGRATION-TOOL/scripts/migrator_imprese.py --phase resume-phase23 --input
 python MIGRATION-TOOL/scripts/migrator_imprese.py --phase resume-poll --job-id <bulkJobId> --input <file.csv>
 ```
 
+### Ripresa polling di un job bulk in produzione con JWT
+
+```bash
+python MIGRATION-TOOL/scripts/migrator_imprese.py --auth-mode jwt --phase resume-poll --job-id <bulkJobId> --input <file.csv>
+```
+
 ## Cosa controllare sempre prima di lanciare il migratore
 
 1. il CSV sia separato da `;`
@@ -319,7 +365,8 @@ python MIGRATION-TOOL/scripts/migrator_imprese.py --phase resume-poll --job-id <
 3. `ACCOUNTID` contenga il Business Partner e non un Salesforce Id
 4. il file contenga solo anagrafiche `Impresa`
 5. la org target sia quella corretta
-6. esista autenticazione `sf` valida verso la org
+6. esista autenticazione `sf` valida verso la org se usi `--auth-mode sf`
+7. `MIGRATION-TOOL/refreshTokenPROD.ps1` e il certificato PFX siano presenti se usi `--auth-mode jwt`
 
 ## Sintesi finale
 

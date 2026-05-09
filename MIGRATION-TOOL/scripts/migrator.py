@@ -61,6 +61,12 @@ POLL_TIMEOUT_SECONDS = 6 * 3600  # 6 hours — graceful exit, not crash
 BULK_CHUNK_SIZE = 10_000
 USER_BULK_CHUNK_SIZE = 200  # User inserts use smaller chunks to avoid Bulk API timeout
 PHASE0_QUERY_CHUNK_SIZE = 200
+JWT_REFRESH_SECONDS = 15 * 60
+DEFAULT_API_VERSION = "66.0"
+
+# Production-only JWT auth reused from Token refresh design.
+AUTH_MODE = "sf"
+JWT_REFRESH_SCRIPT = BASE_DIR.parent / "refreshTokenPROD.ps1"
 
 # ── CSV header constants ──────────────────────────────────────────────────────
 
@@ -103,6 +109,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Migratore Community Privati")
     parser.add_argument("--input", default=str(INPUT_DIR / "Privati_refactoredCSV_test.csv"))
     parser.add_argument("--target-org", default="l.dragovic@aqp.it.preprod")
+    parser.add_argument("--auth-mode", choices=["sf", "jwt"], default="sf")
     parser.add_argument(
         "--phase",
         choices=[
@@ -221,6 +228,11 @@ def build_source_by_row(source_rows: List[SourceRow]) -> Dict[str, SourceRow]:
     return {str(row.row_index): row for row in source_rows}
 
 
+def configure_auth_mode(auth_mode: str) -> None:
+    global AUTH_MODE
+    AUTH_MODE = auth_mode
+
+
 # ── Salesforce CLI / REST ──────────────────────────────────────────────────────
 
 def sf_json(args: List[str]) -> Dict[str, object]:
@@ -231,14 +243,67 @@ def sf_json(args: List[str]) -> Dict[str, object]:
     return json.loads(result.stdout)
 
 
+def get_jwt_org_credentials() -> Dict[str, str]:
+    command = [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        str(JWT_REFRESH_SCRIPT),
+    ]
+    result = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=str(BASE_DIR.parent),
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or result.stdout.strip() or "JWT refresh script failed")
+    payload = json.loads(result.stdout.strip())
+    return {
+        "accessToken": payload["accessToken"],
+        "instanceUrl": payload["instanceUrl"],
+        "apiVersion": DEFAULT_API_VERSION,
+        "targetOrg": "JWT_PROD",
+        "authMode": "jwt",
+        "lastRefreshTs": time.time(),
+    }
+
+
 def get_org_credentials(target_org: str) -> Dict[str, str]:
+    if AUTH_MODE == "jwt":
+        return get_jwt_org_credentials()
     result = sf_json(["org", "display", "--target-org", target_org]).get("result", {})
     return {
         "accessToken": result["accessToken"],
         "instanceUrl": result["instanceUrl"],
         "apiVersion": result["apiVersion"],
         "targetOrg": target_org,
+        "authMode": "sf",
+        "lastRefreshTs": time.time(),
     }
+
+
+def refresh_credentials_if_needed(credentials: Dict[str, str], *, force: bool = False) -> Dict[str, str]:
+    auth_mode = credentials.get("authMode", "sf")
+    if auth_mode != "jwt":
+        return credentials
+    last_refresh = float(credentials.get("lastRefreshTs", 0))
+    if not force and time.time() - last_refresh < JWT_REFRESH_SECONDS:
+        return credentials
+    refreshed = get_jwt_org_credentials()
+    credentials.update(refreshed)
+    return credentials
+
+
+def query_soql(target_org: str, query: str) -> List[Dict[str, object]]:
+    if AUTH_MODE == "jwt":
+        credentials = get_org_credentials(target_org)
+        return query_all_records(credentials, query)
+    response = sf_json(["data", "query", "--target-org", target_org, "--query", query])
+    return response.get("result", {}).get("records", [])
 
 
 def rest_request(
@@ -250,6 +315,7 @@ def rest_request(
     accept: str = "application/json",
     retry_on_invalid_session: bool = True,
 ) -> str:
+    refresh_credentials_if_needed(credentials)
     url = f"{credentials['instanceUrl']}{request_path}"
     headers = {"Authorization": f"Bearer {credentials['accessToken']}", "Accept": accept}
     if content_type:
@@ -377,6 +443,7 @@ def poll_bulk_job(credentials: Dict[str, str], job_id: str, timeout: int = POLL_
     started = time.time()
     poll_count = 0
     while True:
+        refresh_credentials_if_needed(credentials)
         status = rest_json(credentials, "GET", f"/services/data/v{api}/jobs/ingest/{job_id}")
         state = status.get("state", "")
         poll_count += 1
@@ -403,6 +470,7 @@ def bulk_insert(
     csv_path: Path,
     job_created_hook: Callable[[str], None] | None = None,
 ) -> Dict[str, str]:
+    refresh_credentials_if_needed(credentials, force=True)
     api = credentials["apiVersion"]
     job = rest_json(
         credentials,
@@ -497,8 +565,7 @@ def phase0_account_lookup(target_org: str, source_rows: List[SourceRow]) -> Tupl
             "FROM Account "
             f"WHERE AQP_Business_Partner__c IN ({quoted})"
         )
-        response = sf_json(["data", "query", "--target-org", target_org, "--query", query])
-        records = response.get("result", {}).get("records", [])
+        records = query_soql(target_org, query)
         records_found += len(records)
         for record in records:
             bp = (record.get("AQP_Business_Partner__c") or "").strip()
@@ -1284,6 +1351,7 @@ def run_resume_poll(
 
 def run() -> None:
     args = parse_args()
+    configure_auth_mode(args.auth_mode)
     ensure_dirs()
 
     if args.phase == "resume-poll":
