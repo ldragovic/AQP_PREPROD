@@ -182,9 +182,9 @@ public without sharing class AQP_WizardAnagraficaController {
     @AuraEnabled
     public static List<vlocity_cmt__Premises__c> getAllAddressByBP(String bpId) {
         List<Account> aList = [
-            SELECT Id, vlocity_cmt__PremisesId__c, Parent.vlocity_cmt__PremisesId__c, Parent.AQP_Indirizzo_Fatturazione__City__s, Parent.AQP_Indirizzo_Residenza__CountryCode__s, Parent.AQP_Indirizzo_Fatturazione__PostalCode__s, Parent.AQP_Indirizzo_Fatturazione__StateCode__s, Parent.AQP_Indirizzo_Fatturazione__Street__s
-            FROM Account
-            WHERE Id = :bpId OR ParentId = :bpId
+                SELECT Id, vlocity_cmt__PremisesId__c, Parent.vlocity_cmt__PremisesId__c, Parent.AQP_Indirizzo_Fatturazione__City__s, Parent.AQP_Indirizzo_Residenza__CountryCode__s, Parent.AQP_Indirizzo_Fatturazione__PostalCode__s, Parent.AQP_Indirizzo_Fatturazione__StateCode__s, Parent.AQP_Indirizzo_Fatturazione__Street__s
+                FROM Account
+                WHERE Id = :bpId OR ParentId = :bpId
         ];
 
         List<String> prmIdList = new List<String>();
@@ -238,15 +238,15 @@ public without sharing class AQP_WizardAnagraficaController {
         }
         if (skipContractCessati.indexOf(rt) >= 0) {
             contractList = [
-                SELECT Id, AQP_Numero_Contratto__c, AQP_Stato_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name,Status
-                FROM Contract
-                WHERE AQP_CustomerAccount__c = :accountBP.Id AND AQP_Stato_Contratto__c != '05'
+                    SELECT Id, AQP_Numero_Contratto__c, AQP_Stato_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name,Status
+                    FROM Contract
+                    WHERE AQP_CustomerAccount__c = :accountBP.Id AND AQP_Stato_Contratto__c != '05'
             ];
         } else {
             contractList = [
-                SELECT Id, AQP_Numero_Contratto__c, AccountId, AQP_Stato_Contratto__c, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__c, AQP_Asset__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c,Status
-                FROM Contract
-                WHERE AQP_CustomerAccount__c = :accountBP.Id
+                    SELECT Id, AQP_Numero_Contratto__c, AccountId, AQP_Stato_Contratto__c, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__c, AQP_Asset__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c,Status
+                    FROM Contract
+                    WHERE AQP_CustomerAccount__c = :accountBP.Id
             ]; //La query dovrebbe ritornare un singolo risultato;
         }
 
@@ -439,30 +439,30 @@ public without sharing class AQP_WizardAnagraficaController {
                         List<String> listaUsi = appComuni[0].AQP_Uso_Servizio__c.split(';');
                         if (skipContractCessati.indexOf(rt) >= 0) {
                             contractList = [
-                                SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
-                                FROM Contract
-                                WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Stato_Contratto__c != '05' AND AQP_Uso_Servizio__c IN :listaUsi
+                                    SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                    FROM Contract
+                                    WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Stato_Contratto__c != '05' AND AQP_Uso_Servizio__c IN :listaUsi
                             ];
                         } else {
                             contractList = [
-                                SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
-                                FROM Contract
-                                WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Uso_Servizio__c IN :listaUsi
+                                    SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                    FROM Contract
+                                    WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Uso_Servizio__c IN :listaUsi
                             ]; //La query dovrebbe ritornare un singolo risultato;
                         }
                     }
                 } else {
                     if (skipContractCessati.indexOf(rt) >= 0) {
                         contractList = [
-                            SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
-                            FROM Contract
-                            WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Stato_Contratto__c != '05'
+                                SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                FROM Contract
+                                WHERE AQP_Numero_Contratto__c = :codiceContratto AND AQP_Stato_Contratto__c != '05'
                         ];
                     } else {
                         contractList = [
-                            SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
-                            FROM Contract
-                            WHERE AQP_Numero_Contratto__c = :codiceContratto
+                                SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                FROM Contract
+                                WHERE AQP_Numero_Contratto__c = :codiceContratto
                         ]; //La query dovrebbe ritornare un singolo risultato;
                     }
                 }
@@ -553,11 +553,11 @@ public without sharing class AQP_WizardAnagraficaController {
                             ];
                         }
                     } else {
-                    contractList = [
-                        SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
-                        FROM Contract
-                        WHERE AQP_Asset__r.vlocity_cmt__ServicePointId__c IN :spIdsSet
-                    ]; //La query dovrebbe ritornare un singolo risultato;
+                        contractList = [
+                                SELECT Id, AQP_Numero_Contratto__c, AQP_CustomerAccount__c, AccountId, Account.AQP_Conto_Contrattuale__c, AQP_CustomerAccount__r.AQP_Business_Partner__c, AQP_CustomerAccount__r.AQP_Codice_Fiscale__c, AQP_CustomerAccount__r.AQP_Partita_IVA__c, AQP_Asset__r.vlocity_cmt__ServicePointId__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__MeterId__r.vlocity_cmt__SerialNumber__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.AQP_Categoria_Tariffaria__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__InstallationType__c, AQP_Asset__r.vlocity_cmt__ServicePointId__r.vlocity_cmt__PremisesId__r.Name
+                                FROM Contract
+                                WHERE AQP_Asset__r.vlocity_cmt__ServicePointId__c IN :spIdsSet
+                        ]; //La query dovrebbe ritornare un singolo risultato;
                     }
 
                     Map<Id, List<Contract>> mapSpIdListaContratti = new Map<Id, List<Contract>>();
@@ -621,22 +621,22 @@ public without sharing class AQP_WizardAnagraficaController {
         if (bpIdFromFlow != '' && bpCFFromFlow == null) {
             //Qui ci arrivo alla semplice ricerca del contatto
             acRelationList = [
-                SELECT Id, ContactId, Contact.FirstName, Contact.LastName, Contact.MiddleName, Contact.AQP_Codice_Fiscale__c, Contact.AQP_Luogo_di_nascita__c, Contact.AQP_Data_di_nascita__c, Contact.Email, Contact.MobilePhone, AQP_As__c, Contact.AQP_EmailVerificata__c, Contact.AQP_NumberoMobileVerificato__c
-                FROM AccountContactRelation
-                WHERE AccountId = :bpIdFromFlow AND IsActive = TRUE
-                /*ORDER BY CreatedDate
-            LIMIT :limitSize
-            OFFSET :offset*/
+                    SELECT Id, ContactId, Contact.FirstName, Contact.LastName, Contact.MiddleName, Contact.AQP_Codice_Fiscale__c, Contact.AQP_Luogo_di_nascita__c, Contact.AQP_Data_di_nascita__c, Contact.Email, Contact.MobilePhone, AQP_As__c, Contact.AQP_EmailVerificata__c, Contact.AQP_NumberoMobileVerificato__c
+                    FROM AccountContactRelation
+                    WHERE AccountId = :bpIdFromFlow AND IsActive = TRUE
+                    /*ORDER BY CreatedDate
+                LIMIT :limitSize
+                OFFSET :offset*/
             ];
         } else if (bpIdFromFlow == null && bpCFFromFlow != '') {
             //Qui ci arrivo dopo aver cliccato 'cerca referente' ed ho appena insertio un CF. Se da quel Cf trovo contatti allora devo passare poi alla modifica del referente
             acRelationList = [
-                SELECT Id, ContactId, Contact.FirstName, Contact.LastName, Contact.MiddleName, Contact.AQP_Codice_Fiscale__c, Contact.AQP_Luogo_di_nascita__c, Contact.AQP_Data_di_nascita__c, Contact.Email, Contact.MobilePhone, AQP_As__c, Contact.AQP_EmailVerificata__c, Contact.AQP_NumberoMobileVerificato__c
-                FROM AccountContactRelation
-                WHERE Contact.AQP_Codice_Fiscale__c = :bpCFFromFlow AND IsActive = TRUE
-                /*ORDER BY CreatedDate
-            LIMIT :limitSize
-            OFFSET :offset*/
+                    SELECT Id, ContactId, Contact.FirstName, Contact.LastName, Contact.MiddleName, Contact.AQP_Codice_Fiscale__c, Contact.AQP_Luogo_di_nascita__c, Contact.AQP_Data_di_nascita__c, Contact.Email, Contact.MobilePhone, AQP_As__c, Contact.AQP_EmailVerificata__c, Contact.AQP_NumberoMobileVerificato__c
+                    FROM AccountContactRelation
+                    WHERE Contact.AQP_Codice_Fiscale__c = :bpCFFromFlow AND IsActive = TRUE
+                    /*ORDER BY CreatedDate
+                LIMIT :limitSize
+                OFFSET :offset*/
             ];
         }
         //List<List<Contact>> contactCollectionToReturn = new List<List<Contact>>();
@@ -1070,20 +1070,20 @@ public without sharing class AQP_WizardAnagraficaController {
             // Sezione Indirizzi
             Map<String, Object> mapIndirizzoResidenza = (Map<String, Object>) mapAccount.get('Indirizzo');
             if (String.valueOf(mapIndirizzoResidenza.get('country')) == 'IT') {
-            bpa.AQP_Indirizzo_Residenza__City__s = String.valueOf(mapIndirizzoResidenza.get('city'));
-            bpa.AQP_Indirizzo_Residenza__Street__s = String.valueOf(mapIndirizzoResidenza.get('street'));
-            bpa.AQP_Indirizzo_Residenza__CountryCode__s = String.valueOf(mapIndirizzoResidenza.get('country'));
-            bpa.AQP_Indirizzo_Residenza__PostalCode__s = String.valueOf(mapIndirizzoResidenza.get('postalCode'));
-            bpa.AQP_Indirizzo_Residenza__StateCode__s = String.valueOf(mapIndirizzoResidenza.get('province'));
+                bpa.AQP_Indirizzo_Residenza__City__s = String.valueOf(mapIndirizzoResidenza.get('city'));
+                bpa.AQP_Indirizzo_Residenza__Street__s = String.valueOf(mapIndirizzoResidenza.get('street'));
+                bpa.AQP_Indirizzo_Residenza__CountryCode__s = String.valueOf(mapIndirizzoResidenza.get('country'));
+                bpa.AQP_Indirizzo_Residenza__PostalCode__s = String.valueOf(mapIndirizzoResidenza.get('postalCode'));
+                bpa.AQP_Indirizzo_Residenza__StateCode__s = String.valueOf(mapIndirizzoResidenza.get('province'));
             }
 
             Map<String, Object> mapIndirizzoFatturazione = (Map<String, Object>) mapAccount.get('IndirizzoFatturazione');
             if (String.valueOf(mapIndirizzoFatturazione.get('country')) == 'IT') {
-            bpa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
-            bpa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
-            bpa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
-            bpa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
-            bpa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
+                bpa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
+                bpa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
+                bpa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
+                bpa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
+                bpa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
             }
 
             /* START MOD 28/02/2024 Author:a.musto@almaviva.it BG-001015*/
@@ -1164,7 +1164,7 @@ public without sharing class AQP_WizardAnagraficaController {
                 if (noBP_CA != null && noBP_CA) {
                     insert bpa;
                 } else {
-                upsert bpa AQP_Business_Partner__c;
+                    upsert bpa AQP_Business_Partner__c;
                 }
                 //upsert bpa;
                 mapIdsToReturn.put('IdBusinessPartner', bpa.Id);
@@ -1229,11 +1229,11 @@ public without sharing class AQP_WizardAnagraficaController {
 
         if (!mapAccount.containsKey('vlocity_cmt__PremisesId__c')) {
             if (mapIndirizzoFatturazione.get('country') == 'IT') {
-            caa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
-            caa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
-            caa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
-            caa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
-            caa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
+                caa.AQP_Indirizzo_Fatturazione__City__s = String.valueOf(mapIndirizzoFatturazione.get('city'));
+                caa.AQP_Indirizzo_Fatturazione__Street__s = String.valueOf(mapIndirizzoFatturazione.get('street'));
+                caa.AQP_Indirizzo_Fatturazione__CountryCode__s = String.valueOf(mapIndirizzoFatturazione.get('country'));
+                caa.AQP_Indirizzo_Fatturazione__PostalCode__s = String.valueOf(mapIndirizzoFatturazione.get('postalCode'));
+                caa.AQP_Indirizzo_Fatturazione__StateCode__s = String.valueOf(mapIndirizzoFatturazione.get('province'));
             }
         } else {
             caa.vlocity_cmt__PremisesId__c = String.valueOf(mapAccount.get('vlocity_cmt__PremisesId__c'));
@@ -1241,7 +1241,7 @@ public without sharing class AQP_WizardAnagraficaController {
 
         /* START MOD 28/02/2024 Author:a.musto@almaviva.it BG-001015*/
         if (mapAccount.get('IdFatturazioneAddress') != null) {
-        caa.vlocity_cmt__PremisesId__c = String.valueOf(mapAccount.get('IdFatturazioneAddress'));
+            caa.vlocity_cmt__PremisesId__c = String.valueOf(mapAccount.get('IdFatturazioneAddress'));
         } else {
             vlocity_cmt__Premises__c fattAddress = new vlocity_cmt__Premises__c();
             fattAddress.vlocity_cmt__City__c = String.valueOf(mapIndirizzoFatturazione.get('city')).toUpperCase();
@@ -1279,7 +1279,7 @@ public without sharing class AQP_WizardAnagraficaController {
             if (noBP_CA != null && noBP_CA) {
                 insert caa;
             } else {
-            upsert caa AQP_Conto_Contrattuale__c;
+                upsert caa AQP_Conto_Contrattuale__c;
             }
             IdBillingAccount = caa.Id;
         } catch (Exception e) {

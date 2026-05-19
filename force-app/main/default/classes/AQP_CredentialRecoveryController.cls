@@ -196,24 +196,8 @@ public without sharing class AQP_CredentialRecoveryController {
         String message = 'L\'indirizzo email associato al tuo account è: ' + foundUser[0].Email;
 
         //logica invio SMS START
-        Map<String, Object> inputs = new Map<String, Object>();
-        //RM 18/02/2026 FIX INVIO SMS
-        List<String> inputsFromFE = new List<String>();
-        inputsFromFE.add('isSMS'); //INDICO AL FLOW DI SEGUIRE PATH SMS
-        inputsFromFE.add(foundUser[0].Phone); //INDICO AL FLOW IL NUMERO DI TELEFONO
+        Map<String, Object> inputs = buildSmsInputsForEmailRecovery(foundUser[0].Phone, message);
         String flowName = 'AQP_sendOTP_Email_SMS';
-        String sendEmailOrSMS = inputsFromFE.get(0);
-        if (sendEmailOrSMS.equalsIgnoreCase('isEmail')) {
-            inputs.put('isEmailFromApex', true);
-            inputs.put('isSMSFromApex', false);
-        } else if (sendEmailOrSMS.equalsIgnoreCase('isSMS')) {
-            inputs.put('isEmailFromApex', false);
-            inputs.put('isSMSFromApex', true);
-        }
-
-        String recipientAddress = inputsFromFE.get(1); // NUMERO DI TELEFONO
-        inputs.put('recipientAddressFromApex', recipientAddress);
-        inputs.put('testoDaInviareInput', message);
         Flow.Interview myFlow = Flow.Interview.createInterview(flowName, inputs);
         myFlow.start();
         String returnValue = String.valueOf(myFlow.getVariableValue('checkFlowExecution'));
@@ -277,6 +261,7 @@ public without sharing class AQP_CredentialRecoveryController {
         }
     }
 
+    @TestVisible
     private static Set<String> getAccountRecordTypeDeveloperName(String accountType) {
         switch on accountType {
             when 'Persona Fisica' {
@@ -311,5 +296,22 @@ public without sharing class AQP_CredentialRecoveryController {
         Map<String, Object> dataMap = (Map<String, Object>) returnMap.get('data');
         Boolean result = (Boolean) dataMap.get('operationSuccess');
         return result;
+    }
+
+    @TestVisible
+    private static Map<String, Object> buildSmsInputsForEmailRecovery(String phone, String message) {
+        Map<String, Object> inputs = new Map<String, Object>();
+        List<String> inputsFromFE = new List<String>{ 'isSMS', phone };
+        String sendEmailOrSMS = inputsFromFE.get(0);
+        if (sendEmailOrSMS.equalsIgnoreCase('isEmail')) {
+            inputs.put('isEmailFromApex', true);
+            inputs.put('isSMSFromApex', false);
+        } else if (sendEmailOrSMS.equalsIgnoreCase('isSMS')) {
+            inputs.put('isEmailFromApex', false);
+            inputs.put('isSMSFromApex', true);
+        }
+        inputs.put('recipientAddressFromApex', inputsFromFE.get(1));
+        inputs.put('testoDaInviareInput', message);
+        return inputs;
     }
 }

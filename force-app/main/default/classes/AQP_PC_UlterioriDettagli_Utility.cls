@@ -826,7 +826,7 @@ public without sharing class AQP_PC_UlterioriDettagli_Utility {
 					}
 				}
 
-				if (ultDett[0].AQP_Case__r.AQP_Processo__c == AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO) {
+				if (ultDett[0].AQP_Case__r.AQP_Processo__c != AQP_Constants.NOME_PROCESSO_NUOVO_ALLACCIO) {
 					String comuneCatastale = ultDett[0].AQP_Comune__r != null && !String.isBlank(ultDett[0].AQP_Comune__r.AQP_COMUNE__c) ? ultDett[0].AQP_Comune__r.AQP_COMUNE__c : ultDett[0].AQP_Comune__r != null ? ultDett[0].AQP_Comune__r.Name : null;
 					String comuneUbicazione = ub.AQP_Localita__c;
 					if (!String.isBlank(comuneCatastale) && !String.isBlank(comuneUbicazione) && comuneCatastale.trim().toLowerCase() != comuneUbicazione.trim().toLowerCase()) {

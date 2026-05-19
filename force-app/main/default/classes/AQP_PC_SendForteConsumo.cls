@@ -95,17 +95,14 @@ global with sharing class AQP_PC_SendForteConsumo {
 
             if (channels.contains('EMAIL') && cn.Account.AQP_Email_Alert_Forti_Consumi__c != null) {
                 try {
-                    Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-                    OrgWideEmailAddress[] owea = [SELECT Id FROM OrgWideEmailAddress WHERE DisplayName = 'AQP NEW CRM' LIMIT 1];
-                    if (!owea.isEmpty())
-                        mail.setOrgWideEmailAddressId(owea[0].Id);
-                    mail.setToAddresses(new List<String>{ cn.Account.AQP_Email_Alert_Forti_Consumi__c });
-                    mail.setReplyTo('no-reply@aqp.it');
-                    mail.setSubject('Alert forte consumo su contratto ' + inReq.Contratto);
-                    mail.setPlainTextBody(buildEmailBody(inReq, eventDt));
-                    mail.setSaveAsActivity(false);
-                    if (!Test.isRunningTest())
-                        Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ mail });
+                    Map<String, Object> parMap = new Map<String, Object>();
+                    parMap.put('isAlert', false);
+                    parMap.put('recordId', cn.AccountId);
+                    parMap.put('subject', 'Alert forte consumo su contratto ' + inReq.Contratto);
+                    parMap.put('bodyEmail', buildEmailBody(inReq, eventDt));
+                    parMap.put('email', cn.Account.AQP_Email_Alert_Forti_Consumi__c); 
+                    parMap.put('emailApi', 'Email');
+                    AQP_PC_AdminOperationsClient.call('send_email', parMap);
                     sentCount++;
                     sentVia.add('Email');
                 } catch (Exception em) {

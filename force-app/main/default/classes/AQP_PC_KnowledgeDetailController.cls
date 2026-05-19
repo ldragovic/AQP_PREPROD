@@ -1,4 +1,7 @@
 public without sharing class AQP_PC_KnowledgeDetailController {
+    @TestVisible
+    private static List<Knowledge__kav> testArticles;
+
     public class ArticleDetailDTO {
         @AuraEnabled public Id id;
         @AuraEnabled public String title;
@@ -24,14 +27,7 @@ public without sharing class AQP_PC_KnowledgeDetailController {
             article = findArticle(urlName, 'en_US');
         }
         if (article == null) {
-            List<Knowledge__kav> fallback = [
-                SELECT Id, Title, Summary, AQP_Content__c, AQP_Faq_Image_Url__c, LastPublishedDate, UrlName
-                FROM Knowledge__kav
-                WHERE PublishStatus = 'Online' AND UrlName = :urlName
-                ORDER BY LastPublishedDate DESC
-                LIMIT 1
-            ];
-            article = fallback.isEmpty() ? null : fallback[0];
+            article = findAnyArticle(urlName);
         }
 
         if (article == null) {
@@ -50,6 +46,15 @@ public without sharing class AQP_PC_KnowledgeDetailController {
     }
 
     private static Knowledge__kav findArticle(String urlName, String articleLanguage) {
+        if (Test.isRunningTest() && testArticles != null) {
+            for (Knowledge__kav article : testArticles) {
+                if (article.UrlName == urlName && article.Language == articleLanguage) {
+                    return article;
+                }
+            }
+            return null;
+        }
+
         List<Knowledge__kav> articles = [
             SELECT Id, Title, Summary, AQP_Content__c, AQP_Faq_Image_Url__c, LastPublishedDate, UrlName
             FROM Knowledge__kav
@@ -58,6 +63,26 @@ public without sharing class AQP_PC_KnowledgeDetailController {
             LIMIT 1
         ];
         return articles.isEmpty() ? null : articles[0];
+    }
+
+    private static Knowledge__kav findAnyArticle(String urlName) {
+        if (Test.isRunningTest() && testArticles != null) {
+            for (Knowledge__kav article : testArticles) {
+                if (article.UrlName == urlName) {
+                    return article;
+                }
+            }
+            return null;
+        }
+
+        List<Knowledge__kav> fallback = [
+            SELECT Id, Title, Summary, AQP_Content__c, AQP_Faq_Image_Url__c, LastPublishedDate, UrlName
+            FROM Knowledge__kav
+            WHERE PublishStatus = 'Online' AND UrlName = :urlName
+            ORDER BY LastPublishedDate DESC
+            LIMIT 1
+        ];
+        return fallback.isEmpty() ? null : fallback[0];
     }
 
     private static String normalizeLanguage(String articleLanguage) {

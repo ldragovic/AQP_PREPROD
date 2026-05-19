@@ -35,7 +35,7 @@ public with sharing class AQP_Codice_Fiscale_check_Test {
 
     @IsTest
     public static void test_CheckFiscalCodeAura(){
-        AQP_Codice_Fiscale_check.CheckFiscalCode('CSCMTL17D41C154V');
+        AQP_Codice_Fiscale_check.CheckFiscalCodeOnlyCF('CSCMTL17D41C154V');
     }
 
     @IsTest

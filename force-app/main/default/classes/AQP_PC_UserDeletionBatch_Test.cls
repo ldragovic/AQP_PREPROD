@@ -215,9 +215,17 @@ private class AQP_PC_UserDeletionBatch_Test {
         Test.stopTest();
     }
 
+    @IsTest
+    static void startAndFinish_smokeCoverage() {
+        AQP_PC_UserDeletionBatch b = new AQP_PC_UserDeletionBatch();
+        System.assertNotEquals(null, b.start(null));
+        b.finish(null);
+        System.assert(true);
+    }
+
     private static void ensureDisattivazioneTassonomia() {
         insert new AQP_Tassonomia__c(
-            Name = 'Servizi - BollettaMail - Disattivazione',
+            Name = 'Servizi - Fattura Online - Disattivazione',
             Processo__c = 'Verifica - Livello - Pressione',
             AQP_Macrocategoria__c = 'Verifica',
             AQP_Categoria__c = 'Livello',

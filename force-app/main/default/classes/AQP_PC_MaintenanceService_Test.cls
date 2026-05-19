@@ -1,18 +1,8 @@
 @IsTest
 private class AQP_PC_MaintenanceService_Test {
     private static User createUser(Profile p, String suffix, String aqpUserCode) {
-        User u = new User(
-            LastName = 'Maint' + suffix,
-            Email = 'maint.' + suffix + '@example.com',
-            Username = 'maint.' + suffix + '@example.com',
-            Alias = ('m' + suffix).left(8),
-            TimeZoneSidKey = 'Europe/Rome',
-            LocaleSidKey = 'it_IT',
-            EmailEncodingKey = 'UTF-8',
-            LanguageLocaleKey = 'it',
-            ProfileId = p.Id
-        );
-        u.AQP_Utente__c = aqpUserCode;
+        User u = new User(LastName = 'Maint' + suffix, Email = 'maint.' + suffix + '@example.com', Username = 'maint.' + suffix + '@example.com', Alias = ('m' + suffix).left(8), TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = p.Id);
+        u.AQP_Iniziali_Operatore__c = aqpUserCode;
         insert u;
         return u;
     }
@@ -33,12 +23,7 @@ private class AQP_PC_MaintenanceService_Test {
         Profile stdProfile = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
         User u = createUser(stdProfile, String.valueOf(DateTime.now().getTime()), 'USR_STD');
 
-        insert new AQP_PC_Killswitch__c(
-            SetupOwnerId = UserInfo.getOrganizationId(),
-            MaintenanceEnabled__c = true,
-            Maintenance_Path__c = '/maintenance',
-            Bypass_Name__c = 'SOMEONE_ELSE'
-        );
+        insert new AQP_PC_Killswitch__c(SetupOwnerId = UserInfo.getOrganizationId(), MaintenanceEnabled__c = true, Maintenance_Path__c = '/maintenance', Bypass_Name__c = 'SOMEONE_ELSE');
 
         System.runAs(u) {
             Test.startTest();
@@ -80,12 +65,7 @@ private class AQP_PC_MaintenanceService_Test {
             return;
         }
 
-        insert new AQP_PC_Killswitch__c(
-            SetupOwnerId = UserInfo.getOrganizationId(),
-            MaintenanceEnabled__c = true,
-            Maintenance_Path__c = '/maintenance',
-            Bypass_Name__c = bypassName
-        );
+        insert new AQP_PC_Killswitch__c(SetupOwnerId = UserInfo.getOrganizationId(), MaintenanceEnabled__c = true, Maintenance_Path__c = '/maintenance', Bypass_Name__c = bypassName);
 
         System.runAs(u) {
             Test.startTest();

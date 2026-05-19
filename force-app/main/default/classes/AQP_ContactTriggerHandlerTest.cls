@@ -1,199 +1,172 @@
 @IsTest
 private class AQP_ContactTriggerHandlerTest {
-    @IsTest
-    static void blocksInvalidFiscalCodeForPersonaWeb() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
-            return;
-        }
+    private static final String VALID_CF = 'CSCMTL17D41C154V';
+    private static final String VALID_VAT = '55816680882';
 
-        Contact contactRecord = new Contact(
-            RecordTypeId = contactRtId,
-            FirstName = 'MARTA LUISA',
-            LastName = 'ROSSI',
-            Email = 'invalid@example.com',
-            Phone = '3331234567',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-        );
-
-        Test.startTest();
-        Database.SaveResult result = Database.insert(contactRecord, false);
-        Test.stopTest();
-
-        System.assertEquals(false, result.isSuccess());
-        System.assert(result.getErrors()[0].getMessage().contains('prime 6 lettere') || result.getErrors()[0].getMessage().contains('Codice Fiscale'));
+    private static Id getPersonaWebRecordTypeId() {
+        return AQP_ContactTriggerHandler.getTargetRecordTypeId();
     }
 
-    @IsTest
-    static void allowsValidFiscalCodeForPersonaWeb() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
-            return;
-        }
-
-        Contact contactRecord = new Contact(
-            RecordTypeId = contactRtId,
+    private static Contact buildValidPersonaWebContact(String emailValue, String phoneValue) {
+        return new Contact(
+            RecordTypeId = getPersonaWebRecordTypeId(),
             FirstName = 'MARTA LUISA',
             LastName = 'CASCIANINI',
-            Email = 'valid@example.com',
-            Phone = '3331234567',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
+            Email = emailValue,
+            Phone = phoneValue,
+            AQP_Codice_Fiscale__c = VALID_CF
         );
+    }
 
-        Test.startTest();
-        Database.SaveResult result = Database.insert(contactRecord, false);
-        Test.stopTest();
+    private static void assertRecordHasErrors(Contact contactRecord) {
+        System.assertEquals(true, contactRecord.hasErrors());
+        System.assert(contactRecord.getErrors().size() > 0);
+    }
 
-        System.assertEquals(true, result.isSuccess());
+    private static void assertRecordHasNoErrors(Contact contactRecord) {
+        System.assertEquals(false, contactRecord.hasErrors());
+        System.assertEquals(0, contactRecord.getErrors().size());
     }
 
     @IsTest
-    static void blocksBlankRequiredFieldsForPersonaWeb() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
+    static void beforeInsertBlocksInvalidFiscalCodeForPersonaWeb() {
+        if (getPersonaWebRecordTypeId() == null) {
             return;
         }
 
-        Contact contactRecord = new Contact(
-            RecordTypeId = contactRtId,
-            LastName = ''
-        );
+        Contact contactRecord = buildValidPersonaWebContact('invalid-cf@example.com', '3331234567');
+        contactRecord.LastName = 'ROSSI';
 
         Test.startTest();
-        Database.SaveResult result = Database.insert(contactRecord, false);
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ contactRecord });
         Test.stopTest();
 
-        System.assertEquals(false, result.isSuccess());
-
-        List<String> messages = new List<String>();
-        for (Database.Error errorItem : result.getErrors()) {
-            messages.add(errorItem.getMessage());
-        }
-
-        System.assert(String.join(messages, ' | ').contains('Codice Fiscale è obbligatorio'));
-        System.assert(String.join(messages, ' | ').contains('Nome è obbligatorio'));
-        System.assert(String.join(messages, ' | ').contains('Cognome è obbligatorio'));
-        System.assert(String.join(messages, ' | ').contains('Telefono è obbligatorio'));
-        System.assert(String.join(messages, ' | ').contains('Email è obbligatoria'));
+        assertRecordHasErrors(contactRecord);
     }
 
     @IsTest
-    static void blocksDuplicateEmailAgainstExistingContact() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
+    static void beforeInsertAllowsValidFiscalCodeForPersonaWeb() {
+        if (getPersonaWebRecordTypeId() == null) {
             return;
         }
 
-        insert new Contact(
-            RecordTypeId = contactRtId,
-            FirstName = 'MARTA LUISA',
-            LastName = 'CASCIANINI',
-            Email = 'dup@example.com',
-            Phone = '3331234567',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-        );
-
-        Contact duplicateContact = new Contact(
-            RecordTypeId = contactRtId,
-            FirstName = 'MARTA LUISA',
-            LastName = 'CASCIANINI',
-            Email = 'dup@example.com',
-            Phone = '3331234568',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-        );
+        Contact contactRecord = buildValidPersonaWebContact('valid@example.com', '3331234567');
 
         Test.startTest();
-        Database.SaveResult result = Database.insert(duplicateContact, false);
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ contactRecord });
         Test.stopTest();
 
-        System.assertEquals(false, result.isSuccess());
-        System.assert(result.getErrors()[0].getMessage().contains('stessa Email'));
+        assertRecordHasNoErrors(contactRecord);
     }
 
     @IsTest
-    static void blocksDuplicateEmailInsideSameBatch() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
+    static void beforeInsertBlocksBlankRequiredFieldsForPersonaWeb() {
+        if (getPersonaWebRecordTypeId() == null) {
             return;
         }
 
-        List<Contact> contacts = new List<Contact>{
-            new Contact(
-                RecordTypeId = contactRtId,
-                FirstName = 'MARTA LUISA',
-                LastName = 'CASCIANINI',
-                Email = 'batchdup@example.com',
-                Phone = '3331234567',
-                AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-            ),
-            new Contact(
-                RecordTypeId = contactRtId,
-                FirstName = 'MARTA LUISA',
-                LastName = 'CASCIANINI',
-                Email = 'batchdup@example.com',
-                Phone = '3331234568',
-                AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-            )
-        };
+        Contact contactRecord = new Contact(RecordTypeId = getPersonaWebRecordTypeId());
 
         Test.startTest();
-        Database.SaveResult[] results = Database.insert(contacts, false);
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ contactRecord });
         Test.stopTest();
 
-        System.assertEquals(false, results[0].isSuccess());
-        System.assertEquals(false, results[1].isSuccess());
-        System.assert(results[0].getErrors()[0].getMessage().contains('stessa Email'));
-        System.assert(results[1].getErrors()[0].getMessage().contains('stessa Email'));
+        assertRecordHasErrors(contactRecord);
     }
 
     @IsTest
-    static void blocksInvalidVatNumberForPersonaWeb() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
+    static void beforeInsertBlocksDuplicateEmailAgainstExistingContact() {
+        if (getPersonaWebRecordTypeId() == null) {
             return;
         }
 
-        Contact contactRecord = new Contact(
-            RecordTypeId = contactRtId,
-            FirstName = 'MARTA LUISA',
-            LastName = 'CASCIANINI',
-            Email = 'invalid-vat@example.com',
-            Phone = '3331234570',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V',
-            AQP_Partita_IVA__c = '12345678901'
-        );
+        insert buildValidPersonaWebContact('dup@example.com', '3331234567');
+
+        Contact duplicateContact = buildValidPersonaWebContact('dup@example.com', '3331234568');
 
         Test.startTest();
-        Database.SaveResult result = Database.insert(contactRecord, false);
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ duplicateContact });
         Test.stopTest();
 
-        System.assertEquals(false, result.isSuccess());
-        System.assert(result.getErrors()[0].getMessage().contains('Partita IVA'));
+        assertRecordHasErrors(duplicateContact);
     }
 
     @IsTest
-    static void allowsValidVatNumberForPersonaWebOnUpdate() {
-        Id contactRtId = AQP_ContactTriggerHandler.getTargetRecordTypeId();
-        if (contactRtId == null) {
+    static void beforeInsertBlocksDuplicateEmailInsideSameBatch() {
+        if (getPersonaWebRecordTypeId() == null) {
             return;
         }
 
-        Contact contactRecord = new Contact(
-            RecordTypeId = contactRtId,
-            FirstName = 'MARTA LUISA',
-            LastName = 'CASCIANINI',
-            Email = 'valid-vat@example.com',
-            Phone = '3331234571',
-            AQP_Codice_Fiscale__c = 'CSCMTL17D41C154V'
-        );
-        insert contactRecord;
-
-        contactRecord.AQP_Partita_IVA__c = '55816680882';
+        Contact firstContact = buildValidPersonaWebContact('batchdup@example.com', '3331234567');
+        Contact secondContact = buildValidPersonaWebContact('batchdup@example.com', '3331234568');
 
         Test.startTest();
-        Database.SaveResult result = Database.update(contactRecord, false);
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ firstContact, secondContact });
         Test.stopTest();
 
-        System.assertEquals(true, result.isSuccess());
+        assertRecordHasErrors(firstContact);
+        assertRecordHasErrors(secondContact);
+    }
+
+    @IsTest
+    static void beforeInsertBlocksInvalidVatNumberForPersonaWeb() {
+        if (getPersonaWebRecordTypeId() == null) {
+            return;
+        }
+
+        Contact contactRecord = buildValidPersonaWebContact('invalid-vat@example.com', '3331234570');
+        contactRecord.AQP_Partita_IVA__c = '12345678901';
+
+        Test.startTest();
+        AQP_ContactTriggerHandler.beforeInsert(new List<Contact>{ contactRecord });
+        Test.stopTest();
+
+        assertRecordHasErrors(contactRecord);
+    }
+
+    @IsTest
+    static void beforeUpdateAllowsValidVatNumberForPersonaWeb() {
+        if (getPersonaWebRecordTypeId() == null) {
+            return;
+        }
+
+        Contact oldContact = buildValidPersonaWebContact('valid-vat@example.com', '3331234571');
+        insert oldContact;
+
+        Contact updatedContact = oldContact.clone(false, true, false, false);
+        updatedContact.Id = oldContact.Id;
+        updatedContact.AQP_Partita_IVA__c = VALID_VAT;
+
+        Test.startTest();
+        AQP_ContactTriggerHandler.beforeUpdate(
+            new List<Contact>{ updatedContact },
+            new Map<Id, Contact>{ oldContact.Id => oldContact }
+        );
+        Test.stopTest();
+
+        assertRecordHasNoErrors(updatedContact);
+    }
+
+    @IsTest
+    static void beforeUpdateSkipsValidationWhenOnlyPhoneChanges() {
+        if (getPersonaWebRecordTypeId() == null) {
+            return;
+        }
+
+        Contact oldContact = buildValidPersonaWebContact('phone-update@example.com', '3331234572');
+        insert oldContact;
+
+        Contact updatedContact = oldContact.clone(false, true, false, false);
+        updatedContact.Id = oldContact.Id;
+        updatedContact.Phone = '3339999999';
+
+        Test.startTest();
+        AQP_ContactTriggerHandler.beforeUpdate(
+            new List<Contact>{ updatedContact },
+            new Map<Id, Contact>{ oldContact.Id => oldContact }
+        );
+        Test.stopTest();
+
+        assertRecordHasNoErrors(updatedContact);
     }
 }

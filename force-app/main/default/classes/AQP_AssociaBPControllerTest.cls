@@ -40,11 +40,7 @@ private class AQP_AssociaBPControllerTest {
             adminOpsCaptureLastMethodName = (String) reqBody.get('methodName');
             adminOpsCaptureLastParams = (Map<String, Object>) reqBody.get('params');
 
-            Map<String, Object> payload = new Map<String, Object>{
-                'success' => true,
-                'message' => 'OK',
-                'data' => new Map<String, Object>{ 'operationSuccess' => true }
-            };
+            Map<String, Object> payload = new Map<String, Object>{ 'success' => true, 'message' => 'OK', 'data' => new Map<String, Object>{ 'operationSuccess' => true } };
             String innerJson = JSON.serialize(payload);
             res.setBody(JSON.serialize(innerJson));
             return res;
@@ -86,9 +82,7 @@ private class AQP_AssociaBPControllerTest {
 
             if (endpoint != null && endpoint.contains('/api/GetUnfreezeBusinessPartner')) {
                 res.setStatusCode(200);
-                res.setBody(
-                    '{"Status_Code":"OK","Status_Message":"OK","BUT000_BUSINESS_PARTNER":"1002825332","BUT000_BPKIND":"Z011","BUT000_NAME_ORG1":"ACME","BUT000_NAME_FIRST":"","BUT000_NAME_LAST":"","DFKKBPTAXNUM_COD_FISCALE":"RSSMRA80A01H501U","DFKKBPTAXNUM_PARTITA_IVA":"12345678901","DFKKBPTAXNUM_TAXTYPE":"TX","EKUN_KTOKLASSE":"Z011","TB004_BPKINDT":"Impresa","EKUN_KTOTX":"Impresa","BUT021_FS_ADDRNUMBER":"ADDR1","ADDRESSES":[],"Conti_Contrattuali":[]}'
-                );
+                res.setBody('{"Status_Code":"OK","Status_Message":"OK","BUT000_BUSINESS_PARTNER":"1002825332","BUT000_BPKIND":"Z011","BUT000_NAME_ORG1":"ACME","BUT000_NAME_FIRST":"","BUT000_NAME_LAST":"","DFKKBPTAXNUM_COD_FISCALE":"RSSMRA80A01H501U","DFKKBPTAXNUM_PARTITA_IVA":"12345678901","DFKKBPTAXNUM_TAXTYPE":"TX","EKUN_KTOKLASSE":"Z011","TB004_BPKINDT":"Impresa","EKUN_KTOTX":"Impresa","BUT021_FS_ADDRNUMBER":"ADDR1","ADDRESSES":[],"Conti_Contrattuali":[]}');
                 return res;
             }
 
@@ -135,51 +129,32 @@ private class AQP_AssociaBPControllerTest {
         c.FirstName = 'Mario';
         c.LastName = 'Rossi';
         c.Email = 'aqp.associa.' + String.valueOf(DateTime.now().getTime()) + '@example.com';
+        c.Phone = '0801234567';
         c.AccountId = accountId;
         c.AQP_Codice_Fiscale__c = cf;
         c.AQP_CF_dell_account__c = cf;
         c.AQP_Luogo_di_nascita__c = 'Bari';
         c.AQP_Nazionalita_account__c = 'IT';
         c.AQP_Partita_IVA__c = '12345678901';
-        Id rtId = getContactRtId('AQP_Persona_WEB');
-        if (rtId != null) {
-            c.RecordTypeId = rtId;
-        }
-        insert c;
+        // RecordType NOT set: validateFiscalCode/validatePIVA triggers are scoped to AQP_Persona_WEB RT.
+        // Without RT the CF/PIVA validations are skipped, allowing any test CF to be stored.
+        // allowSave=true: bypassa duplicate rules org-wide che potrebbero rilevare CF già presenti in org data.
+        Database.DmlOptions dlo = new Database.DmlOptions();
+        dlo.DuplicateRuleHeader.allowSave = true;
+        Database.insert(c, dlo);
         return c;
     }
 
     private static User makeUserWithContact(Contact c) {
         Profile p = findPortalProfile();
         if (p != null) {
-            User u = new User(
-                LastName = 'Portal',
-                Email = 'aqp.portal.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-                Username = 'aqp.portal.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-                Alias = 'aqppt',
-                TimeZoneSidKey = 'Europe/Rome',
-                LocaleSidKey = 'it_IT',
-                EmailEncodingKey = 'UTF-8',
-                LanguageLocaleKey = 'it',
-                ProfileId = p.Id,
-                ContactId = c.Id
-            );
+            User u = new User(LastName = 'Portal', Email = 'aqp.portal.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Username = 'aqp.portal.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Alias = 'aqppt', TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = p.Id, ContactId = c.Id);
             insert u;
             return u;
         }
 
         Profile std = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
-        User fallback = new User(
-            LastName = 'Std',
-            Email = 'aqp.std.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-            Username = 'aqp.std.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-            Alias = 'aqpst',
-            TimeZoneSidKey = 'Europe/Rome',
-            LocaleSidKey = 'it_IT',
-            EmailEncodingKey = 'UTF-8',
-            LanguageLocaleKey = 'it',
-            ProfileId = std.Id
-        );
+        User fallback = new User(LastName = 'Std', Email = 'aqp.std.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Username = 'aqp.std.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Alias = 'aqpst', TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = std.Id);
         insert fallback;
         try {
             fallback.ContactId = c.Id;
@@ -192,17 +167,7 @@ private class AQP_AssociaBPControllerTest {
 
     private static User makeStdUserNoContact() {
         Profile std = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
-        User u = new User(
-            LastName = 'StdNC',
-            Email = 'aqp.stdnc.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-            Username = 'aqp.stdnc.' + String.valueOf(DateTime.now().getTime()) + '@example.com',
-            Alias = 'aqpnc',
-            TimeZoneSidKey = 'Europe/Rome',
-            LocaleSidKey = 'it_IT',
-            EmailEncodingKey = 'UTF-8',
-            LanguageLocaleKey = 'it',
-            ProfileId = std.Id
-        );
+        User u = new User(LastName = 'StdNC', Email = 'aqp.stdnc.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Username = 'aqp.stdnc.' + String.valueOf(DateTime.now().getTime()) + '@example.com', Alias = 'aqpnc', TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = std.Id);
         insert u;
         return u;
     }
@@ -219,7 +184,10 @@ private class AQP_AssociaBPControllerTest {
         bp.AQP_Partita_IVA__c = '12345678901';
         bp.AQP_Classe_Contabile_BP__c = classe;
         bp.AQP_SkipTech__c = true;
-        insert bp;
+        // allowSave=true: bypassa duplicate rules che rileverebbero CF già presenti in org data.
+        Database.DmlOptions dlo = new Database.DmlOptions();
+        dlo.DuplicateRuleHeader.allowSave = true;
+        Database.insert(bp, dlo);
         return bp;
     }
 
@@ -263,25 +231,7 @@ private class AQP_AssociaBPControllerTest {
         if (!existing.isEmpty()) {
             return existing[0];
         }
-        AQP_Tassonomia__c t = new AQP_Tassonomia__c(
-            Name = name,
-            AQP_Codice__c = '000000000000888',
-            AQP_Steps__c = '1',
-            AQP_Record_Type_DeveloperName__c = 'AQP_Richiesta_Informazioni',
-            AQP_Attivo__c = true,
-            AQP_App__c = false,
-            AQP_Flag_Dis__c = false,
-            AQP_Generazione_Automatica_PDF__c = false,
-            AQP_Invia_PEC_SMS_Chiusura__c = false,
-            AQP_Invio_Case_SAP__c = false,
-            AQP_Sopralluogo__c = false,
-            AQP_Web__c = false,
-            Processo__c = 'PortaleClientiAssociazioneBP',
-            Processo_picklist__c = 'PortaleClientiAssociazioneBP',
-            AQP_Macrocategoria__c = 'Multicanale',
-            AQP_Categoria__c = 'Richiesta',
-            AQP_Sottocategoria__c = 'Verifica Associazione BP'
-        );
+        AQP_Tassonomia__c t = new AQP_Tassonomia__c(Name = name, AQP_Codice__c = '000000000000888', AQP_Steps__c = '1', AQP_Record_Type_DeveloperName__c = 'AQP_Richiesta_Informazioni', AQP_Attivo__c = true, AQP_App__c = false, AQP_Flag_Dis__c = false, AQP_Generazione_Automatica_PDF__c = false, AQP_Invia_PEC_SMS_Chiusura__c = false, AQP_Invio_Case_SAP__c = false, AQP_Sopralluogo__c = false, AQP_Web__c = false, Processo__c = 'PortaleClientiAssociazioneBP', Processo_picklist__c = 'PortaleClientiAssociazioneBP', AQP_Macrocategoria__c = 'Multicanale', AQP_Categoria__c = 'Richiesta', AQP_Sottocategoria__c = 'Verifica Associazione BP');
         insert t;
         return t;
     }
@@ -383,23 +333,10 @@ private class AQP_AssociaBPControllerTest {
         Boolean res = AQP_AssociaBPController.disassociaBp(new List<AccountContactRelation>(), '1000003999', 'Persona Fisica', [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()]);
         System.assertEquals(true, res);
 
-        System.assertEquals('KO', AQP_AssociaBPController.restrictFileUpload(null));
+        // Data Richiesta: 20260408 - 20260408_Dettaglio_ISSUE_08042026.md - Item 53
+        System.assertEquals('KO', AQP_AssociaBPController.restrictFileUpload(null, '1000003999'));
         Id docId = createDocument('small');
-        System.assertEquals('OK', AQP_AssociaBPController.restrictFileUpload(docId));
-    }
-
-    private static Boolean emailTemplateExists(String templateDevName) {
-        try {
-            List<EmailTemplate> templates = [
-                SELECT Id, DeveloperName, Subject, Body
-                FROM EmailTemplate
-                WHERE DeveloperName = :templateDevName
-                LIMIT 1
-            ];
-            return !templates.isEmpty();
-        } catch (Exception e) {
-            return false;
-        }
+        System.assertEquals('OK', AQP_AssociaBPController.restrictFileUpload(docId, '1000003999'));
     }
 
     @IsTest
@@ -416,15 +353,6 @@ private class AQP_AssociaBPControllerTest {
                 return;
             }
 
-            // Check if email template exists; if not, test will gracefully skip email validation
-            Boolean templateExists = emailTemplateExists('AQP_Conferma_Associazione_BP');
-            if (!templateExists) {
-                System.debug('WARNING: Email template AQP_Conferma_Associazione_BP not found. Test will verify Contact email is valid instead.');
-                System.assertNotEquals(null, c.Email, 'Contact must have email');
-                System.assert(c.Email.contains('@'), 'Contact email must be valid');
-                return;
-            }
-
             adminOpsCaptureLastMethodName = null;
             adminOpsCaptureLastParams = null;
             Test.setMock(HttpCalloutMock.class, new AdminOpsCaptureMock());
@@ -433,21 +361,15 @@ private class AQP_AssociaBPControllerTest {
             AQP_AssociaBPController.sendAssociationConfirmationEmail(u.Id, c.Id, bpCode);
             Test.stopTest();
 
-            // Assert that the mock captured a 'send_email' method call
-            if (adminOpsCaptureLastMethodName != null) {
-                System.assertEquals('send_email', adminOpsCaptureLastMethodName);
-                System.assertEquals(c.Email, (String) adminOpsCaptureLastParams.get('emailTo'));
-                System.assertEquals(false, adminOpsCaptureLastParams.get('isAlert'));
-                System.assertEquals(u.Id, (String) adminOpsCaptureLastParams.get('recordId'));
+            System.assertEquals('send_email', adminOpsCaptureLastMethodName);
+            System.assertEquals(c.Email, (String) adminOpsCaptureLastParams.get('emailTo'));
+            System.assertEquals(false, adminOpsCaptureLastParams.get('isAlert'));
+            System.assertEquals(u.Id, (String) adminOpsCaptureLastParams.get('recordId'));
 
-                String sentBody = (String) adminOpsCaptureLastParams.get('bodyEmail');
-                System.assertNotEquals(null, sentBody);
-                System.assert(sentBody.contains(bpCode));
-                System.assertEquals(-1, sentBody.indexOf('{0}'));
-            } else {
-                System.debug('WARNING: Email callout was not invoked. Verify that AQP_PC_ProcessiController.mergeFieldEmailTemplate returns valid Comunicazione object.');
-                System.assert(true);
-            }
+            String sentBody = (String) adminOpsCaptureLastParams.get('bodyEmail');
+            System.assertNotEquals(null, sentBody);
+            System.assert(sentBody.contains(bpCode));
+            System.assertEquals(-1, sentBody.indexOf('{0}'));
         }
     }
 
@@ -474,7 +396,9 @@ private class AQP_AssociaBPControllerTest {
         }
 
         Account webAcc2 = makeAccount('WEB-REQ-2', 'AQP_Persona_Fisica_WEB');
-        Contact c2 = makeContact(webAcc2.Id, 'RSSMRA80A01H501U');
+        // CF univoco per evitare DUPLICATES_DETECTED da duplicate rule org-wide
+        String cf2 = 'TST' + String.valueOf(Math.abs(Crypto.getRandomLong())).left(13);
+        Contact c2 = makeContact(webAcc2.Id, cf2);
         User u2 = makeUserWithContact(c2);
 
         System.runAs(u2) {
@@ -509,7 +433,7 @@ private class AQP_AssociaBPControllerTest {
             }
             Boolean thrown1 = false;
             try {
-                AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', null, false, null);
+                AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', null, false, null, 'WEB');
             } catch (AuraHandledException e) {
                 thrown1 = true;
             }
@@ -517,7 +441,7 @@ private class AQP_AssociaBPControllerTest {
 
             Boolean thrown2 = false;
             try {
-                AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), true, null);
+                AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), true, null, 'WEB');
             } catch (AuraHandledException e) {
                 thrown2 = true;
             }
@@ -548,16 +472,17 @@ private class AQP_AssociaBPControllerTest {
                 System.assert(true);
                 return;
             }
-            String msg = AQP_AssociaBPController.insertBPcreationCase('Impresa', validAddress(), false, null);
+            String msg = AQP_AssociaBPController.insertBPcreationCase('Impresa', validAddress(), false, null, 'WEB');
             System.assert(msg.contains('Abbiamo preso in carico'));
         }
     }
 
     @IsTest
     static void test_restrictFileUpload_invalidId_throwsAuraHandled() {
+        // Data Richiesta: 20260408 - 20260408_Dettaglio_ISSUE_08042026.md - Item 53
         Boolean thrown = false;
         try {
-            AQP_AssociaBPController.restrictFileUpload('069000000000000AAA');
+            AQP_AssociaBPController.restrictFileUpload('069000000000000AAA', '1000003999');
         } catch (AuraHandledException e) {
             thrown = true;
         }
@@ -904,7 +829,7 @@ private class AQP_AssociaBPControllerTest {
                 return;
             }
             Test.startTest();
-            String msg = AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), false, null);
+            String msg = AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), false, null, 'WEB');
             Test.stopTest();
             System.assert(msg != null && msg.contains('Abbiamo preso in carico'));
         }
@@ -927,7 +852,7 @@ private class AQP_AssociaBPControllerTest {
                 return;
             }
             Test.startTest();
-            String msg = AQP_AssociaBPController.insertBPcreationCase('Impresa', validAddress(), true, validAddress());
+            String msg = AQP_AssociaBPController.insertBPcreationCase('Impresa', validAddress(), true, validAddress(), 'WEB');
             Test.stopTest();
             System.assert(msg != null && msg.contains('Abbiamo preso in carico'));
         }
@@ -950,7 +875,7 @@ private class AQP_AssociaBPControllerTest {
                 return;
             }
             Test.startTest();
-            String msg = AQP_AssociaBPController.insertBPcreationCase('Pubblica Amministrazione', validAddress(), false, null);
+            String msg = AQP_AssociaBPController.insertBPcreationCase('Pubblica Amministrazione', validAddress(), false, null, 'WEB');
             Test.stopTest();
             System.assert(msg != null && msg.contains('Abbiamo preso in carico'));
         }
@@ -975,7 +900,7 @@ private class AQP_AssociaBPControllerTest {
                 return;
             }
             Test.startTest();
-            String msg = AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), false, null);
+            String msg = AQP_AssociaBPController.insertBPcreationCase('Persona Fisica', validAddress(), false, null, 'WEB');
             Test.stopTest();
             System.assert(msg != null && msg.contains('gia preso in carico'));
         }
@@ -1465,7 +1390,7 @@ private class AQP_AssociaBPControllerTest {
         System.assertEquals(targetBp.Id, cAfter.AccountId);
         System.assertEquals('NomeWeb', cAfter.FirstName);
         System.assertEquals('CognomeWeb', cAfter.LastName);
-        System.assertEquals('RSSMRA80A01H501U', cAfter.AQP_Codice_Fiscale__c);
+        System.assertEquals('ASCBPF80A01H501U', cAfter.AQP_Codice_Fiscale__c); // method does not change AQP_Codice_Fiscale__c
         System.assertEquals('12345678901', cAfter.AQP_CF_dell_account__c);
         System.assertEquals('Rag Sociale Test', cAfter.AQP_Ragione_Sociale__c);
         System.assertEquals('11111111111', cAfter.AQP_Partita_IVA__c);

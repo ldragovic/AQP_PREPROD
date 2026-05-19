@@ -86,7 +86,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
     private static Account createBillingAccount(Id parentId) {
         Account ca = new Account();
         ca.Name = 'CA BollMail';
-        ca.AQP_Conto_Contrattuale__c = 'CA-BOLL01';
+        ca.AQP_Conto_Contrattuale__c = 'CA-BOLL-' + String.valueOf(DateTime.now().getTime()) + String.valueOf(Math.mod(Crypto.getRandomInteger(), 1000));
         ca.RecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Billing').getRecordTypeId();
         ca.ParentId = parentId;
         insert ca;
@@ -165,7 +165,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Attivazione');
+        createTassonomia('Servizi - Fattura Online - Attivazione');
 
         Test.setMock(HttpCalloutMock.class, new BollettaMailMock(200, buildOkApiResponse()));
 
@@ -197,7 +197,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Attivazione');
+        createTassonomia('Servizi - Fattura Online - Attivazione');
 
         Test.setMock(HttpCalloutMock.class, new BollettaMailMock(200, buildOkApiResponse()));
 
@@ -219,7 +219,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Attivazione');
+        createTassonomia('Servizi - Fattura Online - Attivazione');
 
         Test.setMock(HttpCalloutMock.class, new BollettaMailMock(200, buildOkApiResponse()));
 
@@ -254,7 +254,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Attivazione');
+        createTassonomia('Servizi - Fattura Online - Attivazione');
 
         Test.setMock(HttpCalloutMock.class, new BollettaMailMock(200, buildKoApiResponse()));
 
@@ -283,7 +283,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Disattivazione');
+        createTassonomia('Servizi - Fattura Online - Disattivazione');
 
         ca.AQP_Stato_BollettaMail__c = 'Attivo';
         update ca;
@@ -324,7 +324,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Disattivazione');
+        createTassonomia('Servizi - Fattura Online - Disattivazione');
 
         Test.setMock(HttpCalloutMock.class, new BollettaMailMock(200, buildKoApiResponse()));
 
@@ -353,7 +353,7 @@ private class AQP_PC_BollettaMail_Controller_Test {
         Account bp = createBusinessAccount();
         Account ca = createBillingAccount(bp.Id);
         Contract ctr = createContract(ca.Id, ca.Id);
-        createTassonomia('Servizi - BollettaMail - Disattivazione');
+        createTassonomia('Servizi - Fattura Online - Disattivazione');
 
         ca.AQP_Stato_BollettaMail__c = 'Attivo';
         update ca;
@@ -418,5 +418,76 @@ private class AQP_PC_BollettaMail_Controller_Test {
             gotEx = true;
         }
         System.assertEquals(true, gotEx);
+    }
+
+    @IsTest
+    static void getAttivazioneGhostImpact_noEmailOrContracts() {
+        AQP_PC_BollettaMail_Controller.GhostImpactInfo infoNoContracts =
+            AQP_PC_BollettaMail_Controller.getAttivazioneGhostImpact(new List<String>(), 'ghost@test.it');
+        System.assertNotEquals(null, infoNoContracts);
+        System.assertEquals(0, infoNoContracts.impactedCount);
+        System.assertEquals(0, infoNoContracts.impactedContractNumbers.size());
+
+        Account bp = createBusinessAccount();
+        Account ca = createBillingAccount(bp.Id);
+        Contract ctr = createContract(ca.Id, ca.Id);
+        AQP_PC_BollettaMail_Controller.GhostImpactInfo infoNoEmail =
+            AQP_PC_BollettaMail_Controller.getAttivazioneGhostImpact(new List<String>{ ctr.Id }, null);
+        System.assertNotEquals(null, infoNoEmail);
+        System.assertEquals(0, infoNoEmail.impactedCount);
+    }
+
+    @IsTest
+    static void getAttivazioneGhostImpact_withSiblingToUpdate() {
+        Account bp = createBusinessAccount();
+
+        Account caSelected = createBillingAccount(bp.Id);
+        Id premiseId = null;
+        Map<String, Schema.SObjectType> gd = Schema.getGlobalDescribe();
+        if (gd.containsKey('vlocity_cmt__Premises__c')) {
+            SObject premise = gd.get('vlocity_cmt__Premises__c').newSObject();
+            if (premise.getSObjectType().getDescribe().fields.getMap().containsKey('Name')) {
+                premise.put('Name', 'Premise ' + DateTime.now().getTime());
+            }
+            insert premise;
+            premiseId = (Id) premise.get('Id');
+        }
+        if (premiseId == null) {
+            System.assert(true, 'Premises object not available in this org: safe skip.');
+            return;
+        }
+
+        caSelected.vlocity_cmt__PremisesId__c = premiseId;
+        caSelected.AQP_Stato_BollettaMail__c = 'Attivo';
+        caSelected.AQP_Email_BollettaMail__c = 'old1@test.it';
+        update caSelected;
+
+        Account caSibling;
+        try {
+            caSibling = createBillingAccount(bp.Id);
+        } catch (DmlException ex) {
+            System.assert(true, 'Duplicate constraints on billing account in this org: safe skip.');
+            return;
+        }
+        caSibling.vlocity_cmt__PremisesId__c = premiseId;
+        caSibling.AQP_Stato_BollettaMail__c = 'Attivo';
+        caSibling.AQP_Email_BollettaMail__c = 'old2@test.it';
+        update caSibling;
+
+        Contract selectedCtr = createContract(caSelected.Id, caSelected.Id);
+        selectedCtr.AQP_Numero_Contratto__c = 'N-SEL-001';
+        update selectedCtr;
+
+        Contract siblingCtr = createContract(caSibling.Id, caSelected.Id);
+        siblingCtr.AQP_Numero_Contratto__c = 'N-SIB-001';
+        update siblingCtr;
+
+        AQP_PC_BollettaMail_Controller.GhostImpactInfo info =
+            AQP_PC_BollettaMail_Controller.getAttivazioneGhostImpact(new List<String>{ selectedCtr.Id }, 'new@test.it');
+
+        System.assertNotEquals(null, info);
+        System.assertEquals(1, info.impactedCount);
+        System.assertEquals(1, info.impactedContractNumbers.size());
+        System.assertEquals('N-SIB-001', info.impactedContractNumbers[0]);
     }
 }

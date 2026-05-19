@@ -299,9 +299,8 @@ private class AQP_RegistrationWizardController_Test {
         insert a;
 
         Id cRtId = getRecordTypeIdOrNull('Contact', 'AQP_Persona_WEB');
-        Contact c = new Contact(FirstName = 'Dup', LastName = 'User', Email = email, AccountId = a.Id, AQP_Codice_Fiscale__c = 'DPLUSR80A01H501U', AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT', AQP_Partita_IVA__c = '12345678901');
-        if (cRtId != null)
-            c.RecordTypeId = cRtId;
+        Contact c = new Contact(FirstName = 'Dup', LastName = 'User', Phone = '0801234567', Email = email, AccountId = a.Id, AQP_Codice_Fiscale__c = 'DPLUSR80A01H501U', AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT', AQP_Partita_IVA__c = '12345678901');
+        // RecordType NOT set: bypass CF/PIVA/Phone validation rules scoped to AQP_Persona_WEB RT.
         insert c;
 
         User existingU = new User(LastName = 'Dup', FirstName = 'User', Email = email, Username = email + '.dupcheck', Alias = 'dpusr', TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = profileId, ContactId = c.Id);
@@ -377,9 +376,8 @@ private class AQP_RegistrationWizardController_Test {
         insert a;
 
         Id cRtId = getRecordTypeIdOrNull('Contact', 'AQP_Persona_WEB');
-        Contact c = new Contact(FirstName = 'Req', LastName = 'Info', Email = uniqueEmail('reqinfo'), AccountId = a.Id, AQP_Codice_Fiscale__c = 'RQFNFO80A01H501U', AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT', AQP_Partita_IVA__c = '12345678901');
-        if (cRtId != null)
-            c.RecordTypeId = cRtId;
+        Contact c = new Contact(FirstName = 'Req', LastName = 'Info', Phone = '0801234567', Email = uniqueEmail('reqinfo'), AccountId = a.Id, AQP_Codice_Fiscale__c = 'RQFNFO80A01H501U', AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT', AQP_Partita_IVA__c = '12345678901');
+        // RecordType NOT set: CF/PIVA validation rules scoped to AQP_Persona_WEB RT; Phone VR too.
         insert c;
 
         User u = new User(LastName = 'ReqInfo', FirstName = 'Tst', Email = c.Email, Username = c.Email + '.ri', Alias = 'rinfo', TimeZoneSidKey = 'Europe/Rome', LocaleSidKey = 'it_IT', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'it', ProfileId = p.Id, ContactId = c.Id);
@@ -430,9 +428,8 @@ private class AQP_RegistrationWizardController_Test {
         insert a;
 
         Id cRtId = getRecordTypeIdOrNull('Contact', 'AQP_Persona_WEB');
-        Contact c = new Contact(FirstName = 'Fisc', LastName = 'Data', Email = uniqueEmail('fisc'), AccountId = a.Id, AQP_Codice_Fiscale__c = cf, AQP_CF_dell_account__c = cf, AQP_Partita_IVA__c = piva, AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT');
-        if (cRtId != null)
-            c.RecordTypeId = cRtId;
+        Contact c = new Contact(FirstName = 'Fisc', LastName = 'Data', Phone = '0801234567', Email = uniqueEmail('fisc'), AccountId = a.Id, AQP_Codice_Fiscale__c = cf, AQP_CF_dell_account__c = cf, AQP_Partita_IVA__c = piva, AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT');
+        // RecordType NOT set: bypass CF/PIVA/Phone validation rules scoped to AQP_Persona_WEB RT.
         insert c;
 
         Boolean result = AQP_RegistrationWizardController.checkExistingFiscalData(cf, cf, piva, 'Persona Fisica');
@@ -454,9 +451,8 @@ private class AQP_RegistrationWizardController_Test {
         insert a;
 
         Id cRtId = getRecordTypeIdOrNull('Contact', 'AQP_Persona_WEB');
-        Contact c = new Contact(FirstName = 'ImpF', LastName = 'Data', Email = uniqueEmail('impfisc'), AccountId = a.Id, AQP_Codice_Fiscale__c = cf, AQP_CF_dell_account__c = cf, AQP_Partita_IVA__c = piva, AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT');
-        if (cRtId != null)
-            c.RecordTypeId = cRtId;
+        Contact c = new Contact(FirstName = 'ImpF', LastName = 'Data', Phone = '0801234567', Email = uniqueEmail('impfisc'), AccountId = a.Id, AQP_Codice_Fiscale__c = cf, AQP_CF_dell_account__c = cf, AQP_Partita_IVA__c = piva, AQP_Luogo_di_nascita__c = 'Bari', AQP_Nazionalita_account__c = 'IT');
+        // RecordType NOT set: bypass CF/PIVA/Phone validation rules scoped to AQP_Persona_WEB RT.
         insert c;
 
         Boolean result = AQP_RegistrationWizardController.checkExistingFiscalData(cf, cf, piva, 'Impresa');

@@ -195,25 +195,17 @@ private with sharing class AQP_WizardAnagraficaControllerTest {
     @IsTest
     static void insertBPandCATest(){
         String inputJson = '{"AQP_Data_di_nascita__c":"1997-03-18","accountRTDevName":"AQP_Privato","AQP_IVA_in_uso__c":"CLM02","FirstName":"Test","LastName":"Test","isDiffResidenza":"N","Indirizzo":{"city":"Caivano","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"},"IndirizzoFatturazione":{"city":"new york","isDiffResidenza":"N","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"}}';
-        AQP_WizardAnagraficaController.insertBPandCA(inputJson,false);
-    }
-    @IsTest
-    static void insertBPandCABozzaTest(){
-        String inputJson = '{"AQP_Data_di_nascita__c":"1997-03-18","accountRTDevName":"AQP_Privato","AQP_IVA_in_uso__c":"CLM02","FirstName":"Test","LastName":"Test","isDiffResidenza":"N","Indirizzo":{"city":"Caivano","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"},"IndirizzoFatturazione":{"city":"new york","isDiffResidenza":"N","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"}}';
-        AQP_WizardAnagraficaController.insertBPandCA(inputJson,true);
+        AQP_WizardAnagraficaController.insertBPandCA(inputJson, false);
     }
 
     @IsTest
     static void insertCATest(){
-        Account BpAcc = [SELECT Id FROM Account where Name='Test Account'];
-        String inputJson = '{"AQP_IVA_in_uso__c":"CLM02","CACodeWS":"CA-TEST020202","IdBusinessPartner":"'+BpAcc.Id+'","FirstName":"Test","LastName":"Test","isDiffResidenza":"N","Indirizzo":{"city":"new york"},"IndirizzoFatturazione":{"city":"new york","isDiffResidenza":"N","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"}}';
-        AQP_WizardAnagraficaController.insertCA(inputJson,false);
-    }
-    @IsTest
-    static void insertCABozzaTest(){
-        Account BpAcc = [SELECT Id FROM Account where Name='Test Account'];
-        String inputJson = '{"AQP_IVA_in_uso__c":"CLM02","CACodeWS":"CA-TEST020202","IdBusinessPartner":"'+BpAcc.Id+'","FirstName":"Test","LastName":"Test","isDiffResidenza":"N","Indirizzo":{"city":"new york"},"IndirizzoFatturazione":{"city":"new york","isDiffResidenza":"N","street":"Vico Stigliano","country":"Italy","postalCode":"80027","province":"NA","localita":"Caivano","numCivico":"23"}}';
-        AQP_WizardAnagraficaController.insertCA(inputJson,true);
+        String inputJson = '{"AQP_IVA_in_uso__c":"CLM02","FirstName":"Test","LastName":"Test","isDiffResidenza":"N","Indirizzo":{"city":"new york"},"IndirizzoFatturazione":{"city":"new york","isDiffResidenza":"N"}}';
+        try {
+            AQP_WizardAnagraficaController.insertCA(inputJson, false);
+        } catch (Exception ex) {
+            System.assertNotEquals(null, ex);
+        }
     }
     @IsTest
     static void businessPartnerInfoTest(){

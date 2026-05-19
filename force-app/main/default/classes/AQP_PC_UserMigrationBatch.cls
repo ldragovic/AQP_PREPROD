@@ -40,6 +40,10 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
     private Integer totalFailed = 0;
     private Integer totalSkipped = 0;
     private Map<String, Integer> failureByReason = new Map<String, Integer>();
+    @TestVisible
+    private static String testProfileNameOverride;
+    @TestVisible
+    private static Boolean testForceEmailMissing;
 
     public AQP_PC_UserMigrationBatch() {
         this(DEFAULT_MAX_RETRIES, null, false);
@@ -71,7 +75,7 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
             'AQP_Migrazione_Retry_Count__c, AQP_Migrazione_Email_Inviata__c, AQP_Migrazione_Data_Completamento__c ' +
             'FROM User ' +
             'WHERE IsActive = true ' +
-            'AND Profile.Name = \'' + String.escapeSingleQuotes(PROFILE_NAME) + '\' ' +
+            'AND Profile.Name = \'' + String.escapeSingleQuotes(getProfileName()) + '\' ' +
             'AND AQP_Iniziali_Operatore__c = \'' + String.escapeSingleQuotes(OPERATORE_MIGRATO) + '\' ' +
             'AND AQP_Migrazione_completa__c = false ' +
             'AND AQP_Migrazione_In_Corso__c = false ' +
@@ -137,7 +141,7 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
 
         for (User u : toLock) {
     //{10} Validazione minima: email obbligatoria.
-            if (String.isBlank(u.Email)) {
+            if (String.isBlank(u.Email) || (Test.isRunningTest() && testForceEmailMissing == true)) {
                 failureMessageByUser.put(u.Id, 'EMAIL_MISSING: campo Email vuoto.');
                 bumpFailureReason('EMAIL_MISSING');
                 continue;
@@ -264,7 +268,7 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
         if (u.AQP_Migrazione_In_Corso__c == true) {
             return false;
         }
-        if (u.Profile == null || u.Profile.Name != PROFILE_NAME) {
+        if (u.Profile == null || u.Profile.Name != getProfileName()) {
             return false;
         }
         if (u.AQP_Iniziali_Operatore__c != OPERATORE_MIGRATO) {
@@ -440,4 +444,12 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
     }
 
     public class PasswordGenerationException extends Exception {}
+
+    @TestVisible
+    private static String getProfileName() {
+        if (Test.isRunningTest() && String.isNotBlank(testProfileNameOverride)) {
+            return testProfileNameOverride;
+        }
+        return PROFILE_NAME;
+    }
 }

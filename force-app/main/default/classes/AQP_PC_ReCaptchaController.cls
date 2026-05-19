@@ -5,7 +5,7 @@
 public without sharing class AQP_PC_ReCaptchaController {
     @AuraEnabled(cacheable=false)
     public static Map<String, Object> verifyRecaptcha(String token) {
-        String secretKey = '6Le7NfwrAAAAAPVNGzMnE6a9ZEwpkdFNG4SDx4gJ';
+        String secretKey = Label.AQP_PC_Captcha_Private;
         Http http = new Http();
         HttpRequest req = new HttpRequest();
         req.setEndpoint('https://www.google.com/recaptcha/api/siteverify');

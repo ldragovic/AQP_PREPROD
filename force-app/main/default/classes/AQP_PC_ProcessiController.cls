@@ -804,27 +804,29 @@ public without sharing class AQP_PC_ProcessiController {
                 return null;
             }
 
-            List<ContentDocumentLink> userLinkedFiles = [
-                SELECT Id, ContentDocumentId, ContentDocument.Title
-                FROM ContentDocumentLink
-                WHERE LinkedEntityId = :currentUserId AND ContentDocument.Title LIKE '1-3%' AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')
-                LIMIT 1
-            ];
-
-            if (!userLinkedFiles.isEmpty()) {
-                return userLinkedFiles[0];
-            }
-
-            // Fallback: il documento può essere stato collegato al Contact invece che all'User.
             List<ContentDocumentLink> contactLinkedFiles = [
                 SELECT Id, ContentDocumentId, ContentDocument.Title
                 FROM ContentDocumentLink
                 WHERE LinkedEntityId = :currentUser.ContactId AND ContentDocument.Title LIKE '1-3%' AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')
+                ORDER BY ContentDocument.CreatedDate DESC
                 LIMIT 1
             ];
 
             if (!contactLinkedFiles.isEmpty()) {
                 return contactLinkedFiles[0];
+            }
+
+            // Fallback legacy: in alcuni record storici il documento era collegato allo User.
+            List<ContentDocumentLink> userLinkedFiles = [
+                SELECT Id, ContentDocumentId, ContentDocument.Title
+                FROM ContentDocumentLink
+                WHERE LinkedEntityId = :currentUserId AND ContentDocument.Title LIKE '1-3%' AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')
+                ORDER BY ContentDocument.CreatedDate DESC
+                LIMIT 1
+            ];
+
+            if (!userLinkedFiles.isEmpty()) {
+                return userLinkedFiles[0];
             }
 
             return null;
@@ -1467,7 +1469,7 @@ public without sharing class AQP_PC_ProcessiController {
                 startAqpEngine(draftCase.Id);
             } else {
                 List<AQP_Appuntamento__c> appsAperti = [SELECT id, AQP_Concordato__c, AQP_Riservato__c, AQP_Id_Appuntamento__c, AQP_Data_A__c, AQP_Data_Da__c, AQP_Stato__c, AQP_Id_Fascia__c, AQP_Fascia_da_App_Riservato__c, AQP_Fascia_A_App_Riservato__c, AQP_Data_Appuntamento_Riservato__c, AQP_Id_App_Prima_Data__c FROM AQP_Appuntamento__c WHERE AQP_Case__c = :draftCase.Id AND (AQP_Stato__c = 'APERTO' OR AQP_Stato__c = 'RISERVATO')];
-                if(appsAperti.size()>=0){
+                if(appsAperti.size() > 0){
                     appsAperti[0].AQP_Stato__c = 'DA CONFERMARE';
                     update appsAperti;
                 }

@@ -1,13 +1,17 @@
 public with sharing class AQP_PC_MaintenanceService {
-    public AQP_PC_MaintenanceService() {}
-
-    public class MaintenanceDTO {
-        @AuraEnabled public Boolean maintenanceEnabled;
-        @AuraEnabled public String maintenancePath;
-        @AuraEnabled public Boolean bypass;
+    public AQP_PC_MaintenanceService() {
     }
 
-    @AuraEnabled(cacheable=true)
+    public class MaintenanceDTO {
+        @AuraEnabled
+        public Boolean maintenanceEnabled;
+        @AuraEnabled
+        public String maintenancePath;
+        @AuraEnabled
+        public Boolean bypass;
+    }
+
+    @AuraEnabled
     public static MaintenanceDTO getMaintenanceInfo() {
         MaintenanceDTO dto = new MaintenanceDTO();
         dto.maintenanceEnabled = false;
@@ -22,10 +26,7 @@ public with sharing class AQP_PC_MaintenanceService {
 
         dto.maintenanceEnabled = cfg.MaintenanceEnabled__c;
         dto.maintenancePath = cfg.Maintenance_Path__c;
-        System.debug(LoggingLevel.DEBUG,
-            'maintenanceEnabled=' + dto.maintenanceEnabled +
-            ' maintenancePath=' + dto.maintenancePath
-        );
+        System.debug(LoggingLevel.DEBUG, 'maintenanceEnabled=' + dto.maintenanceEnabled + ' maintenancePath=' + dto.maintenancePath);
 
         String bypassName = cfg.Bypass_Name__c;
         if (String.isBlank(bypassName)) {
@@ -34,7 +35,7 @@ public with sharing class AQP_PC_MaintenanceService {
         }
 
         User u = [
-            SELECT Id, AQP_Utente__c, Profile.Name
+            SELECT Id, AQP_Iniziali_Operatore__c, Profile.Name
             FROM User
             WHERE Id = :UserInfo.getUserId()
             LIMIT 1

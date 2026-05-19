@@ -8,13 +8,19 @@ public with sharing class AQP_PC_ChangePasswordController {
     ) {
         try {
             if (String.isBlank(expId) || String.isBlank(oldPassword)) {
-                throw new AuraHandledException('Link di reset non valido o scaduto.');
+                AuraHandledException e = new AuraHandledException('Link di reset non valido o scaduto.');
+                e.setMessage('Link di reset non valido o scaduto.');
+                throw e;
             }
             if (String.isBlank(newPassword) || String.isBlank(confirmPassword)) {
-                throw new AuraHandledException('Inserire e confermare la nuova password.');
+                AuraHandledException e = new AuraHandledException('Inserire e confermare la nuova password.');
+                e.setMessage('Inserire e confermare la nuova password.');
+                throw e;
             }
             if (newPassword != confirmPassword) {
-                throw new AuraHandledException('Le password non coincidono.');
+                AuraHandledException e = new AuraHandledException('Le password non coincidono.');
+                e.setMessage('Le password non coincidono.');
+                throw e;
             }
 
             PageReference result = Site.changePassword(
@@ -24,7 +30,9 @@ public with sharing class AQP_PC_ChangePasswordController {
             );
 
             if (result == null) {
-                throw new AuraHandledException('Errore durante il cambio password. Il link potrebbe essere scaduto.');
+                AuraHandledException e = new AuraHandledException('Errore durante il cambio password. Il link potrebbe essere scaduto.');
+                e.setMessage('Errore durante il cambio password. Il link potrebbe essere scaduto.');
+                throw e;
             }
 
         } catch (AuraHandledException e) {

@@ -5,12 +5,12 @@ private class AQP_AssociaBPController_SmokeTest {
         Test.startTest();
         String rt = AQP_AssociaBPController.getAccountRecordTypeForCurrentUser();
         AQP_AssociaBPController.deleteContentDocument(null);
-        String fileCheck = AQP_AssociaBPController.restrictFileUpload(null);
+        String fileCheck = AQP_AssociaBPController.restrictFileUpload(null, null);
         AQP_AssociaBPController.BPCreationPrecheckResponse resp = AQP_AssociaBPController.requestBPCreation('profilo-non-valido');
         AQP_AssociaBPController.AddressInputWrapper addr = new AQP_AssociaBPController.AddressInputWrapper();
         String badAddressMsg;
         try {
-            AQP_AssociaBPController.insertBPcreationCase('profilo-non-valido', addr, false, null);
+            AQP_AssociaBPController.insertBPcreationCase('profilo-non-valido', addr, false, null, 'WEB');
         } catch (AuraHandledException ex) {
             badAddressMsg = ex.getMessage();
         }
@@ -45,7 +45,7 @@ private class AQP_AssociaBPController_SmokeTest {
         AQP_AssociaBPController.BPCreationPrecheckResponse respImpresa = AQP_AssociaBPController.requestBPCreation('Impresa');
         String insertCaseMsg;
         try {
-            insertCaseMsg = AQP_AssociaBPController.insertBPcreationCase('Impresa', addr, false, null);
+            insertCaseMsg = AQP_AssociaBPController.insertBPcreationCase('Impresa', addr, false, null, 'WEB');
         } catch (AuraHandledException ex) {
             insertCaseMsg = ex.getMessage();
         }

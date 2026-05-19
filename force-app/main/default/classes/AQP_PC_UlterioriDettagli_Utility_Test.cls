@@ -303,8 +303,8 @@ private class AQP_PC_UlterioriDettagli_Utility_Test {
         createAteco(key + '_1', '030_INDUSTRIALE');
         createAteco(key + '_2', '030_INDUSTRIALE');
 
-        insert new AQP_Comune_Catastale__c(Name = key + '_Comune1');
-        insert new AQP_Comune_Catastale__c(Name = key + '_Comune2');
+        insert new AQP_Comune_Catastale__c(Name = key + '_Comune1', AQP_PROVINCIA__c = 'BA');
+        insert new AQP_Comune_Catastale__c(Name = key + '_Comune2', AQP_PROVINCIA__c = 'BA');
 
         Test.startTest();
         String atecoJson = AQP_PC_UlterioriDettagli_Utility.searchAteco(key);
@@ -321,7 +321,7 @@ private class AQP_PC_UlterioriDettagli_Utility_Test {
     @IsTest
     static void testSearchAtecoAndSearchComune_byId() {
         AQP_Codici_Ateco__c ateco = createAteco('BYID', '030_INDUSTRIALE');
-        AQP_Comune_Catastale__c comune = new AQP_Comune_Catastale__c(Name = 'COMUNE-BYID-' + String.valueOf(DateTime.now().getTime()));
+        AQP_Comune_Catastale__c comune = new AQP_Comune_Catastale__c(Name = 'COMUNE-BYID-' + String.valueOf(DateTime.now().getTime()), AQP_PROVINCIA__c = 'BA');
         insert comune;
 
         Test.startTest();

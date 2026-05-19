@@ -137,6 +137,7 @@ public without sharing class AQP_MyProfileController {
 		}
 	}
 
+	@TestVisible
 	private static void updateUserNameAsAdmin(Id userId, String firstName, String lastName) {
 		Map<String, Object> parMap = new Map<String, Object>{
 			'userId' => userId,
@@ -470,13 +471,32 @@ public without sharing class AQP_MyProfileController {
 				System.debug('fileName: ' + fileName);
 				System.debug('fileBody: ' + fileBody);
 
-				//eventualmente elimino link esistenti altrimenti commento
+				// Elimino eventuali documenti identita legacy sia dal Contact sia dallo User.
 				List<ContentDocument> docsToDelete = new List<ContentDocument>();
-				List<ContentDocumentLink> existingLinks = [SELECT Id, ContentDocumentId FROM ContentDocumentLink WHERE LinkedEntityId = :u.ContactId AND ContentDocument.Title LIKE '1-3%' AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')];
+				Set<Id> docsToDeleteIds = new Set<Id>();
+				List<ContentDocumentLink> existingLinks = new List<ContentDocumentLink>();
+				if (u.ContactId != null) {
+					existingLinks.addAll([
+						SELECT Id, ContentDocumentId
+						FROM ContentDocumentLink
+						WHERE LinkedEntityId = :u.ContactId
+						AND ContentDocument.Title LIKE '1-3%'
+						AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')
+					]);
+				}
+				existingLinks.addAll([
+					SELECT Id, ContentDocumentId
+					FROM ContentDocumentLink
+					WHERE LinkedEntityId = :u.Id
+					AND ContentDocument.Title LIKE '1-3%'
+					AND ContentDocument.FileExtension IN ('pdf', 'docx', 'jpg', 'jpeg', 'png')
+				]);
 				for (ContentDocumentLink ctl : existingLinks) {
-					ContentDocument ct = new ContentDocument();
-					ct.Id = ctl.ContentDocumentId;
-					docsToDelete.add(ct);
+					if (docsToDeleteIds.add(ctl.ContentDocumentId)) {
+						ContentDocument ct = new ContentDocument();
+						ct.Id = ctl.ContentDocumentId;
+						docsToDelete.add(ct);
+					}
 				}
 
 				//delete existingLinks;
@@ -683,6 +703,7 @@ public without sharing class AQP_MyProfileController {
 		return rec;
 	}
 
+	@TestVisible
 	private static String generateRandomToken(Integer len) {
 		if (len == null || len <= 0)
 			return '';
@@ -694,12 +715,14 @@ public without sharing class AQP_MyProfileController {
 		return hex.substring(0, len);
 	}
 
+	@TestVisible
 	private static String buildReactivationLink(String token) {
 		String safeToken = EncodingUtil.urlEncode(String.valueOf(token), 'UTF-8');
 		String baseUrl = getCommunityBaseUrl();
 		return baseUrl + '/reactivateuserpage?token=' + safeToken;
 	}
 
+	@TestVisible
 	private static String getCommunityBaseUrl() {
 		String networkId = Network.getNetworkId();
 		if (!String.isBlank(networkId)) {
@@ -724,6 +747,7 @@ public without sharing class AQP_MyProfileController {
 		return extractUrlOrigin(baseUrl);
 	}
 
+	@TestVisible
 	private static String extractUrlOrigin(String rawUrl) {
 		String url = String.valueOf(rawUrl).trim();
 		if (!url.toLowerCase().startsWith('http://') && !url.toLowerCase().startsWith('https://')) {
@@ -736,6 +760,7 @@ public without sharing class AQP_MyProfileController {
 		return origin.replaceAll('/+$', '');
 	}
 
+	@TestVisible
 	private static void reactivateUserAsAdmin(Id userId) {
 		Map<String, Object> parMap = new Map<String, Object>{ 'userId' => userId };
 		Map<String, Object> returnMap = (Map<String, Object>) AQP_PC_AdminOperationsClient.call('reactivate_user_admin', parMap);
@@ -758,6 +783,7 @@ public without sharing class AQP_MyProfileController {
 		}
 	}
 
+	@TestVisible
 	private static void deactivateUserAsAdmin(Id userId, String token, Date deactivationDate, Date reactivationExpiration) {
 		Map<String, Object> parMap = new Map<String, Object>{
 			'userId' => userId,
