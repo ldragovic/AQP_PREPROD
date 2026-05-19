@@ -1,0 +1,26 @@
+<template>
+    <template if:true={isSuccess}>
+        <div style="border-color: #227525;background-color: #ECF9EC;" class="slds-card slds-p-around_large slds-text-align_center slds-theme_success slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="payment-success-message">
+            <lightning-icon 
+                icon-name="utility:success" 
+                size="large" 
+                alternative-text={labels.paymentCompletedAlt}
+                class="slds-m-bottom_medium custom-icon-success">
+            </lightning-icon>
+            <h1 style="color:#1A471D;" class="slds-text-heading_medium slds-text-color_success">{messageResult}</h1>
+            <p style="color:#1A471D;" class="slds-m-top_small">{labels.returnHomePrefix} <a style="color:#1A471D;"  href={homeUrl} data-testid="payment-success-home-link">{labels.clickHere}</a></p>
+        </div>
+  </template>
+    <template if:true={isError}>
+        <div style="border-color: #D76F51;background-color: #FDF0F1;" class="slds-card slds-p-around_large slds-text-align_center slds-theme_error slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="payment-error-message">
+            <lightning-icon 
+                icon-name="utility:error" 
+                size="large" 
+                alternative-text={labels.paymentFailedAlt}
+                class="slds-m-bottom_medium custom-icon-error"> 
+            </lightning-icon>
+            <h1 style="color:#B9463C;" class="slds-text-heading_medium slds-text-color_error">{messageResult}</h1>
+            <p style="color:#B9463C;" class="slds-m-top_small">{labels.retryPrefix} <a style="color:#B9463C;" href={estrattoContoUrl} data-testid="payment-error-retry-link">{labels.clickHere}</a>.</p>
+        </div>
+    </template>
+</template>

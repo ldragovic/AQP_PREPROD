@@ -1,0 +1,49 @@
+.slds-form-element {
+  margin-bottom: 0px !important;
+}
+
+.is-focused {
+  outline: 2px solid #ff8c00;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* WCAG 2.1 2.4.7 (Alert Forti Consumi): focus visibile sul toggle dettaglio contratto. */
+.details-toggle-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.details-toggle-button:focus,
+.details-toggle-button:focus-visible {
+  outline: 2px solid #ff8c00;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.collapsible.open {
+  max-height: 2200px;
+}
+
+.selectable-card-detail-link {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  color: #005fb2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.selectable-card-detail-link:hover,
+.selectable-card-detail-link:focus-visible {
+  color: #014486;
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .collapsible.open {
+    max-height: 5000px;
+  }
+}

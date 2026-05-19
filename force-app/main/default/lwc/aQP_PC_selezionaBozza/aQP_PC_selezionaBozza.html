@@ -1,0 +1,81 @@
+<template>
+    <template if:true={modalOpen}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-01"
+            aria-describedby="modal-content-id-1"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            onkeydown={handleModalKeyDown}
+            data-id="modalDialog"
+            data-testid="draft-selection-modal"
+        >
+            <div class="slds-modal__container">
+                <!-- WCAG 2.1 2.1.1 (Verifica Contatore): il bottone di chiusura e` azionabile da tastiera e con etichetta chiara -->
+                <button
+                    type="button"
+                    class="slds-button slds-button_icon slds-modal__close"
+                    onclick={closeModal}
+                    aria-label="Chiudi finestra bozze"
+                    data-id="closeModalButton"
+                >
+                    <lightning-icon
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text=""
+                        aria-hidden="true"
+                        variant="inverse"
+                    ></lightning-icon>
+                    <span class="slds-assistive-text"
+                        >Chiudi finestra bozze</span
+                    >
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-01"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {modalTitle}
+                    </h1>
+                </div>
+                <div
+                    class="slds-modal__content slds-p-around_large"
+                    id="modal-content-id-1"
+                >
+                    <c-a-q-p_-p-c_selectable-card-list
+                        recordlist-complete={recordlist}
+                        singlechoice={singleChoice}
+                        isnotexpandable={isNotExpandable}
+                        onrecordclicked={getSelectedRecord}
+                    ></c-a-q-p_-p-c_selectable-card-list>
+                </div>
+                <div class="slds-modal__footer modal-footer-actions">
+                    <lightning-button
+                        class="modal-footer-button"
+                        label={deleteDraftButton}
+                        variant="neutral"
+                        onclick={deleteDraft}
+                        data-testid="draft-selection-delete-button"
+                    ></lightning-button>
+                    <lightning-button
+                        class="modal-footer-button"
+                        label={selectDraftButton}
+                        variant="brand"
+                        onclick={sceltaBozza}
+                        data-testid="draft-selection-confirm-button"
+                    ></lightning-button>
+                    <lightning-button
+                        class="modal-footer-button"
+                        label={newCaseButton}
+                        variant="brand"
+                        onclick={closeModal}
+                        data-testid="draft-selection-new-case-button"
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

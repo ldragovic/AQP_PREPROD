@@ -1,0 +1,17 @@
+<!-- Data Richiesta: 20260410 - 20260410_Dettaglio_ISSUE_10042026.md - Item ID72 -->
+<template>
+    <template if:true={hasPortalUser}>
+        <div class="aqp-portal-badge-wrapper">
+            <lightning-icon
+                icon-name="utility:connected_apps"
+                size="small"
+                alternative-text="Portale MyAQP"
+                class="aqp-portal-badge-icon"
+            ></lightning-icon>
+            <div class="aqp-portal-badge-content">
+                <span class="aqp-portal-badge-title">Utente registrato su MyAQP</span>
+                <span class="aqp-portal-badge-username">{portalUsername}</span>
+            </div>
+        </div>
+    </template>
+</template>

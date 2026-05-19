@@ -1,0 +1,28 @@
+.address-input-block {
+    display: block;
+    margin-bottom: 0;
+}
+
+.civico-wrapper {
+  margin-top: -0.75rem;
+  /* Data Richiesta: 20260408 - 20260408_revisione_Testi_MyAqp_08042026.md - Item 15 */
+  max-width: 120px;
+}
+
+.address-field-wrapper {
+    position: relative;
+}
+
+.address-spinner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 3rem;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,62 @@
+:host {
+  /* Bottoni disabilitati uniformati: testo bianco su sfondo #4d4d4d */
+  --slds-c-button-color-background-disabled: #ecebea;
+  --slds-c-button-color-border-disabled: #4d4d4d;
+  --slds-c-button-text-color-disabled: #222222;
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --slds-c-button-neutral-color-background-disabled: #ecebea;
+  --slds-c-button-neutral-color-border-disabled: #4d4d4d;
+  --slds-c-button-neutral-text-color-disabled: #222222;
+  --slds-c-button-neutral-disabled-color-background: #ecebea;
+  --slds-c-button-neutral-disabled-color-border: #4d4d4d;
+  --slds-c-button-neutral-disabled-text-color: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.externalCard {
+  border-radius: 1rem;
+}
+
+.noBorder {
+  border: 0rem;
+}
+
+/* WCAG 2.1 1.4.3 (Registrazione): sottotitoli/secondary text nel container con contrasto minimo rinforzato. */
+.externalCard .slds-text-body_small,
+.externalCard .slds-text-color_weak {
+  color: #222222;
+}
+
+/* WCAG 2.1 1.4.3 (Registrazione): stato disabilitato bottoni con contrasto coerente. */
+.disabled-action-button {
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.registration-action-button:disabled,
+.registration-action-button[disabled] {
+  background-color: #ecebea !important;
+  border-color: #4d4d4d !important;
+  color: #222222 !important;
+  opacity: 1;
+}

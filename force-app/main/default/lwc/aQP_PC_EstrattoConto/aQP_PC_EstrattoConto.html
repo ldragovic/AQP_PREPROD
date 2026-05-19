@@ -1,0 +1,451 @@
+<template>
+  <template if:true={isLoading}>
+    <div
+      class="demo-only"
+      style="height: 6rem; position: relative"
+      data-testid="estratto-conto-loading"
+    >
+      <div
+        class="slds-spinner_container"
+        style="position: fixed; z-index: 9999999"
+      >
+        <div
+          role="status"
+          class="slds-spinner slds-spinner_medium slds-spinner_brand"
+        >
+          <span class="slds-assistive-text">{labels.loading}</span>
+          <div class="slds-spinner__dot-a"></div>
+          <div class="slds-spinner__dot-b"></div>
+        </div>
+      </div>
+    </div>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+  </template>
+  <div class="slds-tabs_card roundedCardTop" data-testid="estratto-conto-page">
+    <header class="slds-media slds-media_center slds-m-bottom_medium">
+      <div class="slds-media__figure">
+        <lightning-icon
+          icon-name="utility:checkout"
+          alternative-text={labels.headerIconAlt}
+          size="medium"
+          class="icon-style"
+        ></lightning-icon>
+      </div>
+      <div class="slds-media__body">
+        <h2
+          class="slds-text-heading_medium slds-m-bottom_xx-small"
+          data-testid="estratto-conto-title"
+        >
+          {labels.headerTitle}
+        </h2>
+        <p class="slds-text-body_small slds-text-color_weak">
+          {labels.headerSubtitle}
+        </p>
+      </div>
+    </header>
+  </div>
+  <div class="slds-tabs_card roundedCardBottom slds-p-around_small">
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+      >
+        <template if:false={showInfoContract}>
+          <c-a-q-p_-p-c_-record-info-card-lwc
+            recordinfo={recordList}
+            onfooterclicked={handleFooterSelect}
+            no-record-found={noRecordFound}
+            no-record-message={noRecordMessage}
+          ></c-a-q-p_-p-c_-record-info-card-lwc>
+        </template>
+        <template if:true={showInfoContract}>
+          <div class="slds-grid slds-wrap">
+            <div
+              class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+            >
+              <span>
+                <lightning-button
+                  variant="neutral"
+                  label={labels.changeContractButton}
+                  title={labels.changeContractButton}
+                  class="slds-m-left_x-small lightningInputIconCustom"
+                  onclick={modificaContratto}
+                  stretch
+                  data-testid="estratto-conto-change-contract-button"
+                ></lightning-button>
+              </span>
+            </div>
+          </div>
+          <!--<c-a-q-p_-p-c_-record-detail-card-lwc show-footer={showFooterDetail} record-id={contractId}></c-a-q-p_-p-c_-record-detail-card-lwc>-->
+          <div class="aqp-record-content">
+            <h3 class="slds-text-heading_small slds-p-around_x-small">
+              <strong>{labels.selectedContract}</strong>
+            </h3>
+            <!-- Data Richiesta: 20260402 - 20260402_UAT_Contrattualistica_Varie_Revisione.md - Item 10 -->
+            <p class="slds-text-body_small slds-text-color_weak slds-p-around_x-small">{labels.selectInvoicesGuide}</p>
+
+            <div class="slds-grid slds-wrap">
+              <template for:each={contractSectionFields} for:item="field">
+                <div
+                  key={field.label}
+                  class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                  <p class="slds-text-body_small slds-text-color_weak">
+                    {field.label}
+                  </p>
+
+                  <p class="slds-text-body_regular">{field.value}</p>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+        <template if:true={reselectBp}>
+          <div class="slds-grid slds-wrap">
+            <div
+              class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center"
+            >
+              <span>
+                <lightning-button
+                  variant="neutral"
+                  label={labels.changeContractButton}
+                  title={labels.changeContractButton}
+                  class="slds-m-left_x-small"
+                  onclick={modificaContratto}
+                  stretch
+                  data-testid="estratto-conto-reselect-contract-button"
+                ></lightning-button>
+              </span>
+            </div>
+          </div>
+        </template>
+        <template if:true={associaBp}>
+          <div class="slds-grid slds-wrap">
+            <div
+              class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center"
+            >
+              <span>
+                <lightning-button
+                  variant="brand"
+                  label={labels.associaBpButton}
+                  title={labels.associaBpButton}
+                  class="slds-m-left_x-small"
+                  onclick={goToAssociaBP}
+                  stretch
+                  data-testid="estratto-conto-associa-bp-button"
+                ></lightning-button>
+              </span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+    <template if:true={showInfoContract}>
+      <hr />
+      <div
+        class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small"
+        style="margin-bottom: 45px"
+      >
+        <div class={cssFilter} data-testid="estratto-conto-filters">
+          <h3
+            class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small"
+          >
+            <span>{labels.filterTitle}</span>
+          </h3>
+          <div class="slds-grid slds-wrap">
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <lightning-input
+                data-id="NumeroFattura"
+                label={labels.filterInvoiceNumber}
+                class="slds-text-body_regular slds-p-around_small"
+                data-testid="estratto-conto-invoice-number-input"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="date"
+                data-id="dataemissioneda"
+                label={labels.filterIssueDateFrom}
+                class="slds-text-body_regular slds-p-around_small"
+                data-testid="estratto-conto-issue-date-from-input"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="date"
+                data-id="dataemissionea"
+                label={labels.filterIssueDateTo}
+                class="slds-text-body_regular slds-p-around_small"
+                data-testid="estratto-conto-issue-date-to-input"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="checkbox"
+                data-id="fatturePagate"
+                label={labels.filterPaid}
+                class="slds-text-body_regular slds-p-around_small"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="checkbox"
+                data-id="daPagare"
+                label={labels.filterPayable}
+                value={filterToPay}
+                class="slds-text-body_regular slds-p-around_small"
+                data-testid="estratto-conto-unpaid-only-checkbox"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="checkbox"
+                data-id="fattureCredito"
+                label={labels.filterCredit}
+                class="slds-text-body_regular slds-p-around_small"
+              ></lightning-input>
+            </div>
+            <div
+              class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input"
+            >
+              <lightning-input
+                type="checkbox"
+                data-id="fattureRateizzate"
+                label={labels.filterInstallment}
+                class="slds-text-body_regular slds-p-around_small"
+              ></lightning-input>
+            </div>
+          </div>
+          <div class="slds-grid slds-wrap">
+            <div
+              class="filters-actions slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+            >
+              <span>
+                <lightning-button
+                  variant="brand"
+                  label={labels.labelRicerca}
+                  title={labels.labelRicerca}
+                  class="slds-m-left_x-small"
+                  onclick={ricercaFatture}
+                  stretch
+                  data-testid="estratto-conto-search-button"
+                ></lightning-button>
+              </span>
+              <button
+                type="button"
+                class="reset-filters-link slds-m-left_small"
+                onclick={resetFilters}
+                data-testid="estratto-conto-reset-filters-button"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+          <hr />
+        </div>
+        <lightning-button
+          label={labels.filterButton}
+          icon-name="utility:filterList"
+          icon-position="left"
+          class="slds-float_right customborder"
+          variant="brand-outline"
+          onclick={toggleFilter}
+          data-testid="estratto-conto-toggle-filters-button"
+        ></lightning-button>
+      </div>
+      <template if:true={showPaySection}>
+        <div class="slds-grid slds-wrap">
+          <div
+            class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+          >
+            <span>
+              <lightning-button
+                variant="brand"
+                label={labels.payInvoices}
+                title={labels.payInvoices}
+                class="slds-m-left_x-small"
+                onclick={openModalPayment}
+                stretch
+                data-testid="estratto-conto-pay-invoices-button"
+              ></lightning-button>
+            </span>
+          </div>
+        </div>
+      </template>
+      <template if:true={showModalPayment}>
+        <section
+          role="dialog"
+          tabindex="-1"
+          aria-modal="true"
+          aria-labelledby="modal-heading-01"
+          class="slds-modal slds-fade-in-open slds-modal_medium"
+          data-testid="estratto-conto-payment-modal"
+        >
+          <div class="slds-modal__container">
+            <button
+              class="slds-button slds-button_icon slds-modal__close"
+              data-testid="estratto-conto-close-payment-modal-button"
+            >
+              <lightning-icon
+                variant="inverse"
+                icon-name="utility:close"
+                size="large"
+                alternative-text={labels.closeIconAlt}
+                title={labels.closeIconTitle}
+                onclick={closeModal}
+              ></lightning-icon>
+              <span class="slds-assistive-text">{labels.closeAssistive}</span>
+            </button>
+            <div class="slds-modal__header">
+              <h1
+                id="modal-heading-01"
+                class="slds-modal__title slds-hyphenate"
+                tabindex="-1"
+              >
+                {labels.modalTitle}
+              </h1>
+              <!-- Data Richiesta: 20260420 - 20260420_Revisione_Testi_MyAqp_20042026.md - Item 1 -->
+              <p class="payment-info-message slds-text-body_small slds-text-color_weak">
+                {labels.paymentInfoMessage}
+              </p>
+            </div>
+            <template if:false={showPaymentMethod}>
+              <div class="slds-modal__content slds-p-around_large">
+                <template for:each={invoiceToPay} for:item="invoice">
+                  <div key={invoice.id} class="slds-grid slds-wrap">
+                    <div
+                      class="slds-size_1-of-2 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                    >
+                      <p class="slds-text-body_small slds-text-color_weak">
+                        {invoice.invoiceLabel}
+                      </p>
+                      <!-- Data Richiesta: 20260408 - 20260408_Dettaglio_ISSUE_08042026.md - Item 48 -->
+                      <p class="slds-text-body_regular">{invoice.idDisplay}</p>
+                    </div>
+                    <div
+                      class="slds-size_1-of-2 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                    >
+                      <p class="slds-text-body_small slds-text-color_weak">
+                        {labels.amount}
+                      </p>
+                      <!-- Data Richiesta: 20260408 - 20260408_Dettaglio_ISSUE_08042026.md - Item 48 -->
+                      <p class="slds-text-body_regular">
+                        {invoice.importoFattura} €
+                      </p>
+                    </div>
+                  </div>
+                </template>
+                <hr />
+                <div class="slds-grid slds-wrap">
+                  <div
+                    class="slds-size_1-of-2 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                  ></div>
+                  <div
+                    class="slds-size_1-of-2 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                  >
+                    <p class="slds-text-body_small slds-text-color_weak">
+                      {labels.totalAmount}
+                    </p>
+                    <!-- Data Richiesta: 20260408 - 20260408_Dettaglio_ISSUE_08042026.md - Item 48 -->
+                    <p class="slds-text-body_regular">{totaleFattureFormatted}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="slds-modal__footer footer-actions">
+                <button
+                  class="slds-button slds-button_neutral slds-p-around_small"
+                  onclick={closeModal}
+                  data-testid="estratto-conto-payment-modal-back-button"
+                >
+                  {labels.backButton}
+                </button>
+
+                <button
+                  class="slds-button slds-button_brand slds-p-around_small"
+                  onclick={changeModalPay}
+                  data-testid="estratto-conto-pay-selected-button"
+                >
+                  {labels.paySelectedInvoices}
+                </button>
+
+                <button
+                  class="slds-button slds-button_brand slds-p-around_small"
+                  onclick={getDocumentMAV}
+                  data-testid="estratto-conto-print-payment-document-button"
+                >
+                  {labels.printPaymentDoc}
+                </button>
+              </div>
+            </template>
+            <template if:true={showPaymentMethod}>
+              <div class="slds-modal__content slds-p-around_large">
+                <div class="slds-grid slds-wrap">
+                  <div
+                    class="slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small slds-align_absolute-center"
+                  >
+                    <button
+                      class="slds-button slds-button_neutral"
+                      style="height: 250px; width: 250px"
+                      onclick={payNexi}
+                      data-testid="estratto-conto-pay-with-nexi-button"
+                    >
+                      <img
+                        alt={labels.nexiAlt}
+                        title={labels.nexiAlt}
+                        src={logoNexi}
+                      />
+                    </button>
+                  </div>
+                  <div
+                    class="slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small slds-align_absolute-center"
+                  >
+                    <button
+                      class="slds-button slds-button_neutral"
+                      style="height: 250px; width: 250px"
+                      onclick={payPA}
+                      data-testid="estratto-conto-pay-with-pagopa-button"
+                    >
+                      <img
+                        alt={labels.pagoPaAlt}
+                        title={labels.pagoPaAlt}
+                        src={logoPagoPA}
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="slds-modal__footer">
+                <lightning-button
+                  class="slds-p-left_medium"
+                  label={labels.backButton}
+                  variant="neutral"
+                  onclick={goBackPayment}
+                  data-testid="estratto-conto-payment-method-back-button"
+                ></lightning-button>
+              </div>
+            </template>
+          </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+      </template>
+      <template if:true={showFatture}>
+        <c-a-q-p_-p-c_selectable-card-list
+          recordlist-complete={recordListFatture}
+          onrecordclicked={handleRecordSelected}
+          ondownloadfattura={downladFattura}
+        ></c-a-q-p_-p-c_selectable-card-list>
+      </template>
+    </template>
+  </div>
+</template>

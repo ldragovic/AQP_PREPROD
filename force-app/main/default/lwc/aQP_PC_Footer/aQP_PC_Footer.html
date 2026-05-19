@@ -1,0 +1,40 @@
+<template>
+    <footer class="footer">
+        <div class="footer-shell">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src={smallLogo} alt="Logo MyAQP" class="footer-brand-logo" />
+                    <span class="footer-brand-text">MyAQP</span>
+                </div>
+
+                <div class="footer-container">
+                    <section class="footer-section footer-company" aria-labelledby="footer-company-title">
+                        <h3 id="footer-company-title">Dati societari</h3>
+                        <address class="footer-company-details">
+                            <p>Acquedotto Pugliese S.p.A.</p>
+                            <p>Azienda di rilevanza strategica per l&apos;interesse nazionale</p>
+                            <p>Sede legale: Via S. Cognetti, 36 - 70121 BARI</p>
+                            <p>C.F. P.IVA 00347000721</p>
+                            <p>REA CCIAA di Bari n. 414092</p>
+                            <p>Capitale Sociale: &euro; 41.385.573,60</p>
+                        </address>
+                    </section>
+
+                    <section class="footer-section footer-links" aria-labelledby="footer-links-title">
+                        <h3 id="footer-links-title">Link utili</h3>
+                        <ul>
+                            <li><a href="https://www.aqp.it/societa-trasparente" onclick={handleExternalLinkClick}>Societ&agrave; trasparente</a></li>
+                            <li><a href="https://www.aqp.it/privacy-cookie/condizioni-uso" onclick={handleExternalLinkClick}>Condizioni d&apos;uso dei servizi online</a></li>
+                            <li><a href="https://www.aqp.it/privacy-cookie" onclick={handleExternalLinkClick}>Privacy e cookie policy</a></li>
+                            <li><a href="https://www.aqp.it/clienti/customer-care/reclami-info-segnalazioni" onclick={handleExternalLinkClick}>Reclami</a></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {currentYear} ACQUEDOTTO PUGLIESE.</p>
+            </div>
+        </div>
+    </footer>
+</template>

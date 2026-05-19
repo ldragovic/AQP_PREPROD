@@ -48,7 +48,7 @@ export default class AqpStampaRicevutaCase extends NavigationMixin(LightningElem
                                 this.showToast("Errore!", "Non è stato possibile effettuare la stampa!", "error");
                                 this.showSpinner = false;
                             })
-                    },1500);
+                    },2500);
                 }else{
                     this.showToast("Errore!", "Non è stato possibile effettuare la stampa!", "error");
                     this.showSpinner = false;

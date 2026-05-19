@@ -1,0 +1,14 @@
+.redirect-link-emphasis {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    color: #005fb2;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.redirect-link-emphasis:hover,
+.redirect-link-emphasis:focus-visible {
+    color: #014486;
+    outline: none;
+}

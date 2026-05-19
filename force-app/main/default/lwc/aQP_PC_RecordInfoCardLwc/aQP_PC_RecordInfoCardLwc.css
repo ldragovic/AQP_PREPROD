@@ -1,0 +1,134 @@
+:host {
+    --aqp-card-bg: #ffffff;
+    --aqp-card-border: #d8dde6;
+    --aqp-card-title: #032d60;
+    --aqp-card-text: #1e1e1c;
+    --aqp-accent: #005fb2;
+    --aqp-accent-strong: #014486;
+}
+
+.aqp-record-list-card {
+    display: flex;
+}
+
+.aqp-card-shell {
+    width: 100%;
+    background: var(--aqp-card-bg);
+    border: 1px solid var(--aqp-card-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 1rem 1.125rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 12.5rem;
+    transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.aqp-card-shell:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+}
+
+.aqp-card-title {
+    margin: 0 0 0.75rem;
+    color: var(--aqp-card-title);
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.aqp-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.aqp-card-accent-line {
+    width: 0.25rem;
+    min-height: 1.75rem;
+    margin-top: 0.2rem;
+    border-radius: 999px;
+    background: var(--aqp-accent);
+    flex-shrink: 0;
+}
+
+.aqp-record-content {
+    min-width: 0;
+}
+
+.aqp-card-subtitle {
+    margin: 0;
+    color: var(--aqp-card-text);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.aqp-card-field {
+    margin: 0.25rem 0 0;
+    color: var(--aqp-card-text);
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.aqp-card-footer {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.aqp-more-results {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.aqp-footer-action {
+    width: 100%;
+    min-height: 2.6rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--aqp-accent);
+    color: #ffffff;
+    font-size: 0.97rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.aqp-footer-action:hover,
+.aqp-footer-action:focus-visible {
+    background: var(--aqp-accent-strong);
+    box-shadow: 0 0 0 3px rgba(1, 68, 134, 0.2);
+    outline: none;
+}
+
+@media (max-width: 767px) {
+    .aqp-record-list-card {
+        margin-bottom: 0.25rem;
+    }
+
+    .aqp-card-shell {
+        border-radius: 0.625rem;
+        padding: 0.9rem 0.9rem 0.7rem;
+        min-height: unset;
+    }
+
+    .aqp-card-title {
+        font-size: 1.85rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .aqp-card-item {
+        gap: 0.6rem;
+    }
+
+    .aqp-footer-action {
+        min-height: 2.85rem;
+        font-size: 1rem;
+    }
+}

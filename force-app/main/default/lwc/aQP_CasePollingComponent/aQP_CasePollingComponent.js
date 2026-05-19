@@ -1,6 +1,7 @@
 import { LightningElement, api } from "lwc";
 import checkCaseInfo from "@salesforce/apex/AQP_CasePollingController.getCaseInfo";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
+import { updateRecord } from "lightning/uiRecordApi";
 
 import {
   publish,
@@ -77,6 +78,8 @@ export default class AQP_CasePollingComponent extends LightningElement {
           clearInterval(this.barInterval);
           this.progress = 0;
           //*
+          const e = new CustomEvent('reloadpage', {detail: { messaggio: 'test' }});
+          this.dispatchEvent(e);
           this.publishMC("refreshTab", "Il case è cambiato");
         } else {
           this.pollCounter++;

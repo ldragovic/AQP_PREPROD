@@ -562,7 +562,10 @@ export default class AQP_SchedaClienteWrapper extends LightningElement {
     handleRowAction(event) {
         const action = event.detail.action;
         const row = event.detail.row;
-        let rowNumber = this.dropDownCode === SFATRE ? row.XBLNR : row.EXBEL;
+        console.log('row - ', JSON.stringify(row));
+        console.log('action - ',JSON.stringify(action));
+        console.log('this.dropDownCode - ', this.dropDownCode);
+        let rowNumber = row.EXBEL;
         console.log("rowNumber => ", rowNumber);
         console.log("row.XBLNR => ", row.XBLNR);
         console.log("row.EXBEL => ", row.EXBEL);
@@ -570,6 +573,7 @@ export default class AQP_SchedaClienteWrapper extends LightningElement {
             console.log("handleRowAction-Case");
             console.log("selected row: " + JSON.stringify(row));
             console.log("action: " + JSON.stringify(action));
+            console.log('IF');
             try {
                 scaricaFattura({ recordId: this.recordId, numeroFattura: rowNumber, contesto: this.contesto, selectedContract: this.selectedContract, dropdownCode: this.dropDownCode })
                     .then((res) => {
@@ -596,11 +600,31 @@ export default class AQP_SchedaClienteWrapper extends LightningElement {
             //this.showToast("", "Download in corso", "success");
             try {
                 var contr = row.VERTRAG;
-                var fatt = rowNumber;
-                if (this.dropDownCode === SFATRE || this.dropDownCode === "DOWNLOAD" && (contr==undefined || contr=='' || contr==null)) {
+                var fatt = '';
+                //[START MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+                /*if (this.dropDownCode === SFATRE || this.dropDownCode === "DOWNLOAD" && (contr==undefined || contr=='' || contr==null)) {
                     contr = parseInt(row.VTREF);
                     fatt = row.XBLNR;
+                }*/
+                if (this.dropDownCode === 'SFATRE') {
+                    if (this.contesto === 'Fatture Reclamo') {
+                        fatt = row.EXBEL;
+                        contr = parseInt(row.VERTRAG);
+                    } else {
+                        fatt = row.XBLNR;
+                        contr = parseInt(row.VTREF);
+                    }
+                } else if (this.dropDownCode === 'DOWNLOAD' && (!contr || contr === '')) {
+                    contr = parseInt(row.VTREF);
+                    fatt = row.XBLNR;
+                } else {
+                    // logica fallback (non SFATRE e non DOWNLOAD o contr già presente)
+                    fatt = row.EXBEL;
                 }
+                //[END MOD] 3/07/25 f.citro - cambio api ESTRATTO_CONTO con FO_FATTURE
+                console.log('FATTURA: ', fatt);
+                console.log('CONTRATTO: ', contr);
+
                 downloadFatture({ recordId: this.recordId, fattura: fatt, contratto: contr })
                     .then((res) => {
                         console.log("res scarica: " + JSON.stringify(res));

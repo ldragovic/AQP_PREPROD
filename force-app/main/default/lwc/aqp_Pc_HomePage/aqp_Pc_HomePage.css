@@ -1,0 +1,18 @@
+.blankStyle {
+}
+
+/* Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 9 */
+.home-hero {
+  justify-content: center;
+}
+
+.home-hero__title,
+.home-hero__subtitle {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-hero__title {
+  width: 100%;
+}

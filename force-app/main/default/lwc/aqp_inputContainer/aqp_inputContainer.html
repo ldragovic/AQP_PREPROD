@@ -1,0 +1,26 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 09-08-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <div class="slds-grid slds-wrap">
+        <template for:each={paramList} for:item="param">
+            <div key={param.id}
+                 class="slds-col slds-size_1-of-1 
+                        slds-small-size_12-of-12 
+                        slds-medium-size_12-of-12 
+                        slds-large-size_4-of-12">
+                <c-aqp_input-wrapper 
+                    param-id={param.id}
+                    label={param.label}
+                    value={param.value}
+                    required={param.required}
+                    onvaluechange={handleValueChange}>
+                </c-aqp_input-wrapper>
+            </div>
+        </template>
+    </div>
+</template>

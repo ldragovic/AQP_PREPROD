@@ -7,6 +7,7 @@ import { publish, subscribe, unsubscribe, createMessageContext } from "lightning
 import customAlertsChannel from "@salesforce/messageChannel/AQP_CustomAlerts__c";
 import updateCaseLettura from "@salesforce/apex/AQP_RecuperoLetturaRestWS.updateCaseLettura";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
+import {updateRecord} from "lightning/uiRecordApi";
 
 export default class AQP_RecuperaLettura extends LightningElement {
     @api recordId;
@@ -15,6 +16,7 @@ export default class AQP_RecuperaLettura extends LightningElement {
     letturaList = [];
     ultimaLettura = "";
     dataUltimaLettura = "";
+    matricolaContatore = "";
     showSpinner = false;
     motivazioneLettura = "";
     context = createMessageContext();
@@ -84,15 +86,25 @@ export default class AQP_RecuperaLettura extends LightningElement {
                                 } else {
                                     console.log("Lettura: ", response);
                                     let dataMax = null;
+                                    let dataMaxDate = null;
                                     var tempLetture = response;
                                     this.letturaList = tempLetture.readings;
                                     let ultimaLett = null;
+                                    let matricolaLett = null;
                                     this.letturaList.forEach(function (value, i) {
-                                        if (value.readingType == "01" || value.readingType == "04") {
-                                            if (dataMax === null || value.readingDate > dataMax) {
+                                        if (value.readingType == "01" || value.readingType == "04" || value.readingType == "02" || value.readingType == "07" || value.readingType == "08") {
+                                            const str = value.readingDate;
+                                            const [datePart, timePart] = str.split(" ");
+                                            const [day, month, year] = datePart.split("-").map(Number);
+                                            const [hours, minutes, seconds] = timePart.split(":").map(Number);
+
+                                            const date = new Date(year, month - 1, day, hours, minutes, seconds);
+                                            if (dataMaxDate === null || date > dataMaxDate) {
                                                 console.log("sto nel for");
                                                 dataMax = value.readingDate;
+                                                dataMaxDate = date;
                                                 ultimaLett = value.Reading;
+                                                matricolaLett = value.meterSerialNumber;
                                             }
                                         }
                                     });
@@ -100,6 +112,7 @@ export default class AQP_RecuperaLettura extends LightningElement {
                                     if (ultimaLett != null) {
                                         this.dataUltimaLettura = dataMax;
                                         this.ultimaLettura = ultimaLett;
+                                        this.matricolaContatore = matricolaLett;
                                         const [datePart, timePart] = this.dataUltimaLettura.split(" ");
                                         const [day, month, year] = datePart.split("-");
                                         const [hours, minutes, seconds] = timePart.split(":");
@@ -113,12 +126,13 @@ export default class AQP_RecuperaLettura extends LightningElement {
 
                                         updateCaseLettura({ caseId: this.recordId, valoreLettura: this.ultimaLettura, dataLettura: convertedDate, motivazione: this.motivazioneLettura }).then((response) => {
                                             this.publishMC("refreshTab", "Ultima lettura contatore recuperata");
+                                            updateRecord({fields: {Id: this.recordId}});
                                         });
                                     } else {
                                         this.dispatchEvent(
                                             new ShowToastEvent({
                                                 title: "",
-                                                message: "Non è stata trova nessuna lettura con tipo lettura '01' o '04'.",
+                                                message: "Non è stata trova nessuna lettura.",
                                                 variant: "error"
                                             })
                                         );

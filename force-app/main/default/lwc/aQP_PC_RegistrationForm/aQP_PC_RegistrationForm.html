@@ -1,0 +1,364 @@
+<template>
+  <div
+    class="slds-m-top_medium slds-page-header slds-tabs_card roundedTilesTop"
+    style="background-color: white"
+    data-testid="registration-personal-data-form"
+  >
+    <div class="slds-page-header__row" style="border-bottom: none">
+      <div class="slds-page-header__col-title" style="border-bottom: none">
+        <div class="slds-media">
+          <div class="slds-media__figure">
+            <span
+              class="slds-icon_container slds-icon-standard-opportunity"
+              title={personalDataLabel}
+            >
+              <span class="slds-assistive-text">{personalDataLabel}</span>
+            </span>
+          </div>
+          <div class="slds-media__body">
+            <div class="slds-page-header__name">
+              <div class="slds-page-header__name-title">
+                <div>
+                  <h1
+                    class="slds-page-header__title slds-truncate slds-text-heading_medium"
+                    title={personalDataLabel}
+                  >
+                    {personalDataLabel}
+                  </h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="slds-tabs_card roundedTilesBottom"
+    style="background-color: white"
+  >
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+      >
+        <span
+          ><lightning-input
+            data-id="firstName"
+            data-testid="registration-first-name-input"
+            label={nameLabel}
+            aria-label={nameLabel}
+            class="slds-p-around_small slds-text-body_regular"
+            required="true"
+            aria-required="true"
+          ></lightning-input
+        ></span>
+      </div>
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+      >
+        <span
+          ><lightning-input
+            data-id="lastName"
+            data-testid="registration-last-name-input"
+            label={lastNameLabel}
+            aria-label={lastNameLabel}
+            class="slds-p-around_small slds-text-body_regular"
+            required="true"
+            aria-required="true"
+          ></lightning-input
+        ></span>
+      </div>
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+      >
+        <span
+          ><lightning-combobox
+            data-id="nationality"
+            data-testid="registration-nationality-input"
+            label={nationalityLabel}
+            aria-label={nationalityLabel}
+            value=""
+            placeholder={labels.placeholderSelectProgress}
+            options={options}
+            onchange={handleChange}
+            class="slds-p-around_small slds-text-body_regular"
+            required
+            aria-required="true"
+          ></lightning-combobox
+        ></span>
+      </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+      >
+        <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 5 -->
+        <span
+          ><lightning-input
+            data-id="codiceFiscale"
+            data-testid="registration-tax-id-input"
+            label={taxIdLabel}
+            aria-label={taxIdLabel}
+            class="slds-p-around_small slds-text-body_regular"
+            required="true"
+            aria-required="true"
+          ></lightning-input
+        ></span>
+      </div>
+    </div>
+  </div>
+  <!-- EXTRA DIELDS Impresa - AmmCondominio - PA - START-->
+  <template if:true={isNotPersonaFisica}>
+    <template if:true={isNotCondominio}>
+      <div class="slds-p-around_medium"></div>
+      <div
+        class="slds-page-header slds-tabs_card roundedTilesTop"
+        style="background-color: white"
+      >
+        <div class="slds-page-header__row" style="border-bottom: none">
+          <div class="slds-page-header__col-title" style="border-bottom: none">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <span
+                  class="slds-icon_container slds-icon-standard-opportunity"
+                  title={businessLabel}
+                >
+                  <span class="slds-assistive-text">{businessLabel}</span>
+                </span>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <div>
+                      <span
+                        class="slds-page-header__title slds-truncate slds-text-heading_medium"
+                        title={labels.additionalInfo}
+                      >
+                        <!-- <template lwc:if={isCondominio}>{buildingManagerLabel} Additional Info</template> -->
+                        <template lwc:if={isImpresa}
+                          >{businessLabel} {labels.additionalInfo}</template
+                        >
+                        <template lwc:else
+                          >{profileDisplayLabel}
+                          {labels.additionalInfo}</template
+                        >
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="slds-tabs_card roundedTilesBottom"
+        style="background-color: white"
+      >
+        <div class="slds-grid slds-wrap">
+          <template lwc:if={isPA}>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+              {labels.paSingleProfileNotice}
+            </div>
+          </template>
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+          >
+            <span
+              ><lightning-input
+                data-id="ragioneSociale"
+                data-testid="registration-business-name-input"
+                label={businessNameLabel}
+                aria-label={businessNameLabel}
+                class="slds-p-around_small slds-text-body_regular"
+                required
+                aria-required="true"
+              ></lightning-input
+            ></span>
+          </div>
+          <template lwc:if={isImpresa}>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span
+                ><lightning-input
+                  data-id="rappresentanteLegale"
+                  data-testid="registration-legal-representative-input"
+                  value={labels.legalRepresentativeValue}
+                  label={actingAsLabel}
+                  aria-label={actingAsLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  disabled
+                  required
+                  aria-required="true"
+                ></lightning-input
+              ></span>
+            </div>
+          </template>
+          <template if:true={isImpresa}>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span
+                ><lightning-combobox
+                  data-id="nationalityBusiness"
+                  data-testid="registration-business-nationality-input"
+                  name="Nazionalita"
+                  label={nationalityLabel}
+                  aria-label={nationalityLabel}
+                  value=""
+                  placeholder={labels.placeholderSelectProgress}
+                  options={options}
+                  onchange={handleChange}
+                  class="slds-p-around_small slds-text-body_regular"
+                  required
+                  aria-required="true"
+                ></lightning-combobox
+              ></span>
+            </div>
+          </template>
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+          >
+            <span
+              ><lightning-input
+                data-id="codiceFiscaleBusiness"
+                data-testid="registration-business-tax-id-input"
+                label={taxIdLabel}
+                aria-label={taxIdLabel}
+                class="slds-p-around_small slds-text-body_regular"
+                required={isBusinessTaxCodeRequired}
+                aria-required="true"
+              ></lightning-input
+            ></span>
+          </div>
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+          >
+            <span
+              ><lightning-input
+                data-id="partitaIVA"
+                data-testid="registration-vat-number-input"
+                label={vatNumberLabel}
+                aria-label={vatNumberLabel}
+                class="slds-p-around_small slds-text-body_regular"
+              ></lightning-input
+            ></span>
+          </div>
+          <template if:true={isImpresa}>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+              <legend
+                class="slds-form-element__legend slds-form-element__label slds-align_absolute-center"
+              >
+                {companyRegLabel}
+              </legend>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span
+                ><lightning-input
+                  data-id="iscrizioneRegistro"
+                  data-testid="registration-company-register-input"
+                  label={regEntryLabel}
+                  aria-label={regEntryLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  required
+                  aria-required="true"
+                ></lightning-input
+              ></span>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span
+                ><lightning-input
+                  data-id="numeroREA"
+                  data-testid="registration-rea-number-input"
+                  label={reaNumberLabel}
+                  aria-label={reaNumberLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  required
+                  aria-required="true"
+                ></lightning-input
+              ></span>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input"
+            >
+              <span
+                ><lightning-input
+                  type="date"
+                  data-id="dataVisura"
+                  data-testid="registration-report-date-input"
+                  label={reportDateLabel}
+                  aria-label={reportDateLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  value={dataVisuraValue}
+                  required
+                  aria-required="true"
+                ></lightning-input
+              ></span>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span>
+                <lightning-combobox
+                  name="formaGiuridica"
+                  data-id="formaGiuridica"
+                  data-testid="registration-legal-form-input"
+                  label={legalFormLabel}
+                  aria-label={legalFormLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  placeholder={labels.legalFormPlaceholder}
+                  options={legalFormOptions}
+                  value={selectedLegalForm}
+                  required
+                  aria-required="true"
+                  onchange={handleChange}
+                >
+                </lightning-combobox>
+              </span>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+              <span
+                ><lightning-input
+                  data-id="cameraCommercio"
+                  data-testid="registration-commerce-chamber-input"
+                  label={competentChamperLabel}
+                  aria-label={competentChamperLabel}
+                  class="slds-p-around_small slds-text-body_regular"
+                  required
+                  aria-required="true"
+                ></lightning-input
+              ></span>
+            </div>
+          </template>
+          <!-- <template if:true={isNotCondominio}> -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-left_small attest-checkbox-wrap"
+          >
+            <span>
+              <lightning-input
+                data-id="attestatoDati"
+                type="checkbox"
+                label={informationsAccuracyLabel}
+                aria-label={informationsAccuracyLabel}
+                onchange={handleDataVerify}
+                data-testid="registration-data-accuracy-checkbox"
+              ></lightning-input>
+            </span>
+          </div>
+        </div>
+      </div>
+    </template>
+  </template>
+</template>

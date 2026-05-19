@@ -42,6 +42,13 @@
         label="isNuovoAllaccio"
         role="inputOnly"
       />
+
+      <property
+        name="caseId"
+        type="String"
+        label="Case Id"
+        role="inputOnly"
+      />
             <property
         name="IdBusinessPartner"
         type="String"

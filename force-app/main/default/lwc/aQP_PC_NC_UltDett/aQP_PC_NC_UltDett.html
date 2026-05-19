@@ -1,0 +1,192 @@
+<template>
+    <!--SPINNER-->
+    <template if:true={showSpinner}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">{labels.loading}</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--END SPINNER-->
+    <div class="slds-p-around_small" data-testid="nuovo-contratto-details-form">
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionTypology}</h3>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.fieldSystemType} data-id="AQP_Desc_Tipo_Impianto__c" data-testid="nuovo-contratto-system-type-combobox" disabled="true" value={ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c} placeholder="" options={descTipoImpiantoPicklistTemp} onchange={setTipoScarico}></lightning-combobox>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.fieldServiceUse} data-id="AQP_Uso_Servizio_Dipendente__c" data-testid="nuovo-contratto-service-use-combobox" disabled={isSameBP} value={ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c} placeholder="" options={uso_servizioPicklist} onchange={setUsoServizio}></lightning-combobox>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isSameBP} name="AQP_Moduli_Impegnativi_Contr_Nr__c" data-id="AQP_Moduli_Impegnativi_Contr_Nr__c" data-testid="nuovo-contratto-modules-number-input" label={labels.fieldModulesNumber} value={ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c} onchange={setModuli}></lightning-input>
+            </div>
+            <template if:true={showDettaglioDom}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox disabled={isSameBP} label={labels.fieldDomesticUseDetail} data-id="AQP_Dettaglio_Uso_Domestico__c" value={ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c} placeholder="" options={uso_domPicklist} onchange={changeFieldUsoDom}></lightning-combobox>
+                </div>
+            </template>
+            <template if:true={showNumComp}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isSameBP} data-id="AQP_Nr_Componenti_familiari__c" name="AQP_Nr_Componenti_familiari__c" data-testid="nuovo-contratto-family-members-input" value={ulterioriDettagliRecord.AQP_Nr_Componenti_familiari__c} label={labels.fieldFamilyMembersCount} onchange={changeField}></lightning-input>
+                </div>
+            </template>
+
+            <template if:true={showAteco}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codAteco" data-testid="nuovo-contratto-ateco-lookup" disabled={isSameBP} label={labels.fieldAtecoCode} placeholder={labels.fieldSearchAtecoPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Codice_Ateco__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                    <!--<lightning-input disabled={isDisable} label="AQP_Codice_Ateco__c" onchange={changeAteco} value={ulterioriDettagliRecord.AQP_Codice_Ateco__c}></lightning-input>-->
+                </div>
+            </template>
+
+            <template if:true={isSameBP}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox label={labels.fieldNonDisconnectable} disabled={isSameBP} data-id="AQP_Non_Disalimentabile__c" data-testid="nuovo-contratto-non-disconnectable-combobox" value={ulterioriDettagliRecord.AQP_Non_Disalimentabile__c} onchange={changeDisalimentabilita} placeholder="" options={non_disPicklist}></lightning-combobox>
+                </div>
+            </template>
+            <template if:false={isSameBP}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox label={labels.fieldNonDisconnectable} disabled={editableDis} data-id="AQP_Non_Disalimentabile__c" data-testid="nuovo-contratto-non-disconnectable-combobox" value={ulterioriDettagliRecord.AQP_Non_Disalimentabile__c} onchange={changeDisalimentabilita} placeholder="" options={non_disPicklist}></lightning-combobox>
+                </div>
+            </template>
+            <template if:true={showCausaliDis}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox label={labels.fieldNonDisconnectabilityReason} disabled={isSameBP} data-id="AQP_Causale_Non_disalimentabilita__c" data-testid="nuovo-contratto-non-disconnectability-reason-combobox" value={ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c} placeholder="" options={causale_disPicklist} onchange={changeFieldDis}></lightning-combobox>
+                </div>
+            </template>
+
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox onchange={changeTipoScarico} label={labels.fieldDischargeType} data-id="AQP_Tipo_di_scarico__c" data-testid="nuovo-contratto-discharge-type-combobox" value={ulterioriDettagliRecord.AQP_Tipo_di_scarico__c} disabled={isSameBP} placeholder="" options={tipo_scaricoPicklist}></lightning-combobox>
+            </div>
+            <template if:true={showCheckIndustriale}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="checkbox" data-id="checkIndustiale" disabled={isDisable} name="checkIndustiale" label={textCheckIndustriale} value={checkedCheckIndustriale} onchange={changeFieldCheckTipoScarico}></lightning-input>
+                </div>
+            </template>
+            <template if:true={showCheckAssimilabile}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="checkbox" data-id="checkAssimilabile" disabled={isDisable} name="checkAssimilabile" label={textCheckAssimilabile} value={checkedCheckAssimilabile} onchange={changeFieldCheckTipoScarico}></lightning-input>
+                </div>
+            </template>
+        </div>
+
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionPropertyRealization}</h3>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.fieldRealization} options={realizzazionePicklistTemp} disabled="true" name="AQP_Immobile__c" data-id="AQP_Immobile__c" value={ulterioriDettagliRecord.AQP_Immobile__c} onchange={changeField}></lightning-combobox>
+            </div>
+            <!--<div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isDisable} name="AQP_Immobile__c" data-id="AQP_Immobile__c" label={labels.fieldRealization} value={ulterioriDettagliRecord.AQP_Immobile__c} onchange={changeField}></lightning-input>
+            </div>-->
+            <template if:true={getShowConcessioni}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" name="AQP_Nr_Concessione_edilizia__c" data-id="" label={labels.fieldBuildingPermitNumber} value={ulterioriDettagliRecord.AQP_Nr_Concessione_edilizia__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="date" class="my-custom-input my-date-input" disabled="true" name="AQP_Data_rilascio_concessione__c" label={labels.fieldBuildingPermitReleaseDate} value={ulterioriDettagliRecord.AQP_Data_rilascio_concessione__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codComuneConc" disabled-value="true" label={labels.fieldMunicipalityPermit} placeholder={labels.fieldSearchMunicipalityPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_ComuneConcessione__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+            </template>
+        </div>
+
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionOwnership}</h3>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.fieldDeclareToBe} disabled={isSameBP} options={diEsserePicklistTemp} name="AQP_Di_essere__c" data-id="AQP_Di_essere__c" data-testid="nuovo-contratto-ownership-role-combobox" value={ulterioriDettagliRecord.AQP_Di_essere__c} onchange={changeField}></lightning-combobox>
+            </div>
+            <template if:true={getShowAltro}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isSameBP} data-id="AQP_Titolare__c" name="AQP_Titolare__c" value={ulterioriDettagliRecord.AQP_Titolare__c} label={labels.fieldOtherTitle} onchange={changeField}></lightning-input>
+                </div>
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isSameBP} type="date" class="my-custom-input my-date-input" data-id="AQP_Essere_dal__c" name="AQP_Essere_dal__c" value={ulterioriDettagliRecord.AQP_Essere_dal__c} label={labels.fieldSinceDate} onchange={changeField}></lightning-input>
+            </div>
+            <!-- RIMOSSO - campo Propr. muro non piu visibile sul front-end
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox options={propMuroPicklistTemp} disabled={isSameBP} name="AQP_Dichiarazione_muro_del_contatore__c" label={labels.fieldWallOwnership} value={ulterioriDettagliRecord.AQP_Dichiarazione_muro_del_contatore__c} onchange={changeField}></lightning-combobox>
+            </div>
+            -->
+        </div>
+        <!-- Data Richiesta: 20260421 - Dati Catastali obbligatori condizionali con flag Non Accatastato/Non Accatastabile -->
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionCadastralData} *</h3>
+
+        <div class="slds-grid slds-wrap">
+            <template if:true={getShowDatiCatastali}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco disabled-value="true" data-id="codComune" label={labels.fieldMunicipality} placeholder={labels.fieldSearchMunicipalityPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Comune__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Codice__c" name="AQP_Codice__c" label={labels.fieldMunicipalityCode} value={ulterioriDettagliRecord.AQP_Codice__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Sezione_urbana__c" name="AQP_Sezione_urbana__c" label={labels.fieldUrbanSection} value={ulterioriDettagliRecord.AQP_Sezione_urbana__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Foglio_di_mappa__c" name="AQP_Foglio_di_mappa__c" label={labels.fieldMapSheet} max-length="4" value={ulterioriDettagliRecord.AQP_Foglio_di_mappa__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Particella__c" name="AQP_Particella__c" label={labels.fieldParcel} max-length="5" value={ulterioriDettagliRecord.AQP_Particella__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Subalterno_particella__c" name="AQP_Subalterno_particella__c" label={labels.fieldParcelSubunit} value={ulterioriDettagliRecord.AQP_Subalterno_particella__c} onchange={changeField}></lightning-input>
+                </div>
+                <!-- RIMOSSO - campo Tipo Edificio non piu visibile sul front-end
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox disabled="true" data-id="AQP_Tipo_Edificio__c" name="AQP_Tipo_Edificio__c" label={labels.fieldBuildingType} value={ulterioriDettagliRecord.AQP_Tipo_Edificio__c} onchange={changeField} options={tipoEdificioPicklistTemp}></lightning-combobox>
+                </div>
+                -->
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input type="checkbox" data-id="AQP_Non_Accatastato__c" name="AQP_Non_Accatastato__c" label={labels.fieldNotCadastralRegistered} value={ulterioriDettagliRecord.AQP_Non_Accatastato__c} onchange={changeField}></lightning-input>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input type="checkbox" data-id="AQP_Non_Accatastabile__c" name="AQP_Non_Accatastabile__c" label={labels.fieldNotCadastrable} value={ulterioriDettagliRecord.AQP_Non_Accatastabile__c} onchange={changeField}></lightning-input>
+            </div>
+        </div>
+
+        <template if:true={getShowIMHOFF}>
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionImhoffAuthorization}</h3>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco disabled-value="true" data-id="codComuneAutorizzazione" label={labels.fieldFromMunicipality} disabled="true" placeholder={labels.fieldSearchMunicipalityPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Dal_Comune__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="date" class="my-custom-input my-date-input" data-id="AQP_Il__c" disabled="true" name="AQP_Il__c" label={labels.fieldAuthorizationReleaseDate} value={ulterioriDettagliRecord.AQP_Il__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Nr_Autorizzazione__c" disabled="true" name="AQP_Nr_Autorizzazione__c" label={labels.fieldAuthorizationNumber} value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione__c} onchange={changeField}></lightning-input>
+                </div>
+            </div>
+        </template>
+
+        <template if:true={getShowAUA}>
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionIndustrialDischargeAuthorizationAua}</h3>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input data-id="AQP_Nr_Autorizzazione_AUA__c" disabled="true" name="AQP_Nr_Autorizzazione_AUA__c" data-testid="nuovo-contratto-aua-authorization-number-input" label={labels.fieldAuaAuthorizationNumber} value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione_AUA__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Data_rilascio_AUA__c" type="date" class="my-custom-input my-date-input" disabled="true" name="AQP_Data_rilascio_AUA__c" label={labels.fieldAuaReleaseDate} value={ulterioriDettagliRecord.AQP_Data_rilascio_AUA__c} onchange={changeField}></lightning-input>
+                </div>
+            </div>
+        </template>
+        <!-- 
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">Privacy</h3>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox disabled={isSameBP} name="AQP_Dati_Sensibili__c" label="Dati Sensibili" value={ulterioriDettagliRecord.AQP_Dati_Sensibili__c} onchange={changeField} options={datiSensibiliPicklistTemp}></lightning-combobox>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox disabled={isSameBP} name="AQP_Promo__c" label="Promo" value={ulterioriDettagliRecord.AQP_Promo__c} onchange={changeField} options={promoPicklistTemp}></lightning-combobox>
+            </div>
+        </div> -->
+    </div>
+</template>

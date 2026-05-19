@@ -1,0 +1,96 @@
+:host {
+  /* Bottoni disabilitati uniformati: testo bianco su sfondo #4d4d4d */
+  --slds-c-button-color-background-disabled: #ecebea;
+  --slds-c-button-color-border-disabled: #4d4d4d;
+  --slds-c-button-text-color-disabled: #222222;
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --slds-c-button-neutral-color-background-disabled: #ecebea;
+  --slds-c-button-neutral-color-border-disabled: #4d4d4d;
+  --slds-c-button-neutral-text-color-disabled: #222222;
+  --slds-c-button-neutral-disabled-color-background: #ecebea;
+  --slds-c-button-neutral-disabled-color-border: #4d4d4d;
+  --slds-c-button-neutral-disabled-text-color: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.roundedCardTop .slds-text-color_weak {
+  color: #222222 !important;
+}
+
+.file-link {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 16 */
+.uploaded-document-banner {
+  border: 1px solid #91c8b5;
+  border-radius: 0.25rem;
+  background: #f3fbf7;
+  padding: 0.75rem 1rem;
+}
+
+.uploaded-document-banner__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  color: #1f5f43;
+}
+
+.uploaded-document-banner__icon {
+  --slds-c-icon-color-foreground-default: #2e844a;
+}
+
+.uploaded-document-banner__link {
+  font-weight: 700;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.1 2.4.7 (Documenti): focus forte su controlli lightning solo in modalita tastiera */
+:host(.keyboard-focus-mode) lightning-button:focus-within,
+:host(.keyboard-focus-mode) lightning-input:focus-within,
+:host(.keyboard-focus-mode) lightning-combobox:focus-within {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.1 1.4.3 (Documenti): aumento contrasto del pulsante brand disabilitato */
+/* WCAG 2.1 1.4.11 (Documenti): mantengo visibile il controllo disabled con contrasto >= 3:1 */
+.save-button {
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.custom-save:disabled,
+.custom-save[disabled] {
+  background-color: #ecebea !important;
+  border-color: #4d4d4d !important;
+  color: #222222 !important;
+  opacity: 1;
+}

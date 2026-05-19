@@ -9,12 +9,14 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    width: 100%;
 }
 
 .footer-section {
     flex: 1;
     min-width: 220px;
     margin: 10px;
+    min-inline-size: 0;
 }
 
 .footer-section h3 {
@@ -43,6 +45,19 @@
 
 .footer-section a:hover {
     text-decoration: underline;
+}
+
+.footer a:focus-visible {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #0a2a46;
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
 }
 
 .footer-bottom {
@@ -80,4 +95,22 @@ img {
 .footer-icons img {
     width: 20px;
     height: 20px;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        display: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    /* WCAG 2.1 1.4.10 (Home): riduzione rischio scroll orizzontale con zoom alto */
+    .footer {
+        padding: 20px;
+    }
+
+    .footer-section {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
 }

@@ -1,0 +1,29 @@
+.infoBanner {
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+.errorBanner {
+  background: var(--aqp-triade-2);
+}
+
+.successBanner {
+  background: var(--aqp-analogo-5);
+  color: white !important;
+}
+
+.neutralBanner {
+  background-color: var(--aqp-mono-4);
+  color: white !important;
+}
+
+.whiteText {
+  color: white !important;
+}
+
+.slds-list_dotted li span,
+.slds-list_dotted li a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

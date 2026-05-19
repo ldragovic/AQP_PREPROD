@@ -1,0 +1,87 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 11-07-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <!-- Banner informativo durante l'invio del reclamo -->
+    <template if:true={isSubmitting}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner
+            banner-title={labelSubmittingTitle}
+            banner-message={labelSubmittingMessage}
+        >
+        </c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <!-- Schermata: CASE GIÀ APERTO -->
+    <template if:true={showExisting}>
+        <section class="slds-p-around_medium">
+            <h1 class="slds-text-heading_large slds-m-bottom_x-small">{labelPageTitle}</h1>
+            <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">
+                {existingMessage}
+            </p>
+
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button variant="neutral" label={labelHomeButton} title={labelHomeButton} class="slds-m-left_x-small slds-m-top_x-small" onclick={handleGoHome}></lightning-button>
+                <lightning-button variant="brand" label={labelGoToTicketDetails} title={labelGoToTicketDetails} class="slds-m-left_x-small slds-m-top_x-small" onclick={handleGoToRecordDetail}></lightning-button>
+            </div>
+        </section>
+    </template>
+
+    <!-- Schermata di successo -->
+    <template if:true={showSuccess}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-success-banner
+            banner-title={labelSuccessTitle}
+            banner-message={labelSuccessMessage}
+            show-go-to-record-detail={hasComplaintId}
+            ongohome={handleGoHome}
+            ongotorecorddetail={handleGoToRecordDetail}>
+        </c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <!-- Schermata di errore -->
+    <template if:true={showError}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-error-banner
+            banner-title={labelErrorTitle}
+            banner-message={errorText}
+            ongohome={handleGoHome}
+            ongoback={handleGoBack}>
+        </c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <!-- Vista principale -->
+    <template if:false={isAnyOverlay}>
+        <section class="slds-p-around_medium">
+            <h1 class="slds-text-heading_large slds-m-bottom_x-small">{labelPageTitle}</h1>
+            <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">
+                {labelInfo}
+            </p>
+
+            <!-- Card DETTAGLI BP: usa il TUO LWC -->
+            <template if:true={bpCardInfo}>
+                <c-a-q-p_-p-c_-record-detail-card-lwc
+                    record-title={bpCardTitle}
+                    recordinfo={bpCardInfo}>
+                </c-a-q-p_-p-c_-record-detail-card-lwc>
+            </template>
+
+            <template if:true={inlineError}>
+                <div class="slds-text-color_error slds-m-top_small">{inlineError}</div>
+            </template>
+
+            <div class="slds-m-top_large slds-align_absolute-center">
+                <lightning-button variant="brand"
+                                  label={labelButton}
+                                  title={labelButton}
+                                  onclick={handleEffettuaReclamo}
+                                  disabled={isActionDisabled}>
+                </lightning-button>
+            </div>
+        </section>
+    </template>
+</template>

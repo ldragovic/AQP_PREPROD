@@ -1,0 +1,199 @@
+<template>
+  <!--
+    <template if:true={isLoadingReg}>
+        <lightning-spinner alternative-text="Caricamento..." size="medium"></lightning-spinner>
+    </template>
+    -->
+  <template if:true={isLoadingNext}>
+    <section
+      role="dialog"
+      class="slds-modal slds-fade-in-open slds-modal_small spinner-modal"
+      data-testid="registration-loading-modal"
+    >
+      <div class="slds-modal__container">
+        <div
+          class="slds-modal__content slds-p-around_large"
+          style="background: transparent; box-shadow: none"
+        >
+          <lightning-spinner
+            alternative-text={spinnerTitle}
+            size="medium"
+          ></lightning-spinner>
+        </div>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  <template if:true={isLoadingReg}>
+    <c-a-q-p_-p-c_-info-message-box-lwc
+      data-testid="registration-loading-banner"
+      is-info-banner={isLoadingReg}
+      banner-title={spinnerTitle}
+      banner-message={spinnerMessage}
+    ></c-a-q-p_-p-c_-info-message-box-lwc>
+  </template>
+  <template if:false={isLoadingReg}>
+    <div
+      class="slds-box slds-theme_default externalCard"
+      data-testid="registration-flow"
+    >
+      <template lwc:if={isRegFalse}>
+        <div class="slds-grid slds-wrap">
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small slds-text-body_small"
+          >
+            <lightning-progress-indicator
+              current-step={currentStepString}
+              type="path"
+              has-error="true"
+              variant="base"
+              data-testid="registration-step-indicator"
+            >
+              <lightning-progress-step
+                label={infoPrivacyLabel}
+                value="1"
+              ></lightning-progress-step>
+              <lightning-progress-step
+                label={profileSelectionLabel}
+                value="2"
+              ></lightning-progress-step>
+              <lightning-progress-step
+                label={personalDataLabel}
+                value="3"
+              ></lightning-progress-step>
+              <lightning-progress-step
+                label={verifyContactsLabel}
+                value="4"
+              ></lightning-progress-step>
+              <lightning-progress-step
+                label={createPasswordLabel}
+                value="5"
+              ></lightning-progress-step>
+            </lightning-progress-indicator>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+          >
+            <span>
+              <h1
+                class="slds-text-heading_large"
+                data-testid="registration-step-title"
+              >
+                {registrationReqLabel}
+                <template if:true={isStepThree}
+                  >&nbsp;- {currentProfileLabel}</template
+                >
+              </h1>
+              <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 5 -->
+              <template if:true={isStepThree}>
+                <p
+                  class="slds-m-top_x-small slds-text-body_regular"
+                  data-testid="registration-step-subtitle"
+                >
+                  {currentProfileDescription}
+                </p>
+              </template>
+            </span>
+          </div>
+        </div>
+      </template>
+      <template if:true={isStepOne}>
+        <c-a-q-p-_-p-c-_-privacy-policy
+          data-testid="registration-step-1-privacy"
+          privacy-data={userData}
+          onnextverify={handleNextVerify}
+        ></c-a-q-p-_-p-c-_-privacy-policy>
+      </template>
+      <template if:true={isStepTwo}>
+        <c-a-q-p-_-p-c-_-profile-selection
+          data-testid="registration-step-2-profile-selection"
+          onprofileselected={handleProfileSelected}
+        ></c-a-q-p-_-p-c-_-profile-selection>
+      </template>
+      <template if:true={isStepThree}>
+        <c-a-q-p-_-p-c-_-registration-form
+          data-testid="registration-step-3-personal-data"
+          form-data={userData}
+          onnextverify={handleNextVerify}
+          ondatachange={handleFormChange}
+          profile-label={currentProfileLabel}
+          profile-type={profileType}
+        ></c-a-q-p-_-p-c-_-registration-form>
+      </template>
+      <template if:true={isStepFour}>
+        <c-a-q-p-_-p-c-_-contacts-verify
+          data-testid="registration-step-4-contact-verification"
+          contacts-data={userData}
+          onnextverify={handleNextVerify}
+          ondatachange={handleFormChange}
+        ></c-a-q-p-_-p-c-_-contacts-verify>
+      </template>
+      <template if:true={isStepFive}>
+        <c-a-q-p-_-p-c-_-password-create
+          data-testid="registration-step-5-password-create"
+        ></c-a-q-p-_-p-c-_-password-create>
+      </template>
+      <template if:true={isStepSix}>
+        <c-a-q-p-_-p-c-_-esito-reg
+          data-testid="registration-step-6-outcome"
+        ></c-a-q-p-_-p-c-_-esito-reg>
+      </template>
+      <div class="slds-p-around_medium"></div>
+      <template lwc:if={isRegFalse}>
+        <div class="slds-grid slds-wrap">
+          <div
+            class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+          >
+            <span>
+              <button
+                class="slds-button slds-button_brand slds-button_stretch slds-m-left_x-small registration-action-button"
+                title={backLabel}
+                onclick={handlePrevious}
+                disabled={isFirstStep}
+                data-testid="registration-back-button"
+              >
+                {backLabel}
+              </button>
+            </span>
+          </div>
+          <div
+            class="slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+          >
+            <span>
+              <template lwc:if={isStepFive}>
+                <lightning-button
+                  variant="brand"
+                  label={regCompleteLabel}
+                  title={regCompleteLabel}
+                  class="slds-m-left_x-small"
+                  onclick={handleReg}
+                  stretch
+                  data-testid="registration-complete-button"
+                ></lightning-button>
+              </template>
+              <template lwc:else>
+                <button
+                  class="slds-button slds-button_brand slds-button_stretch slds-m-left_x-small registration-action-button"
+                  title={nextLabel}
+                  onclick={handleNext}
+                  disabled={isNextDisabled}
+                  data-testid="registration-next-button"
+                >
+                  {nextLabel}
+                </button>
+              </template>
+            </span>
+          </div>
+        </div>
+      </template>
+      <!--
+            <div class="slds-m-top_medium">
+                <lightning-button label="Previous" onclick={handlePrevious} disabled={isFirstStep}></lightning-button>
+                <lightning-button label="Next" onclick={handleNext} class="slds-m-left_small" disabled={isLastStep}></lightning-button>
+            </div>
+            -->
+    </div>
+  </template>
+</template>

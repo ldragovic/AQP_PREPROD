@@ -1,3 +1,2 @@
 ROW_INDEX;FirstName;LastName;Email;Username;ContactId;ProfileId;Alias;CommunityNickname;CompanyName;TimeZoneSidKey;LocaleSidKey;EmailEncodingKey;LanguageLocaleKey;IsActive;AQP_Iniziali_Operatore__c
-32;Grandioso;Grandioso;info@ledunesuitehotel.it;info@ledunesuitehotel.it.pcaqp;003Ty00000m5EGrIAM;00eTy00000aUrOlIAK;ggr00031;MyAQP_A_1;AQP;Europe/Rome;it_IT;UTF-8;it;false;Migrato da AQPFacile
-60;Gabriele;Salini;amministrazione@g-rough.com;amministrazione@g-rough.com.pcaqp;003Ty00000m56ikIAA;00eTy00000aUrOlIAK;gsa00059;MyAQP_A_2;AQP;Europe/Rome;it_IT;UTF-8;it;false;Migrato da AQPFacile
+1;Pietro;Galeandro;leo.dragovic@gmail.com;leo.dragovic@gmail.com.pcaqp;0039Q00001innaQQAQ;00e9Q000007RKwHQAW;pga00000;MyAQP_A_63389;AQP;Europe/Rome;it_IT;UTF-8;it;false;Migrato da AQPFacile

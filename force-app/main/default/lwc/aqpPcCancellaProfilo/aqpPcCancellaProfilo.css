@@ -1,0 +1,32 @@
+:host {
+    z-index: 9999;
+    /* // WCAG 2.1 2.4.7 (Mio Profilo): focus visibile consistente su input e pulsanti */
+    --slds-c-input-color-border-focus: #032d60;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+    --slds-c-button-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+    /* // WCAG 2.1 1.4.3 (Mio Profilo): aumento contrasto in stati non editabili/secondari */
+    --slds-c-input-color-background-disabled: #f3f6fb;
+    --slds-c-input-color-border-disabled: #8b95a1;
+    --slds-c-input-text-color-disabled: #2e2e2e;
+}
+
+.spinner-modal .slds-modal__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.spinner-modal .slds-modal__content {
+    text-align: center;
+    background: transparent;
+}
+
+.slds-backdrop_open {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* // WCAG 2.1 1.4.3 (Mio Profilo): sottotitolo card top allineato al contrasto di RecordTiles */
+.roundedCardTop .slds-text-color_weak {
+    color: #1e1e1c !important;
+}

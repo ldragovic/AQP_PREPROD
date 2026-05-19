@@ -1,0 +1,128 @@
+<!--
+ - Created by fabriziocitro on 29/07/25.
+ -->
+
+<!-- AQP PC Cancella Profilo -->
+<template>
+    <template if:true={isLoadingDelete}>
+        <section
+            role="dialog"
+            class="slds-modal slds-fade-in-open slds-modal_small spinner-modal"
+        >
+            <div class="slds-modal__container">
+                <div
+                    class="slds-modal__content slds-p-around_large"
+                    style="background: transparent; box-shadow: none"
+                >
+                    <lightning-spinner
+                        alternative-text={labels.loading}
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <div class="slds-tabs_card roundedCardTop" data-testid="profile-delete-header">
+        <header class="slds-media slds-media_center slds-m-bottom_medium">
+            <div class="slds-media__figure">
+                <lightning-icon
+                    icon-name="utility:ban"
+                    size="medium"
+                    alternative-text={labels.deletePf}
+                ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">
+                    {labels.deletePf}
+                </h2>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    {labels.deleteDesc}
+                </p>
+            </div>
+        </header>
+    </div>
+    <div class="slds-tabs_card roundedCardBottom" data-testid="profile-delete-section">
+        <!-- DISCLAIMER -->
+        <div class="slds-m-bottom_large slds-text-color_weak">
+            <span class="slds-text-body_regular">
+                <b>{labels.warning}&nbsp;</b>
+                {labels.descDeletePf}
+            </span>
+        </div>
+        <template if:true={deleteSuccess}>
+            <div
+                class="slds-text-color_success slds-m-top_small"
+                aria-live="polite"
+                data-testid="profile-delete-success-message"
+            >
+                {labels.profileDeletedSucc}
+            </div>
+        </template>
+        <template if:true={deleteError}>
+            <div
+                class="slds-text-color_error slds-m-top_small"
+                aria-live="assertive"
+                data-testid="profile-delete-error-message"
+            >
+                {labels.errorDeleting}
+            </div>
+        </template>
+        <div class="slds-text-align_right slds-m-top_medium">
+            <lightning-button
+                label={labels.deleteMyProfile}
+                variant="destructive"
+                onclick={openModal}
+                class="slds-m-right_x-small"
+                data-testid="profile-delete-open-modal-button"
+            ></lightning-button>
+        </div>
+
+        <!-- MODAL di conferma -->
+        <template if:true={showModal}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open"
+                data-testid="profile-delete-confirm-modal"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-icon
+                            icon-name="utility:ban"
+                            alternative-text="Warning"
+                            size="small"
+                            class="slds-m-right_small"
+                        ></lightning-icon>
+                        <h2 class="slds-text-heading_medium">
+                            {labels.finalConfirm}
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p>
+                            {labels.areYouSure}&nbsp;<b>{labels.deleteYourProfile}</b>?
+                            <br />
+                            {labels.thisAction}&nbsp;{labels.permanentLoss}
+                        </p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label={labels.cancelButton}
+                            onclick={closeModal}
+                            class="slds-m-right_small"
+                            data-testid="profile-delete-cancel-button"
+                        ></lightning-button>
+                        <lightning-button
+                            label={labels.confirmButton}
+                            variant="destructive"
+                            onclick={handleDeleteProfile}
+                            data-testid="profile-delete-confirm-button"
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

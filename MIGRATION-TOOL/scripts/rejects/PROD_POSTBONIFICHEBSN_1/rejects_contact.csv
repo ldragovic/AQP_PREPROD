@@ -1,0 +1,9 @@
+FIRSTNAME;LASTNAME;AQP_CODICE_FISCALE__C;ACCOUNTID;EMAIL;MOBILEPHONE;MOTIVO_ERRORE;DETTAGLIO_ERRORE
+Giuseppe;Rigillo;RGLNTN58B13L399F;1001518532;giurich88@hotmail.it;3402200398;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION: le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti
+GIOVANNI;MALLITO;MLLGNN44L12I467F;1001544631;gianni.mallito@libero.it;3495201281;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Pupino;PPNMRA59A70I452M;1001481334;mirella.pupino@libero.it;3333467103;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+lara;mori;MROLRA74B44M126Y;1001533319;lara.mori1974@gmail.com;3204937314;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIOVANNI;MALLITO;MLLGNN44L12I467F;1001544631;gianni.mallito@libero.it;3495201281;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Elisabetta;Forlivio;FRLLBT49A45B104G;1001480929;miriamdifrancesco0@gmail.com;3926024724;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Pupino;PPNMRA59A70I452M;1001481334;mirella.pupino@libero.it;3333467103;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Alessandra;Spinelli;SCLFLV40B53H066U;1001532870;alessandraspinelli1986@gmail.com;3934385521;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --

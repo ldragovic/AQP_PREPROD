@@ -1,0 +1,443 @@
+<template>
+    <template if:true={showBonusModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open"
+            data-testid="bonus-idrico-result-modal"
+        >
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        Esito verifica Bonus Idrico
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="slds-text-body_regular">{bonusMessage}</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button
+                        class="slds-button slds-button_brand"
+                        type="button"
+                        onclick={handleCloseBonusModal}
+                        data-testid="bonus-idrico-result-confirm-button"
+                    >
+                        Ho capito
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner={isLoading}
+            banner-title={labels.spinnerTitle}
+            banner-message={labels.spinnerMessage}
+        ></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <template if:false={isLoading}>
+        <!-- HERO: titolo + card requisiti (stile pagina 2) -->
+        <section
+            class="slds-grid slds-grid_align-spread slds-wrap slds-theme_default"
+            data-testid="bonus-idrico-page"
+        >
+            <div
+                class="slds-size_1-of-1 slds-large-size_8-of-12 slds-p-top_medium slds-p-bottom_medium"
+            >
+                <h1 class="slds-text-heading_large" data-testid="bonus-idrico-title">{labels.hero_title}</h1>
+                <p
+                    class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+                >
+                    {labels.hero_desc}
+                </p>
+
+                <div class="slds-badge slds-theme_info slds-m-top_small">
+                    {labels.hero_badge}
+                </div>
+            </div>
+            <div
+                class="slds-size_1-of-1 slds-large-size_4-of-12 slds-p-top_medium slds-p-bottom_medium"
+            >
+                <article class="slds-card">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <h3 class="slds-text-heading_small">
+                            {labels.req_title}
+                        </h3>
+                        <!-- Data Richiesta: 20260403 - 20260403_Revisione Testi MyAqp_03042026.md - Item 9B -->
+                        <!-- RIMOSSO - sostituito con link al regolamento
+                        <ul
+                            class="slds-list_dotted slds-m-top_x-small slds-text-color_weak"
+                        >
+                            <li>{labels.req_isee}</li>
+                            <li>{labels.req_contratto}</li>
+                            <li>{labels.req_privacy}</li>
+                        </ul>
+                        -->
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            Per maggiori informazioni, consulta
+                            <a href="https://www.aqp.it/clienti/regolamento-qualita-contrattuale/bonus-sociale"
+                               target="_blank" rel="noopener noreferrer">
+                                il regolamento qualità contrattuale
+                            </a>
+                        </p>
+                        <p
+                            class="slds-text-color_weak slds-text-body_small slds-m-top_small"
+                        ></p>
+                    </div>
+                </article>
+                <!-- Data Richiesta: 20260403 - 20260403_Revisione Testi MyAqp_03042026.md - Item 9C -->
+                <article class="slds-card slds-m-top_small">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <h3 class="slds-text-heading_small">{labels.card_whatis_title}</h3>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            {labels.card_whatis_desc}
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DUE CARD AFFIANCATE: Privacy + Manleva -->
+        <section class="slds-m-top_small">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <!-- Informativa privacy -->
+                <div
+                    class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_small"
+                >
+                    <article class="slds-card">
+                        <div class="slds-card__body slds-card__body_inner">
+                            <h3 class="slds-text-heading_small">
+                                {labels.privacy_title}
+                            </h3>
+                            <p
+                                class="slds-text-body_small slds-text-color_weak"
+                            >
+                                {labels.privacy_intro}
+                            </p>
+                            <div class="slds-form-element slds-m-top_small">
+                                <div class="slds-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        id="consenso1"
+                                        data-id="consenso1"
+                                        data-testid="bonus-idrico-privacy-checkbox"
+                                    />
+                                    <label
+                                        class="slds-checkbox__label"
+                                        for="consenso1"
+                                    >
+                                        <span class="slds-checkbox_faux"></span>
+                                        <span class="slds-form-element__label">
+                                            {labels.privacy_check_label}
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Accordion SLDS statico -->
+                            <div
+                                class="slds-section slds-m-top_small section-privacy"
+                                data-wrap="privacy"
+                            >
+                                <h3 class="slds-section__title">
+                                    <button
+                                        class="slds-button noFocusbutton"
+                                        aria-controls="sec-privacy"
+                                        aria-expanded="true"
+                                        data-section="privacy"
+                                        onclick={toggleSection}
+                                    >
+                                        <lightning-button-icon
+                                            class="toggle-icon noFocusbutton"
+                                            variant="bare"
+                                            size="small"
+                                            alternative-text={labels.privacy_toggle_alt}
+                                            icon-name={privacyIcon}
+                                        ></lightning-button-icon>
+                                        <span
+                                            class="slds-truncate slds-p-left_x-small"
+                                            style="margin-top: 5px"
+                                            title={labels.privacy_toggle_label}
+                                        >
+                                            {labels.privacy_toggle_label}
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div
+                                    class="slds-section__content"
+                                    id="sec-privacy"
+                                >
+                                    <p
+                                        class="slds-text-color_weak slds-text-body_small slds-m-top_small"
+                                    >
+                                        Ai sensi della normativa europea (REG UE
+                                        679/16) in materia di trattamento dei
+                                        dati personali, Le forniamo le seguenti
+                                        indicazioni: il Titolare del trattamento
+                                        dati personali necessari per accedere al
+                                        servizio è Acquedotto Pugliese S.p.a.
+                                        con sede in Via Cognetti n. 36, 70121 –
+                                        Bari. I dati da Lei forniti verranno
+                                        trattati esclusivamente con riferimento
+                                        alla richiesta di verifica
+                                        dell’accredito in fattura (utenti
+                                        diretti) o dell’invio di comunicazione
+                                        postale (clienti indiretti) in relazione
+                                        al Bonus Sociale automatico, introdotto
+                                        dall'art. 57-bis, comma 5 del
+                                        decreto-legge 26 ottobre 2019, n. 124,
+                                        convertito, con modificazioni, dalla
+                                        legge 19 dicembre 2019, n. 157. Il
+                                        trattamento sarà effettuato con il solo
+                                        supporto informatico e i dati personali
+                                        saranno utilizzati con la sola finalità
+                                        di fornire un riscontro alla Sua
+                                        richiesta. Il conferimento dei dati
+                                        personali è pertanto necessario per
+                                        riscontrare la Sua richiesta. I dati
+                                        saranno trattati e conservati per il
+                                        tempo strettamente necessario a
+                                        conseguire la finalità indicata. Il
+                                        responsabile della protezione dei dati
+                                        (DPO) è un referente interno,
+                                        contattabile al seguente indirizzo
+                                        e-mail: dpo@aqp.it o compilando
+                                        l’apposito form presente al seguente
+                                        link:
+                                        https://www.aqp.it/privacycookie/tutela-dati.
+                                        In ogni momento Lei potrà esercitare i
+                                        suoi diritti nei confronti del titolare
+                                        del trattamento, ai sensi degli artt.
+                                        15-22 del Regolamento UE 2016/679,
+                                        scrivendo ai dati di contatto sopra
+                                        indicati. Lei ha diritto di proporre in
+                                        qualunque momento reclamo al Garante per
+                                        la protezione dei dati personali (per
+                                        maggiori dettagli sulle modalità si
+                                        rimanda al sito: www.garanteprivacy.it).
+                                        Le ricordiamo, infine, che Le modalità
+                                        di trasmissione delle informazioni utili
+                                        all'erogazione del Bonus Sociale
+                                        automatico da parte dell'Istituto
+                                        Nazionale della Previdenza Sociale
+                                        (INPS) al Sistema informativo integrato
+                                        (SII) gestito dalla società Acquirente
+                                        Unico S.p.A. e le modalità applicative
+                                        per l'erogazione del bonus sociale sono
+                                        disciplinate da provvedimenti
+                                        dell'Autorità di Regolazione per Energia
+                                        Reti e Ambiente (ARERA). Per maggiori
+                                        informazioni sul trattamento dei dati
+                                        personali afferenti ai bonus automatici
+                                        sociali, si rimanda al sito
+                                        dell’Autorità
+                                        (https://www.arera.it/it/bonus_privacy.htm
+                                        ).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Manleva -->
+                <div
+                    class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_small"
+                >
+                    <article class="slds-card">
+                        <div class="slds-card__body slds-card__body_inner">
+                            <h3 class="slds-text-heading_small">
+                                {labels.manleva_title}
+                            </h3>
+                            <p
+                                class="slds-text-body_small slds-text-color_weak"
+                            >
+                                {labels.manleva_intro}
+                            </p>
+                            <div class="slds-form-element slds-m-top_small">
+                                <div class="slds-checkbox">
+                                        <input
+                                            type="checkbox"
+                                            id="manleva1"
+                                            data-id="manleva1"
+                                            data-testid="bonus-idrico-disclaimer-checkbox"
+                                        />
+                                    <label
+                                        class="slds-checkbox__label"
+                                        for="manleva1"
+                                    >
+                                        <span class="slds-checkbox_faux"></span>
+                                        <span class="slds-form-element__label">
+                                            {labels.manleva_check_label}
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Accordion SLDS statico -->
+                            <div
+                                class="slds-section slds-m-top_small section-manleva"
+                                data-wrap="manleva"
+                            >
+                                <h3 class="slds-section__title">
+                                    <button
+                                        class="slds-button noFocusbutton"
+                                        aria-controls="sec-manleva"
+                                        aria-expanded="true"
+                                        data-section="manleva"
+                                        onclick={toggleSection}
+                                    >
+                                        <lightning-button-icon
+                                            class="toggle-icon noFocusbutton"
+                                            variant="bare"
+                                            size="small"
+                                            alternative-text={labels.privacy_toggle_alt}
+                                            icon-name={manlevaIcon}
+                                        ></lightning-button-icon>
+                                        <span
+                                            class="slds-truncate slds-p-left_x-small"
+                                            style="margin-top: 5px"
+                                            title={labels.manleva_toggle_label}
+                                        >
+                                            {labels.manleva_toggle_label}
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div
+                                    class="slds-section__content"
+                                    id="sec-manleva"
+                                >
+                                    <p
+                                        class="slds-text-color_weak slds-text-body_small slds-m-top_small"
+                                    >
+                                        {labels.manleva_detail_text}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM: Servizio di consultazione -->
+        <section class="slds-p-top_medium slds-p-bottom_medium">
+            <article class="slds-card">
+                <div class="slds-card__body slds-card__body_inner">
+                    <h3 class="slds-text-heading_small">{labels.form_title}</h3>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        {labels.form_desc}
+                    </p>
+                    <!-- Data Richiesta: 20260403 - 20260403_Revisione Testi MyAqp_03042026.md - Item 9D -->
+                    <div class="slds-section slds-m-top_small section-info" data-wrap="info">
+                        <h3 class="slds-section__title">
+                            <button
+                                class="slds-button noFocusbutton"
+                                aria-controls="sec-info"
+                                aria-expanded="false"
+                                data-section="info"
+                                onclick={toggleSection}
+                            >
+                                <lightning-button-icon
+                                    class="toggle-icon noFocusbutton"
+                                    variant="bare"
+                                    size="small"
+                                    alternative-text={labels.accordion_info_alt_text}
+                                    icon-name={infoIcon}
+                                ></lightning-button-icon>
+                                <span class="slds-truncate slds-p-left_x-small" style="margin-top: 5px">
+                                    {labels.accordion_info_title}
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="slds-section__content" id="sec-info">
+                            <p class="slds-text-color_weak slds-text-body_small slds-m-top_small">
+                                {labels.accordion_info_desc}
+                            </p>
+                        </div>
+                    </div>
+                    <form class="slds-form slds-form_stacked">
+                        <div
+                            class="slds-grid slds-wrap slds-gutters slds-m-top_small"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                            >
+                                <div class="slds-form-element">
+                                    <label
+                                        class="slds-form-element__label"
+                                        for="cf"
+                                    >
+                                        {labels.cf_label}
+                                    </label>
+                                    <div class="slds-form-element__control">
+                                        <input
+                                            type="text"
+                                            id="cf"
+                                            data-id="cf"
+                                            class="slds-input"
+                                            onchange={handleInput}
+                                            oninput={handleInput}
+                                            placeholder=""
+                                            data-testid="bonus-idrico-tax-code-input"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                            >
+                                <div class="slds-form-element">
+                                    <label
+                                        class="slds-form-element__label"
+                                        for="anno"
+                                    >
+                                        {labels.anno_label}
+                                    </label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-select_container">
+                                            <select
+                                                id="anno"
+                                                data-id="anno"
+                                                class="slds-select"
+                                                onchange={handleAnnoChange}
+                                                data-testid="bonus-idrico-year-select"
+                                            >
+                                                <option>2025</option>
+                                                <option>2024</option>
+                                                <option>2023</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="slds-m-top_medium slds-align_absolute-center"
+                        >
+                            <button
+                                type="button"
+                                class="slds-button slds-button_brand"
+                                onclick={inviaRichiesta}
+                                data-testid="bonus-idrico-submit-button"
+                            >
+                                {labels.submit}
+                            </button>
+                            <!-- VAPT FIX-06 - Aggiunto sandbox per limitare capacità iframe reCAPTCHA -->
+                            <iframe
+                                class="recaptcha-frame"
+                                src={vfPageUrl}
+                                onload={handleIframeLoaded}
+                                data-testid="bonus-idrico-recaptcha-frame"
+                                sandbox="allow-scripts allow-same-origin"
+                            ></iframe>
+                        </div>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </template>
+</template>

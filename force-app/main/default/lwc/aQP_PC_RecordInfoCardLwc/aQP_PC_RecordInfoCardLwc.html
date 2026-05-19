@@ -1,0 +1,45 @@
+<template>
+    <template if:false={noRecordFound}>
+        <div class="slds-grid slds-wrap" data-testid="record-selection-list">
+            <div class="slds-col slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center">
+                <lightning-input label="Cerca" onkeyup={searchRecord} oncommit={searchRecord} onchange={searchRecord} type="search" data-testid="record-selection-search-input"></lightning-input>
+            </div>
+            <template for:each={recordinfoListFiltered} for:item="record">
+                <div key={record.id} class="aqp-record-list-card slds-col slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small" data-testid="record-selection-item">
+                    <article class="aqp-card-shell">
+                        <h2 class="aqp-card-title">{record.recordTitle.value}</h2>
+                        <div class="aqp-card-item">
+                            <div class="aqp-card-accent-line"></div>
+                            <div class="aqp-record-content">
+                                <h3 class="aqp-card-subtitle"><strong>{record.recordSubTitle.value}</strong></h3>
+                                <template for:each={record.recordFields} for:item="field">
+                                    <p key={field.__key} class="aqp-card-field">{field.value}</p>
+                                </template>
+                            </div>
+                        </div>
+
+                        <template if:true={record.showFooter}>
+                            <div class="aqp-card-footer">
+                                <button type="button" class="aqp-footer-action" onclick={handleLinkClick} data-id={record.id} data-testid="record-selection-item-action">
+                                    <span>{record.footer.label}</span>
+                                </button>
+                            </div>
+                        </template>
+                    </article>
+                </div>
+            </template>
+            <template if:true={showMoreResults}>
+                <div class="aqp-more-results" data-testid="record-selection-more-results">
+                    <lightning-button label={labels.viewAll} onclick={handleMoreResult} stretch data-testid="record-selection-view-all-button"></lightning-button>
+                </div>
+            </template>
+        </div>
+    </template>
+    <template if:true={noRecordFound}>
+        <div class="slds-grid slds-wrap" data-testid="record-selection-empty-state">
+            <div class="slds-col slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-m-vertical_large">
+                <span class="slds-text-heading_medium slds-align_absolute-center"><p>{noRecordMessage}</p></span>
+            </div>
+        </div>
+    </template>
+</template>

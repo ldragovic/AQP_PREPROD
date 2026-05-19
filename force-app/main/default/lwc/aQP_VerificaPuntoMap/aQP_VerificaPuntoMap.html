@@ -1,0 +1,124 @@
+<!--
+ - Created by fabriziocitro on 02/07/25.
+ -->
+
+<!-- AQP Verifica Punto Map -->
+<template>
+    <div
+        class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-p-around_small"
+        data-testid="verifica-punto-map"
+    >
+        <!--<div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="Address" value={address} onchange={handleAddressChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="AddNum" value={addNum} onchange={handleAddNumChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="City" value={city} onchange={handleCityChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="Postal" value={postal} onchange={handlePostalChange}></lightning-input>
+                </div>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <lightning-button label="Invia" onclick={sendAddress}></lightning-button>
+                <lightning-button label="Cancella" onclick={clearPage} class="slds-m-left_small"></lightning-button>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <p><strong>Address:</strong> {rAddress}</p>
+                <p><strong>AddNum:</strong> {rAddNum}</p>
+                <p><strong>City:</strong> {rCity}</p>
+                <p><strong>Postal:</strong> {rPostal}</p>
+                <p><strong>Point:</strong> {rPoint}</p>
+            </div>-->
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-truncate slds-align_absolute-center"
+        >
+            <h4 class="slds-text-heading_small">{labels.plantLocationTitle}</h4>
+        </div>
+        <div
+            class="slds-align_absolute-center slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+        >
+            <p>{labels.mapInstruction}</p>
+        </div>
+        <div
+            class="slds-align_absolute-center slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-bottom_medium"
+        >
+            <p>{labels.mapAvailabilityInfo}</p>
+        </div>
+        <div
+            class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            style="height: 600px"
+        >
+            <iframe
+                src="https://portalsit.aqp.it/verificapunto/esriMap/map.html"
+                width="100%"
+                height="100%"
+                style="border: 1px solid #ccc"
+                onload={initListener}
+                allowfullscreen
+                referrerpolicy="no-referrer"
+                id="aqpMap"
+                data-testid="verifica-punto-map-iframe"
+            >
+            </iframe>
+        </div>
+        <template if:true={showDetails}>
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-truncate slds-p-top_medium"
+            >
+                <h4 class="slds-text-heading_small">{labels.selectedAddressTitle}</h4>
+            </div>
+            <div
+                class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-p-around_small"
+            >
+                <lightning-input
+                    label={labels.address}
+                    value={rAddress}
+                    onchange={handleAddressChange}
+                    disabled={disabledInput}
+                    data-testid="verifica-punto-map-address-input"
+                ></lightning-input>
+            </div>
+            <div
+                class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-p-around_small"
+            >
+                <lightning-input
+                    label={labels.streetNumber}
+                    value={rAddNum}
+                    onchange={handleAddNumChange}
+                    disabled={disabledInput}
+                    data-testid="verifica-punto-map-street-number-input"
+                ></lightning-input>
+            </div>
+            <div
+                class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-p-around_small"
+            >
+                <lightning-input
+                    disabled="true"
+                    label={labels.city}
+                    value={rCity}
+                    onchange={handleCityChange}
+                    data-testid="verifica-punto-map-city-input"
+                ></lightning-input>
+            </div>
+            <template if:true={showCoordinateIncompleteMessage}>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-horizontal_small"
+                    data-testid="verifica-punto-map-incomplete-coordinates-message"
+                >
+                    <p>{labels.coordinateEsriNonComplete}</p>
+                </div>
+            </template>
+            <div
+                class="slds-align_absolute-center slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+            >
+                <p>{labels.continueRequest}</p>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,36 @@
+<template>
+  <div
+    class="slds-grid slds-wrap slds-grid_align-center"
+    style="background-color: white"
+    data-testid="email-recovery-profile-selection"
+  >
+    <div
+      class="slds-text-align_center slds-p-around_medium custom-container slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      {labels.intro}
+    </div>
+    <div class="slds-grid slds-wrap" style="background-color: white">
+      <div
+        class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+      >
+        <h2
+          class="slds-text-heading_medium slds-text-align_center"
+          data-testid="email-recovery-profile-selection-title"
+        >
+          {labels.profileSelectionTitle}
+        </h2>
+
+        <div
+          class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_8-of-12 slds-text-align_center slds-align_absolute-center"
+        >
+          <c-a-q-p_-p-c_-dynamic-boxes-cmp
+            menuvoices={dynamicVoices}
+            onsceltowidget={handleWidgetSelect}
+            customboxesspacinglarge="6"
+            data-testid="email-recovery-profile-options"
+          ></c-a-q-p_-p-c_-dynamic-boxes-cmp>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

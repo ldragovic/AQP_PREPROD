@@ -1,0 +1,550 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 11-06-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text={customEtichette.loading} size="medium"></lightning-spinner>
+        <div class="slds-box slds-theme_default externalCard slds-p-around_small" data-testid="associa-bp-loading-message">
+            {customEtichette.loading}
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <template if:true={isBPCreationModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label={customEtichette.bpCreationRequest} class="slds-modal slds-fade-in-open" data-testid="associa-bp-creation-modal">
+                <div class="slds-modal__container aqp-modal-container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title slds-hyphenate">{customEtichette.bpCreationRequest}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="bp-creation-modal-content">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                <h3 class="slds-text-heading_small">{residenceSectionTitle}</h3>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                <lightning-input-address
+                                    data-id="residence-address"
+                                    data-testid="associa-bp-residence-address"
+                                    show-address-lookup
+                                    address-label={residenceAddressLabel}
+                                    street-label={customEtichette.street}
+                                    city-label={customEtichette.city}
+                                    country-label={customEtichette.country}
+                                    province-label={customEtichette.province}
+                                    postal-code-label={customEtichette.postalCode}
+                                    onchange={handleResidenceAddressChange}
+                                    required
+                                ></lightning-input-address>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                <lightning-input
+                                    name="frazione"
+                                    data-scope="residence"
+                                    data-testid="associa-bp-residence-frazione-input"
+                                    label={customEtichette.frazione}
+                                    value={residenceOrLegalAddress.frazione}
+                                    field-level-help={customEtichette.frazioneHelp}
+                                    onchange={handleAddressExtraFieldChange}
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                <lightning-input
+                                    name="civicNumber"
+                                    data-scope="residence"
+                                    data-testid="associa-bp-residence-civic-number-input"
+                                    label={customEtichette.streetNumber}
+                                    value={residenceOrLegalAddress.civicNumber}
+                                    field-level-help={customEtichette.civicHelp}
+                                    onchange={handleAddressExtraFieldChange}
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                <lightning-input
+                                    type="toggle"
+                                    data-testid="associa-bp-billing-coincidence-toggle"
+                                    label={customEtichette.billingAddressCoincidence}
+                                    message-toggle-active={customEtichette.optionYes}
+                                    message-toggle-inactive={customEtichette.optionNo}
+                                    checked={isBillingCoincident}
+                                    onchange={handleBillingDifferentChange}
+                                ></lightning-input>
+                            </div>
+                        </div>
+
+                        <template if:true={billingDifferent}>
+                            <div class="slds-grid slds-wrap slds-p-top_medium">
+                                <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                    <h3 class="slds-text-heading_small">{customEtichette.billingAddressSection}</h3>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                    <lightning-input-address
+                                        data-id="billing-address"
+                                        data-testid="associa-bp-billing-address"
+                                        show-address-lookup
+                                        address-label={customEtichette.enterBillingAddress}
+                                        street-label={customEtichette.street}
+                                        city-label={customEtichette.city}
+                                        country-label={customEtichette.country}
+                                        province-label={customEtichette.province}
+                                        postal-code-label={customEtichette.postalCode}
+                                        onchange={handleBillingAddressChange}
+                                        required
+                                    ></lightning-input-address>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                    <lightning-input
+                                        name="frazione"
+                                        data-scope="billing"
+                                        data-testid="associa-bp-billing-frazione-input"
+                                        label={customEtichette.frazione}
+                                        value={billingAddress.frazione}
+                                        field-level-help={customEtichette.frazioneHelp}
+                                        onchange={handleAddressExtraFieldChange}
+                                        required
+                                    ></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                    <lightning-input
+                                        name="civicNumber"
+                                        data-scope="billing"
+                                        data-testid="associa-bp-billing-civic-number-input"
+                                        label={customEtichette.streetNumber}
+                                        value={billingAddress.civicNumber}
+                                        field-level-help={customEtichette.civicHelp}
+                                        onchange={handleAddressExtraFieldChange}
+                                        required
+                                    ></lightning-input>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            data-testid="associa-bp-creation-back-button"
+                            label={customEtichette.backButton}
+                            onclick={handleCloseBPCreationModal}
+                        ></lightning-button>
+                        <lightning-button
+                            class="slds-m-left_small"
+                            variant="brand"
+                            data-testid="associa-bp-creation-confirm-button"
+                            label={customEtichette.modalConfirm}
+                            onclick={handleSubmitBPCreationCase}
+                            disabled={isModalSubmitDisabled}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <template if:true={showForm}>
+            <div class="slds-box slds-theme_default externalCard slds-p-around_small" data-testid="associa-bp-form">
+                <!-- Progress Bar -->
+                <lightning-progress-indicator current-step={currentStep} type="path" variant="base" data-testid="associa-bp-step-indicator">
+                    <lightning-progress-step label={customEtichette.customerData} value="1"></lightning-progress-step>
+                    <lightning-progress-step label={customEtichette.SUMMARY_PROFILE} value="2"></lightning-progress-step>
+                    <lightning-progress-step label={customEtichette.summary} value="3"></lightning-progress-step>
+                    <!--<lightning-progress-step label="Verifica IDRO" value="4"></lightning-progress-step>-->
+                </lightning-progress-indicator>
+                
+                <!-- TITOLO FORM -->
+                <div class="slds-grid slds-wrap slds-p-around_small">
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                    >
+                        <span>
+                            <h1 class="slds-text-heading_large">
+                                {customEtichette.associateBP}
+                            </h1>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Codice BP -->
+                <template if:true={isFirstStep}>
+
+                    <div class="slds-tabs_card roundedTilesBottom slds-p-around_small">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                <lightning-input
+                                    data-id="bp-code-input" 
+                                    data-testid="associa-bp-bp-code-input"
+                                    label={customEtichette.SUMMARY_BP} 
+                                    value={bpCode} 
+                                    required = true 
+                                    class="slds-p-around_small">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                <lightning-input
+                                    label={customEtichette.SUMMARY_PROFILE}
+                                    value={profilo}
+                                    disabled
+                                    class="slds-p-around_small">
+                                </lightning-input>
+                            </div>
+                            <template if:false={isCondominio}>
+                                <!--<div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                    <lightning-input
+                                        data-id="codice-fiscale-input"
+                                        label={cfInputLabel}
+                                        value={codiceFiscale}
+                                        required
+                                        class="slds-p-around_small">
+                                    </lightning-input>
+                                </div>-->
+                            </template>
+                            <!-- Rimossa la possibiltà di creare case per richiedere l'associazione di un BP
+                            <template if:false={isCondominio}>
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                                    <lightning-button
+                                        variant="neutral"
+                                        data-testid="associa-bp-request-creation-button"
+                                        label={customEtichette.bpCreationRequest}
+                                        title={customEtichette.bpCreationRequest}
+                                        onclick={handleRequestBPCreation}
+                                    ></lightning-button>
+                                </div>
+                            </template> -->
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Step 2: Dati specifici per Condominio -->
+                <template if:true={isStep2}>
+                    <div class="slds-tabs_card roundedTilesBottom slds-p-around_small">
+                        <div class="slds-grid slds-wrap">
+                            
+                            <template if:true={isCondominio}>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                    <lightning-combobox
+                                        data-id="qualifica-input"
+                                        data-testid="associa-bp-qualifica-input"
+                                        label={customEtichette.inQualitaDi}
+                                        value={qualifica}
+                                        onchange={handleQualificaChange}
+                                        options={qualificaOptions}
+                                        placeholder="Seleziona ruolo"
+                                        class="slds-p-around_small"
+                                        required>
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                    <lightning-input
+                                        data-id="codice-fiscale-input"
+                                        data-testid="associa-bp-codice-fiscale-input"
+                                        label={cfInputLabel}
+                                        value={codiceFiscale}
+                                        required
+                                        class="slds-p-around_small">
+                                    </lightning-input>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                    <lightning-file-upload
+                                        data-id="certificato-fiscale"    
+                                        data-testid="associa-bp-certificato-fiscale-upload"
+                                        label={customEtichette.condominiumTaxCode}
+                                        name="certificatoFiscale"
+                                        onuploadfinished={handleUploadFinishedCertificatoFiscale}
+                                        accept={acceptedFormats}
+                                        class="slds-p-around_small"
+                                        multiple=false
+                                        required=true>
+                                    </lightning-file-upload>
+                                    <template if:true={showFeedbackCertificatoFiscale}>
+                                        <p class="slds-text-body_small">{customEtichette.caricato}: {uploadedFiles.certificatoFiscale.name}</p>
+                                    </template>
+                                </div>
+
+                                
+
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                                    <lightning-file-upload
+                                        data-id="dichiarazione-sostitutiva"
+                                        data-testid="associa-bp-dichiarazione-sostitutiva-upload"
+                                        label={customEtichette.substituteDeclaration}
+                                        name="dichiarazioneNomina"
+                                        onuploadfinished={handleUploadFinishedDichiarazioneSostitutiva}
+                                        accept={acceptedFormats}
+                                        class={referenteClasses}
+                                        multiple=false
+                                        required={isReferente}
+                                        disabled={notReferente}>
+                                    </lightning-file-upload>
+                                    <template if:true={isReferente}>
+                                        <lightning-helptext content={max9moduli}></lightning-helptext>
+                                    </template>
+                                    
+                                    <template if:true={showFeedbackDichiarazioneSostitutiva}>
+                                        <p class="slds-text-body_small {referenteClasses}">{customEtichette.caricato}: {uploadedFiles.dichiarazioneSostitutiva.name}</p>
+                                    </template>
+                                    <lightning-file-upload
+                                        data-id="verbale-nomina"
+                                        data-testid="associa-bp-verbale-nomina-upload"
+                                        label={customEtichette.appointmentMinutes}
+                                        name="verbaleNomina"
+                                        onuploadfinished={handleUploadFinishedvVerbaleNomina}
+                                        accept={acceptedFormats}
+                                        class={amministratoreClasses}
+                                        multiple=false
+                                        required={isAmministratore}
+                                        disabled={notAmministratore}>
+                                    </lightning-file-upload>
+                                    <template if:true={showFeedbackVerbaleNomina}>
+                                        <p class="slds-text-body_small {amministratoreClasses}">{customEtichette.caricato}: {uploadedFiles.verbaleNomina.name}</p>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:true={isPersonaFisica}>
+                                <lightning-input
+                                    label={customEtichette.inQualitaDi}
+                                    value="Titolare del contratto"
+                                    disabled
+                                    class="slds-p-around_small">
+                                </lightning-input>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <!-- Step 3: Riepilogo -->
+                <template if:true={isStep3}>
+                    <c-a-q-p_-p-c_-record-detail-card-lwc recordinfo={riepilogoFields}></c-a-q-p_-p-c_-record-detail-card-lwc>
+                </template>
+
+                <!-- Step 3: Mock risultato verifica IDRO -->
+                <template if:true={isStep4}>
+                    <template if:true={associazioneOk}>
+                        <div
+                            class="slds-grid slds-wrap slds-align_absolute-center slds-m-vertical-large"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div class="infoBanner successBanner" role="alert" data-testid="associa-bp-success-message">
+                                    <div class="slds-grid slds-grid_vertical">
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span class="slds-assistive-text"
+                                                >{customEtichette.hurrah}</span
+                                            >
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                                >{customEtichette.hurrah}</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                            >
+                                                {ticketResultMessage}
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <lightning-button
+                                                variant="brand"
+                                                data-testid="associa-bp-home-button"
+                                                label={customEtichette.homeButton}
+                                                title="Home"
+                                                class="slds-m-around-medium"
+                                                onclick={goHome}
+                                            ></lightning-button>
+                                            <lightning-button
+                                                variant="success"
+                                                data-testid="associa-bp-ticket-detail-button"
+                                                label={customEtichette.ticketDetail}
+                                                title="Back"
+                                                class="slds-m-around-medium"
+                                                onclick={goToRecordDetail}
+                                            ></lightning-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={isWarningOutcome}>
+                        <div
+                            class="slds-grid slds-wrap slds-align_absolute-center slds-m-vertical-large"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 -->
+                                <div class="infoBanner warningBanner" role="alert" data-testid="associa-bp-success-message">
+                                    <div class="slds-grid slds-grid_vertical">
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span class="slds-assistive-text"
+                                                >{customEtichette.inProgress}</span
+                                            >
+                                            <lightning-icon icon-name="utility:in_progress" size="small" alternative-text={customEtichette.inProgress} class="slds-m-bottom_small warningIcon"></lightning-icon>
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                                >{customEtichette.inProgress}</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                            >
+                                                {ticketResultMessage}
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <lightning-button
+                                                variant="brand"
+                                                data-testid="associa-bp-home-button"
+                                                label={customEtichette.homeButton}
+                                                title="Home"
+                                                class="slds-m-around-medium"
+                                                onclick={goHome}
+                                            ></lightning-button>
+                                            <lightning-button
+                                                variant="success"
+                                                data-testid="associa-bp-ticket-detail-button"
+                                                label={customEtichette.ticketDetail}
+                                                title="Back"
+                                                class="slds-m-around-medium"
+                                                onclick={goToRecordDetail}
+                                            ></lightning-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={isErrorOutcome}>
+                        <div
+                            class="slds-grid slds-wrap slds-align_absolute-center slds-m-vertical-large"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div class="infoBanner errorBanner" role="alert" data-testid="associa-bp-error-message">
+                                    <div class="slds-grid slds-grid_vertical">
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span class="slds-assistive-text"
+                                                >{customEtichette.error}</span
+                                            >
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                                >{customEtichette.warning}</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <span
+                                                class="slds-text-heading_medium whiteText"
+                                            >
+                                                {ticketResultMessage}
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-align_absolute-center"
+                                        >
+                                            <lightning-button
+                                                variant="neutral"
+                                                data-testid="associa-bp-error-back-button"
+                                                label={customEtichette.backButton}
+                                                title="Back"
+                                                class="slds-m-left_x-small"
+                                                onclick={handlePrevious}
+                                                disabled={isFirstStep}
+                                            ></lightning-button>
+                                            <lightning-button
+                                                variant="brand"
+                                                data-testid="associa-bp-error-home-button"
+                                                label={customEtichette.homeButton}
+                                                title="Home"
+                                                class="slds-m-left_x-small"
+                                                onclick={goHome}
+                                                disabled={isFirstStep}
+                                            ></lightning-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                
+
+                <!-- Footer Buttons -->
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+                    >
+                        <span>
+                            <lightning-button
+                                variant="neutral"
+                                data-testid="associa-bp-back-button"
+                                label={customEtichette.backButton}
+                                title="Back"
+                                class="slds-m-left_x-small"
+                                onclick={handlePrevious}
+                                disabled={isFirstStep}
+                                stretch
+                            ></lightning-button>
+                        </span>
+                    </div>
+                    <div
+                        class="slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+                    >
+                        <span>
+                            <lightning-button
+                                variant="brand"
+                                data-testid="associa-bp-next-button"
+                                label={nextButtonLabel}
+                                title="Next"
+                                class="slds-m-left_x-small"
+                                onclick={handleNext}
+                                disabled={isNextDisabled}
+                                stretch
+                            ></lightning-button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Messaggio finale -->
+        <template if:false={showForm}>
+            <template if:true={associazioneOk}>
+                <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 -->
+                <c-a-q-p_-p-c_-info-message-box-lwc is-success-banner={associazioneOk} banner-title={customEtichette.hurrah} banner-message={messaggioFinale} ongohome={goToHome} ongotorecorddetail={goToRecordDetail} ongoback={handlePrevious}></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+            <template if:true={isWarningOutcome}>
+                <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 -->
+                <c-a-q-p_-p-c_-info-message-box-lwc is-warning-banner={isWarningOutcome} banner-title={customEtichette.inProgress} banner-message={messaggioFinale} ongohome={goToHome} ongotorecorddetail={goToRecordDetail} ongoback={handlePrevious}></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+            <template if:true={isErrorOutcome}>
+                <c-a-q-p_-p-c_-info-message-box-lwc is-error-banner="true" banner-title="Errore" banner-message={messaggioFinale} ongohome={goToHome} ongotorecorddetail={goToRecordDetail} ongoback={handlePrevious}></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+        </template>
+    </template>
+</template>

@@ -1,0 +1,48 @@
+/**
+ * Created by fabriziocitro on 08/07/25.
+ */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  position: relative;
+}
+
+/* iframe recaptcha posizionato sotto il bottone, leggermente spostato a destra */
+.recaptcha-frame {
+  margin-top: 2rem;
+  align-self: flex-end;
+  width: 320px;
+  height: 75px;
+  border: none;
+  background-color: transparent;
+  position: fixed;
+  bottom: 72px;
+  right: 0px;
+  width: 300px;
+  height: 200px;
+  z-index: 1000;
+  border-width: initial;
+  border-style: none;
+  border-color: initial;
+  border-image: initial;
+  pointer-events: none;
+}
+
+.spinner-modal .slds-modal__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.spinner-modal .slds-modal__content {
+  text-align: center;
+  background: transparent;
+}
+
+.slds-backdrop_open {
+  background-color: rgba(0, 0, 0, 0.5);
+}

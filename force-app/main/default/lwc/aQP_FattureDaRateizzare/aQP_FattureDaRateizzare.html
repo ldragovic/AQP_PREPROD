@@ -1,0 +1,338 @@
+<template>
+    <!--Page Header-->
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:channel_program_levels" alternative-text={nomeScheda} title={nomeScheda}></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span class="slds-page-header__title slds-truncate"><strong>Fatture e PDR</strong></span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <div>Sono stati trovati {numeroRecord} risultati</div>
+                            <!-- <div>{contesto}</div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-combobox 
+                                label="Numero righe mostrate" 
+                                value={rowPerPageRender} 
+                                options={numberOfResultPerPage} 
+                                onchange={handleRowPerPage} 
+                                dropdown-alignment="auto">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--GESTIONE FILTRI-->
+            <div class="slds-p-around_x-small">
+                <lightning-layout>
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-combobox 
+                            name="CAfilter" 
+                            label="Conto Contrattuale" 
+                            value={selectedCA} 
+                            placeholder="Conto Contrattuale" 
+                            options={CAOptions} 
+                            onchange={handleCAFilterChange} 
+                            class={CAfilterClass} 
+                            disabled={disableCACombobox}>
+                        </lightning-combobox>
+                        <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messCANonCompilato}</div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <!--
+            <div class="slds-p-around_x-small">
+                <lightning-layout>
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-combobox 
+                            name="Emailfilter" 
+                            label="Email Associata" 
+                            value={selectedEmail} 
+                            placeholder="Email associata" 
+                            options={EmailOptions} 
+                            onchange={handleEmailFilterChange} 
+                            class={EmailfilterClass} 
+                            disabled="true">
+                        </lightning-combobox>
+                        <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messEmailNonCompilato}</div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <template if:true={hasPianoRateizzazione}>
+                    <lightning-button label="Annulla Piano" variant="brand" onclick={handleAnnullaPiano}></lightning-button>
+                </template>
+                <template if:false={hasPianoRateizzazione}>
+                    <lightning-button label="Cerca" variant="brand" onclick={searchData} disabled={searchDisabledButton}></lightning-button>
+                    <template if:true={isDataFound}>
+                        <lightning-button label="Scegli PDR" variant="brand" onclick={handleScegliPDR}></lightning-button>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </article>
+
+    <template if:true={errorMessages}>
+        <div class="slds-text-color_error slds-m-top_small slds-m-bottom_medium">
+            <template for:each={errorMessages} for:item="msg">
+                <p key={msg} class="slds-p-bottom_xx-small">- {msg}</p>
+            </template>
+        </div>
+    </template>
+
+    <template if:false={hasPianoRateizzazione}>
+        <template if:false={isDataFound}>
+            <div class="slds-align_absolute-center slds-p-around_x-small">
+                {noResultsMessage}
+                <template if:true={isDataEmpty}>
+                    <lightning-button label="Aggiorna" onclick={handleRefresh} class="slds-m-left_small"></lightning-button>
+                </template>
+            </div>
+        </template>
+    </template>
+
+    <template if:true={errorMessageFromSrv}>
+        <div class="slds-text-color_error slds-m-top_small slds-m-bottom_medium">
+            <template for:each={errorMessageFromSrv} for:item="msg">
+                <p key={msg} class="slds-p-bottom_xx-small">- {msg}</p>
+            </template>
+            <!--{errorMessageFromSrv}-->
+        </div>
+    </template>
+    <template if:true={alertMessageFromSrv}>
+        <div class="slds-text-color_success slds-m-top_small slds-m-bottom_medium">
+            <template for:each={alertMessageFromSrv} for:item="msg">
+                <p key={msg} class="slds-p-bottom_xx-small">- {msg}</p>
+            </template>
+            <!--{errorMessageFromSrv}-->
+        </div>
+    </template>
+
+    <!--LISTA RISULTATI-->
+    <div class="slds-m-top_medium">
+        <lightning-card>
+            <template if:true={showSpinner}>
+                <div class="spinner-overlay">
+                    <lightning-spinner alternative-text="Caricamento..."></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={hasPianoRateizzazione}>
+                <div class="legend-container">
+                    <span class="slds-page-header__title slds-truncate"><strong>Proposta Piano di rateizzazione</strong></span>
+                </div>
+                <!-- capire columns -->
+                <lightning-datatable
+                    key-field="Id"
+                    data={fatturePianoAttivo}
+                    columns={columnsPiano}
+                    hide-checkbox-column
+                    column-widths-mode="auto">
+                </lightning-datatable>
+                <div class="legend-container">
+                    <span class="slds-page-header__title slds-truncate"><strong>Fatture rateizzate</strong></span>
+                </div>
+                <lightning-datatable
+                    key-field="Id"
+                    data={dataToDisplay}
+                    columns={columns}
+                    sorted-by={sortBy}
+                    sorted-direction={sortDirection}
+                    onsort={doSorting}
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}
+                    column-widths-mode="auto">
+                </lightning-datatable>
+            </template>
+            <template if:true={isDataFound}>
+                <template if:false={hasPianoRateizzazione}>
+                    <div class="datatable-toolbar slds-m-bottom_small">
+                        <lightning-button
+                                variant="brand"
+                                label="Seleziona Tutte"
+                                onclick={selectAllRateizzabili}
+                                class="slds-m-right_small">
+                        </lightning-button>
+                        <lightning-button
+                                variant="neutral"
+                                label="Deseleziona Tutte"
+                                onclick={deselectAll}>
+                        </lightning-button>
+                    </div>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={dataToDisplay}
+                        columns={columns}
+                        sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        onsort={doSorting}
+                        show-checkbox-column
+                        column-widths-mode="auto"
+                        onrowaction={handleRowAction}
+                        onrowselection={handleRowSelection}
+                        disabled-rows={nonRateizzabiliIds}
+                        selected-rows={visibleSelectedIds}>
+                    </lightning-datatable>
+                </template>
+
+                <!-- PAGINAZIONE -->
+                <div class="slds-align_absolute-center paddingPages slds-m-top_medium">
+                    <template if:false={disablePrevious}>
+                        <lightning-button variant="base" label="Indietro" onclick={handlePrevious}></lightning-button>
+                        &nbsp;
+                    </template>
+                    <lightning-formatted-number value={page}></lightning-formatted-number>
+                    &nbsp;/&nbsp;
+                    <lightning-formatted-number value={totalPages}></lightning-formatted-number>
+                    <template if:false={disableNext}>
+                        &nbsp;
+                        <lightning-button variant="base" label="Avanti" onclick={handleNext}></lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <!--
+            <template if:false={isDataFound}>
+                <div class="slds-align_absolute-center slds-p-around_x-small">{noResultsMessage}</div>
+            </template>
+            -->
+        </lightning-card>
+    </div>
+
+    <template if:true={schedaSintesiFromSrv}>
+        <template if:true={showSchedaSintesi}>
+        <div class="slds-m-top_small slds-m-bottom_medium slds-box slds-theme_default">
+            <lightning-card title="Scheda Sintesi" class="slds-m-top_small slds-m-bottom_medium">
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-text-color-weak slds-m-top_small slds-m-bottom_medium">
+                        <lightning-formatted-rich-text 
+                            value={formattedSchedaSintesi}
+                            class="slds-rich-text-editor__output">
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </lightning-card>
+        </div>
+        </template>
+    </template>
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading" 
+        class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading" class="slds-text-heading_medium">Selezione Modello PdR</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-combobox 
+                        name="modelloPdR"
+                        label="Modello PdR"
+                        options={modelloPdROptions}
+                        value={selectedModelloPdR}
+                        onchange={handleModelloChange}>
+                    </lightning-combobox>
+                    <!--
+                    <lightning-input
+                        type="number"
+                        label="Numero Rate"
+                        value={numeroRate}
+                        min="1"
+                        max={maxRate}
+                        onchange={handleNumeroRateChange}>
+                    </lightning-input>
+                    -->
+                    <template if:true={maxRateInfo}>
+                        <div class="legend-container">
+                            Numero massimo rate: <strong>{maxRateInfo.maxRate}</strong><br/>
+                            Tipo rateizzazione: {maxRateInfo.tipoRate}<br/>
+                            {maxRateInfo.calcInt}
+                        </div>
+                    </template>
+                    <lightning-input
+                        type="number"
+                        label="Numero Rate"
+                        value={numeroRate}
+                        class="numero-rate-input"
+                        onchange={handleNumeroRateChange}>
+                    </lightning-input>
+
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Annulla" onclick={handleCloseModal}></lightning-button>&nbsp;
+                    <lightning-button label="Procedi" variant="brand" onclick={handleProcedi}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    
+    <template if:true={showConfirmModal}>
+        <section role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="generic-confirm-modal-heading"
+                class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"> <!-- in caso aggiungere chiamata a css custom-confirm-position -->
+
+                <header class="slds-modal__header slds-theme_warning slds-theme_alert-texture">
+                    <h2 id="generic-confirm-modal-heading" class="slds-text-heading_medium">
+                        Attenzione
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    {confirmMessage}
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral"
+                            onclick={handleConfirmCancel}>
+                        Annulla
+                    </button>
+                    <button class="slds-button slds-button_brand"
+                            onclick={handleConfirmOk}>
+                        OK
+                    </button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!--
+    <template if:true={showConfirmModal}>
+        <section class="confirm-bar">
+            <div class="confirm-bar__content">
+                <span>{confirmMessage}</span>
+                <div class="confirm-bar__actions">
+                    <button class="slds-button slds-button_neutral"
+                            onclick={handleConfirmCancel}>
+                        Annulla
+                    </button>
+                    <button class="slds-button slds-button_brand"
+                            onclick={handleConfirmOk}>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </section>
+    </template>
+    -->
+</template>

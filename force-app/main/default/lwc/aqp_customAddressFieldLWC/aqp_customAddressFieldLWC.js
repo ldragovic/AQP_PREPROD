@@ -2,8 +2,9 @@
  * Created by A.Musto on 19/06/2023.
  */
 
-import { LightningElement, api, track } from "lwc";
+import { LightningElement, api, track, wire } from "lwc";
 import { OmniscriptBaseMixin } from "vlocity_cmt/omniscriptBaseMixin";
+import getAllMetadata from "@salesforce/apex/AQP_WizardAnagraficaController.getAllMetadata";
 
 export default class AqpCustomAddressFieldLwc extends LightningElement {
     //variabili Input - Start
@@ -45,15 +46,59 @@ export default class AqpCustomAddressFieldLwc extends LightningElement {
 
     showResidenza;
     isResidenzaDifferentFatturazione = false;
-    showFatturazione;
+    @api showFatturazione;
+    @api isca;
 
+    regioniEstere = [];
+    regioniEstereFatt = [];
+    paesiEsteri = [];
     addressLabel;
     mapAddressResidenza = new Map();
-
+    residenzaEstera = false;
+    fatturazioneEstera = false;
+    structuredRegioniEstere = [];
+    regioneDisabled = true;
+    regioneFattDisabled = true;
     //Variabile Output
     @track jsonAddress = {}; //che può essere Sede Legale o di Residenza
     @track jsonFatturazioneAddress = {};
+
     connectedCallback() {
+        getAllMetadata()
+            .then((result) => {
+                //this.regioniEstere.push({ attributes: null, label: "--None--", validFor: [], value: "" });
+                this.paesiEsteri.push({ attributes: null, label: "--None--", validFor: [], value: "" });
+                var paeseExist = [];
+                for (var i of result) {
+                    if (this.structuredRegioniEstere[i.Sigla_Paese__c] == null) {
+                        this.structuredRegioniEstere[i.Sigla_Paese__c] = {};
+                        this.structuredRegioniEstere[i.Sigla_Paese__c].siglaPae = i.Sigla_Paese__c;
+                        this.structuredRegioniEstere[i.Sigla_Paese__c].nomePae = i.Nome_Paese__c;
+                        this.structuredRegioniEstere[i.Sigla_Paese__c].regioni = [];
+                        var objtemp = {};
+                        objtemp.nomeRegione = i.Nome_Regione__c;
+                        objtemp.siglaRegione = i.Sigla_Regione__c;
+                        this.structuredRegioniEstere[i.Sigla_Paese__c].regioni.push(objtemp);
+                    } else {
+                        var objtemp = {};
+                        objtemp.nomeRegione = i.Nome_Regione__c;
+                        objtemp.siglaRegione = i.Sigla_Regione__c;
+                        this.structuredRegioniEstere[i.Sigla_Paese__c].regioni.push(objtemp);
+                    }
+                    if (paeseExist.indexOf(i.Sigla_Paese__c) == -1) {
+                        paeseExist.push(i.Sigla_Paese__c);
+                        this.paesiEsteri.push({ attributes: null, label: i.Nome_Paese__c, validFor: [], value: i.Sigla_Paese__c });
+                    } else {
+                        continue;
+                    }
+
+                    //this.regioniEstere.push({ attributes: null, label: i.Nome_Regione__c, validFor: [], value: i.Sigla_Regione__c });
+                }
+            })
+            .catch((error) => {
+                console.error("Errore nel recupero metadata:", error);
+            });
+
         //[START MOD 11/12/2023] @Author:do.migliaccio@almaviva.it @Description:
         /*this.rescity = this.omniJsonData['newAccResidenzaCity'];
         this.resstreet = this.omniJsonData['newAccResidenzaStreet'];
@@ -147,7 +192,7 @@ export default class AqpCustomAddressFieldLwc extends LightningElement {
         }else{
             countryCode = (evt.detail.country.toLowerCase()==='italy' || evt.detail.country.toLowerCase()==='italia')?'IT':'US';
         }*/
-        if (evt.detail.country == "Italy") {
+        if (evt.detail.country == "Italy" || evt.detail.country.toLowerCase() === "italia") {
             countryCode = "IT";
         } else {
             countryCode = evt.detail.country;
@@ -273,9 +318,14 @@ export default class AqpCustomAddressFieldLwc extends LightningElement {
             return validSoFar && inputField.checkValidity();
         }, true);
 
+        const isComboboxCorrect = [...this.template.querySelectorAll("lightning-combobox")].reduce((validSoFar, inputField) => {
+            inputField.reportValidity();
+            return validSoFar && inputField.checkValidity();
+        }, true);
+
         console.log("provincia?: ", this.template.querySelector('lightning-input[data-field="province"]'));
 
-        const isFinalCorrect = isAddressCorrect && isInputsCorrect;
+        const isFinalCorrect = isAddressCorrect && isInputsCorrect && isComboboxCorrect;
         console.log("tutto ok da figlio address?: ", isFinalCorrect);
 
         const childAddressFieldsOk = new CustomEvent("checkaddresschildfields", {
@@ -333,4 +383,131 @@ export default class AqpCustomAddressFieldLwc extends LightningElement {
     }
 
     //[END MOD 11/12/2023] @Author:do.migliaccio@almaviva.it @Description:
+
+    handleToggleChangeResidenza(event) {
+        this.residenzaEstera = event.target.checked;
+        this.rescity = "";
+        this.resstreet = "";
+        this.resprovince = "";
+        this.respostalCode = "";
+        this.rescountry = "";
+        this.resNumCivico = "";
+        this.resLocalita = "";
+        this.regioniEstere = [];
+        this.regioneDisabled = true;
+        if (!this.isResidenzaDifferentFatturazione) {
+            this.fattcity = "";
+            this.fattstreet = "";
+            this.fattprovince = "";
+            this.fattpostalCode = "";
+            this.fattcountry = "";
+            this.fattNumCivico = "";
+            this.fattLocalita = "";
+            this.fattPresso = "";
+        }
+    }
+
+    handleToggleChangeFatturazione(event) {
+        this.fatturazioneEstera = event.target.checked;
+
+        this.fattcity = "";
+        this.fattstreet = "";
+        this.fattprovince = "";
+        this.fattpostalCode = "";
+        this.fattcountry = "";
+        this.fattNumCivico = "";
+        this.fattLocalita = "";
+        this.fattPresso = "";
+        this.regioniEstereFatt = [];
+        this.regioneFattDisabled = true;
+    }
+
+    getRegioniFromPaesiResidenza(event) {
+        var sigla = event.detail.value;
+        var listaRegioni = this.structuredRegioniEstere[sigla].regioni;
+        this.regioniEstere = [];
+        this.regioniEstere.push({ attributes: null, label: "--None--", validFor: [], value: "" });
+        for (var i of listaRegioni) {
+            this.regioniEstere.push({ attributes: null, label: i.nomeRegione, validFor: [], value: i.siglaRegione });
+        }
+        if (listaRegioni.length > 0) {
+            this.regioneDisabled = false;
+        } else {
+            this.regioneDisabled = true;
+        }
+        this.rescountry = sigla;
+        if (!this.isResidenzaDifferentFatturazione) {
+            this.fattcountry = sigla;
+        }
+    }
+
+    getRegioniFromPaesiFatturazione(event) {
+        var sigla = event.detail.value;
+        var listaRegioni = this.structuredRegioniEstere[sigla].regioni;
+        this.regioniEstereFatt = [];
+        this.regioniEstereFatt.push({ attributes: null, label: "--None--", validFor: [], value: "" });
+        for (var i of listaRegioni) {
+            this.regioniEstereFatt.push({ attributes: null, label: i.nomeRegione, validFor: [], value: i.siglaRegione });
+        }
+        if (listaRegioni.length > 0) {
+            this.regioneFattDisabled = false;
+        } else {
+            this.regioneFattDisabled = true;
+        }
+        this.fattcountry = sigla;
+    }
+
+    handleChangeResidenzaEstera(event) {
+        var value = event.target.value;
+        var name = event.target.name;
+        if (name == "Via") {
+            this.resstreet = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattstreet = value;
+            }
+        } else if (name == "Località") {
+            this.rescity = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattcity = value;
+            }
+        } else if (name == "CAP") {
+            this.respostalCode = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattpostalCode = value;
+            }
+        } else if (name == "Provincia") {
+            this.resprovince = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattprovince = value;
+            }
+        } else if (name == "Frazione") {
+            this.resLocalita = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattLocalita = value;
+            }
+        } else if (name == "NumeroCivico") {
+            this.resNumCivico = value;
+            if (!this.isResidenzaDifferentFatturazione) {
+                this.fattNumCivico = value;
+            }
+        }
+    }
+
+    handleChangeFatturazioneEstera(event) {
+        var value = event.target.value;
+        var name = event.target.name;
+        if (name == "Via") {
+            this.fattstreet = value;
+        } else if (name == "Località") {
+            this.fattcity = value;
+        } else if (name == "CAP") {
+            this.fattpostalCode = value;
+        } else if (name == "Provincia") {
+            this.fattprovince = value;
+        } else if (name == "Frazione") {
+            this.fattLocalita = value;
+        } else if (name == "NumeroCivico") {
+            this.fattNumCivico = value;
+        }
+    }
 }

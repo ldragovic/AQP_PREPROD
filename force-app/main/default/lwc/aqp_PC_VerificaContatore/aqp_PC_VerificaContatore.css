@@ -1,0 +1,64 @@
+:host {
+  /* Bottoni disabilitati uniformati: testo bianco su sfondo #4d4d4d */
+  --slds-c-button-color-background-disabled: #ecebea;
+  --slds-c-button-color-border-disabled: #4d4d4d;
+  --slds-c-button-text-color-disabled: #222222;
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --slds-c-button-neutral-color-background-disabled: #ecebea;
+  --slds-c-button-neutral-color-border-disabled: #4d4d4d;
+  --slds-c-button-neutral-text-color-disabled: #222222;
+  --slds-c-button-neutral-disabled-color-background: #ecebea;
+  --slds-c-button-neutral-disabled-color-border: #4d4d4d;
+  --slds-c-button-neutral-disabled-text-color: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.custom-save:disabled,
+.custom-save[disabled] {
+  background-color: #ecebea !important;
+  border-color: #4d4d4d !important;
+  color: #222222 !important;
+  opacity: 1;
+}
+
+/* WCAG 2.1 1.4.11 (Verifica Contatore): aumenta il contrasto non testuale dei pulsanti neutral */
+.wcag-neutral-button {
+  --slds-c-button-neutral-color-border: #5c5f62;
+  --slds-c-button-neutral-color-border-hover: #3e3f42;
+  --slds-c-button-text-color: #1b1d1f;
+  --slds-c-button-color-background: #ffffff;
+}
+
+/* WCAG 2.1 2.4.7 (Verifica Contatore): focus tastiera sempre evidente sui bottoni */
+lightning-button {
+  --slds-c-button-shadow-focus: 0 0 0 3px #032d60;
+}
+
+/* WCAG 2.1 1.4.3 (Verifica Contatore): sfondo bianco allineato ad altri processi, mantenendo separazione visiva con bordo */
+.roundedTilesTop {
+  background-color: #ffffff;
+  border: 1px solid #8a96a3;
+}
+
+/* WCAG 2.1 2.4.7 (Verifica Contatore): focus tastiera visibile sulla checkbox di presa visione informativa. */
+.wcag-informativa-checkbox:focus-within {
+  outline: 2px solid #032d60;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.slds-list_dotted li span,
+.slds-list_dotted li a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

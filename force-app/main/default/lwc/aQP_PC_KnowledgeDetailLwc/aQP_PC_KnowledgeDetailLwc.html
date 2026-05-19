@@ -1,0 +1,44 @@
+<template>
+    <section class="article-shell">
+        <template if:true={isLoading}>
+            <div class="spinner-wrap">
+                <lightning-spinner alternative-text="Caricamento articolo" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasArticle}>
+                <article class="article-card">
+                    <template if:true={hasImage}>
+                        <div class="hero-wrap">
+                            <img class="hero-image" src={article.imageUrl} alt={pageTitle} />
+                        </div>
+                    </template>
+
+                    <header class="article-header">
+                        <h1 class="article-title">{pageTitle}</h1>
+                        <template if:true={formattedDate}>
+                            <p class="article-date">{formattedDate}</p>
+                        </template>
+                        <template if:true={hasSummary}>
+                            <p class="article-summary">{article.summary}</p>
+                        </template>
+                    </header>
+
+                    <div class="article-body">
+                        <lightning-formatted-rich-text value={article.content}></lightning-formatted-rich-text>
+                    </div>
+                </article>
+            </template>
+
+            <template if:false={hasArticle}>
+                <section class="article-card empty-state">
+                    <h1 class="article-title">Articolo non disponibile</h1>
+                    <p class="article-summary">
+                        Il contenuto richiesto non e disponibile oppure non e stato pubblicato.
+                    </p>
+                </section>
+            </template>
+        </template>
+    </section>
+</template>

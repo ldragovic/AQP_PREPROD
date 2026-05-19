@@ -1,0 +1,6 @@
+.yellow-icon svg {
+    fill: #f5e642 !important;
+}
+.yellow-icon > svg {
+    fill: #f5e642 !important;
+}

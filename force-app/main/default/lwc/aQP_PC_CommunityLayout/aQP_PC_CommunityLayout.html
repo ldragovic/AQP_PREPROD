@@ -1,0 +1,16 @@
+<template>
+    <header data-f6-region>
+        <slot name="header"></slot>
+        <c-a-q-p_-p-c_-custom_-header></c-a-q-p_-p-c_-custom_-header>
+        <!--c-a-q-p_-p-c_-breadcrumb-menu></c-a-q-p_-p-c_-breadcrumb-menu-->
+    </header>
+    <main id="main-content" data-main-content="community" data-f6-region tabindex="-1">
+        <slot></slot>
+    </main>
+    <footer data-f6-region>
+        <slot name="footer">
+            <!-- <c-a-q-p_-s-c_-footer></c-a-q-p_-s-c_-footer> -->
+            <c-a-q-p_-p-c-_-footer></c-a-q-p_-p-c-_-footer>
+        </slot>
+    </footer>
+</template>

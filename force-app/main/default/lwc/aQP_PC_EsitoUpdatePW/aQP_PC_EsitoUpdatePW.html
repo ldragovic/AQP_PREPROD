@@ -1,0 +1,40 @@
+<template>
+    
+    <div class="slds-grid slds-wrap"  style="background-color: white;" data-testid="credential-recovery-outcome">
+        
+        <div class="slds-align_absolute-center slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <h1 class="slds-text-heading_medium" data-testid="credential-recovery-outcome-title">{labels.outcomeTitle}</h1>
+            </span>
+        </div>
+        <div class="slds-align_absolute-center slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <h2 class="slds-text-heading_small" data-testid="credential-recovery-success-message">{labels.successTitle}</h2>
+            </span>
+        </div>
+        
+        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <!-- IGNORE EMPTY LABEL
+                <div class="slds-p-around_medium custom-container">
+                    {labels.infoText}
+                </div>
+                -->
+            </span>
+        </div>
+        
+        
+        <div class="slds-align_absolute-center slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <h2 class="slds-text-heading_small">{labels.accessAreaTitle}</h2>
+            </span>
+        </div>
+        
+        <div class="slds-align_absolute-center slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <lightning-button variant="brand" label={labels.privateAreaButton} title={labels.privateAreaButton} class="slds-m-left_x-small" onclick={reservedArea} data-testid="credential-recovery-go-to-login-button"></lightning-button>
+            </span>
+        </div>
+    </div>
+    
+</template>

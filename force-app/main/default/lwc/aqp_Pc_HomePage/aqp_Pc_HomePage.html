@@ -1,0 +1,607 @@
+<template>
+  <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 9 -->
+  <div class="slds-grid slds-wrap home-hero" data-testid="home-page">
+    <div
+      class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      <h1
+        class="slds-text-heading_large slds-text-align_center home-hero__title"
+      >
+        <span data-testid="home-page-title">{formattedWelcome}</span>
+      </h1>
+    </div>
+  </div>
+  <div class="slds-grid slds-wrap home-hero">
+    <div
+      class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      <h2
+        class="slds-text-body_regular slds-text-align_center home-hero__subtitle"
+      >
+        <span data-testid="home-page-subtitle">{labels.subtitle}</span>
+      </h2>
+    </div>
+    <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 9 -->
+    <!-- RIMOSSO - colonna vuota che disallineava il blocco hero a zoom elevato e su mobile
+        <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_9-of-12 slds-p-around_x-small"
+        ></div>
+        -->
+  </div>
+  <div class="slds-p-around-large"></div>
+  <!--<div class="slds-grid slds-wrap">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <span
+                ><h2 class="slds-text-heading_large">
+                    ESEMPIO DI TESTO H2 - slds-text-heading_large- In primo
+                    piano
+                </h2></span
+            >
+        </div>
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <span
+                ><h3 class="slds-text-heading_medium">
+                    ESEMPIO DI TESTO H3 - slds-text-heading_medium
+                </h3></span
+            >
+        </div>
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <span
+                ><h4 class="slds-text-heading_small">
+                    ESEMPIO DI TESTO H4 - slds-text-heading_small
+                </h4></span
+            >
+        </div>
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <span
+                ><h5 class="slds-text-heading_x-small">
+                    ESEMPIO DI TESTO H5 - slds-text-heading_x-small
+                </h5></span
+            >
+        </div>
+    </div>
+    <div class="slds-p-around-large"></div>
+    <div class="slds-grid slds-wrap">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <lightning-button
+                label="Lorem ipsum"
+                variant="brand"
+            ></lightning-button>
+        </div>
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <lightning-button
+                label="Lorem ipsum"
+                variant="neutral"
+            ></lightning-button>
+        </div>
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+        >
+            <lightning-button label="Lorem ipsum"></lightning-button>
+        </div>
+    </div>-->
+
+  <!-------------------GESTIONE BOXETTONI---------------->
+  <!--div class="slds-grid slds-wrap">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+        >
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <div class="slds-theme_default">
+                        <a
+                            href="/mobilepublishertest"
+                            class="slds-box slds-box_link slds-box_x-small slds-media"
+                        >
+                            <div
+                                class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small"
+                            >
+                                <span
+                                    class="slds-icon_container slds-icon-utility-knowledge_base"
+                                >
+                                    <lightning-icon
+                                        icon-name="custom:custom88"
+                                        alternative-text="Connected"
+                                        size="large"
+                                        title="large size"
+                                    >
+                                    </lightning-icon>
+                                </span>
+                            </div>
+                            <div
+                                class="slds-media__body slds-border_left slds-p-around_small"
+                            >
+                                <h2
+                                    class="slds-text-heading_small"
+                                    title="Share the knowledge"
+                                >
+                                    FORNITURA IDRICA
+                                </h2>
+                                <p class="slds-m-top_small">
+                                    Erogazione di acqua potabile
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <div class="slds-theme_default">
+                        <a
+                            href="https://www.google.com"
+                            class="slds-box slds-box_link slds-box_x-small slds-media"
+                        >
+                            <div
+                                class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small"
+                            >
+                                <span
+                                    class="slds-icon_container slds-icon-utility-knowledge_base"
+                                >
+                                    <lightning-icon
+                                        icon-name="custom:custom70"
+                                        alternative-text="Connected"
+                                        size="large"
+                                        title="large size"
+                                    >
+                                    </lightning-icon>
+                                </span>
+                            </div>
+                            <div
+                                class="slds-media__body slds-border_left slds-p-around_small"
+                            >
+                                <h2
+                                    class="slds-text-heading_small"
+                                    title="Share the knowledge"
+                                >
+                                    QUALITA DELL'ACQUA
+                                </h2>
+                                <p class="slds-m-top_small">
+                                    CONTROLLO E MONITORAGGIO
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <div class="slds-theme_default">
+                        <a
+                            href="/registeringform"
+                            class="slds-box slds-box_link slds-box_x-small slds-media"
+                        >
+                            <div
+                                class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small"
+                            >
+                                <span
+                                    class="slds-icon_container slds-icon-utility-knowledge_base"
+                                >
+                                    <lightning-icon
+                                        icon-name="custom:custom44"
+                                        alternative-text="Connected"
+                                        size="large"
+                                        title="large size"
+                                    >
+                                    </lightning-icon>
+                                </span>
+                            </div>
+                            <div
+                                class="slds-media__body slds-border_left slds-p-around_small"
+                            >
+                                <h2
+                                    class="slds-text-heading_small"
+                                    title="Share the knowledge"
+                                >
+                                    INTERVENTI E LAVORI
+                                </h2>
+                                <p class="slds-m-top_small">
+                                    Manutenzione della rete idrica
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div-->
+
+  <!--SEZIONE CAROUSEL-->
+  <!--div class="slds-grid slds-wrap">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+        >
+            <div>
+                <p class="slds-text-heading_small slds-text-align_center">
+                    Lorem ipsum dolor sit amet.
+                </p>
+            </div>
+            <lightning-carousel disable-auto-scroll>
+                <lightning-carousel-image
+                    src={pipesImageUrl}
+                    header="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua."
+                    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit
+                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                    occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum."
+                    alternative-text="First card accessible description."
+                    href="javascript:void(0);"
+                    class="slds-text-align_center"
+                >
+                </lightning-carousel-image>
+                <lightning-carousel-image
+                    src={waterDropUrl}
+                    header="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua."
+                    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit
+                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                    occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum."
+                    alternative-text="Second card accessible description."
+                    href="javascript:void(0);"
+                >
+                </lightning-carousel-image>
+                <lightning-carousel-image
+                    src={newsImageUrl}
+                    header="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua."
+                    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit
+                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                    occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum."
+                    alternative-text="Third card accessible description."
+                    href="javascript:void(0);"
+                >
+                </lightning-carousel-image>
+            </lightning-carousel>
+        </div>
+    </div-->
+
+  <!-------------------GESTIONE BOXETTONI---------------->
+  <!--div class="slds-grid slds-wrap">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+        >
+            <div class="slds-box">
+                <fieldset
+                    class="slds-form-element slds-p-around_medium"
+                    role="radiogroup"
+                >
+                    <legend
+                        class="slds-form-element__legend slds-form-element__label slds-p-around_x-small slds-align_absolute-center"
+                    >
+                        Seleziona un Item
+                    </legend>
+                    <div class="slds-form-element__control">
+                        <div class="slds-grid slds-wrap">
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_x-small"
+                            >
+                                <div
+                                    class="slds-visual-picker slds-visual-picker_medium"
+                                >
+                                    <input
+                                        type="radio"
+                                        id="visual-picker-120"
+                                        value="visual-picker-120"
+                                        name="example-unique-name-46"
+                                    />
+                                    <label for="visual-picker-120">
+                                        <span
+                                            class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                        >
+                                            <span>
+                                                <span
+                                                    class="slds-text-heading_large"
+                                                    >Item 1</span
+                                                >
+                                                <span class="slds-text-title"
+                                                    >Questo è l'item 1</span
+                                                >
+                                            </span>
+                                        </span>
+                                        <span class="slds-visual-picker__body">
+                                        </span>
+                                        <span
+                                            class="slds-icon_container slds-visual-picker__text-check"
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                variant="inverse"
+                                                size="x-small"
+                                                alternative-text="Check!"
+                                                title="Check"
+                                            ></lightning-icon>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                            >
+                                <div
+                                    class="slds-visual-picker slds-visual-picker_medium"
+                                >
+                                    <input
+                                        type="radio"
+                                        id="visual-picker-121"
+                                        value="visual-picker-121"
+                                        name="example-unique-name-46"
+                                    />
+                                    <label for="visual-picker-121">
+                                        <span
+                                            class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                        >
+                                            <span>
+                                                <span
+                                                    class="slds-text-heading_large"
+                                                    >Item 2</span
+                                                >
+                                                <span class="slds-text-title"
+                                                    >Questo è l'item 2</span
+                                                >
+                                            </span>
+                                        </span>
+                                        <span class="slds-visual-picker__body">
+                                        </span>
+                                        <span
+                                            class="slds-icon_container slds-visual-picker__text-check"
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                variant="inverse"
+                                                size="x-small"
+                                                alternative-text="Check!"
+                                                title="Check"
+                                            ></lightning-icon>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                            >
+                                <div
+                                    class="slds-visual-picker slds-visual-picker_medium"
+                                >
+                                    <input
+                                        type="radio"
+                                        id="visual-picker-122"
+                                        value="visual-picker-122"
+                                        name="example-unique-name-46"
+                                        disabled=""
+                                    />
+                                    <label for="visual-picker-122">
+                                        <span
+                                            class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                        >
+                                            <span>
+                                                <span
+                                                    class="slds-text-heading_large"
+                                                    >Item 3</span
+                                                >
+                                                <span class="slds-text-title"
+                                                    >Questo è l'item 3</span
+                                                >
+                                            </span>
+                                        </span>
+                                        <span class="slds-visual-picker__body">
+                                        </span>
+                                        <span
+                                            class="slds-icon_container slds-visual-picker__text-check"
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                variant="inverse"
+                                                size="x-small"
+                                                alternative-text="Check!"
+                                                title="Check"
+                                            ></lightning-icon>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div-->
+
+  <!-------------------------------------TILES------------------------------------>
+  <!--c-a-q-p_-p-c_-record-tiles-cmp></c-a-q-p_-p-c_-record-tiles-cmp-->
+
+  <!-----------VARIANT CON SLDS BOX---------------------->
+  <!--div class="slds-grid slds-wrap">
+        <div class="slds-box slds-size_1-of-2">
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_6-of-12 slds-p-around_x-small"
+            >
+                <span><p>VERTICAL SLDS BOXES</p></span>
+                <div class="slds-grid slds-wrap">
+                    <fieldset class="slds-form-element">
+                        <legend
+                            class="slds-form-element__legend slds-form-element__label"
+                        >
+                            Select an option
+                        </legend>
+
+                        <div class="slds-form-element__control">
+                            <div class="slds-grid slds-wrap">
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+                                >
+                                    <div
+                                        class="slds-visual-picker slds-visual-picker_vertical slds-wrap"
+                                    >
+                                        <input
+                                            type="radio"
+                                            id="visual-picker-1"
+                                            value="visual-picker-1"
+                                            name="options"
+                                        />
+                                        <label for="visual-picker-1">
+                                            <span
+                                                class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                            >
+                                                <span>
+                                                    <span
+                                                        class="slds-text-heading_medium slds-m-bottom_x-small"
+                                                        >Item Text</span
+                                                    >
+                                                    <span
+                                                        class="slds-text-title slds-wrap"
+                                                        >Some optional item
+                                                        description to help the
+                                                        user better understand
+                                                        what this option is
+                                                        about.</span
+                                                    >
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="slds-icon_container slds-visual-picker__text-check"
+                                            >
+                                                <svg
+                                                    class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                                    aria-hidden="true"
+                                                >
+                                                    <use
+                                                        xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"
+                                                    ></use>
+                                                </svg>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+                                >
+                                    <div
+                                        class="slds-visual-picker slds-visual-picker_vertical"
+                                    >
+                                        <input
+                                            type="radio"
+                                            id="visual-picker-2"
+                                            value="visual-picker-2"
+                                            name="options"
+                                        />
+                                        <label for="visual-picker-2">
+                                            <span
+                                                class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                            >
+                                                <span>
+                                                    <span
+                                                        class="slds-text-heading_medium slds-m-bottom_x-small"
+                                                        >Item Text</span
+                                                    >
+                                                    <span
+                                                        class="slds-text-title slds-wrap"
+                                                        >Some optional item
+                                                        description to help the
+                                                        user better understand
+                                                        what this option is
+                                                        about.</span
+                                                    >
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="slds-icon_container slds-visual-picker__text-check"
+                                            >
+                                                <svg
+                                                    class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                                    aria-hidden="true"
+                                                >
+                                                    <use
+                                                        xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"
+                                                    ></use>
+                                                </svg>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+                                >
+                                    <div
+                                        class="slds-visual-picker slds-visual-picker_vertical"
+                                    >
+                                        <input
+                                            type="radio"
+                                            id="visual-picker-3"
+                                            value="visual-picker-3"
+                                            name="options"
+                                        />
+                                        <label for="visual-picker-3">
+                                            <span
+                                                class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                            >
+                                                <span>
+                                                    <span
+                                                        class="slds-text-heading_medium slds-m-bottom_x-small"
+                                                        >Item Text</span
+                                                    >
+                                                    <span
+                                                        class="slds-text-title slds-wrap"
+                                                        >Some optional item
+                                                        description to help the
+                                                        user better understand
+                                                        what this option is
+                                                        about.</span
+                                                    >
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="slds-icon_container slds-visual-picker__text-check"
+                                            >
+                                                <svg
+                                                    class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                                    aria-hidden="true"
+                                                >
+                                                    <use
+                                                        xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"
+                                                    ></use>
+                                                </svg>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div-->
+</template>

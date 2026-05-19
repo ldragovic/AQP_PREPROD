@@ -1,0 +1,187 @@
+<template>
+  <fieldset
+    class="slds-form-element slds-p-around_x-small slds-align_absolute-center"
+    role="radiogroup"
+    data-testid="service-menu-card-group"
+  >
+    <div class="slds-form-element__control">
+      <div class="card-grid slds-align_absolute-center">
+        <template for:each={menuvoices} for:item="menuItem">
+          <!------------------------------------VERSIONE DESKTOP E TABLET---------------------------------->
+          <template if:true={isDesktop}>
+            <template if:true={singleTabStopMode}>
+              <!-- WCAG 2.1 2.4.3 (Registrazione Nuovo Utente): modalità opt-in con unico tab-stop per card -->
+              <div
+                class="event-card"
+                key={menuItem.nomeMenu}
+                data-id={menuItem.dataId}
+                tabindex="0"
+                onclick={handleCardClick}
+                onkeydown={handleKeydown}
+                data-value={menuItem.emittedValue}
+                data-label={menuItem.nomeMenu}
+                role="button"
+                aria-label={menuItem.nomeMenu}
+                data-testid="service-menu-card"
+              >
+                <div class="slds-visual-picker slds-visual-picker_large">
+                  <input
+                    class="card-radio-input"
+                    type="radio"
+                    id={menuItem.nomeMenu}
+                    value={menuItem.nomeMenu}
+                    data-emitted-value={menuItem.emittedValue}
+                    name="sceltaMenu"
+                    data-id={menuItem.dataId}
+                    tabindex="-1"
+                    aria-hidden="true"
+                  />
+                  <label for={menuItem.nomeMenu}>
+                    <span
+                      class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center roundBorder"
+                    >
+                      <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col">
+                          <span class="slds-m-bottom_medium"
+                            ><lightning-icon
+                              icon-name={menuItem.iconaMenu}
+                              size={menuItem.sizeIcona}
+                              alternative-text=""
+                              aria-hidden="true"
+                            ></lightning-icon
+                          ></span>
+                        </div>
+                        <div class="slds-col">
+                          <span
+                            class="slds-text-heading_small slds-p-horizontal_xx-small"
+                            >{menuItem.nomeMenu}</span
+                          >
+                        </div>
+                        <div class="slds-col">
+                          <span
+                            class="slds-text-body_small slds-m-top_xx-small slds-p-horizontal_xx-small"
+                            >{menuItem.descrizioneMenu}</span
+                          >
+                        </div>
+                      </div>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </template>
+            <template if:false={singleTabStopMode}>
+              <div
+                class="event-card"
+                key={menuItem.nomeMenu}
+                data-id={menuItem.dataId}
+                tabindex="0"
+                onkeydown={handleKeydown}
+                data-value={menuItem.emittedValue}
+                data-label={menuItem.nomeMenu}
+                role="button"
+                aria-label={menuItem.nomeMenu}
+                data-testid="service-menu-card"
+              >
+                <div class="slds-visual-picker slds-visual-picker_large">
+                  <input
+                    type="radio"
+                    id={menuItem.nomeMenu}
+                    value={menuItem.nomeMenu}
+                    data-emitted-value={menuItem.emittedValue}
+                    name="sceltaMenu"
+                    onclick={handleClick}
+                    data-id={menuItem.dataId}
+                    tabindex="-1"
+                  />
+                  <label for={menuItem.nomeMenu}>
+                    <span
+                      class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center roundBorder"
+                    >
+                      <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col">
+                          <span class="slds-m-bottom_medium"
+                            ><lightning-icon
+                              icon-name={menuItem.iconaMenu}
+                              size={menuItem.sizeIcona}
+                              alternative-text=""
+                              aria-hidden="true"
+                            ></lightning-icon
+                          ></span>
+                        </div>
+                        <div class="slds-col">
+                          <span
+                            class="slds-text-heading_small slds-p-horizontal_xx-small"
+                            >{menuItem.nomeMenu}</span
+                          >
+                        </div>
+                        <div class="slds-col">
+                          <span
+                            class="slds-text-body_small slds-m-top_xx-small slds-p-horizontal_xx-small"
+                            >{menuItem.descrizioneMenu}</span
+                          >
+                        </div>
+                      </div>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </template>
+          </template>
+          <!------------------------------------VERSIONE MOBILE---------------------------------->
+          <template if:false={isDesktop}>
+            <!-- WCAG 2.1 1.1.1 (Home): icone dei box lette come decorative -->
+            <div
+              class="event-card"
+              key={menuItem.nomeMenu}
+              data-testid="service-menu-card"
+            >
+              <div class="slds-visual-picker slds-visual-picker_small">
+                <input
+                  type="radio"
+                  id={menuItem.nomeMenu}
+                  value={menuItem.nomeMenu}
+                  data-emitted-value={menuItem.emittedValue}
+                  name="sceltaMenu"
+                  onclick={handleClick}
+                  data-id={menuItem.dataId}
+                  tabindex="-1"
+                />
+                <label for={menuItem.nomeMenu}>
+                  <span
+                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center roundBorder"
+                  >
+                    <div class="slds-grid slds-grid_vertical">
+                      <div class="slds-col">
+                        <span class="slds-m-bottom_medium"
+                          ><lightning-icon
+                            icon-name={menuItem.iconaMenu}
+                            size={menuItem.sizeIcona}
+                            alternative-text=""
+                            aria-hidden="true"
+                          ></lightning-icon
+                        ></span>
+                      </div>
+                      <div class="slds-col">
+                        <span
+                          class="slds-text-heading_x-small slds-p-horizontal_xx-small"
+                          >{menuItem.nomeMenu}</span
+                        >
+                      </div>
+                      <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 5 -->
+                      <div class="slds-col">
+                        <span
+                          class="slds-text-body_small slds-m-top_xx-small slds-p-horizontal_xx-small"
+                          >{menuItem.descrizioneMenu}</span
+                        >
+                      </div>
+                    </div>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </template>
+        </template>
+      </div>
+    </div>
+  </fieldset>
+</template>

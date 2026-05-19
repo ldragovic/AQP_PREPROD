@@ -1,0 +1,26 @@
+.externalCard {
+  border-radius: 1rem;
+}
+
+.noBorder {
+  border: 0rem;
+}
+
+.custom-icon-home { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}
+
+
+.custom-icon-company { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}
+
+
+.custom-icon-service_report { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}
+
+
+.custom-icon-tax_policy { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}

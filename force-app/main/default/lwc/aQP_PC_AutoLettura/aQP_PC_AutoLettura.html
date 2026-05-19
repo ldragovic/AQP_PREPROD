@@ -1,0 +1,289 @@
+<template>
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner={isLoading}
+            banner-title={labels.spinnerTitle}
+            banner-message={labels.spinnerMessage}
+        ></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <!-- HERO: titolo + card requisiti -->
+    <template if:false={isLoading}>
+        <section
+            class="slds-grid slds-grid_align-spread slds-wrap slds-theme_default"
+            data-testid="autolettura-page"
+        >
+            <div
+                class="slds-size_1-of-1 slds-large-size_12-of-12 slds-p-top_medium slds-p-bottom_medium"
+            >
+                <h1 class="slds-text-heading_large" data-testid="autolettura-title">{i18n.title}</h1>
+                <p
+                    class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+                >
+                    {i18n.intro}
+                </p>
+
+                <div class="slds-badge slds-theme_info slds-m-top_small">
+                    {i18n.badge}
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM: Autolettura -->
+        <section class="slds-p-top_medium slds-p-bottom_medium">
+            <article class="slds-card">
+                <div class="slds-card__body slds-card__body_inner">
+                    <h3 class="slds-text-heading_small" data-testid="autolettura-form-title">{i18n.form_title}</h3>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        {i18n.form_desc}
+                    </p>
+
+                    <form class="slds-form slds-form_stacked">
+                        <div
+                            class="slds-grid slds-wrap slds-gutters slds-m-top_small"
+                        >
+                            <!-- Utente NON autenticato: inserimento manuale -->
+                            <template if:false={isUserAuthenticated}>
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <lightning-input
+                                            data-id="codCli"
+                                            label={i18n.lbl_codicecliente}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            required
+                                            value={clientCode}
+                                            onchange={handleClientCodeChange}
+                                            onblur={handleGuestCorrelationBlur}
+                                            data-testid="autolettura-client-code-input"
+                                        ></lightning-input>
+                                    </span>
+                                </div>
+
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <lightning-input
+                                            data-id="matrCont"
+                                            label={i18n.lbl_matricola}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            required
+                                            value={meterSerial}
+                                            onchange={handleMeterSerialChange}
+                                            onblur={handleGuestCorrelationBlur}
+                                            data-testid="autolettura-meter-serial-input"
+                                        ></lightning-input>
+                                    </span>
+                                </div>
+
+                                <!-- Data Richiesta: 20260402 - 20260402_Dettaglio_ISSUE_02042026.md - Item 36 -->
+                                <template if:true={showGuestContractNumber}>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                    >
+                                        <span>
+                                            <lightning-input
+                                                data-id="numContrGuest"
+                                                label={i18n.lbl_numerocontratto}
+                                                class="slds-p-around_small slds-text-body_regular"
+                                                disabled
+                                                value={contractNumber}
+                                                data-testid="autolettura-contract-number-guest-input"
+                                            ></lightning-input>
+                                        </span>
+                                    </div>
+                                </template>
+                            </template>
+
+                            <!-- Utente autenticato: scelta da picklist -->
+                            <template if:true={isUserAuthenticated}>
+                                <!-- Codice Cliente (BP) -->
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <div class="slds-form-element">
+                                            <abbr
+                                                class="slds-required"
+                                                part="required"
+                                                aria-hidden="true"
+                                                title="required"
+                                            >
+                                                *
+                                            </abbr>
+                                            <label
+                                                class="slds-form-element__label"
+                                                for="codCli"
+                                            >
+                                                {i18n.lbl_codicecliente}
+                                            </label>
+                                            <div
+                                                class="slds-form-element__control"
+                                            >
+                                                <div
+                                                    class="slds-select_container"
+                                                >
+                                                    <select
+                                                        id="codCli"
+                                                        class="slds-select"
+                                                        onchange={handleAuthenticatedClientCodeChange}
+                                                        data-testid="autolettura-client-code-select"
+                                                    >
+                                                        <option
+                                                            value=""
+                                                        ></option>
+                                                        <template
+                                                            for:each={clientCodeOptions}
+                                                            for:item="option"
+                                                        >
+                                                            <option
+                                                                key={option.value}
+                                                                value={option.value}
+                                                            >
+                                                                {option.label}
+                                                            </option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </span>
+                                </div>
+
+                                <!-- Matricola Contatore -->
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <div class="slds-form-element">
+                                            <abbr
+                                                class="slds-required"
+                                                part="required"
+                                                aria-hidden="true"
+                                                title="required"
+                                            >
+                                                *
+                                            </abbr>
+                                            <label
+                                                class="slds-form-element__label"
+                                                for="matrCont"
+                                            >
+                                                {i18n.lbl_matricola}
+                                            </label>
+                                            <div
+                                                class="slds-form-element__control"
+                                            >
+                                                <div
+                                                    class="slds-select_container"
+                                                >
+                                                    <select
+                                                        id="matrCont"
+                                                        class="slds-select"
+                                                        onchange={handleAuthenticatedMeterSerialChange}
+                                                        data-testid="autolettura-meter-serial-select"
+                                                    >
+                                                        <option
+                                                            value=""
+                                                        ></option>
+                                                        <template
+                                                            for:each={availableMeterSerials}
+                                                            for:item="serial"
+                                                        >
+                                                            <option
+                                                                key={serial}
+                                                                value={serial}
+                                                            >
+                                                                {serial}
+                                                            </option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </span>
+                                </div>
+
+                                <!-- Numero Contratto (visualizzazione, futuro uso) -->
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <lightning-input
+                                            data-id="numContr"
+                                            label={i18n.lbl_numerocontratto}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            disabled
+                                            value={contractNumber}
+                                            data-testid="autolettura-contract-number-input"
+                                        ></lightning-input>
+                                    </span>
+                                </div>
+
+                                <!-- Indirizzo Fornitura (visualizzazione, futuro uso) -->
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                                >
+                                    <span>
+                                        <lightning-input
+                                            data-id="indForn"
+                                            label={i18n.lbl_indirizzo}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            disabled
+                                            value={supplyAddress}
+                                            data-testid="autolettura-supply-address-input"
+                                        ></lightning-input>
+                                    </span>
+                                </div>
+                            </template>
+
+                            <!-- Lettura -->
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                            >
+                                <span>
+                                    <lightning-input
+                                        data-id="reading"
+                                        label={i18n.lbl_lettura}
+                                        class="slds-p-around_small slds-text-body_regular"
+                                        type="number"
+                                        inputmode="numeric"
+                                        required
+                                        value={readingValue}
+                                        onchange={handleReadingChange}
+                                        field-level-help={i18n.validation_only_integer}
+                                        data-testid="autolettura-reading-input"
+                                    ></lightning-input>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Pulsante invio + reCAPTCHA -->
+                        <div
+                            class="slds-m-top_medium slds-align_absolute-center"
+                        >
+                            <button
+                                type="button"
+                                class="slds-button slds-button_brand"
+                                onclick={handleSendReading}
+                                data-testid="autolettura-submit-button"
+                            >
+                                {i18n.btn_invia}
+                            </button>
+
+                            <!-- VAPT FIX-06 - Aggiunto sandbox per limitare capacità iframe reCAPTCHA -->
+                            <iframe
+                                class="recaptcha-frame"
+                                src={vfPageUrl}
+                                onload={handleIframeLoaded}
+                                data-testid="autolettura-recaptcha-frame"
+                                sandbox="allow-scripts allow-same-origin"
+                            ></iframe>
+                        </div>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </template>
+</template>

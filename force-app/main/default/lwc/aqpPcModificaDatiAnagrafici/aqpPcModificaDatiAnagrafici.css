@@ -1,0 +1,49 @@
+/**
+ * Created by fabriziocitro on 28/07/25.
+ */
+
+:host {
+	/* // WCAG 2.1 2.4.7 (Mio Profilo): focus visibile consistente su input e pulsanti */
+	--slds-c-input-color-border-focus: #032d60;
+	--slds-c-input-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+	--slds-c-button-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+	/* Bottoni disabilitati uniformati: testo bianco su sfondo #4d4d4d */
+	--slds-c-button-color-background-disabled: #ecebea;
+	--slds-c-button-color-border-disabled: #4d4d4d;
+	--slds-c-button-text-color-disabled: #222222;
+	--slds-c-button-brand-disabled-color-background: #ecebea;
+	--slds-c-button-brand-disabled-color-border: #4d4d4d;
+	--slds-c-button-brand-disabled-text-color: #222222;
+	--slds-c-button-brand-color-background-disabled: #ecebea;
+	--slds-c-button-brand-color-border-disabled: #4d4d4d;
+	--slds-c-button-brand-text-color-disabled: #222222;
+	--slds-c-button-neutral-color-background-disabled: #ecebea;
+	--slds-c-button-neutral-color-border-disabled: #4d4d4d;
+	--slds-c-button-neutral-text-color-disabled: #222222;
+	--slds-c-button-neutral-disabled-color-background: #ecebea;
+	--slds-c-button-neutral-disabled-color-border: #4d4d4d;
+	--slds-c-button-neutral-disabled-text-color: #222222;
+	--sds-c-button-brand-disabled-color-background: #ecebea;
+	--sds-c-button-brand-disabled-color-border: #4d4d4d;
+	--sds-c-button-brand-disabled-text-color: #222222;
+	--sds-c-button-brand-color-background-disabled: #ecebea;
+	--sds-c-button-brand-color-border-disabled: #4d4d4d;
+	--sds-c-button-brand-text-color-disabled: #222222;
+	/* // WCAG 2.1 1.4.3 (Mio Profilo): aumento contrasto dei campi non modificabili */
+	--slds-c-input-color-background-disabled: #f3f6fb;
+	--slds-c-input-color-border-disabled: #8b95a1;
+	--slds-c-input-text-color-disabled: #2e2e2e;
+}
+
+/* // WCAG 2.1 1.4.3 (Mio Profilo): sottotitolo card top allineato al contrasto di RecordTiles */
+.roundedCardTop .slds-text-color_weak {
+	color: #222222 !important;
+}
+
+.custom-save:disabled,
+.custom-save[disabled] {
+	background-color: #ecebea !important;
+	border-color: #4d4d4d !important;
+	color: #222222 !important;
+	opacity: 1;
+}

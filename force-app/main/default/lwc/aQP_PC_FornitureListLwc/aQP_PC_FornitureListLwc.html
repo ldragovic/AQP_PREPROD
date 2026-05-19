@@ -1,0 +1,155 @@
+<template>
+    <!-- WCAG 2.1 4.1.3 (Mie Forniture): annuncio discreto dei cambi di stato del pannello filtri e dei risultati -->
+    <div class="slds-assistive-text" role="status" aria-live="polite">{a11yStatusMessage}</div>
+
+    <div class="slds-tabs_card roundedCardTop" data-testid="forniture-header">
+        <header class="slds-media slds-media_center slds-m-bottom_medium">
+            <div class="slds-media__figure">
+                <!-- WCAG 2.1 1.1.1 (Mie Forniture): icona decorativa esclusa dalla lettura screen reader -->
+                <img src={titleIcon} alt="" aria-hidden="true" class="apq-medium-icon" />
+            </div>
+            <div class="slds-media__body">
+                <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.mySupplies}</h2>
+                <p class="slds-text-body_small slds-text-color_weak">{labels.mySuppliesDesc}</p>
+            </div>
+        </header>
+    </div>
+
+    <div class="slds-tabs_card roundedCardBottom" data-testid="forniture-list-page">
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-vertical_large">
+                <lightning-spinner alternative-text={labels.spinnerTitle} size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+        <template if:true={showNoResult}>
+            <div>
+                <div class="slds-align_absolute-center slds-size_1-of-1 slds-p-around_small">
+                    <p>{labels.noBpMessage}</p>
+                </div>
+                <div class="slds-align_absolute-center slds-size_1-of-1 slds-p-around_small">
+                    <lightning-button variant="brand" label={labels.linkBP} title={labels.linkBP} onclick={goToAssociaBP} stretch data-testid="forniture-empty-associa-bp-button"></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={showNoResult}>
+            <div class="slds-grid slds-wrap">
+                <template if:true={showFilter}>
+                    <!-- WCAG 2.1 2.4.7 (Mie Forniture): wrapper filtri con layering coerente per focus/dropdown -->
+                    <div class="filters-wrapper slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small">
+                        <lightning-button data-id="filtersToggleButton" label={labels.buttonFilterLabel} icon-name="utility:filterList" icon-position="left" class="slds-float_right customborder" variant="brand-outline" onclick={toggleFilter} onkeydown={handleFiltersToggleKeydown} aria-expanded={isFilterOpen} aria-controls="filters-panel" data-testid="forniture-filter-toggle-button"></lightning-button>
+                        <!-- WCAG 2.1 1.3.2 (Mie Forniture): rendering condizionale del pannello filtri per preservare sequenza significativa -->
+                        <template if:true={isFilterOpen}>
+                        <div class={cssFilter} id="filters-panel" onkeydown={handleFiltersPanelKeydown} data-testid="forniture-filter-panel">
+                            <br />
+                            <div class="filters-panel-surface">
+                            <h3 class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small">
+                                <span>{labels.supplyFilters} :</span>
+                            </h3>
+                            <div class="slds-grid slds-wrap">
+                                <!-- WCAG 2.1 2.4.7 (Mie Forniture): contenitore dedicato al primo filtro per stacking corretto -->
+                                <div class="status-filter-field slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                    <lightning-combobox data-id="contactStatus" class="slds-p-around_small slds-form-element" name="progress" label={labels.contractStatus} options={optionsStatus} onchange={handleFilterChange} data-testid="forniture-status-filter"></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                    <span><lightning-input data-id="address" label={labels.address} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="forniture-address-filter"></lightning-input></span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                    <span><lightning-input data-id="contractNumber" label={labels.contractNumber} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="forniture-contract-filter"></lightning-input></span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                    <span>
+                                        <lightning-button variant="brand" label={labels.labelRicerca} title={labels.labelRicerca} class="slds-m-left_x-small" onclick={searchForniture} stretch data-testid="forniture-search-button"></lightning-button>
+                                    </span>
+                                    <button type="button" class="reset-filters-link slds-m-left_small" onclick={resetFilters} data-testid="forniture-reset-filters-button">Reset</button>
+                                </div>
+                            </div>
+                            </div>
+                            <hr />
+                        </div>
+                        </template>
+                        <!-- <lightning-button-icon icon-name="utility:filterList" class="slds-float_right customborder" variant="border-filled" size="medium" alternative-text="Filtri" title="Filtri" onclick={toggleFilter}></lightning-button-icon>
+                     -->
+                    </div>
+                </template>
+
+                <h3 id="forniture-list-title" class="slds-assistive-text slds-col slds-size_1-of-1">Elenco forniture</h3>
+
+                <div class="forniture-list-wrapper slds-col slds-size_1-of-1 slds-grid slds-wrap" aria-labelledby="forniture-list-title">
+                    <template if:true={showFilteredNoResult}>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_small slds-align_absolute-center" data-testid="forniture-no-results-message">
+                            <p>{labels.filterZeroResult}</p>
+                        </div>
+                    </template>
+                    <template if:false={showFilteredNoResult}>
+                        <template for:each={fornitureObject} for:item="fornitura">
+                            <div key={fornitura.Id} class="fornitura-col slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-around_small">
+                                <article class="slds-card aqp-card aqp-card_clickable slds-p-around_none" role="link" tabindex="0" aria-label={fornitura.a11yCardLabel} data-record-id={fornitura.Id} data-testid="fornitura-card" onclick={handleCardClick} onkeydown={handleCardKeydown}>
+                                    <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                                    <!-- Rail decorativo: aria-hidden -->
+                                    <div class="aqp-card__rail" aria-hidden="true">
+                                        <div class="slds-text-body_regular slds-text-color_inverse slds-p-around_small">{labels.bpCode} - {fornitura.bpCode}</div>
+                                    </div>
+
+                                    <div class="slds-col slds-p-around_medium slds-size_1-of-1">
+                                        <div class="slds-grid slds-wrap slds-gutters slds-text-align_center">
+                                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                                <div class="slds-text-title_caps slds-m-top_medium slds-text-color_inverse-weak">{labels.accountHolder}</div>
+                                                <div class="slds-text-body_regular slds-text-color_inverse">{fornitura.accountHolder}</div>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                                <div class="slds-text-title_caps slds-m-top_medium slds-text-color_inverse-weak">{labels.contractN}</div>
+                                                <div class="slds-text-body_regular slds-text-color_inverse">{fornitura.AQP_Numero_Contratto__c}</div>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                                <div class="slds-text-title_caps slds-m-top_medium slds-text-color_inverse-weak">{labels.address}</div>
+                                                <div class="slds-text-body_regular slds-text-color_inverse">{fornitura.addressLine1}</div>
+                                                <div class="slds-text-body_regular slds-text-color_inverse">{fornitura.addressLine2}</div>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                                <div class="slds-text-title_caps slds-m-top_medium slds-text-color_inverse-weak">{labels.status}</div>
+                                                <!--START 26/11/2025 AM - U51-->
+                                                <!--<div class="slds-text-body_regular slds-text-color_inverse">{fornitura.AQP_Stato_Contratto__c}</div>-->
+                                                <div class="slds-text-body_regular slds-text-color_inverse">{fornitura.StatoDaVedere}</div>
+                                                <!--END 26/11/2025 AM - U51-->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                        <div class="fornitura-actions slds-p-around_small slds-text-align_right">
+                                            <!-- Rollback rapido: se richiesto dal cliente, ripristinare il trigger esplicito sul bottone e rimuovere click/key handler dalla card. -->
+                                            <!-- <lightning-button name={fornitura.Id} class="fornitura-view-details-btn slds-p-left_medium" label={labels.viewDetails} variant="neutral" onclick={handleRecordClicked} title={fornitura.a11yViewDetailsLabel} aria-label={fornitura.a11yViewDetailsLabel} data-testid="fornitura-view-details-button"></lightning-button> -->
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1" style="width: 100%">
+                    <div class="slds-align_absolute-center slds-size_1-of-1 slds-p-around_small">
+                        <p>{labels.associaBpMessage}</p>
+                    </div>
+                    <div class="slds-align_absolute-center slds-size_1-of-1 slds-p-around_small">
+                        <lightning-button variant="brand" label={labels.linkBP} title={labels.linkBP} onclick={goToAssociaBP} stretch data-testid="forniture-footer-associa-bp-button"></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={hideViewAll}>
+            <div class="aqp-footer-card-link">
+                <a onclick={handleNavigation} data-page="myAqp__c" data-tab="forniture" class="view-all" href="javascript:void(0)" aria-label={labels.fornitureViewAllAriaLabel}>{labels.viewAll} &rarr;</a>
+            </div>
+        </template>
+        </template>
+    </div>
+</template>

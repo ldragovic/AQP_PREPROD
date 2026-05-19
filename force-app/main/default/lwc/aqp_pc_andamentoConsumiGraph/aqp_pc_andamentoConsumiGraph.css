@@ -1,0 +1,19 @@
+:host {
+  /* colori personalizzabili */
+  --aqp-bar: #29A3D9;
+  --aqp-bar-hover: #0F6FA6;
+  --aqp-bar-empty: #E6F1F8;
+  --aqp-axis-text: #3F5368;
+  --aqp-grid: #E7EEF4;
+  --aqp-tooltip-bg: rgba(15,45,65,.95);
+  --aqp-tooltip-text: #FFFFFF;
+  --aqp-tooltip-accent: #A7D8F5;
+}
+
+/* assi */
+:host svg .x-axis text,
+:host svg .y-axis text { fill: var(--aqp-axis-text); }
+:host svg .x-axis path,
+:host svg .x-axis line,
+:host svg .y-axis path,
+:host svg .y-axis line { stroke: var(--aqp-grid); }

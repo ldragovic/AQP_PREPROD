@@ -1,0 +1,185 @@
+@media only screen and (max-width: 769px) {
+  .centerItem {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: auto;
+  }
+}
+
+.aqp-card {
+  background: rgb(23, 50, 77);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.aqp-card_clickable {
+  cursor: pointer;
+}
+
+.aqp-card_clickable:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.aqp-card_clickable:focus,
+.aqp-card_clickable:focus-visible {
+  outline: 3px solid #032d60;
+  outline-offset: 3px;
+}
+
+.aqp-card__rail {
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6rem;
+  width: -webkit-fill-available;
+}
+/* Supporto testo chiaro */
+.slds-text-color_inverse {
+  color: #ffffff;
+}
+.slds-text-color_inverse-weak {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.aqp-card .slds-text-body_regular,
+.aqp-card .slds-text-title_caps {
+  /* WCAG 2.1 1.4.4 (Mie Forniture): consente al testo di andare a capo evitando tagli con zoom elevato */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.customborder {
+  --slds-c-button-color-border-hover: var(--dxp-g-neutral-3) !important;
+}
+
+.roundedCardTop .slds-text-color_weak {
+  color: #1e1e1c !important;
+}
+
+.filters-wrapper {
+  /* WCAG 2.1 2.4.7 (Mie Forniture): evita clipping del focus nei controlli filtro */
+  overflow: visible;
+  position: relative;
+  z-index: 20;
+}
+
+.filters-panel-surface {
+  /* WCAG 2.1 2.4.7 (Mie Forniture): pannello sopra la lista card durante apertura dropdown */
+  overflow: visible;
+  position: relative;
+  z-index: 30;
+  padding: 0.125rem 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.status-filter-field {
+  /* WCAG 2.1 2.4.7 (Mie Forniture): priorita al primo campo filtro nello stacking */
+  position: relative;
+  z-index: 35;
+}
+
+.status-filter-field:focus-within {
+  z-index: 40;
+}
+
+.reset-filters-link {
+  background: none;
+  border: 0;
+  color: #032d60;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  padding: 0;
+  margin-top: 0.35rem;
+  display: block;
+  margin-left: auto !important;
+  margin-right: 0;
+  width: fit-content;
+}
+
+.reset-filters-link:hover {
+  color: #014486;
+}
+
+.forniture-list-wrapper {
+  /* WCAG 2.1 1.4.10 (Mie Forniture): impedisce interferenze del float del bottone Filtra con le card */
+  clear: both;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.fornitura-actions {
+  width: 100%;
+}
+
+hr {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+/* WCAG 2.1 2.4.7 (Mie Forniture): stato di focus sempre visibile su controlli interattivi */
+a:focus-visible,
+button:focus-visible,
+lightning-button:focus-within,
+lightning-combobox:focus-within,
+lightning-input:focus-within {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+}
+
+lightning-combobox:focus-within,
+lightning-input:focus-within {
+  /* WCAG 2.1 2.4.7 (Mie Forniture): focus piu armonioso nei campi filtro, in linea con RecordTiles */
+  outline: 2px solid #032d60;
+  outline-offset: 1px;
+  border-radius: 0.375rem;
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 767px) {
+  /* WCAG 2.1 1.4.10 (Mie Forniture): su mobile il bottone Filtra resta allineato a destra come nelle Pratiche */
+  .filters-wrapper .customborder {
+    float: none !important;
+    display: block;
+    text-align: right;
+    margin-bottom: 0.75rem;
+  }
+
+  .filters-panel-surface {
+    clear: both;
+  }
+
+  .fornitura-col {
+    padding: 0.5rem 0;
+  }
+
+  .aqp-card .slds-col {
+    text-align: left;
+  }
+
+  .fornitura-actions {
+    text-align: center;
+    padding-top: 0.75rem;
+  }
+
+  .fornitura-actions .fornitura-view-details-btn {
+    padding-left: 0 !important;
+    width: 100%;
+  }
+}

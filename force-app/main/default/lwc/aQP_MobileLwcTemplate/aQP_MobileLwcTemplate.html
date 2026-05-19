@@ -1,0 +1,347 @@
+<template>
+    <!-------------------------------------------------------------HEADER FORM------------------------------------------------>
+    <div class="slds-box slds-theme_default externalCard">
+
+        <!---------------------------------------------------------------PATH------------------------------------------------------>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+                <lightning-progress-indicator
+                    current-step="3"
+                    type="path"
+                    has-error="true"
+                    variant="base"
+                >
+                    <lightning-progress-step
+                        label={infoPrivacyLabel}
+                        value="1"
+                    ></lightning-progress-step>
+                    <lightning-progress-step
+                        label={profileSelectionLabel}
+                        value="2"
+                    ></lightning-progress-step>
+                    <lightning-progress-step label={personalDataLabel} value="3">
+                    </lightning-progress-step>
+                </lightning-progress-indicator>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+                <span>
+                    <h1 class="slds-text-heading_medium">{registrationReqLabel}</h1>
+                </span>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+                <span>
+                    <h2 class="slds-text-heading_small">{naturalPersonLabel}</h2>
+                </span>
+            </div>
+        </div>
+
+        <div
+            class="slds-page-header slds-tabs_card"
+            style="background-color: white"
+        >
+            <div class="slds-page-header__row" style="border-bottom: none">
+                <div
+                    class="slds-page-header__col-title"
+                    style="border-bottom: none"
+                >
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span
+                                class="slds-icon_container slds-icon-standard-opportunity"
+                                title="opportunity"
+                            >
+                                <span class="slds-assistive-text"
+                                    >opportunity</span
+                                >
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <div>
+                                        <span
+                                            class="slds-page-header__title slds-truncate slds-text-heading_small"
+                                            title="Dati Anagrafici"
+                                            >{personalDataLabel}</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-tabs_card" style="background-color: white;">
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={nameLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={lastNameLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-combobox
+                            name="Nazionalita"
+                            label={nationalityLabel}
+                            value=""
+                            placeholder="Select Progress"
+                            options={options}
+                            onchange={handleChange}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required
+                        ></lightning-combobox
+                    ></span>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={taxIdLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            field-level-help={taxIdHelpLabel}
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={genderLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={birthDateLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={birthProvinceLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+            </div>
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+            >
+                <span
+                    ><lightning-input
+                        label={birthPlaceLabel}
+                        class="slds-p-around_small slds-text-body_regular"
+                        required="true"
+                    ></lightning-input
+                ></span>
+            </div>
+        </div>
+        <div class="slds-p-around_medium"></div>
+        <div
+            class="slds-page-header slds-tabs_card"
+            style="background-color: white"
+        >
+            <div class="slds-page-header__row" style="border-bottom: none">
+                <div
+                    class="slds-page-header__col-title"
+                    style="border-bottom: none"
+                >
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span
+                                class="slds-icon_container slds-icon-standard-opportunity"
+                                title="opportunity"
+                            >
+                                <span class="slds-assistive-text"
+                                    >opportunity</span
+                                >
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <div>
+                                        <span
+                                            class="slds-page-header__title slds-truncate slds-text-heading_small"
+                                            title="Dati Anagrafici"
+                                            >{verifyContactsLabel}</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-tabs_card" style="background-color: white;">
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={emailLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={emailConfirmLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            field-level-help={emailConfHelpLabel}
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small"
+                >
+                    <span>
+                        <lightning-button variant="brand" label={emailVerifyLabel} title="Verify Action Email" icon-name="utility:email" class="slds-m-left_x-small" stretch></lightning-button>
+                    </span>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_x-small">
+                    <span>
+                        <lightning-input
+                            label={mobilePhoneLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true">
+                        </lightning-input>
+                    </span>
+                </div>
+                <div class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small">
+                    <span>
+                        <lightning-button variant="brand" label={phoneVerifyLabel} title="Verify Action Phone" icon-name="utility:call" class="slds-m-left_x-small" stretch></lightning-button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="slds-p-around_medium"></div>
+        <div class="slds-page-header slds-tabs_card" style="background-color: white">
+            <div class="slds-page-header__row" style="border-bottom: none">
+                <div class="slds-page-header__col-title" style="border-bottom: none">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span
+                                class="slds-icon_container slds-icon-standard-opportunity"
+                                title="opportunity"
+                            >
+                                <span class="slds-assistive-text"
+                                    >opportunity</span
+                                >
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <div>
+                                        <span
+                                            class="slds-page-header__title slds-truncate slds-text-heading_small"
+                                            title="Dati Anagrafici"
+                                            >{privateAreaLabel}</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-tabs_card" style="background-color: white;">
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={passwordLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_x-small"
+                >
+                    <span
+                        ><lightning-input
+                            label={passConfirmLabel}
+                            class="slds-p-around_small slds-text-body_regular"
+                            required="true"
+                        ></lightning-input
+                    ></span>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_x-small">
+                    <span>
+                        <lightning-formatted-rich-text value={pwSecurityLabel}></lightning-formatted-rich-text>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="slds-p-around_medium"></div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small">
+                <span>
+                    <lightning-button variant="brand" label={backLabel} title="Back" class="slds-m-left_x-small" stretch></lightning-button>
+                </span>
+            </div>
+            <div class="slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_x-small">
+                <span>
+                    <lightning-button variant="brand" label={regCompleteLabel} title="Complete Registration" class="slds-m-left_x-small" stretch></lightning-button>
+                </span>
+            </div>
+        </div>
+    </div>
+</template>

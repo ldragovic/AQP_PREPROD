@@ -1,0 +1,632 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="demo-only" style="height: 6rem; position: relative" data-testid="alert-forte-consumi-loading">
+            <div
+                class="slds-spinner_container"
+                style="position: fixed; z-index: 9999999"
+            >
+                <div
+                    role="status"
+                    class="slds-spinner slds-spinner_medium slds-spinner_brand"
+                >
+                    <span class="slds-assistive-text"
+                        >{labels.afconsLoading}</span
+                    >
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <section
+        class="slds-grid slds-grid_align-spread slds-wrap slds-theme_default"
+        data-testid="alert-forte-consumi-page"
+    >
+        <div
+            class="slds-size_1-of-1 slds-large-size_12-of-12 slds-p-top_medium slds-p-bottom_medium"
+        >
+            <h1 class="slds-text-heading_large" data-testid="alert-forte-consumi-title">{labels.afconsTitle}</h1>
+            <p
+                class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+            >
+                {labels.afconsPagedesc}
+            </p>
+
+            <div class="slds-badge slds-theme_info slds-m-top_small">
+                {labels.afconsBadge}
+            </div>
+        </div>
+    </section>
+
+    <section class="slds-p-top_medium slds-p-bottom_medium">
+        <article class="slds-card">
+            <div class="slds-card__body slds-card__body_inner">
+                <h3 class="slds-text-heading_small">
+                    {labels.afconsSectiontitle}
+                </h3>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    {labels.afconsSectiondesc}
+                </p>
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small slds-float_right"
+                    >
+                        &nbsp;
+                    </div>
+
+                    <template if:false={enableDisattivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        ></div>
+                    </template>
+                    <template if:true={enableAttivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    label={labels.afconsButtonenable}
+                                    title={labels.afconsButtonenable}
+                                    class="slds-m-left_x-small"
+                                    onclick={attivaCanaleFortiCons}
+                                    stretch
+                                    data-testid="alert-forte-consumi-enable-button"
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+
+                    <template if:false={enableAttivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        ></div>
+                    </template>
+
+                    <template if:true={enableDisattivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    label={labels.afconsButtondisable}
+                                    title={labels.afconsButtondisable}
+                                    class="slds-m-left_x-small"
+                                    onclick={disattivaCanaleFortiCons}
+                                    stretch
+                                    data-testid="alert-forte-consumi-disable-button"
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+                    <template if:true={showInfoContract}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    label={labels.afconsButtonchangebp}
+                                    title={labels.afconsButtonchangebp}
+                                    class="slds-m-left_x-small"
+                                    onclick={changeBP}
+                                    stretch
+                                    data-testid="alert-forte-consumi-change-bp-button"
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+                </div>
+                <form class="slds-form slds-form_stacked">
+                    <div
+                        class="slds-grid slds-wrap slds-gutters slds-m-top_small"
+                    >
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <template if:true={connectedCallbackDone}
+                                ><template if:false={showInfoContract}>
+                                    <c-a-q-p_-p-c_-record-info-card-lwc
+                                        recordinfo={recordList}
+                                        onfooterclicked={handleFooterSelect}
+                                        no-record-found={noRecordFound}
+                                        no-record-message={noRecordMessage}
+                                    ></c-a-q-p_-p-c_-record-info-card-lwc> </template
+                            ></template>
+
+                            <template if:true={showInfoContract}>
+                                <div class="slds-assistive-text" role="status" aria-live="polite">{a11yStatusMessage}</div>
+                                <div
+                                    class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small"
+                                    style="margin-bottom: 0.75rem"
+                                >
+                                    <div class="filters-toggle-wrap">
+                                        <lightning-button
+                                            data-id="filtersToggleButton"
+                                            label={labels.buttonFilterLabel}
+                                            icon-name="utility:filterList"
+                                            icon-position="left"
+                                            class="customborder"
+                                            variant="brand-outline"
+                                            onclick={toggleFilter}
+                                            onkeydown={handleFiltersToggleKeydown}
+                                            aria-expanded={isFilterOpen}
+                                            aria-controls="filters-panel"
+                                            data-testid="alert-forte-consumi-filter-toggle-button"
+                                        ></lightning-button>
+                                    </div>
+
+                                    <template if:true={isFilterOpen}>
+                                        <div class={cssFilter} id="filters-panel" onkeydown={handleFiltersPanelKeydown} data-testid="alert-forte-consumi-filter-panel">
+                                            <h3 class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small">
+                                                <span>Filtri</span>
+                                            </h3>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-combobox data-id="statusFilter" label={labels.contractStatus} options={optionsStatus} class="slds-p-around_small" onchange={handleFilterChange} data-testid="alert-forte-consumi-status-filter"></lightning-combobox>
+                                                </div>
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-input data-id="addressFilter" label={labels.afconsSupplyaddress} class="slds-p-around_small" onchange={handleFilterChange} data-testid="alert-forte-consumi-address-filter"></lightning-input>
+                                                </div>
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-input data-id="contractNumberFilter" label={labels.contractNumber} class="slds-p-around_small" onchange={handleFilterChange} data-testid="alert-forte-consumi-contract-filter"></lightning-input>
+                                                </div>
+                                            </div>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                                    <lightning-button variant="brand" label={labels.labelRicerca} title={labels.labelRicerca} class="slds-m-left_x-small" onclick={searchContracts} stretch data-testid="alert-forte-consumi-search-button"></lightning-button>
+                                                    <button type="button" class="reset-filters-link slds-m-left_small" onclick={resetFilters} data-testid="alert-forte-consumi-reset-filters-button">Reset</button>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <template if:true={showFilteredNoResult}>
+                                    <div class="slds-align_absolute-center slds-p-around_small" data-testid="alert-forte-consumi-no-results-message">
+                                        <p>{labels.filterZeroResult}</p>
+                                    </div>
+                                </template>
+                                <template if:false={showFilteredNoResult}>
+                                    <template if:true={showContractList}>
+                                        <c-a-q-p_-p-c_selectable-card-list
+                                            recordlist-complete={contractList}
+                                            onrecordclicked={handleRecordSelected}
+                                        ></c-a-q-p_-p-c_selectable-card-list>
+                                    </template>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </article>
+    </section>
+    <template if:true={showModalAttivazione}>
+        <!-- WCAG 2.1 2.1.2 (Alert Forti Consumi): gestione tastiera della modale con ESC e TAB -->
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-01"
+            onkeydown={handleModalKeyDown}
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            data-testid="alert-forte-consumi-enable-modal"
+        >
+            <div class="slds-modal__container">
+                <button
+                    type="button"
+                    class="slds-button slds-button_icon slds-modal__close"
+                    title={labels.afconsCancelclose}
+                    onclick={chiudiModalAttivazione}
+                >
+                    <lightning-icon
+                        variant="inverse"
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text=""
+                        title=""
+                    ></lightning-icon>
+                    <span class="slds-assistive-text"
+                        >{labels.afconsCancelclose}</span
+                    >
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-01"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {labels.afconsTitle}
+                    </h1>
+                </div>
+
+                <div class="slds-modal__content slds-p-around_large">
+                    <div class="slds-grid slds-wrap">
+                        <div
+                            class="slds-grid slds-wrap slds-p-around_small slds-col"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_2-of-2"
+                            >
+                                <p
+                                    class="slds-text-body_small slds-text-color_weak"
+                                >
+                                    {labels.afconsContactchangenote}
+                                </p>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div
+                                    class="slds-form-element slds-m-top_small slds-m-bottom_xxx-small"
+                                >
+                                    <div class="slds-checkbox">
+                                        <input
+                                            type="checkbox"
+                                            onfocus={handleCheckboxFocus}
+                                            onblur={handleCheckboxBlur}
+                                            onkeydown={handleKeyDown}
+                                            onmousedown={handleMouseDown}
+                                            checked={enableEmail}
+                                            id="enableEmail"
+                                            onchange={handleEnableEmailChange}
+                                            data-testid="alert-forte-consumi-enable-email-checkbox"
+                                        />
+                                        <label
+                                            class="slds-checkbox__label"
+                                            for="enableEmail"
+                                        >
+                                            <span
+                                                class="slds-checkbox_faux"
+                                            ></span>
+                                            <span
+                                                class="slds-form-element__label"
+                                                >{labels.afconsEnableemail}</span
+                                            >
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <template if:true={enableEmail}>
+                                    <span>
+                                        <lightning-input
+                                            disabled={emailDisabled}
+                                            data-id="email"
+                                            label={labels.email}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            value={email}
+                                            onchange={changeEmail}
+                                            data-testid="alert-forte-consumi-email-input"
+                                        ></lightning-input>
+                                    </span>
+
+                                    <template
+                                        if:false={emailFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.afconsButtonchangeemail}
+                                            variant="brand"
+                                            onclick={changeEmailNumber}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                    </template>
+                                    <template
+                                        if:true={emailFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.buttonSendOtp}
+                                            variant="neutral"
+                                            onclick={sendEmailOtp}
+                                            disabled={isOTPEmailBTNDisabled}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                            data-testid="alert-forte-consumi-send-email-otp-button"
+                                        ></lightning-button>
+                                        <template if:true={emailOtpSentMsg}>
+                                            <div
+                                                class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small"
+                                                aria-live="polite"
+                                                data-testid="alert-forte-consumi-email-otp-sent-message"
+                                            >
+                                                {emailOtpSentMsg}
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:true={emailValidated}>
+                                        <div
+                                            class="slds-text-color_success slds-p-around_small"
+                                            aria-live="polite"
+                                        >
+                                            <b>{labels.afconsEmailvalidated}</b>
+                                        </div>
+                                    </template>
+                                    <template if:true={showEmailOtpSection}>
+                                        <div
+                                            class="slds-p-bottom_small slds-p-right_small slds-p-left_small"
+                                        >
+                                            <div
+                                                class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular"
+                                            >
+                                                <lightning-input
+                                                    label={labels.labelOtpInput}
+                                                    value={emailOtp}
+                                                    class="slds-m-bottom_small"
+                                                    autocomplete="one-time-code"
+                                                    icon-name="utility:key"
+                                                    data-id="otpEmailInput"
+                                                    maxlength="5"
+                                                    data-testid="alert-forte-consumi-email-otp-input"
+                                                ></lightning-input>
+                                                <template
+                                                    if:true={otpEmailError}
+                                                >
+                                                    <div
+                                                        class="slds-text-color_error slds-m-bottom_x-small"
+                                                        aria-live="assertive"
+                                                        data-testid="alert-forte-consumi-email-otp-error-message"
+                                                    >
+                                                        {otpEmailError}
+                                                    </div>
+                                                </template>
+                                                <lightning-button
+                                                    label={labels.aqpAssociabpButtonConfirm}
+                                                    variant="brand"
+                                                    onclick={verifyEmailOtp}
+                                                    data-testid="alert-forte-consumi-email-otp-confirm-button"
+                                                ></lightning-button>
+                                                &nbsp;
+                                                <lightning-button
+                                                    label={labels.afconsButtonresendotp}
+                                                    variant="brand Outline"
+                                                    onclick={reSendEmailOtp}
+                                                    data-testid="alert-forte-consumi-email-otp-resend-button"
+                                                ></lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div
+                                    class="slds-form-element slds-m-top_small slds-m-bottom_xxx-small"
+                                >
+                                    <div class="slds-checkbox">
+                                        <input
+                                            type="checkbox"
+                                            onfocus={handleCheckboxFocus}
+                                            onblur={handleCheckboxBlur}
+                                            onkeydown={handleKeyDown}
+                                            onmousedown={handleMouseDown}
+                                            id="enablePhone"
+                                            checked={enablePhone}
+                                            onchange={handleEnablePhoneChange}
+                                            data-testid="alert-forte-consumi-enable-phone-checkbox"
+                                        />
+                                        <label
+                                            class="slds-checkbox__label"
+                                            for="enablePhone"
+                                        >
+                                            <span
+                                                class="slds-checkbox_faux"
+                                            ></span>
+                                            <span
+                                                class="slds-form-element__label"
+                                                >{labels.afconsEnablesms}</span
+                                            >
+                                        </label>
+                                    </div>
+                                </div>
+                                <template if:true={enablePhone}>
+                                    <span>
+                                        <lightning-input
+                                            disabled={phoneDisabled}
+                                            data-id="cellulare"
+                                            label={labels.mobilephone}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            value={cellulare}
+                                            onchange={changePhone}
+                                            data-testid="alert-forte-consumi-phone-input"
+                                        ></lightning-input>
+                                    </span>
+                                    <template
+                                        if:false={phoneFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.buttonChangePhone}
+                                            variant="brand"
+                                            onclick={changePhoneNumber}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                    </template>
+                                    <template
+                                        if:true={phoneFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.buttonSendOtp}
+                                            variant="neutral"
+                                            onclick={sendPhoneOtp}
+                                            disabled={isOTPPhoneBTNDisabled}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                            data-testid="alert-forte-consumi-send-phone-otp-button"
+                                        ></lightning-button>
+                                        <template if:true={phoneOtpSentMsg}>
+                                            <div
+                                                class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small"
+                                                aria-live="polite"
+                                                data-testid="alert-forte-consumi-phone-otp-sent-message"
+                                            >
+                                                {phoneOtpSentMsg}
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:true={phoneValidated}>
+                                        <div
+                                            class="slds-text-color_success slds-p-around_small"
+                                            aria-live="polite"
+                                        >
+                                            <b>{labels.phoneValidatedMsg}</b>
+                                        </div>
+                                    </template>
+                                    <template if:true={showPhoneOtpSection}>
+                                        <div
+                                            class="slds-p-bottom_small slds-p-right_small slds-p-left_small"
+                                        >
+                                            <div
+                                                class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular"
+                                            >
+                                                <lightning-input
+                                                    label={labels.labelOtpInput}
+                                                    value={phoneOtp}
+                                                    class="slds-m-bottom_small"
+                                                    autocomplete="one-time-code"
+                                                    icon-name="utility:key"
+                                                    data-id="otpInput"
+                                                    maxlength="5"
+                                                    data-testid="alert-forte-consumi-phone-otp-input"
+                                                ></lightning-input>
+                                                <template
+                                                    if:true={otpPhoneError}
+                                                >
+                                                    <div
+                                                        class="slds-text-color_error slds-m-bottom_x-small"
+                                                        aria-live="assertive"
+                                                        data-testid="alert-forte-consumi-phone-otp-error-message"
+                                                    >
+                                                        {otpPhoneError}
+                                                    </div>
+                                                </template>
+                                                <lightning-button
+                                                    label={labels.aqpAssociabpButtonConfirm}
+                                                    variant="brand"
+                                                    onclick={verifyPhoneOtp}
+                                                    data-testid="alert-forte-consumi-phone-otp-confirm-button"
+                                                ></lightning-button>
+                                                &nbsp;
+                                                <lightning-button
+                                                    label={labels.afconsButtonresendotp}
+                                                    variant="brand Outline"
+                                                    onclick={reSendPhoneOtp}
+                                                    data-testid="alert-forte-consumi-phone-otp-resend-button"
+                                                ></lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.backButton}
+                        variant="neutral"
+                        onclick={chiudiModalAttivazione}
+                        data-testid="alert-forte-consumi-enable-cancel-button"
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.aqpAssociabpButtonConfirm}
+                        variant="brand"
+                        onclick={attivaAlert}
+                        data-testid="alert-forte-consumi-enable-confirm-button"
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+        <template if:true={isLoading}>
+            <div
+                class="slds-backdrop slds-backdrop_open"
+                style="z-index: 9999999"
+                role="presentation"
+            ></div>
+        </template>
+    </template>
+
+    <template if:true={showModalDisattivazione}>
+        <!-- WCAG 2.1 2.1.2 (Alert Forti Consumi): gestione tastiera della modale con ESC e TAB -->
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-02"
+            onkeydown={handleModalKeyDown}
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            data-testid="alert-forte-consumi-disable-modal"
+        >
+            <div class="slds-modal__container">
+                <button
+                    type="button"
+                    class="slds-button slds-button_icon slds-modal__close"
+                    title={labels.afconsCancelclose}
+                    onclick={chiudiModalDisattivazione}
+                >
+                    <lightning-icon
+                        variant="inverse"
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text=""
+                        title=""
+                    ></lightning-icon>
+                    <span class="slds-assistive-text"
+                        >{labels.afconsCancelclose}</span
+                    >
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-02"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {labels.afconsTitle}
+                    </h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_large">
+                    <div class="slds-grid slds-wrap">
+                        <div
+                            class="slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_8-of-12 slds-p-around_small slds-align_absolute-center"
+                        >
+                            <p
+                                class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+                            >
+                                {disableConfirmText}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.backButton}
+                        variant="neutral"
+                        onclick={chiudiModalDisattivazione}
+                        data-testid="alert-forte-consumi-disable-cancel-button"
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.aqpAssociabpButtonConfirm}
+                        variant="brand"
+                        onclick={disattivaAlert}
+                        data-testid="alert-forte-consumi-disable-confirm-button"
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+        <template if:true={isLoading}>
+            <div
+                class="slds-backdrop slds-backdrop_open"
+                style="z-index: 9999999"
+                role="presentation"
+            ></div>
+        </template>
+    </template>
+</template>

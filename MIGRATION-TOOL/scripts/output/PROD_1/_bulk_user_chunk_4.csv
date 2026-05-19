@@ -1,0 +1,201 @@
+FirstName,LastName,Email,Username,ContactId,ProfileId,Alias,CommunityNickname,CompanyName,TimeZoneSidKey,LocaleSidKey,EmailEncodingKey,LanguageLocaleKey,IsActive,AQP_Iniziali_Operatore__c
+Anna Rita,Baldari,ar.baldari68@gmail.com,ar.baldari68@gmail.com.pcaqp,003Ty00000m5XIVIA2,00eTy00000aUrOlIAK,aba00676,MyAQP_A_1765,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maurizio,Corrado,mauriziocorrado@alice.it,mauriziocorrado@alice.it.pcaqp,003Ty00000m5XIWIA2,00eTy00000aUrOlIAK,mco00677,MyAQP_A_1766,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giancarlo,Cazzato,giancarlo.cazzato54@gmail.com,giancarlo.cazzato54@gmail.com.pcaqp,003Ty00000m5XIXIA2,00eTy00000aUrOlIAK,gca00679,MyAQP_A_1767,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mauro,Solazzo,ingmasol@libero.it,ingmasol@libero.it.pcaqp,003Ty00000m5XIYIA2,00eTy00000aUrOlIAK,mso00680,MyAQP_A_1768,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonietta,Masciullo,antoniettamasciullo@gmail.com,antoniettamasciullo@gmail.com.pcaqp,003Ty00000m5XIZIA2,00eTy00000aUrOlIAK,ama00681,MyAQP_A_1769,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Vino,vinopino@libero.it,vinopino@libero.it.pcaqp,003Ty00000m5XIaIAM,00eTy00000aUrOlIAK,gvi00682,MyAQP_A_1770,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Natale,Carlucci,babbonatale4@alice.it,babbonatale4@alice.it.pcaqp,003Ty00000m5XIbIAM,00eTy00000aUrOlIAK,nca00683,MyAQP_A_1771,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Addolorata,Candido,ciccareses@libero.it,ciccareses@libero.it.pcaqp,003Ty00000m5XIcIAM,00eTy00000aUrOlIAK,aca55745,MyAQP_A_1772,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giovanni,De Grisantis,giovanni.degrisantis@libero.it,giovanni.degrisantis@libero.it.pcaqp,003Ty00000m5XIdIAM,00eTy00000aUrOlIAK,gde22338,MyAQP_A_1773,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Bruno,Coppola,fernanda197307@libero.it,fernanda197307@libero.it.pcaqp,003Ty00000m5XIeIAM,00eTy00000aUrOlIAK,bco00686,MyAQP_A_1774,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vincenzo,Olivieri,olivierienzo@libero.it,olivierienzo@libero.it.pcaqp,003Ty00000m5XIfIAM,00eTy00000aUrOlIAK,vol00687,MyAQP_A_1775,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mattia,Di Coste,mattiadicoste@libero.it,mattiadicoste@libero.it.pcaqp,003Ty00000m5XIgIAM,00eTy00000aUrOlIAK,mdi00688,MyAQP_A_1776,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Lorenzo,Bongiorno,loribong@libero.it,loribong@libero.it.pcaqp,003Ty00000m5XIhIAM,00eTy00000aUrOlIAK,lbo00689,MyAQP_A_1777,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppina,Specchia,famigliamariano15@gmail.com,famigliamariano15@gmail.com.pcaqp,003Ty00000m5XIiIAM,00eTy00000aUrOlIAK,gsp00690,MyAQP_A_1778,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Paola,Gemma,leorosato@gmail.com,leorosato@gmail.com.pcaqp,003Ty00000m5XIjIAM,00eTy00000aUrOlIAK,pge00691,MyAQP_A_1779,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gennaro,Gennari,ra.gennari@gmail.com,ra.gennari@gmail.com.pcaqp,003Ty00000m5XIkIAM,00eTy00000aUrOlIAK,gge00692,MyAQP_A_1780,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Teresa,Fiore,franco.rosmarino@gmail.com,franco.rosmarino@gmail.com.pcaqp,003Ty00000m5XIlIAM,00eTy00000aUrOlIAK,tfi00693,MyAQP_A_1781,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,De Riccardis,fabiodericcardis1974@gmail.com,fabiodericcardis1974@gmail.com.pcaqp,003Ty00000m5XImIAM,00eTy00000aUrOlIAK,ade00694,MyAQP_A_1782,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Isabella,Pignatale,isabellapignatale@virgilio.it,isabellapignatale@virgilio.it.pcaqp,003Ty00000m5XInIAM,00eTy00000aUrOlIAK,ipi00695,MyAQP_A_1783,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Piccinno,TONY.PICCINNO76@GMAIL.COM,TONY.PICCINNO76@GMAIL.COM.pcaqp,003Ty00000m5XIoIAM,00eTy00000aUrOlIAK,api53693,MyAQP_A_1784,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Di Sabato,valeria.cota@goiss.it,valeria.cota@goiss.it.pcaqp,003Ty00000m5XIpIAM,00eTy00000aUrOlIAK,mdi00698,MyAQP_A_1785,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Adriana,Ciurlia,adrianaciurlia@hotmail.it,adrianaciurlia@hotmail.it.pcaqp,003Ty00000m5XIqIAM,00eTy00000aUrOlIAK,aci00699,MyAQP_A_1786,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Emiliana,Ferramosca,emilianaferramosca@gmail.com,emilianaferramosca@gmail.com.pcaqp,003Ty00000m5XIrIAM,00eTy00000aUrOlIAK,efe00700,MyAQP_A_1787,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria,Intini,intimir@hotmail.it,intimir@hotmail.it.pcaqp,003Ty00000m5XIsIAM,00eTy00000aUrOlIAK,min00701,MyAQP_A_1788,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pietro,Dei Nobili,pierodeinobili@libero.it,pierodeinobili@libero.it.pcaqp,003Ty00000m5XItIAM,00eTy00000aUrOlIAK,pde00702,MyAQP_A_1789,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cataldo,Stasii,altavillavalentina@gmail.com,altavillavalentina@gmail.com.pcaqp,003Ty00000m5XIuIAM,00eTy00000aUrOlIAK,cst00703,MyAQP_A_1790,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Silvana,Pede Bisanti,bisantisilvana@gmail.com,bisantisilvana@gmail.com.pcaqp,003Ty00000m5XIvIAM,00eTy00000aUrOlIAK,spe00704,MyAQP_A_1791,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonia Cira,Urgesi,tartarellafrancesco91@gmail.com,tartarellafrancesco91@gmail.com.pcaqp,003Ty00000m5XIwIAM,00eTy00000aUrOlIAK,aur00706,MyAQP_A_1792,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria,D'Onchia,lillotari.donchia@gmail.com,lillotari.donchia@gmail.com.pcaqp,003Ty00000m5XIxIAM,00eTy00000aUrOlIAK,mdo00708,MyAQP_A_1793,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonello,Infante,antonello.infante@gmail.com,antonello.infante@gmail.com.pcaqp,003Ty00000m5XIyIAM,00eTy00000aUrOlIAK,ain00709,MyAQP_A_1794,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Alessandro,Fusco,victoriadc.it@gmail.com,victoriadc.it@gmail.com.pcaqp,003Ty00000m5XIzIAM,00eTy00000aUrOlIAK,afu00710,MyAQP_A_1795,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vito,Paparella,angelopax79@yahoo.it,angelopax79@yahoo.it.pcaqp,003Ty00000m5XJ0IAM,00eTy00000aUrOlIAK,vpa00711,MyAQP_A_1796,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Settanni,settanni56@gmail.com,settanni56@gmail.com.pcaqp,003Ty00000m5XJ1IAM,00eTy00000aUrOlIAK,fse00712,MyAQP_A_1797,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vincenzo,Bellomo,mostervin@live.it,mostervin@live.it.pcaqp,003Ty00000m5XJ2IAM,00eTy00000aUrOlIAK,vbe00713,MyAQP_A_1798,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Marina,Deho,DEHOPAOLA@LIBERO.IT,DEHOPAOLA@LIBERO.IT.pcaqp,003Ty00000m5XJ3IAM,00eTy00000aUrOlIAK,mde00714,MyAQP_A_1799,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Erica,Marinelli,d.marinelli4@gmail.com,d.marinelli4@gmail.com.pcaqp,003Ty00000m5XJ4IAM,00eTy00000aUrOlIAK,ema00715,MyAQP_A_1800,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pier Battista,Vigano,v.vigano@gmail.com,v.vigano@gmail.com.pcaqp,003Ty00000m5XJ5IAM,00eTy00000aUrOlIAK,pvi00716,MyAQP_A_1801,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Orazio,Scatigna,e.scatigna@libero.it,e.scatigna@libero.it.pcaqp,003Ty00000m5XJ6IAM,00eTy00000aUrOlIAK,osc00717,MyAQP_A_1802,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,D'Avolio,peppe.davolio@libero.it,peppe.davolio@libero.it.pcaqp,003Ty00000m5XJ7IAM,00eTy00000aUrOlIAK,gda00718,MyAQP_A_1803,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Salvatore,Brandonisio,s.brandonisio@libero.it,s.brandonisio@libero.it.pcaqp,003Ty00000m5XJ8IAM,00eTy00000aUrOlIAK,sbr63620,MyAQP_A_1804,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vito Michele,Sivilli,vito.sivilli@gmail.com,vito.sivilli@gmail.com.pcaqp,003Ty00000m5XJ9IAM,00eTy00000aUrOlIAK,vsi12923,MyAQP_A_1805,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mario Sabatino,Riontino,mario.riontino@gmail.com,mario.riontino@gmail.com.pcaqp,003Ty00000m5XJAIA2,00eTy00000aUrOlIAK,mri00722,MyAQP_A_1806,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angelo,Monopoli,beatrice.monopoli67@gmail.com,beatrice.monopoli67@gmail.com.pcaqp,003Ty00000m5XJBIA2,00eTy00000aUrOlIAK,amo64573,MyAQP_A_1807,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cosimo  Antonio,Montesardo,montesardocosimo@tiscali.it,montesardocosimo@tiscali.it.pcaqp,003Ty00000m5XJCIA2,00eTy00000aUrOlIAK,cmo00724,MyAQP_A_1808,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Daucelli,franzdaucelli@gmail.com,franzdaucelli@gmail.com.pcaqp,003Ty00000m5XJDIA2,00eTy00000aUrOlIAK,fda00725,MyAQP_A_1809,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Clementina,Serrecchia,cleme.fg@alice.it,cleme.fg@alice.it.pcaqp,003Ty00000m5XJEIA2,00eTy00000aUrOlIAK,cse00726,MyAQP_A_1810,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Luciana,Gabriele,luciana85g@hotmail.it,luciana85g@hotmail.it.pcaqp,003Ty00000m5XJFIA2,00eTy00000aUrOlIAK,lga00727,MyAQP_A_1811,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Ruggiero,Di Lecce,marraku@libero.it,marraku@libero.it.pcaqp,003Ty00000m5XJGIA2,00eTy00000aUrOlIAK,rdi00728,MyAQP_A_1812,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giandomenico,Rutigliano,giandoruti@libero.it,giandoruti@libero.it.pcaqp,003Ty00000m5XJHIA2,00eTy00000aUrOlIAK,gru00729,MyAQP_A_1813,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gianni,Intini,lippolisdora17@gmail.com,lippolisdora17@gmail.com.pcaqp,003Ty00000m5XJIIA2,00eTy00000aUrOlIAK,gin00730,MyAQP_A_1814,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Elio,Laritonda,torre2019@libero.it,torre2019@libero.it.pcaqp,003Ty00000m5XJJIA2,00eTy00000aUrOlIAK,ela00731,MyAQP_A_1815,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mario,Rizzo,mariorizzo46@alice.it,mariorizzo46@alice.it.pcaqp,003Ty00000m5XJKIA2,00eTy00000aUrOlIAK,mri00733,MyAQP_A_1816,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pasquina,Toma,t.pasquina@outlook.it,t.pasquina@outlook.it.pcaqp,003Ty00000m5XJLIA2,00eTy00000aUrOlIAK,pto00734,MyAQP_A_1817,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Romualda Lucia,Trinchera,romitrinchera37@gmail.com,romitrinchera37@gmail.com.pcaqp,003Ty00000m5XJMIA2,00eTy00000aUrOlIAK,rtr00735,MyAQP_A_1818,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giovanni,Martellini,teresasanarica@gmail.com,teresasanarica@gmail.com.pcaqp,003Ty00000m5XJNIA2,00eTy00000aUrOlIAK,gma00736,MyAQP_A_1819,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Domenico,Terlizzese,terlizzese@icloud.com,terlizzese@icloud.com.pcaqp,003Ty00000m5XJOIA2,00eTy00000aUrOlIAK,dte00737,MyAQP_A_1820,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Franca,Demarchi,francademarchi2025@gmail.com,francademarchi2025@gmail.com.pcaqp,003Ty00000m5XJPIA2,00eTy00000aUrOlIAK,fde00738,MyAQP_A_1821,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Elisabetta,Greco,greco.eli@libero.it,greco.eli@libero.it.pcaqp,003Ty00000m5XJQIA2,00eTy00000aUrOlIAK,egr00739,MyAQP_A_1822,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Fabio,Sibilio,f.sibilio@gmail.com,f.sibilio@gmail.com.pcaqp,003Ty00000m5XJRIA2,00eTy00000aUrOlIAK,fsi00740,MyAQP_A_1823,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vincenzo Emanuele,Alicino,Vincenzoali@libero.it,Vincenzoali@libero.it.pcaqp,003Ty00000m5XJSIA2,00eTy00000aUrOlIAK,val00741,MyAQP_A_1824,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Marco,Campanella,campanella158@gmail.com,campanella158@gmail.com.pcaqp,003Ty00000m5XJTIA2,00eTy00000aUrOlIAK,mca00742,MyAQP_A_1825,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Nappi,antonio.nappi456@gmail.com,antonio.nappi456@gmail.com.pcaqp,003Ty00000m5XJUIA2,00eTy00000aUrOlIAK,ana00743,MyAQP_A_1826,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Alessandro,Calcagnile,d.alex.calcagnile@gmail.com,d.alex.calcagnile@gmail.com.pcaqp,003Ty00000m5XJVIA2,00eTy00000aUrOlIAK,aca13274,MyAQP_A_1827,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angela Maria,Sinisi,angelamariasinisi@gmail.com,angelamariasinisi@gmail.com.pcaqp,003Ty00000m5XJWIA2,00eTy00000aUrOlIAK,asi00745,MyAQP_A_1828,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Oronzo Francesco,Candido,oronzofrancescocandido@gmail.com,oronzofrancescocandido@gmail.com.pcaqp,003Ty00000m5XJXIA2,00eTy00000aUrOlIAK,oca00746,MyAQP_A_1829,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppina,Cianci,salitanto@gmail.com,salitanto@gmail.com.pcaqp,003Ty00000m5XJYIA2,00eTy00000aUrOlIAK,gci00747,MyAQP_A_1830,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Luciano,Schito,luciano.schito@gmail.com,luciano.schito@gmail.com.pcaqp,003Ty00000m5XJZIA2,00eTy00000aUrOlIAK,lsc00749,MyAQP_A_1831,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio Emanuele,Franco,antonioemanuele.franco@gmail.com,antonioemanuele.franco@gmail.com.pcaqp,003Ty00000m5XJaIAM,00eTy00000aUrOlIAK,afr00750,MyAQP_A_1832,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gennaro,De Filippis,gennaro.defilippis@alice.it,gennaro.defilippis@alice.it.pcaqp,003Ty00000m5XJbIAM,00eTy00000aUrOlIAK,gde00751,MyAQP_A_1833,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Jerry,Petracca,jerrypet@iol.it,jerrypet@iol.it.pcaqp,003Ty00000m5XJcIAM,00eTy00000aUrOlIAK,jpe00752,MyAQP_A_1834,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Sebastiano,Chieppa,sebb@libero.it,sebb@libero.it.pcaqp,003Ty00000m5XJdIAM,00eTy00000aUrOlIAK,sch00753,MyAQP_A_1835,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Giglio,mailgiglio15@gmail.com,mailgiglio15@gmail.com.pcaqp,003Ty00000m5XJeIAM,00eTy00000aUrOlIAK,ggi00754,MyAQP_A_1836,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mario,De Masi,demasimario@gmail.com,demasimario@gmail.com.pcaqp,003Ty00000m5XJfIAM,00eTy00000aUrOlIAK,mde00755,MyAQP_A_1837,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Leonardo,Del Viscio,ldelviscio@gmail.com,ldelviscio@gmail.com.pcaqp,003Ty00000m5XJgIAM,00eTy00000aUrOlIAK,lde00756,MyAQP_A_1838,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cosimo,Cometa,cometa@studiocometa.191.it,cometa@studiocometa.191.it.pcaqp,003Ty00000m5XJhIAM,00eTy00000aUrOlIAK,cco00757,MyAQP_A_1839,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Renato,Tritto,renato.tritto@gmail.com,renato.tritto@gmail.com.pcaqp,003Ty00000m5XJiIAM,00eTy00000aUrOlIAK,rtr00758,MyAQP_A_1840,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vittorio,Spagnolo,lucaspagnolo@immaginazioni.org,lucaspagnolo@immaginazioni.org.pcaqp,003Ty00000m5XJjIAM,00eTy00000aUrOlIAK,vsp00759,MyAQP_A_1841,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppina,Varrecchia,giuvarrecchia@gmail.com,giuvarrecchia@gmail.com.pcaqp,003Ty00000m5XJkIAM,00eTy00000aUrOlIAK,gva00760,MyAQP_A_1842,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Morena,Di Palma,morenadipalma@gmail.com,morenadipalma@gmail.com.pcaqp,003Ty00000m5XJlIAM,00eTy00000aUrOlIAK,mdi00761,MyAQP_A_1843,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria,Lucarelli,vittorialucarelli@blu.it,vittorialucarelli@blu.it.pcaqp,003Ty00000m5XJmIAM,00eTy00000aUrOlIAK,mlu00762,MyAQP_A_1844,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Rita,Surdo,rita.surdo@libero.it,rita.surdo@libero.it.pcaqp,003Ty00000m5XJnIAM,00eTy00000aUrOlIAK,rsu00763,MyAQP_A_1845,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Fernando,D'Aprile,fedapri@alice.it,fedapri@alice.it.pcaqp,003Ty00000m5XJoIAM,00eTy00000aUrOlIAK,fda00764,MyAQP_A_1846,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Claudio,De Pascalis,cladepascalis@gmail.com,cladepascalis@gmail.com.pcaqp,003Ty00000m5XJpIAM,00eTy00000aUrOlIAK,cde14762,MyAQP_A_1847,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Chiara,Fauzzi,chiarafauz@gmail.com,chiarafauz@gmail.com.pcaqp,003Ty00000m5XJqIAM,00eTy00000aUrOlIAK,cfa00766,MyAQP_A_1848,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Grazia Rita,Norscia,norsciagraziarita@libero.it,norsciagraziarita@libero.it.pcaqp,003Ty00000m5XJrIAM,00eTy00000aUrOlIAK,gno00767,MyAQP_A_1849,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Amatulli,micamatulli@gmail.com,micamatulli@gmail.com.pcaqp,003Ty00000m5XJsIAM,00eTy00000aUrOlIAK,mam00768,MyAQP_A_1850,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Tina,Pellegrino,tinapellegrino72@libero.it,tinapellegrino72@libero.it.pcaqp,003Ty00000m5XJtIAM,00eTy00000aUrOlIAK,tpe00769,MyAQP_A_1851,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Lucia,Caputo,luciacaputo04@gmail.com,luciacaputo04@gmail.com.pcaqp,003Ty00000m5XJuIAM,00eTy00000aUrOlIAK,lca00770,MyAQP_A_1852,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Rosetta,Angelicchio,angelicchiorosetta@gmail.com,angelicchiorosetta@gmail.com.pcaqp,003Ty00000m5XJvIAM,00eTy00000aUrOlIAK,ran00772,MyAQP_A_1853,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Fabio Salvatore,De Luca,dfs3808@gmail.com,dfs3808@gmail.com.pcaqp,003Ty00000m5XJwIAM,00eTy00000aUrOlIAK,fde00773,MyAQP_A_1854,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Simona,Paolotti,vind17@libero.it,vind17@libero.it.pcaqp,003Ty00000m5XJxIAM,00eTy00000aUrOlIAK,spa00777,MyAQP_A_1855,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Nicola,Lorusso,mary.lorusso1969@gmail.com,mary.lorusso1969@gmail.com.pcaqp,003Ty00000m5XJyIAM,00eTy00000aUrOlIAK,nlo00779,MyAQP_A_1856,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Camillo Raffaele,Urgese,Raffaele.urgese@gmail.com,Raffaele.urgese@gmail.com.pcaqp,003Ty00000m5XJzIAM,00eTy00000aUrOlIAK,cur00780,MyAQP_A_1857,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Domenico,Di Buduo,colorieimmagine1@gmail.com,colorieimmagine1@gmail.com.pcaqp,003Ty00000m5XK0IAM,00eTy00000aUrOlIAK,ddi00781,MyAQP_A_1858,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Sara,Cannone,tarallicardascia@gmail.com,tarallicardascia@gmail.com.pcaqp,003Ty00000m5XK1IAM,00eTy00000aUrOlIAK,sca00784,MyAQP_A_1859,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pantaleo,Nicoli',lucianna65@hotmail.it,lucianna65@hotmail.it.pcaqp,003Ty00000m5XK2IAM,00eTy00000aUrOlIAK,pni00785,MyAQP_A_1860,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Ferrarese,tommasodenatale@hotmail.it,tommasodenatale@hotmail.it.pcaqp,003Ty00000m5XK3IAM,00eTy00000aUrOlIAK,gfe43012,MyAQP_A_1861,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Puzzolante,a.puzzolante@gmail.com,a.puzzolante@gmail.com.pcaqp,003Ty00000m5XK4IAM,00eTy00000aUrOlIAK,apu00787,MyAQP_A_1862,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonietta,Renzulli,anto.iannace@free.fr,anto.iannace@free.fr.pcaqp,003Ty00000m5XK5IAM,00eTy00000aUrOlIAK,are00788,MyAQP_A_1863,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angela,Mantrone,nicolanat@tiscali.it,nicolanat@tiscali.it.pcaqp,003Ty00000m5XK6IAM,00eTy00000aUrOlIAK,ama00789,MyAQP_A_1864,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Marco,Apollonio,tiziana.codazzo@libero.it,tiziana.codazzo@libero.it.pcaqp,003Ty00000m5XK7IAM,00eTy00000aUrOlIAK,map00790,MyAQP_A_1865,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonia,Florino,micheledott@yahoo.it,micheledott@yahoo.it.pcaqp,003Ty00000m5XK8IAM,00eTy00000aUrOlIAK,afl00791,MyAQP_A_1866,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Rita,Colopi,rita.colopi@gmail.com,rita.colopi@gmail.com.pcaqp,003Ty00000m5XK9IAM,00eTy00000aUrOlIAK,rco00792,MyAQP_A_1867,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Simone,francesca-simone@hotmail.it,francesca-simone@hotmail.it.pcaqp,003Ty00000m5XKAIA2,00eTy00000aUrOlIAK,gsi00793,MyAQP_A_1868,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Cuppone,antonio.cuppone95@gmail.com,antonio.cuppone95@gmail.com.pcaqp,003Ty00000m5XKBIA2,00eTy00000aUrOlIAK,acu00794,MyAQP_A_1869,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giovanni Andrea,Cazzato,giovanni-ga@hotmail.it,giovanni-ga@hotmail.it.pcaqp,003Ty00000m5XKCIA2,00eTy00000aUrOlIAK,gca00795,MyAQP_A_1870,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Piazzolla,piazzollariccarda@gmail.com,piazzollariccarda@gmail.com.pcaqp,003Ty00000m5XKDIA2,00eTy00000aUrOlIAK,gpi08136,MyAQP_A_1871,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Greco,grecoantonio583@gmail.com,grecoantonio583@gmail.com.pcaqp,003Ty00000m5XKEIA2,00eTy00000aUrOlIAK,agr00797,MyAQP_A_1872,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Luigi,Torraco,luigi.torraco.ur61@alice.it,luigi.torraco.ur61@alice.it.pcaqp,003Ty00000m5XKFIA2,00eTy00000aUrOlIAK,lto00798,MyAQP_A_1873,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pasqua,Schiavone,linoldina@web.de,linoldina@web.de.pcaqp,003Ty00000m5XKGIA2,00eTy00000aUrOlIAK,psc00799,MyAQP_A_1874,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Lucia,Balestra,francyruggiero1e@gmail.com,francyruggiero1e@gmail.com.pcaqp,003Ty00000m5XKHIA2,00eTy00000aUrOlIAK,lba00800,MyAQP_A_1875,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mimmo,Livera,snake.68@libero.it,snake.68@libero.it.pcaqp,003Ty00000m5XKIIA2,00eTy00000aUrOlIAK,mli00801,MyAQP_A_1876,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Rocco,Tocci,roccotocci@libero.it,roccotocci@libero.it.pcaqp,003Ty00000m5XKJIA2,00eTy00000aUrOlIAK,rto00802,MyAQP_A_1877,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Donato,Donvito,donato1474@gmail.com,donato1474@gmail.com.pcaqp,003Ty00000m5XKKIA2,00eTy00000aUrOlIAK,ddo00803,MyAQP_A_1878,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria,Iaia,maria.iaia1959@gmail.com,maria.iaia1959@gmail.com.pcaqp,003Ty00000m5XKLIA2,00eTy00000aUrOlIAK,mia00804,MyAQP_A_1879,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pina,Lobrace,pina.lobrace@gmail.com,pina.lobrace@gmail.com.pcaqp,003Ty00000m5XKMIA2,00eTy00000aUrOlIAK,plo00805,MyAQP_A_1880,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vincenzo,Piccinni,Vincenzo2315@gmail.com,Vincenzo2315@gmail.com.pcaqp,003Ty00000m5XKNIA2,00eTy00000aUrOlIAK,vpi00806,MyAQP_A_1881,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Claudia Giuliana,Romano,giuliiana61@hotmail.it,giuliiana61@hotmail.it.pcaqp,003Ty00000m5XKOIA2,00eTy00000aUrOlIAK,cro00807,MyAQP_A_1882,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Luigi,Zizzari,luigizizzari58@gmail.com,luigizizzari58@gmail.com.pcaqp,003Ty00000m5XKPIA2,00eTy00000aUrOlIAK,lzi00809,MyAQP_A_1883,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Martina,Giustizieri,fernando.giustizieri@libero.it,fernando.giustizieri@libero.it.pcaqp,003Ty00000m5XKQIA2,00eTy00000aUrOlIAK,mgi00811,MyAQP_A_1884,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giorgia,Cecchi,giocecchi.70@gmail.com,giocecchi.70@gmail.com.pcaqp,003Ty00000m5XKRIA2,00eTy00000aUrOlIAK,gce00812,MyAQP_A_1885,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria Rosaria,Giorgino,stefanocataldi72@gmail.com,stefanocataldi72@gmail.com.pcaqp,003Ty00000m5XKSIA2,00eTy00000aUrOlIAK,mgi00814,MyAQP_A_1886,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Sifanno,sifannoraf@libero.it,sifannoraf@libero.it.pcaqp,003Ty00000m5XKTIA2,00eTy00000aUrOlIAK,gsi00815,MyAQP_A_1887,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Anna Nadia,Albano,nena18777@aol.com,nena18777@aol.com.pcaqp,003Ty00000m5XKUIA2,00eTy00000aUrOlIAK,aal00816,MyAQP_A_1888,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Grecucci,grecucci@altertec.it,grecucci@altertec.it.pcaqp,003Ty00000m5XNLIA2,00eTy00000aUrOlIAK,agr00817,MyAQP_A_1889,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giovanni,Pinca,massimilianopinca@gmail.com,massimilianopinca@gmail.com.pcaqp,003Ty00000m5XNMIA2,00eTy00000aUrOlIAK,gpi13953,MyAQP_A_1890,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gianluca,Rizzo,sandrarizzo21@gmail.com,sandrarizzo21@gmail.com.pcaqp,003Ty00000m5XNNIA2,00eTy00000aUrOlIAK,gri00819,MyAQP_A_1891,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Bruna,Bleve,blevebruna@tiscali.it,blevebruna@tiscali.it.pcaqp,003Ty00000m5XNOIA2,00eTy00000aUrOlIAK,bbl00820,MyAQP_A_1892,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Filomena,Sperti,tonylucca@hotmail.it,tonylucca@hotmail.it.pcaqp,003Ty00000m5XNPIA2,00eTy00000aUrOlIAK,fsp00821,MyAQP_A_1893,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angelo,Schirone,marmarianna@libero.it,marmarianna@libero.it.pcaqp,003Ty00000m5XNQIA2,00eTy00000aUrOlIAK,asc00822,MyAQP_A_1894,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria Teresa,Pedone,mariateresapedone25@outlook.it,mariateresapedone25@outlook.it.pcaqp,003Ty00000m5XNRIA2,00eTy00000aUrOlIAK,mpe00823,MyAQP_A_1895,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Carla,Nunzella,carlanit@yahoo.it,carlanit@yahoo.it.pcaqp,003Ty00000m5XNSIA2,00eTy00000aUrOlIAK,cnu00824,MyAQP_A_1896,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angelo Domenico,Colasanto,mimmocolasanto@gmail.com,mimmocolasanto@gmail.com.pcaqp,003Ty00000m5XNTIA2,00eTy00000aUrOlIAK,aco00825,MyAQP_A_1897,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gaetano,Petroni,gaetano.petroni@hotmail.it,gaetano.petroni@hotmail.it.pcaqp,003Ty00000m5XNUIA2,00eTy00000aUrOlIAK,gpe00826,MyAQP_A_1898,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Leonardo,Da Vinci,sdavinci@bluewin.ch,sdavinci@bluewin.ch.pcaqp,003Ty00000m5XNVIA2,00eTy00000aUrOlIAK,lda00827,MyAQP_A_1899,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giulia,Provenzano,luigi.provenzano59@gmail.com,luigi.provenzano59@gmail.com.pcaqp,003Ty00000m5XNWIA2,00eTy00000aUrOlIAK,gpr00828,MyAQP_A_1900,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Napolitano,napolitanoantonio@hotmail.com,napolitanoantonio@hotmail.com.pcaqp,003Ty00000m5XNXIA2,00eTy00000aUrOlIAK,ana00829,MyAQP_A_1901,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Severina Emiliana,Di Lorenzo,emiliana.dilorenzo@gmail.com,emiliana.dilorenzo@gmail.com.pcaqp,003Ty00000m5XNYIA2,00eTy00000aUrOlIAK,sdi00830,MyAQP_A_1902,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Clelia,Centra,mcianflocca@tiscali.it,mcianflocca@tiscali.it.pcaqp,003Ty00000m5XNZIA2,00eTy00000aUrOlIAK,cce00831,MyAQP_A_1903,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Marco,Crusafio,marco.crusafio@gmail.com,marco.crusafio@gmail.com.pcaqp,003Ty00000m5XNaIAM,00eTy00000aUrOlIAK,mcr00832,MyAQP_A_1904,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria,Fiorito,fioritomaria35@gmail.com,fioritomaria35@gmail.com.pcaqp,003Ty00000m5XNbIAM,00eTy00000aUrOlIAK,mfi00833,MyAQP_A_1905,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vito,Guerra,aibangbeeangela8687@gmail.com,aibangbeeangela8687@gmail.com.pcaqp,003Ty00000m5XNcIAM,00eTy00000aUrOlIAK,vgu00834,MyAQP_A_1906,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Settimio,Trinchera,st37st@virgilio.it,st37st@virgilio.it.pcaqp,003Ty00000m5XNdIAM,00eTy00000aUrOlIAK,str00835,MyAQP_A_1907,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Margherita,Lozito,liberopostavr@libero.it,liberopostavr@libero.it.pcaqp,003Ty00000m5XNeIAM,00eTy00000aUrOlIAK,mlo65867,MyAQP_A_1908,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria Lauretana,Paladini,manno.alessio@libero.it,manno.alessio@libero.it.pcaqp,003Ty00000m5XNfIAM,00eTy00000aUrOlIAK,mpa00837,MyAQP_A_1909,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Cardinale,danielacardinale2810@gmail.com,danielacardinale2810@gmail.com.pcaqp,003Ty00000m5XNgIAM,00eTy00000aUrOlIAK,gca00839,MyAQP_A_1910,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Donato,Variale,federico.variale@libero.it,federico.variale@libero.it.pcaqp,003Ty00000m5XNhIAM,00eTy00000aUrOlIAK,dva63266,MyAQP_A_1911,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Anna,Innone,anna.innone@gmail.com,anna.innone@gmail.com.pcaqp,003Ty00000m5XNiIAM,00eTy00000aUrOlIAK,ain00841,MyAQP_A_1912,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Damiano,Cavallo,cavallo.damiano@gmail.com,cavallo.damiano@gmail.com.pcaqp,003Ty00000m5XNjIAM,00eTy00000aUrOlIAK,dca42859,MyAQP_A_1913,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Aldo,Quarta,quartaalessandro402@gmail.com,quartaalessandro402@gmail.com.pcaqp,003Ty00000m5XNkIAM,00eTy00000aUrOlIAK,aqu00844,MyAQP_A_1914,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Balestra,antocate15@gmail.com,antocate15@gmail.com.pcaqp,003Ty00000m5XNlIAM,00eTy00000aUrOlIAK,aba00845,MyAQP_A_1915,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Lina,Glorioso,annaottolino72@icloud.com,annaottolino72@icloud.com.pcaqp,003Ty00000m5XNmIAM,00eTy00000aUrOlIAK,lgl00846,MyAQP_A_1916,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giorgia,Albano,albanon@gmail.com,albanon@gmail.com.pcaqp,003Ty00000m5XNnIAM,00eTy00000aUrOlIAK,gal00847,MyAQP_A_1917,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mario Vincenzo,Longo,mariovincenzolongo@gmail.com,mariovincenzolongo@gmail.com.pcaqp,003Ty00000m5XNoIAM,00eTy00000aUrOlIAK,mlo00848,MyAQP_A_1918,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+David Paul,Gutlove,landriscina35@icloud.com,landriscina35@icloud.com.pcaqp,003Ty00000m5XNpIAM,00eTy00000aUrOlIAK,dgu00849,MyAQP_A_1919,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Carlo,Pantaleo,pantaleoelisabetta8@gmail.com,pantaleoelisabetta8@gmail.com.pcaqp,003Ty00000m5XNqIAM,00eTy00000aUrOlIAK,cpa36784,MyAQP_A_1920,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Cestone,francescocestone@yahoo.it,francescocestone@yahoo.it.pcaqp,003Ty00000m5XNrIAM,00eTy00000aUrOlIAK,fce00852,MyAQP_A_1921,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Addolorata,Masi,geologorenna@gmail.com,geologorenna@gmail.com.pcaqp,003Ty00000m5XNsIAM,00eTy00000aUrOlIAK,ama00854,MyAQP_A_1922,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cosimo Antonio,Spada,cospac@libero.it,cospac@libero.it.pcaqp,003Ty00000m5XNtIAM,00eTy00000aUrOlIAK,csp00855,MyAQP_A_1923,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Silvana,Caldarazzo,silvana.caldarazzo@gmail.com,silvana.caldarazzo@gmail.com.pcaqp,003Ty00000m5XNuIAM,00eTy00000aUrOlIAK,sca00856,MyAQP_A_1924,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angela,Quacquarelli,angy.quacquarelli@gmail.com,angy.quacquarelli@gmail.com.pcaqp,003Ty00000m5XNvIAM,00eTy00000aUrOlIAK,aqu00858,MyAQP_A_1925,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gianfranco,Ghionna,g.ghionna@yahoo.it,g.ghionna@yahoo.it.pcaqp,003Ty00000m5XNwIAM,00eTy00000aUrOlIAK,ggh00860,MyAQP_A_1926,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vincenzo,Pietanza,vinci.mandrake@alice.it,vinci.mandrake@alice.it.pcaqp,003Ty00000m5XNxIAM,00eTy00000aUrOlIAK,vpi00861,MyAQP_A_1927,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Mezzapesa,mefra67@hotmail.com,mefra67@hotmail.com.pcaqp,003Ty00000m5XNyIAM,00eTy00000aUrOlIAK,fme00862,MyAQP_A_1928,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Gioacchino,Argentino,avv.argentino@live.it,avv.argentino@live.it.pcaqp,003Ty00000m5XNzIAM,00eTy00000aUrOlIAK,gar00863,MyAQP_A_1929,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Giuseppe,Scarpina,gscarpina@gmail.com,gscarpina@gmail.com.pcaqp,003Ty00000m5XO0IAM,00eTy00000aUrOlIAK,gsc00864,MyAQP_A_1930,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Luisa,Errico,luisaerrico@yahoo.it,luisaerrico@yahoo.it.pcaqp,003Ty00000m5XO1IAM,00eTy00000aUrOlIAK,ler00865,MyAQP_A_1931,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Carmelo,Ambroggio,mecle.a@libero.it,mecle.a@libero.it.pcaqp,003Ty00000m5XO2IAM,00eTy00000aUrOlIAK,cam00866,MyAQP_A_1932,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Belvito,mikbelvito@gmail.com,mikbelvito@gmail.com.pcaqp,003Ty00000m5XO3IAM,00eTy00000aUrOlIAK,mbe00867,MyAQP_A_1933,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Andrea,Mucedola,mucedolaandrea@libero.it,mucedolaandrea@libero.it.pcaqp,003Ty00000m5XO4IAM,00eTy00000aUrOlIAK,amu00868,MyAQP_A_1934,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Nicola,Monno,alfrac2001@yahoo.it,alfrac2001@yahoo.it.pcaqp,003Ty00000m5XO5IAM,00eTy00000aUrOlIAK,nmo00869,MyAQP_A_1935,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,D'Addabbo,antoniodb7@gmail.com,antoniodb7@gmail.com.pcaqp,003Ty00000m5XO6IAM,00eTy00000aUrOlIAK,ada00870,MyAQP_A_1936,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Elisa,De Marco,ema.franchini410@gmail.com,ema.franchini410@gmail.com.pcaqp,003Ty00000m5XO7IAM,00eTy00000aUrOlIAK,ede00871,MyAQP_A_1937,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Angela,Rollo,MIMMA.AGNUSDEI@GMAIL.COM,MIMMA.AGNUSDEI@GMAIL.COM.pcaqp,003Ty00000m5XO8IAM,00eTy00000aUrOlIAK,aro00872,MyAQP_A_1938,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Matteo,Masciopinto,mascio.matteo74@gmail.com,mascio.matteo74@gmail.com.pcaqp,003Ty00000m5XO9IAM,00eTy00000aUrOlIAK,mma00873,MyAQP_A_1939,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Brancaccio,alba.ruggieri@virgilio.it,alba.ruggieri@virgilio.it.pcaqp,003Ty00000m5XOAIA2,00eTy00000aUrOlIAK,fbr03698,MyAQP_A_1940,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Marianna,D'Amato,marianna.damato87@gmail.com,marianna.damato87@gmail.com.pcaqp,003Ty00000m5XOBIA2,00eTy00000aUrOlIAK,mda00875,MyAQP_A_1941,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Francesco,Sabato,annunziataciullo39@gmail.com,annunziataciullo39@gmail.com.pcaqp,003Ty00000m5XOCIA2,00eTy00000aUrOlIAK,fsa05971,MyAQP_A_1942,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Fortunato,Kimiki@live.it,Kimiki@live.it.pcaqp,003Ty00000m5XODIA2,00eTy00000aUrOlIAK,mfo00877,MyAQP_A_1943,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Rocco,Fasano,peppe.fasano99@gmail.com,peppe.fasano99@gmail.com.pcaqp,003Ty00000m5XOEIA2,00eTy00000aUrOlIAK,rfa00878,MyAQP_A_1944,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Paola,Panico,panicopaola81@gmail.com,panicopaola81@gmail.com.pcaqp,003Ty00000m5XOFIA2,00eTy00000aUrOlIAK,ppa00879,MyAQP_A_1945,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Daniela,Montorsi,montedegliorsi@gmail.com,montedegliorsi@gmail.com.pcaqp,003Ty00000m5XOGIA2,00eTy00000aUrOlIAK,dmo00880,MyAQP_A_1946,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cosimo,Lanzillotti,peppericci96@live.it,peppericci96@live.it.pcaqp,003Ty00000m5XOHIA2,00eTy00000aUrOlIAK,cla00881,MyAQP_A_1947,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Massimo,Lezzi,massimo.lezzi@tiscali.it,massimo.lezzi@tiscali.it.pcaqp,003Ty00000m5XOIIA2,00eTy00000aUrOlIAK,mle03288,MyAQP_A_1948,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Mariagrazia,Viola,laviolettaostuni@gmail.com,laviolettaostuni@gmail.com.pcaqp,003Ty00000m5XOJIA2,00eTy00000aUrOlIAK,mvi00883,MyAQP_A_1949,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Natale,Lamanna,NATALE.LAMANNA@LIBERO.IT,NATALE.LAMANNA@LIBERO.IT.pcaqp,003Ty00000m5XOKIA2,00eTy00000aUrOlIAK,nla00884,MyAQP_A_1950,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Natalia,Dormio,natalia.dormio0510@gmail.com,natalia.dormio0510@gmail.com.pcaqp,003Ty00000m5XOLIA2,00eTy00000aUrOlIAK,ndo00885,MyAQP_A_1951,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Liberato,Capuano,liberato1983@yahoo.it,liberato1983@yahoo.it.pcaqp,003Ty00000m5XOMIA2,00eTy00000aUrOlIAK,lca00886,MyAQP_A_1952,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Cosimo,Persano,beatricedelorenzis91@gmail.com,beatricedelorenzis91@gmail.com.pcaqp,003Ty00000m5XONIA2,00eTy00000aUrOlIAK,cpe00888,MyAQP_A_1953,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Di Stefano,natti77@tiscali.it,natti77@tiscali.it.pcaqp,003Ty00000m5XOOIA2,00eTy00000aUrOlIAK,mdi00889,MyAQP_A_1954,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Pio Luciano,Cuocci,pioluciano.cuocci@gmail.com,pioluciano.cuocci@gmail.com.pcaqp,003Ty00000m5XOPIA2,00eTy00000aUrOlIAK,pcu00890,MyAQP_A_1955,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Emanuele,Cosentino,nero.maria2016@gmail.com,nero.maria2016@gmail.com.pcaqp,003Ty00000m5XOQIA2,00eTy00000aUrOlIAK,eco00891,MyAQP_A_1956,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Salvatore,Di Castri,CELAMUSS@GMAIL.COM,CELAMUSS@GMAIL.COM.pcaqp,003Ty00000m5XORIA2,00eTy00000aUrOlIAK,sdi00892,MyAQP_A_1957,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Vita,Natrella,vitodininni@gmail.com,vitodininni@gmail.com.pcaqp,003Ty00000m5XOSIA2,00eTy00000aUrOlIAK,vna00893,MyAQP_A_1958,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Distaso,saroussihajar@virgilio.it,saroussihajar@virgilio.it.pcaqp,003Ty00000m5XOTIA2,00eTy00000aUrOlIAK,mdi00894,MyAQP_A_1959,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Antonio,Luccarelli,antonioluccarelli@gmail.com,antonioluccarelli@gmail.com.pcaqp,003Ty00000m5XOUIA2,00eTy00000aUrOlIAK,alu00895,MyAQP_A_1960,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Immacolata,Bellomo,angela.candia83@gmail.com,angela.candia83@gmail.com.pcaqp,003Ty00000m5XOVIA2,00eTy00000aUrOlIAK,ibe00896,MyAQP_A_1961,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Anna,Calabrese,oronzo.maruggio@yahoo.it,oronzo.maruggio@yahoo.it.pcaqp,003Ty00000m5XOWIA2,00eTy00000aUrOlIAK,aca00897,MyAQP_A_1962,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Maria Soccorsa,Palma,maripalmaz@gmail.com,maripalmaz@gmail.com.pcaqp,003Ty00000m5XOXIA2,00eTy00000aUrOlIAK,mpa00900,MyAQP_A_1963,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile
+Michele,Angelini,mmichele84@hotmail.it,mmichele84@hotmail.it.pcaqp,003Ty00000m5XOYIA2,00eTy00000aUrOlIAK,man00901,MyAQP_A_1964,AQP,Europe/Rome,it_IT,UTF-8,it,false,Migrato da AQPFacile

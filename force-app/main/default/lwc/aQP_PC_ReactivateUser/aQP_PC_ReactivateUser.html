@@ -1,0 +1,98 @@
+<!-- AQP PC Reactivate User -->
+<template>
+    <template if:true={isLoadingReactivate}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_small spinner-modal" data-testid="reactivate-user-loading-modal">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_large" style="background: transparent; box-shadow: none;">
+                    <lightning-spinner alternative-text={labels.loading} size="medium"></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={tokenError}>
+        <div class="slds-text-color_error slds-m-around_medium" data-testid="reactivate-user-token-error-message">
+            <p>{labels.invalidLink}</p>
+        </div>
+    </template>
+
+    <template if:false={tokenError}>
+        <div class="slds-tabs_card roundedCardTop" data-testid="reactivate-user-flow">
+            <header class="slds-media slds-media_center slds-m-bottom_medium">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="utility:ban" size="medium" alternative-text={labels.iconAlt}></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.title}</h2>
+                    <p class="slds-text-body_small slds-text-color_weak">{labels.subtitle}</p>
+                </div>
+            </header>
+        </div>
+        <div class="slds-tabs_card roundedCardBottom">
+            <div class="slds-m-bottom_large slds-text-color_weak">
+                <span class="slds-text-body_regular">
+                    <b>{labels.warning}&nbsp;</b>
+                    {labels.warningText}
+                </span>
+            </div>
+            <div class="slds-m-bottom_large">
+                <p class="slds-text-body_regular slds-m-bottom_small">
+                    <b>{labels.listTitle}</b>
+                </p>
+                <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 2 -->
+                <ul class="slds-list_dotted slds-m-bottom_none slds-text-body_regular">
+                    <li>{labels.listItemDrafts}</li>
+                    <li>{labels.listItemDocuments}</li>
+                </ul>
+            </div>
+            <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 2 -->
+            <div class="slds-m-bottom_large">
+                <p class="slds-text-body_regular slds-m-bottom_small">
+                    <b>{labels.notRestoredTitle}</b>
+                </p>
+                <ul class="slds-list_dotted slds-m-bottom_small slds-text-body_regular">
+                    <li>{labels.listItemBollettMail}</li>
+                    <li>{labels.listItemAlert}</li>
+                </ul>
+                <p class="slds-text-body_regular">{labels.notRestoredFooter}</p>
+            </div>
+            <template if:true={activationSuccess}>
+                <div class="slds-text-color_success slds-m-top_small" aria-live="polite" data-testid="reactivate-user-success-message">{labels.successMessage}</div>
+            </template>
+            <template if:true={activationError}>
+                <div class="slds-text-color_error slds-m-top_small" aria-live="assertive" data-testid="reactivate-user-error-message">{labels.errorMessage}</div>
+            </template>
+            <!-- Data Richiesta: 20260421 - analisi-rework-segnalazioni-bsn.md - Item R31 -->
+            <div class="slds-text-align_right slds-m-top_medium">
+                <lightning-button label={labels.openModal} variant="brand" onclick={openModal} class="slds-m-right_x-small" data-testid="reactivate-user-open-modal-button"></lightning-button>
+            </div>
+
+            <template if:true={showModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" data-testid="reactivate-user-confirmation-modal">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <lightning-icon icon-name="utility:ban" alternative-text={labels.modalIconAlt} size="small" class="slds-m-right_small"></lightning-icon>
+                            <h2 class="slds-text-heading_medium">{labels.modalTitle}</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <!-- IGNORE EMPTY LABEL
+                            <p>
+                                {labels.modalQuestion}<b>{labels.modalAction}</b>?
+                                <br />
+                                {labels.modalDescription}
+                            </p>
+                            -->
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button label={labels.cancel} onclick={closeModal} class="slds-m-right_small" data-testid="reactivate-user-cancel-button"></lightning-button>
+                            <!-- Data Richiesta: 20260421 - analisi-rework-segnalazioni-bsn.md - Item R31 -->
+                            <lightning-button label={labels.modalConfirmButton} variant="brand" onclick={handleProfileReactivation} data-testid="reactivate-user-confirm-button"></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </div>
+    </template>
+</template>

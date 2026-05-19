@@ -1,0 +1,12 @@
+.slds-input__icon.slds-input__icon_right {
+  top: 25% !important;
+}
+
+.my-date-input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input[disabled] .slds-checkbox_faux {
+  color: white;
+}

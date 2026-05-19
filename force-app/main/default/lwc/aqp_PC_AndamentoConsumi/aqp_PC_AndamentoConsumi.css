@@ -1,0 +1,6 @@
+.icon-fix {
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    align-self: flex-start;
+}

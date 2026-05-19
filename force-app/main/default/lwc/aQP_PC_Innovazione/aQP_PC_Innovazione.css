@@ -1,0 +1,57 @@
+/* Data Richiesta: 20260410 - rework-segnalazioni-bsn.md - Item R28 */
+.manual-date-wrapper {
+    display: block;
+    overflow: hidden;
+}
+
+.document-upload-card {
+    row-gap: 0.75rem;
+}
+
+.document-upload-label,
+.document-upload-control,
+.document-upload-files {
+    min-width: 0;
+}
+
+.document-upload-label {
+    text-align: center;
+}
+
+.document-upload-label h4,
+.document-upload-files,
+.document-upload-files li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.document-upload-label h4 {
+    width: 100%;
+    text-align: center;
+}
+
+.document-upload-file-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.document-upload-file-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.document-upload-title_uploaded {
+    font-weight: 700;
+}
+
+@media (max-width: 80rem) {
+    .document-upload-label,
+    .document-upload-control,
+    .document-upload-files {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

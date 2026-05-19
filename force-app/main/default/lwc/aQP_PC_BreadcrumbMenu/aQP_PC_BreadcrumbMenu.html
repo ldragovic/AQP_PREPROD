@@ -1,0 +1,16 @@
+<template>
+    <div data-testid="breadcrumb-nav">
+        <lightning-breadcrumbs class="aqp-breadcrumb">
+            <template for:each={myBreadcrumbs} for:item="crumbs">
+                <lightning-breadcrumb
+                    key={crumbs.id}
+                    label={crumbs.label}
+                    name={crumbs.name}
+                    onclick={handleNavigateTo}
+                    data-testid="breadcrumb-item"
+                >
+                </lightning-breadcrumb>
+            </template>
+        </lightning-breadcrumbs>
+    </div>
+</template>

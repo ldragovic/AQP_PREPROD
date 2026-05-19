@@ -1,0 +1,63 @@
+.infoBanner {
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+.errorBanner {
+  background: var(--aqp-triade-2);
+}
+
+.successBanner {
+  background: var(--aqp-analogo-5);
+  color: white !important;
+}
+
+.neutralBanner {
+  background-color: var(--aqp-mono-4);
+  color: white !important;
+}
+
+.whiteText {
+  color: white !important;
+}
+
+.custom-icon-success {
+  --slds-c-icon-color-foreground-default: #30833a !important;
+}
+
+.custom-icon-success::part(icon) {
+  fill: #30833a;
+}
+.custom-icon-error {
+  --slds-c-icon-color-foreground-default: #ba463d !important;
+}
+
+.custom-icon-error::part(icon) {
+  fill: #ba463d;
+}
+
+/* Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 */
+.custom-icon-warning {
+  --slds-c-icon-color-foreground-default: #d17b00 !important;
+}
+
+.custom-icon-warning::part(icon) {
+  fill: #d17b00;
+}
+
+.slds-backdrop_open {
+  opacity: 0.5 !important;
+}
+
+/* WCAG 2.1 1.4.11 (Verifica Contatore): bordo pulsanti neutral con contrasto non testuale >= 3:1. */
+lightning-button {
+  --slds-c-button-neutral-color-border: #5c5f62;
+  --slds-c-button-neutral-color-border-hover: #3e3f42;
+}
+
+/* WCAG 2.1 2.4.7 (Verifica Contatore): focus tastiera visibile sui bottoni banner. */
+lightning-button:focus,
+lightning-button:focus-visible {
+  --slds-c-button-shadow-focus: 0 0 0 3px #032d60;
+}

@@ -1,0 +1,54 @@
+.classRound {
+  border-radius: 20px;
+}
+
+.slds-button {
+  width: 160px;
+}
+
+.button1 {
+  --slds-c-button-radius-border: 15px;
+  height: 50px !important; /* Altezza personalizzata */
+  line-height: 50px; /* Allineamento verticale del testo */
+}
+
+.button1brand {
+  --slds-c-button-radius-border: 15px;
+  height: 50px !important; /* Altezza personalizzata */
+  line-height: 50px; /* Allineamento verticale del testo */
+  --slds-c-button-color-background: #00609c;
+}
+
+.button1Success {
+  --slds-c-button-radius-border: 15px;
+  height: 50px !important; /* Altezza personalizzata */
+  line-height: 50px; /* Allineamento verticale del testo */
+  --slds-c-button-color-background: #056741;
+  --slds-c-button-text-color: white;
+}
+
+.buttonSuccess {
+  --slds-c-button-color-background: #056741;
+  --slds-c-button-text-color: white;
+}
+
+.button2 {
+  --slds-c-button-radius-border: 20px;
+  height: 30px !important; /* Altezza personalizzata */
+  line-height: 30px; /* Allineamento verticale del testo */
+}
+
+.button2brand {
+  --slds-c-button-radius-border: 20px;
+  height: 30px !important; /* Altezza personalizzata */
+  line-height: 30px; /* Allineamento verticale del testo */
+  --slds-c-button-color-background: #00609c;
+}
+
+.button2Success {
+  --slds-c-button-radius-border: 20px;
+  height: 30px !important; /* Altezza personalizzata */
+  line-height: 30px; /* Allineamento verticale del testo */
+  --slds-c-button-color-background: #056741;
+  --slds-c-button-text-color: white;
+}

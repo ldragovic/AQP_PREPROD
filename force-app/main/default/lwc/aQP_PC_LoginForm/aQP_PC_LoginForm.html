@@ -1,0 +1,129 @@
+<!--
+ - Created by fabriziocitro on 15/07/25.
+ -->
+
+<!-- AQP PC Login Form -->
+<template>
+    <!--HEADER FORM-->
+    <main
+        id="main-content"
+        class="slds-box slds-theme_default externalCard"
+        data-main-content="login"
+        data-testid="login-form"
+        tabindex="-1"
+    >
+        <!-- Titolo centrato -->
+        <div
+            class="slds-grid slds-wrap slds-grid_align-center slds-m-bottom_small"
+        >
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                <!--<img src={logoUrl} alt="Acquedotto Pugliese Logo" /> -->
+                <h1 class="slds-text-heading_medium slds-text-align_center">
+                    {headingLabel}
+                </h1>
+            </div>
+        </div>
+        <!-- FORM Inputs -->
+        <div class="slds-grid slds-wrap slds-grid_align-center">
+            <div
+                class="slds-col slds-size_1-of-1 slds-medium-size_10-of-12 slds-p-around_small"
+            >
+                <!-- Username -->
+                <lightning-input
+                    data-testid="login-username"
+                    type="email"
+                    label={usernameLabel}
+                    class="slds-text-body_regular"
+                    placeholder={insertUsername}
+                    value={username}
+                    oninput={handleUsernameChange}
+                    onkeydown={handleEnterLogin}
+                    autocomplete="username"
+                    required
+                ></lightning-input>
+
+                <!-- Password -->
+                <!--<lightning-input type={passLabel} label="Password" class="slds-text-body_regular slds-m-top_small" value={password} onchange={handlePasswordChange} required></lightning-input>-->
+                <div class="slds-form-element__control">
+                    <label class="slds-form-element__label" for="pwd-input"
+                        >{passwordLabel}</label
+                    >
+                    <div
+                        class="password-input-wrapper slds-input-has-icon slds-input-has-icon_right"
+                    >
+                        <!-- Input nativo SLDS (cosi possiamo avere l'icona interna) -->
+                        <input
+                            id="pwd-input"
+                            data-testid="login-password"
+                            class="slds-input password-input"
+                            type={inputType}
+                            placeholder={insertPassword}
+                            value={password}
+                            oninput={handleInput}
+                            onkeydown={handleEnterLogin}
+                            autocomplete="current-password"
+                            aria-required="true"
+                            required
+                        />
+
+                        <!-- Bottone icona DENTRO l'input -->
+                        <lightning-button-icon
+                            data-testid="login-password-toggle"
+                            class="slds-input__icon slds-input__icon_right password-toggle noBoxShadow"
+                            icon-name={iconName}
+                            variant="bare"
+                            size="medium"
+                            onclick={togglePreview}
+                            title={buttonTitle}
+                            alternative-text={buttonTitle}
+                            aria-controls="pwd-input"
+                            aria-pressed={isPreviewOn}
+                        ></lightning-button-icon>
+                    </div>
+                </div>
+                <!-- Link recupero password -->
+                <div class="slds-m-top_small slds-text-align_right">
+                    <a
+                        data-testid="forgot-password-link"
+                        href="javascript:void(0)"
+                        class="slds-text-link"
+                        onclick={goToRecoverPassword}
+                        >{passDimenticataLabel}</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-grid_align-center">
+            <div
+                class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-text-align_center"
+            >
+                <c-a-q-p_-p-c_-login-re-captcha-v3
+                    data-testid="login-recaptcha"
+                    username={username}
+                    password={password}
+                    onloginrequest={handleLoginRequest}
+                ></c-a-q-p_-p-c_-login-re-captcha-v3>
+            </div>
+        </div>
+
+        <div class="slds-p-around_medium"></div>
+
+        <div class="slds-text-align_center">
+            <p class="slds-m-bottom_x-small">{accountYet}</p>
+            <!-- IGNORE EMPTY LABEL
+            <p class="slds-m-bottom_x-small">
+                {signup}
+            </p>
+            -->
+            <lightning-button
+                data-testid="signup-button"
+                variant="brand"
+                label={registratiButtonLabel}
+                title={registratiButtonLabel}
+                onclick={handleSignUp}
+                class="slds-text-body_regular"
+            ></lightning-button>
+        </div>
+    </main>
+</template>

@@ -1,0 +1,67 @@
+<template>
+    <div class="slds-grid slds-wrap slds-align_absolute-center">
+        <div
+            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_12-of-12 slds-p-around_small slds-text-align_center"
+        >
+            <span>
+                <h1 class="slds-text-heading_large">{labels.faqTitle}</h1>
+            </span>
+        </div>
+    </div>
+
+    <template if:true={isLoading}>
+        <div class="slds-is-relative slds-m-vertical_large">
+            <lightning-spinner
+                alternative-text="..."
+                size="medium"
+            ></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="slds-grid slds-wrap slds-align_absolute-center">
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+            >
+                <lightning-input
+                    data-id="cercaFaqInput"
+                    label={labels.cercaInputLabel}
+                    type="search"
+                ></lightning-input>
+            </div>
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_2-of-12 slds-p-around_small"
+            >
+                <lightning-button
+                    label={labels.cercaButtonLabel}
+                    variant="brand"
+                    onclick={searchFaq}
+                    stretch
+                ></lightning-button>
+            </div>
+        </div>
+
+        <div class="card-grid slds-grid_align-center">
+            <template if:true={hasResults}>
+                <template for:each={events} for:item="event">
+                    <span
+                        key={event.id}
+                        data-id={event.id}
+                        data-url-name={event.urlName}
+                        onclick={handleTileClick}
+                        onkeydown={handleTileKeyDown}
+                    >
+                        <c-a-q-p_-p-c_-event-card-lwc
+                            title={event.title}
+                            date={event.date}
+                            description={event.description}
+                            type={event.type}
+                            image={event.image}
+                        ></c-a-q-p_-p-c_-event-card-lwc>
+                    </span>
+                </template>
+            </template>
+            <template if:false={hasResults}> {labels.noResultLabel} </template>
+        </div>
+    </template>
+</template>

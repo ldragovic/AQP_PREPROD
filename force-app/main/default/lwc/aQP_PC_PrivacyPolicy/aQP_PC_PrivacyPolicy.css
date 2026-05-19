@@ -1,0 +1,101 @@
+.slds-checkbox [type="checkbox"]:checked + .slds-checkbox_faux,
+.slds-checkbox [type="checkbox"]:checked ~ .slds-checkbox_faux {
+  background-color: #1589ee !important;
+  border-color: #1589ee !important;
+}
+
+.toggle-icon {
+  vertical-align: middle;
+  --slds-c-icon-color-foreground-default: #032d60;
+}
+
+:host {
+  z-index: 9999;
+  max-width: 100%;
+  overflow-x: visible;
+}
+
+.slds-modal__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Scuro e centrato */
+.slds-modal__content {
+  text-align: center;
+}
+
+/* Regolare l'opacità dello sfondo */
+.slds-backdrop_open {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.is-focused {
+  outline: 2px solid #ff8c00;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* WCAG 2.1 2.4.7 (Registrazione Nuovo Utente): focus checkbox "Ho preso visione" sempre percepibile */
+.custom-checkbox:focus-within {
+  outline: 3px solid #032d60;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.section-toggle-button {
+  color: #032d60;
+}
+
+/* WCAG 2.1 2.4.7 (Registrazione Nuovo Utente): focus tastiera evidente sui toggle informativa */
+.section-toggle-button:focus-visible {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.section-privacy .slds-section__content {
+  background: #ffffff;
+  padding: 0.5rem 0.75rem 0.75rem 2rem;
+  border-radius: 4px;
+  color: #1f1f1f;
+}
+
+.section-privacy .slds-rich-text-editor__output {
+  background: transparent;
+}
+
+.slds-text-color_weak {
+  color: #1e1e1c !important;
+}
+
+@media (max-width: 768px) {
+  :host {
+    overflow-x: visible;
+  }
+
+  .slds-grid,
+  .slds-col,
+  .custom-container {
+    max-width: 100%;
+    overflow-x: visible;
+  }
+
+  /* WCAG 2.1 1.4.10 (Registrazione Nuovo Utente): evito clipping dei valori picklist su mobile */
+  .consent-combobox {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slds-form-element__label {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  .section-privacy .slds-section__content {
+    padding-left: 1.5rem;
+  }
+}

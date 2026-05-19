@@ -1,0 +1,239 @@
+<template>
+    <div class="event-list-card" data-testid="selectable-card-list">
+        <h2 class="slds-text-heading_medium" data-testid="selectable-card-list-title">{maintitle}</h2>
+
+        <template for:each={recordlist} for:item="item">
+            <div key={item.id} class="event-item" data-id={item.id} data-testid="selectable-card-item">
+                <!-- Data Richiesta: 20260416 - Fix-BollWeb-Checkbox-Attivo: sostituito lwc:if/lwc:else con accentCss per evitare problema rendering lwc:else + if:false -->
+                <div class={item.accentCss}></div>
+
+                <template if:false={isNotSelectable}>
+                    <div class="event-content-verticalcenter">
+                        <lightning-input
+                            name={item.id}
+                            type="checkbox"
+                            label={item.title}
+                            variant="label-hidden"
+                            checked={item.selectedItem}
+                            onchange={selectItem}
+                            disabled={item.isDisabled}
+                            aria-label={item.title}
+                            onfocus={handleCheckboxFocus}
+                            onblur={handleCheckboxBlur}
+                            onkeydown={handleKeyDown}
+                            onmousedown={handleMouseDown}
+                            data-testid="selectable-card-checkbox"
+                        ></lightning-input>
+                    </div>
+                </template>
+                <div class="event-content">
+                    <h3
+                        class="slds-text-heading_x_small slds-p-vertical_xx-small"
+                    >
+                        <strong>{item.title}</strong>
+                    </h3>
+                    <p class="slds-text-body_small slds-p-vertical_xx-small">
+                        {item.shortDesc}
+                    </p>
+                    <p class="slds-text-body_regular slds-p-vertical_xx-small">
+                        {item.longDesc}
+                    </p>
+                    <!-- Data Richiesta: 20260427 - Richiesta diretta - Item 3 -->
+                    <template if:true={item.warningText}>
+                        <p class="slds-text-body_small slds-p-vertical_xx-small slds-text-color_error">
+                            {item.warningText}
+                        </p>
+                    </template>
+                    <template if:false={isnotexpandable}>
+                        <div class={item.css}>
+                            <br />
+                            <h3
+                                class="slds-text-heading_x_small slds-p-vertical_xx-small"
+                            >
+                                <strong>{labels.additionalDetails}</strong>
+                            </h3>
+                            <div class="slds-grid slds-wrap">
+                                <template
+                                    for:each={item.detailList}
+                                    for:item="detail"
+                                >
+                                    <template if:true={detail.isLink}>
+                                        <div
+                                            key={detail.key}
+                                            class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12"
+                                        >
+                                            <p
+                                                class="slds-text-body_regular slds-p-vertical_xx-small"
+                                            >
+                                                {detail.key}
+                                            </p>
+                                            <a
+                                                href="javascript:void(0);"
+                                                onclick={handleLinkClick}
+                                                name={detail.id}
+                                                class="selectable-card-detail-link"
+                                                >{detail.value}</a
+                                            >
+                                        </div>
+                                    </template>
+                                    <template if:false={detail.isLink}>
+                                        <div
+                                            key={detail.key}
+                                            class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12"
+                                        >
+                                            <p
+                                                class="slds-text-body_regular slds-p-vertical_xx-small"
+                                            >
+                                                {detail.key}
+                                            </p>
+                                            <p
+                                                class="slds-text-body_regular slds-p-vertical_xx-small slds-m-bottom_small"
+                                            >
+                                                {detail.value}
+                                            </p>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div class="event-content-verticalcenter">
+                    <template if:false={isnotexpandable}>
+                        <template if:false={item.isOpen}>
+                            <!-- WCAG 2.1 2.4.3 (Alert Forti Consumi): freccia dettaglio resa focusabile da tastiera con button nativo -->
+                            <button
+                                type="button"
+                                class="details-toggle-button"
+                                data-id={item.id}
+                                name={item.id}
+                                aria-expanded="false"
+                                title={labels.iconOpenTitle}
+                                onclick={toggleDetails}
+                                data-testid="selectable-card-toggle-details-button"
+                            >
+                                <lightning-icon
+                                    icon-name="utility:chevronright"
+                                    alternative-text=""
+                                    title=""
+                                ></lightning-icon>
+                                <span class="slds-assistive-text">{labels.iconOpenTitle}</span>
+                            </button>
+                        </template>
+                        <template if:true={item.isOpen}>
+                            <!-- WCAG 2.1 2.4.3 (Alert Forti Consumi): freccia dettaglio resa focusabile da tastiera con button nativo -->
+                            <button
+                                type="button"
+                                class="details-toggle-button"
+                                data-id={item.id}
+                                name={item.id}
+                                aria-expanded="true"
+                                title={labels.iconCloseTitle}
+                                onclick={toggleDetails}
+                                data-testid="selectable-card-toggle-details-button"
+                            >
+                                <lightning-icon
+                                    icon-name="utility:chevrondown"
+                                    alternative-text=""
+                                    title=""
+                                ></lightning-icon>
+                                <span class="slds-assistive-text">{labels.iconCloseTitle}</span>
+                            </button>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <template if:true={noResult}>
+            <div
+                class="slds-size_1-of-1"
+                style="padding-bottom: 20px; padding-top: 20px"
+                data-testid="selectable-card-no-result-state"
+            >
+                <div class="slds-notify slds-notify_alert" role="alert" data-testid="selectable-card-no-result-alert">
+                    <span class="slds-assistive-text">{labels.info}</span>
+                    <span
+                        class="slds-icon_container slds-icon-utility-user slds-m-right_x-small"
+                        title={labels.infoIconDescription}
+                    >
+                        <lightning-icon
+                            icon-name="utility:info"
+                            size="x-small"
+                            alternative-text={labels.info}
+                            title={labels.info}
+                        ></lightning-icon>
+                    </span>
+                    <h2 class="slds-text-heading_x-small">{noResultMessage}</h2>
+                    <!--<div class="slds-notify__close">
+                        <button
+                            class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                            title={labels.iconCloseTitle}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                size="x-small"
+                                alternative-text={labels.iconCloseAlt}
+                                title={labels.iconCloseTitle}
+                            ></lightning-icon>
+                            <span class="slds-assistive-text">{labels.iconCloseTitle}</span>
+                        </button>
+                    </div>-->
+                </div>
+            </div>
+        </template>
+
+        <template if:true={errorResult}>
+            <div
+                class="slds-size_1-of-1"
+                style="padding-bottom: 20px; padding-top: 20px"
+                data-testid="selectable-card-error-state"
+            >
+                <div
+                    class="slds-notify slds-notify_alert slds-alert_error"
+                    role="alert"
+                    data-testid="selectable-card-error-alert"
+                >
+                    <span class="slds-assistive-text">{labels.error}</span>
+                    <span
+                        class="slds-icon_container slds-icon-utility-user slds-m-right_x-small"
+                        title={labels.infoIconDescription}
+                    >
+                        <lightning-icon
+                            icon-name="utility:error"
+                            variant="inverse"
+                            size="x-small"
+                            alternative-text={labels.error}
+                            title={labels.error}
+                        ></lightning-icon>
+                    </span>
+                    <h2 class="slds-text-heading_x-small">
+                        {errorResultMessage}
+                    </h2>
+                    <div class="slds-notify__close">
+                        <button
+                            class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                            title={labels.iconCloseTitle}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                variant="inverse"
+                                size="x-small"
+                                alternative-text={labels.iconCloseAlt}
+                                title={labels.iconCloseTitle}
+                            ></lightning-icon>
+                            <span class="slds-assistive-text">{labels.iconCloseTitle}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <div class="footer-link" data-testid="selectable-card-footer">
+            <template if:false={disableLoadRecord}>
+                <a onclick={loadRecord} style="margin: 0.5rem" class="view-all" data-testid="selectable-card-view-all-link"
+                    >{labels.viewAll}</a
+                >
+            </template>
+        </div>
+    </div>
+</template>

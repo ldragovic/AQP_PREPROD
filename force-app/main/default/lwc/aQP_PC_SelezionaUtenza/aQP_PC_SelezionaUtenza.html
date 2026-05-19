@@ -1,0 +1,71 @@
+<template>
+    <!--div class="slds-grid slds-wrap slds-grid_align-center" style="width: 100%">
+        <template if:true={isDesktop}>
+            <div class="slds-size_1-of-12 slds-medium-size_1-of-12 slds-large-size_3-of-12"></div>
+        </template>
+        <div class="slds-box slds-size_10-of-12 slds-medium-size_10-of-12 slds-large-size_6-of-12">
+            <div class="slds-grid slds-wrap slds-align_absolute-center">
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_3-of-12">
+                    <span style="line-height: 32px; margin-top: 5px">Seleziona il contratto:</span>
+                </div>
+                <div class="slds-size_5-of-6 slds-medium-size_10-of-12 slds-large-size_8-of-12">
+                    <lightning-input type="text" disabled="true"></lightning-input>
+                </div>
+                <div class="slds-size_1-of-6 slds-medium-size_2-of-12 slds-large-size_1-of-12 slds-align_absolute-center" style="padding-top: 5px">
+                    <lightning-icon icon-name="action:edit_groups" alternative-text="Connected" size="x-small" title="x-small size" onclick={showModalAction}></lightning-icon>
+                </div>
+            </div>
+        </div>
+        <template if:true={isDesktop}>
+            <div class="slds-size_1-of-12 slds-medium-size_1-of-12 slds-large-size_3-of-12"></div>
+        </template>
+    </div>
+    <template if:true={showModal}>
+        <c-a-q-p_-p-c_-select-b-p onclosemodal={showModalAction}></c-a-q-p_-p-c_-select-b-p>
+    </template-->
+
+    <div class="aqp-selector-container" data-testid="seleziona-utenza-selector">
+        <label
+            class="aqp-selector-label slds-text-heading_small"
+            for="contractSelect"
+            >{sectionTitle}</label
+        >
+
+        <div class="aqp-selector-wrapper">
+            <lightning-input
+                type="text"
+                disabled="true"
+                class="aqp-selector-input"
+                data-id="inputBp"
+                value={bpValue}
+                data-testid="seleziona-utenza-selected-bp-input"
+            ></lightning-input>
+            <button
+                class="aqp-selector-button"
+                onclick={showModalAction}
+                title="Gestisci"
+                data-testid="seleziona-utenza-open-bp-modal-button"
+            >
+                <div class="slds-p-around_xx-small">
+                    <img
+                        src={titleIcon}
+                        alt="Add Icon"
+                        class="apq-medium-icon"
+                    />
+                </div>
+                <!--lightning-icon
+                    src={titleIcon}
+                    class="aqp-medium-icon"
+                    alternative-text="Gestisci"
+                ></lightning-icon-->
+            </button>
+        </div>
+    </div>
+    <template if:true={showModal}>
+        <c-a-q-p_-p-c_-select-b-p
+            onclosemodal={showModalAction}
+            onsceltobp={handleBpSelect}
+            data-testid="seleziona-utenza-select-bp-modal"
+        ></c-a-q-p_-p-c_-select-b-p>
+    </template>
+</template>

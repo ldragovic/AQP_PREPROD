@@ -1,0 +1,200 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 10-27-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner={isLoading}
+            banner-title={labels.spinnerTitle}
+            banner-message={labels.spinnerMessage}>
+        </c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <template if:false={isLoading}>
+        <!-- HEADER stile Alert Forte Consumi -->
+        <section class="slds-grid slds-grid_align-spread slds-wrap slds-theme_default" data-testid="andamento-consumi-page">
+            <div class="slds-size_1-of-1 slds-large-size_12-of-12 slds-p-top_medium slds-p-bottom_medium">
+                <h1 class="slds-text-heading_large">{labels.pageTitle}</h1>
+                <p class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large">{labels.pageSubtitle}</p>
+            </div>
+        </section>
+
+        <section class="slds-p-top_medium slds-p-bottom_medium">
+            <article class="slds-card">
+                <div class="slds-card__body slds-card__body_inner" data-testid="andamento-consumi-form">
+
+                    <!-- ================= SCHERMATA 1: SCELTA CONTRATTO ================= -->
+                    <template if:false={isDateScreen}>
+                        <!-- Azioni header (cambia contratto non serve qui) -->
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-p-around_small">
+                                <!-- spazio azioni eventuali -->
+                            </div>
+                        </div>
+
+                        <!-- SELEZIONE BP / CONTRATTO -->
+                        <div class="slds-grid slds-wrap slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                <!-- Lista BP -->
+                                <template if:true={isBpSelectionMode}>
+                                    <c-a-q-p_-p-c_-b-p_-selector
+                                        bps={bpList}
+                                        onbpselected={handleBpSelected}
+                                        no-record-found={noRecordFound}
+                                        no-record-message={noRecordMessage}>
+                                    </c-a-q-p_-p-c_-b-p_-selector>
+                                </template>
+
+                                <!-- Lista contratti -->
+                                <template if:true={isContractSelectionMode}>
+                                    <c-a-q-p_-p-c_-contract_-selector
+                                        contracts={contractSObjectList}
+                                        oncontractselected={handleContractSelected}
+                                        no-record-found={noRecordFound}
+                                        no-record-message={noRecordMessage}>
+                                    </c-a-q-p_-p-c_-contract_-selector>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- ================= SCHERMATA 2: DATE + GRAFICO ================= -->
+                    <template if:true={isDateScreen}>
+                        
+                        <!--//START 01/12/2025 AM - U118-->
+                        <!--<div class="slds-grid slds-wrap slds-align-middle slds-box slds-theme_default slds-m-bottom_small slds-p-around_small">
+                            &lt;!&ndash; Info BP/Contratto &ndash;&gt;
+                            <div class="slds-col slds-grow slds-grid slds-align-middle">
+                                <lightning-icon
+                                icon-name="standard:contract"
+                                variant="bare"
+                                size="small"
+                                alternative-text={labels.contractLabel}
+                                class="slds-m-right_small">
+                                </lightning-icon>
+
+
+                                <div class="slds-m-left_small slds-grid slds-wrap slds-gutters_x-small">
+                                <div class="slds-col slds-size_1-of-1 slds-text-title_caps slds-text-color_weak">{labels.currentSelection}</div>
+
+                                <div class="slds-col slds-grid slds-align-middle">
+                                    &lt;!&ndash; BP &ndash;&gt;
+                                    <div class="slds-col slds-p-right_medium">
+                                    <span class="slds-text-title slds-m-right_xx-small">{labels.customerCode}</span>
+                                    <span>{bpCode}</span>
+                                    </div>
+
+                                    &lt;!&ndash; Divisore verticale &ndash;&gt;
+                                    <div class="slds-col slds-border_left slds-p-left_medium">
+                                    <span class="slds-text-title slds-m-right_xx-small">{labels.contractLabel}</span>
+                                    <span>{contractCode}</span>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>-->
+
+                        <div class="slds-grid slds-wrap slds-align-middle slds-box slds-theme_default slds-m-bottom_small slds-p-around_small">
+                            <!-- Info BP/Contratto -->
+                            <div class="slds-col slds-grow slds-grid slds-align-middle">
+
+                                <lightning-icon
+                                        icon-name="standard:contract"
+                                        variant="bare"
+                                        size="small"
+                                        alternative-text={labels.contractLabel}
+                                        class="icon-fix slds-m-right_small">
+                                </lightning-icon>
+
+                                <div class="slds-m-left_small slds-grid slds-wrap slds-gutters_x-small">
+
+                                    <div class="slds-col slds-size_1-of-1 slds-text-title_caps slds-text-color_weak">{labels.currentSelection}</div>
+
+                                    <div class="slds-col slds-grid slds-wrap slds-align-middle">
+
+                                        <!-- BP -->
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-right_medium slds-m-vertical_x-small">
+                                            <span class="slds-text-title slds-m-right_xx-small">{labels.customerCode}</span>
+                                            <span>{bpCode}</span>
+                                        </div>
+
+                                        <!-- Contratto -->
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-border_left slds-p-left_medium slds-m-vertical_x-small">
+                                            <span class="slds-text-title slds-m-right_xx-small">{labels.contractLabel}</span>
+                                            <span>{contractCode}</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--//END 01/12/2025 AM - U118-->
+
+                            <!-- Azione -->
+                            <div class="slds-col slds-no-flex">
+                                <lightning-button
+                                variant="neutral"
+                                data-testid="andamento-consumi-change-contract-button"
+                                label={labels.changeContractButton}
+                                title={labels.changeContractButton}
+                                onclick={handleChangeContractClick}>
+                                </lightning-button>
+                            </div>
+
+
+                        <!-- FILTRO DATE + CERCA -->
+                        <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-p-around_small my-custom-input my-date-input">
+                                <lightning-input
+                                    type="date"
+                                    data-id="start"
+                                    data-testid="andamento-consumi-start-date-input"
+                                    label={labels.dateStart}
+                                    value={startDate}
+                                       onchange={handleDateChange}
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-p-around_small my-custom-input my-date-input">
+                                <lightning-input
+                                    type="date"
+                                    data-id="end"
+                                    data-testid="andamento-consumi-end-date-input"
+                                    label={labels.dateEnd}
+                                    value={endDate}
+                                       onchange={handleDateChange}
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-p-around_large slds-align_absolute-center">
+                                <lightning-button
+                                    variant="brand"
+                                    data-testid="andamento-consumi-search-button"
+                                    label={labels.searchButton}
+                                    title={labels.searchButton}
+                                    onclick={handleSearchClick}>
+                                </lightning-button>
+                            </div>
+                        </div>
+
+                        <!-- GRAFICO: stessa pagina -->
+                        <template if:true={showGraph}>
+                            <div class="slds-m-top_large" data-testid="andamento-consumi-graph">
+                                <c-aqp_pc_andamento-consumi-graph
+                                    payload={consumiPayload}
+                                    start-date={startDate}
+                                    end-date={endDate}
+                                    mock-data={mockData}>
+                                </c-aqp_pc_andamento-consumi-graph>
+                            </div>
+                        </template>
+                    </template>
+
+                </div>
+            </article>
+        </section>
+    </template>
+</template>

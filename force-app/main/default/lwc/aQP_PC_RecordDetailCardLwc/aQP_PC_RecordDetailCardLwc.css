@@ -1,0 +1,62 @@
+/*.event-list-card {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0.25rem 0.3rem 0.375rem 0px rgba(0, 0, 0, 0.05);
+}
+
+.event-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.accent-line {
+  width: 3px;
+  background-color: var(--aqp-mono-5) !important;
+  border-radius: 2px;
+}
+
+.event-content {
+  flex: 1;
+}
+
+.footer-link {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+.view-all {
+  font-size: 0.85rem;
+  color: var(--aqp-mono-5) !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.watermark::before {
+  content: "BOZZA";
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 10rem;
+  color: rgba(200, 0, 0, 0.08);
+  font-weight: 900;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+START 03/12/2025 AM - U124
+@media (max-width: 768px) {
+  .watermark::before {
+    font-size: 7rem;
+  }
+}
+
+END 03/12/2025 AM - U124*/
+
+/* FIX NEW LINE DESCRIPTION */
+.preserve-newlines {
+  white-space: pre-line;
+}

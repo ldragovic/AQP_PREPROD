@@ -1,0 +1,106 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">{labels.afConsLoading}</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center" data-testid="appointment-title">{labels.title}</h3>
+    <template if:false={flagNonConcordato}>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                <template if:false={selectedSlotFascia}>
+                    <template if:true={selectedSlot}>
+                        <div class="summary-card" data-testid="appointment-current-slot-card">
+                            <div class="summary-icon">
+                                <lightning-icon icon-name="utility:clock" size="medium"></lightning-icon>
+                            </div>
+                            <div class="summary-info">
+                                <p class="title">{labels.reservedAppointment}</p>
+                                <p>
+                                    <strong>{labels.date}</strong>
+                                    {selectedSlot.dataAppuntamento}
+                                </p>
+                                <p>
+                                    <strong>{labels.timeSlot}</strong>
+                                    {selectedSlot.fasciaDaApp} - {selectedSlot.fasciaAApp}
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:true={selectedSlotFascia}>
+                    <div class="summary-card" data-testid="appointment-selected-slot-card">
+                        <div class="summary-icon">
+                            <lightning-icon icon-name="utility:clock" size="medium"></lightning-icon>
+                        </div>
+                        <div class="summary-info">
+                            <p class="title">{labels.selectedAppointment}</p>
+                            <p>
+                                <strong>{labels.date}</strong>
+                                &nbsp;{selectedSlotFascia.dataAppuntamento}
+                            </p>
+                            <p>
+                                <strong>{labels.timeSlot}</strong>
+                                &nbsp;{selectedSlotFascia.fasciaDaApp} - {selectedSlotFascia.fasciaAApp}
+                            </p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12 slds-p-around_small" style="place-content: center; height: -webkit-fill-available">
+                <h4>{labels.reservedInfo}</h4>
+                <h4>{labels.nextInfo}</h4>
+            </div>
+        </div>
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-m-top_x-small slds-align_absolute-center">{labels.selectDifferentSlot}</h3>
+        <div class="scheduler-container">
+            <lightning-combobox name="datePicker" class="slds-p-around_small" label={labels.selectDate} value={selectedDate} placeholder={labels.selectDatePlaceholder} options={dateOptions} onchange={handleDateChange} data-testid="appointment-date-combobox"></lightning-combobox>
+
+            <template if:true={timeSlots}>
+                <div class="slds-grid slds-wrap">
+                    <template for:each={timeSlots} for:item="slot">
+                        <div key={slot.idFascia} class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <div class={slot.cssClass} data-id={slot.idFascia} onclick={handleSlotSelect} data-testid="appointment-slot-option">
+                                <p>{slot.fasciaDaApp} - {slot.fasciaAApp}</p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </template>
+    <template if:true={flagNonConcordato}>
+        <!-- Data Richiesta: 20260402 - 20260402_revisione Testi MyAqp_02042026.md - Item 23 -->
+        <!-- RIMOSSO noAppointmentWithin7Days - non richiesto nel nuovo layout fallback appuntamento
+        <template if:false={isError}>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center" data-testid="appointment-unavailable-message">
+                <h4>{labels.noAppointmentWithin7Days}</h4>
+            </div>
+        </template>
+        -->
+
+        <!-- Data Richiesta: 20260427 - 20260427_richieste_utente_chat_27042026.md - Item 1 -->
+        <template if:true={isError}>
+            <template if:false={hideErrorAppointmentMessage}>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center" data-testid="appointment-error-message">
+                <h4>{labels.errorAppointment}</h4>
+            </div>
+            </template>
+        </template>
+        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center" data-testid="appointment-contact-operator-message">
+            <h4>{labels.operatorContactMessage}</h4>
+        </div>
+        <br />
+        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center">
+            <h4>{labels.thankYou}</h4>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,5 @@
+.slds-list_dotted li span,
+.slds-list_dotted li a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

@@ -1,0 +1,1112 @@
+<template>
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner={isLoading}
+            banner-title={labels.spinnerTitle}
+            banner-message={labels.spinnerMessage}
+        ></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+    <template if:false={isLoading}>
+        <template if:false={fullRecapSection}>
+            <template if:true={showOnlyAssociaBpCta}>
+                <div
+                    class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-p-around_medium"
+                    data-testid="create-bp-associa-cta-section"
+                >
+                <div
+                        class="slds-col slds-size_1-of-1 slds-p-around_small slds-align_absolute-center"
+                    >
+                    <span>{labels.noBpWizardMessage}</span>
+                    </div>
+                    <!-- Sei senza BP e vedi il bottone per andare alla pagina di associazione del BP da cui potresti creare il case START
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-p-around_small slds-align_absolute-center"
+                    >
+                        <lightning-button
+                            variant="brand"
+                            label={labels.associaBpButton}
+                            title={labels.associaBpButton}
+                            onclick={goToAssociaBP}
+                            data-testid="create-bp-associa-bp-button"
+                        ></lightning-button>
+                    </div>
+                     Sei senza BP e vedi il bottone per andare alla pagina di associazione del BP da cui potresti creare il case START-->
+                    <!-- Oppure sei senza BP e il wizard ti permette di crearlo seduta stante START -->
+                    <template if:true={canShowBpCreationRequestButton}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-p-around_small slds-align_absolute-center"
+                        >
+                            <lightning-button
+                                variant="neutral"
+                                label={labels.bpCreationRequest}
+                                title={labels.bpCreationRequest}
+                                onclick={openBPCreationModal}
+                                data-testid="create-bp-open-modal-button"
+                            ></lightning-button>
+                        </div>
+                    </template>
+                </div>
+
+                <template if:true={isBPCreationModalOpen}>
+                    <section
+                        role="dialog"
+                        tabindex="-1"
+                        aria-modal="true"
+                        aria-label={labels.bpCreationRequest}
+                        class="slds-modal slds-fade-in-open"
+                        data-testid="create-bp-modal"
+                    >
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <h2 class="slds-modal__title slds-hyphenate">
+                                    {labels.bpCreationRequest}
+                                </h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                        <h3 class="slds-text-heading_small">
+                                            {residenceSectionTitleForCreateBP}
+                                        </h3>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                        <lightning-input-address
+                                            data-id="residence-address-create-bp"
+                                            show-address-lookup
+                                            address-label={residenceAddressLabelForCreateBP}
+                                            street-label={labels.street}
+                                            city-label={labels.city}
+                                            country-label={labels.country}
+                                            province-label={labels.province}
+                                            postal-code-label={labels.postalCode}
+                                            onchange={handleResidenceAddressChangeForCreateBP}
+                                            required
+                                            data-testid="create-bp-residence-address-input"
+                                        ></lightning-input-address>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                        <lightning-input
+                                            name="frazione"
+                                            data-scope="residence-create-bp"
+                                            label={labels.frazione}
+                                            value={residenceOrLegalAddress.frazione}
+                                            field-level-help={labels.frazOrLocal}
+                                            onchange={handleAddressExtraFieldForCreateBP}
+                                            required
+                                            data-testid="create-bp-residence-frazione-input"
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                        <lightning-input
+                                            name="civicNumber"
+                                            data-scope="residence-create-bp"
+                                            label={labels.streetNumber}
+                                            value={residenceOrLegalAddress.civicNumber}
+                                            field-level-help={labels.civicHelpText}
+                                            onchange={handleAddressExtraFieldForCreateBP}
+                                            required
+                                            data-testid="create-bp-residence-civic-number-input"
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <lightning-input
+                                            type="toggle"
+                                            label={labels.billingAddressCoincidence}
+                                            message-toggle-active={labels.optionYes}
+                                            message-toggle-inactive={labels.optionNo}
+                                            checked={isBillingCoincidentForCreateBP}
+                                            onchange={handleBillingDifferentForCreateBP}
+                                            data-testid="create-bp-billing-coincidence-toggle"
+                                        ></lightning-input>
+                                    </div>
+                                </div>
+
+                                <template if:true={billingDifferentForCreateBP}>
+                                    <div class="slds-grid slds-wrap slds-p-top_medium">
+                                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                            <h3 class="slds-text-heading_small">
+                                                {labels.billingAddressSection}
+                                            </h3>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                            <lightning-input-address
+                                                data-id="billing-address-create-bp"
+                                                show-address-lookup
+                                                address-label={labels.enterBillingAddress}
+                                                street-label={labels.street}
+                                                city-label={labels.city}
+                                                country-label={labels.country}
+                                                province-label={labels.province}
+                                                postal-code-label={labels.postalCode}
+                                                onchange={handleBillingAddressChangeForCreateBP}
+                                                required
+                                                data-testid="create-bp-billing-address-input"
+                                            ></lightning-input-address>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                            <lightning-input
+                                                name="frazione"
+                                                data-scope="billing-create-bp"
+                                                label={labels.frazione}
+                                                value={billingAddress.frazione}
+                                                field-level-help={labels.frazOrLocal}
+                                                onchange={handleAddressExtraFieldForCreateBP}
+                                                required
+                                                data-testid="create-bp-billing-frazione-input"
+                                            ></lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small">
+                                            <lightning-input
+                                                name="civicNumber"
+                                                data-scope="billing-create-bp"
+                                                label={labels.streetNumber}
+                                                value={billingAddress.civicNumber}
+                                                field-level-help={labels.civicHelpText}
+                                                onchange={handleAddressExtraFieldForCreateBP}
+                                                required
+                                                data-testid="create-bp-billing-civic-number-input"
+                                            ></lightning-input>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <footer class="slds-modal__footer">
+                                <lightning-button
+                                    variant="neutral"
+                                    label={labels.backButton}
+                                    onclick={closeBPCreationModal}
+                                    data-testid="create-bp-modal-cancel-button"
+                                ></lightning-button>
+                                <lightning-button
+                                    class="slds-m-left_small"
+                                    variant="brand"
+                                    label={labels.modalConfirm}
+                                    onclick={handleSubmitBPCreationAndAssociation}
+                                    disabled={isCreateBpModalSubmitDisabled}
+                                    data-testid="create-bp-modal-confirm-button"
+                                ></lightning-button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+                </template>
+                <!-- Oppure sei senza BP e il wizard ti permette di crearlo seduta stante END -->
+            </template>
+            <template if:false={showOnlyAssociaBpCta}>
+            <template if:true={renderBpSection}>
+                <div
+                    class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-p-around_small"
+                >
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <div class="slds-m-vertical_medium">
+                            <h3
+                                class="slds-text-heading_medium slds-m-bottom_x-small slds-text-align_center"
+                            >
+                                {bpSectionTitle}
+                            </h3>
+                        </div>
+                    </div>
+                    <template if:true={createBP}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <template for:each={datiBP} for:item="section">
+                                <div
+                                    key={section.sectionName}
+                                    class="slds-grid slds-wrap"
+                                >
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                                    >
+                                        <div class="slds-m-vertical_medium">
+                                            <h3
+                                                class="slds-text-heading_small slds-m-bottom_x-small"
+                                            >
+                                                {section.sectionName}
+                                            </h3>
+                                            <div class="slds-grid slds-wrap">
+                                                <template
+                                                    for:each={section.fields}
+                                                    for:item="field"
+                                                >
+                                                    <template
+                                                        if:true={field.picklistValues}
+                                                    >
+                                                        <div
+                                                            key={field.name}
+                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small"
+                                                        >
+                                                            <lightning-combobox
+                                                                name={field.name}
+                                                                data-id={field.name}
+                                                                label={field.label}
+                                                                options={field.picklistValues}
+                                                                required={field.required}
+                                                                disabled={field.disabled}
+                                                                value={field.value}
+                                                                placeholder={field.placeholder}
+                                                                field-level-help={field.helpText}
+                                                                class="slds-p-around_small slds-text-body_regular"
+                                                            >
+                                                            </lightning-combobox>
+                                                        </div>
+                                                    </template>
+
+                                                    <template
+                                                        if:false={field.picklistValues}
+                                                    >
+                                                        <template
+                                                            if:true={field.address}
+                                                        >
+                                                            <!--*************************INDIRIZZO DI RESIDENZA****************************************-->
+                                                            <template
+                                                                if:false={field.isFatturazione}
+                                                                ><div
+                                                                    key={field.name}
+                                                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                                                                >
+                                                                    <lightning-input
+                                                                        type="toggle"
+                                                                        label={labels.foreignAddress}
+                                                                        message-toggle-active={labels.optionYes}
+                                                                        message-toggle-inactive={labels.optionNo}
+                                                                        checked={isForeignAddressBP}
+                                                                        onchange={handleForeignToggleBP}
+                                                                    ></lightning-input>
+                                                                    <template
+                                                                        if:true={isForeignAddressBP}
+                                                                    >
+                                                                        <div
+                                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+                                                                        >
+                                                                            <lightning-input-address
+                                                                                data-id={field.name}
+                                                                                address-label={field.label}
+                                                                                street-label={field.streetLabel}
+                                                                                street={field.streetValue}
+                                                                                city-label={field.cityLabel}
+                                                                                city={field.cityValue}
+                                                                                country={field.countryValue}
+                                                                                country-label={field.countryLabel}
+                                                                                province-label={field.provinceLabel}
+                                                                                province={field.provinceValue}
+                                                                                country-options={getForeignCountryOptions}
+                                                                                province-options={getForeignProvinceOptionsBP}
+                                                                                postal-code-label={field.postalCodeLabel}
+                                                                                postal-code={field.postalCodeValue}
+                                                                                onchange={handleChangeForeignBP}
+                                                                                required
+                                                                            ></lightning-input-address>
+                                                                            <div
+                                                                                class="slds-grid slds-wrap"
+                                                                            >
+                                                                                <template
+                                                                                    for:each={field.extraField}
+                                                                                    for:item="extraField"
+                                                                                    ><div
+                                                                                        key={extraField.name}
+                                                                                        class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                    >
+                                                                                        <lightning-input
+                                                                                            name={extraField.name}
+                                                                                            data-id={extraField.name}
+                                                                                            type={extraField.type}
+                                                                                            label={extraField.label}
+                                                                                            required={extraField.required}
+                                                                                            disabled={extraField.disabled}
+                                                                                            placeholder={extraField.placeholder}
+                                                                                            value={extraField.value}
+                                                                                            field-level-help={extraField.helpText}
+                                                                                            class="slds-text-body_regular"
+                                                                                        >
+                                                                                        </lightning-input>
+                                                                                    </div>
+                                                                                </template>
+                                                                            </div></div
+                                                                    ></template>
+                                                                    <template
+                                                                        if:false={isForeignAddressBP}
+                                                                        ><lightning-input-address
+                                                                            data-id={field.name}
+                                                                            show-address-lookup
+                                                                            address-label={field.label}
+                                                                            street-label={field.streetLabel}
+                                                                            street={field.streetValue}
+                                                                            city-label={field.cityLabel}
+                                                                            city={field.cityValue}
+                                                                            country={field.countryValue}
+                                                                            country-label={field.countryLabel}
+                                                                            province-label={field.provinceLabel}
+                                                                            province={field.provinceValue}
+                                                                            postal-code-label={field.postalCodeLabel}
+                                                                            postal-code={field.postalCodeValue}
+                                                                            country-lookup-filter={countries}
+                                                                            required
+                                                                        ></lightning-input-address>
+
+                                                                        <div
+                                                                            class="slds-grid slds-wrap"
+                                                                        >
+                                                                            <template
+                                                                                for:each={field.extraField}
+                                                                                for:item="extraField"
+                                                                                ><div
+                                                                                    key={extraField.name}
+                                                                                    class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                >
+                                                                                    <lightning-input
+                                                                                        name={extraField.name}
+                                                                                        data-id={extraField.name}
+                                                                                        type={extraField.type}
+                                                                                        label={extraField.label}
+                                                                                        required={extraField.required}
+                                                                                        disabled={extraField.disabled}
+                                                                                        placeholder={extraField.placeholder}
+                                                                                        value={extraField.value}
+                                                                                        field-level-help={extraField.helpText}
+                                                                                        class="slds-text-body_regular"
+                                                                                    >
+                                                                                    </lightning-input>
+                                                                                </div>
+                                                                            </template></div
+                                                                    ></template>
+                                                                </div>
+                                                            </template>
+                                                            <!--*************************INDIRIZZO DI FATTURAZIONE***************************************-->
+
+                                                            <template
+                                                                if:true={field.isFatturazione}
+                                                            >
+                                                                <template
+                                                                    if:false={coincidenzaIndirizzi}
+                                                                >
+                                                                    <div
+                                                                        key={field.name}
+                                                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+                                                                    >
+                                                                        <lightning-input
+                                                                            type="toggle"
+                                                                            label={labels.foreignAddress}
+                                                                            message-toggle-active={labels.optionYes}
+                                                                            message-toggle-inactive={labels.optionNo}
+                                                                            checked={isForeignAddressCA}
+                                                                            onchange={handleForeignToggleCA}
+                                                                        >
+                                                                        </lightning-input>
+                                                                    </div>
+                                                                    <template
+                                                                        if:false={isForeignAddressCA}
+                                                                        ><div
+                                                                            key={field.name}
+                                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                                                                        >
+                                                                            <lightning-input-address
+                                                                                data-id={field.name}
+                                                                                show-address-lookup
+                                                                                address-label={field.label}
+                                                                                street-label={field.streetLabel}
+                                                                                street={field.streetValue}
+                                                                                city-label={field.cityLabel}
+                                                                                city={field.cityValue}
+                                                                                country={field.countryValue}
+                                                                                country-label={field.countryLabel}
+                                                                                province-label={field.provinceLabel}
+                                                                                province={field.provinceValue}
+                                                                                postal-code-label={field.postalCodeLabel}
+                                                                                postal-code={field.postalCodeValue}
+                                                                                country-lookup-filter={countries}
+                                                                                required
+                                                                            ></lightning-input-address>
+                                                                            <div
+                                                                                class="slds-grid slds-wrap"
+                                                                            >
+                                                                                <template
+                                                                                    for:each={field.extraField}
+                                                                                    for:item="extraField"
+                                                                                    ><div
+                                                                                        key={extraField.name}
+                                                                                        class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                    >
+                                                                                        <lightning-input
+                                                                                            name={extraField.name}
+                                                                                            data-id={extraField.name}
+                                                                                            type={extraField.type}
+                                                                                            label={extraField.label}
+                                                                                            required={extraField.required}
+                                                                                            disabled={extraField.disabled}
+                                                                                            placeholder={extraField.placeholder}
+                                                                                            value={extraField.value}
+                                                                                            field-level-help={extraField.helpText}
+                                                                                            class="slds-text-body_regular"
+                                                                                        >
+                                                                                        </lightning-input>
+                                                                                    </div>
+                                                                                </template>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        if:true={isForeignAddressCA}
+                                                                    >
+                                                                        <div
+                                                                            key={field.name}
+                                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                                                                        >
+                                                                            <lightning-input-address
+                                                                                data-id={field.name}
+                                                                                address-label={field.label}
+                                                                                street-label={field.streetLabel}
+                                                                                street={field.streetValue}
+                                                                                city-label={field.cityLabel}
+                                                                                city={field.cityValue}
+                                                                                country={field.countryValue}
+                                                                                country-label={field.countryLabel}
+                                                                                province-label={field.provinceLabel}
+                                                                                province={field.provinceValue}
+                                                                                country-options={getForeignCountryOptions}
+                                                                                province-options={getForeignProvinceOptionsCA}
+                                                                                postal-code-label={field.postalCodeLabel}
+                                                                                postal-code={field.postalCodeValue}
+                                                                                onchange={handleChangeForeignCA}
+                                                                                required
+                                                                            ></lightning-input-address>
+                                                                            <div
+                                                                                class="slds-grid slds-wrap"
+                                                                            >
+                                                                                <template
+                                                                                    for:each={field.extraField}
+                                                                                    for:item="extraField"
+                                                                                    ><div
+                                                                                        key={extraField.name}
+                                                                                        class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                    >
+                                                                                        <lightning-input
+                                                                                            name={extraField.name}
+                                                                                            data-id={extraField.name}
+                                                                                            type={extraField.type}
+                                                                                            label={extraField.label}
+                                                                                            required={extraField.required}
+                                                                                            disabled={extraField.disabled}
+                                                                                            placeholder={extraField.placeholder}
+                                                                                            value={extraField.value}
+                                                                                            field-level-help={extraField.helpText}
+                                                                                            class="slds-text-body_regular"
+                                                                                        >
+                                                                                        </lightning-input>
+                                                                                    </div>
+                                                                                </template>
+                                                                            </div>
+                                                                        </div> </template
+                                                                ></template>
+                                                                <template
+                                                                    if:true={coincidenzaIndirizzi}
+                                                                    ><div
+                                                                        key={field.name}
+                                                                    >
+                                                                        <span
+                                                                            class="slds-text-body_regular"
+                                                                        >
+                                                                            {coincidenzaMessage}
+                                                                            {indirizzoResidenzaTemp}
+                                                                        </span>
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                        </template>
+                                                        <template
+                                                            if:false={field.address}
+                                                        >
+                                                            <template
+                                                                if:true={field.isCoincidenzaIndirizzi}
+                                                            >
+                                                                <div
+                                                                    key={field.name}
+                                                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+                                                                >
+                                                                    <lightning-input
+                                                                        type="toggle"
+                                                                        label={field.label}
+                                                                        name={field.name}
+                                                                        message-toggle-active={labels.optionYes}
+                                                                        message-toggle-inactive={labels.optionNo}
+                                                                        checked={coincidenzaIndirizzi}
+                                                                        onchange={handleCoincidenzaIndirizzi}
+                                                                    ></lightning-input></div
+                                                            ></template>
+                                                            <template
+                                                                if:false={field.isCoincidenzaIndirizzi}
+                                                                ><div
+                                                                    key={field.name}
+                                                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_small"
+                                                                >
+                                                                    <lightning-input
+                                                                        name={field.name}
+                                                                        data-id={field.name}
+                                                                        type={field.type}
+                                                                        label={field.label}
+                                                                        required={field.required}
+                                                                        disabled={field.disabled}
+                                                                        placeholder={field.placeholder}
+                                                                        value={field.value}
+                                                                        field-level-help={field.helpText}
+                                                                        class="slds-p-around_small slds-text-body_regular"
+                                                                    >
+                                                                    </lightning-input></div
+                                                            ></template>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <div class="slds-grid slds-wrap">
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                                >
+                                    <lightning-button
+                                        label={labels.selectAnotherExistingBp}
+                                        onclick={handleSelectAnotherBP}
+                                        variant="brand"
+                                    ></lightning-button>
+                                </div>
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                                >
+                                    <!-- Data Richiesta: 20260429 - Rework NuovoAllaccio condominio: l'amministratore di condominio in NuovoAllaccio deve poter creare manualmente un nuovo BP (oltre a poter selezionare uno dei BP gia' associati). Estensione del flag isVoltura tramite il getter canCreateBpInline. -->
+                                    <template if:true={canCreateBpInline}>
+                                        <!-- Data Richiesta: 20260423 - Fix: il bottone nel form di creazione BP deve sottomettere il form (createNewBp), non mostrarlo di nuovo (handleCreateBP) -->
+                                        <lightning-button
+                                            label={labels.createNewBp}
+                                            onclick={createNewBp}
+                                            variant="brand"
+                                        >
+                                        </lightning-button>
+                                    </template>
+                                    <template if:false={canCreateBpInline}>
+                                        <lightning-button
+                                            variant="brand"
+                                            label={labels.associaBpButton}
+                                            title={labels.associaBpButton}
+                                            class="slds-m-left_x-small"
+                                            onclick={goToAssociaBP}
+                                        ></lightning-button>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showBP}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <c-a-q-p_-p-c_-record-detail-card-lwc
+                                recordinfo={bpInfo}
+                            ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                        </div>
+
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <div
+                                class="slds-grid slds-wrap slds-align_absolute-center"
+                            >
+                                <template if:true={isMultiBp}>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-align_absolute-center slds-p-around_medium"
+                                    >
+                                        <lightning-button
+                                            label={labels.chooseAnotherBp}
+                                            variant="neutral"
+                                            onclick={handleSelectAnotherBP}
+                                        ></lightning-button>
+                                    </div>
+                                </template>
+                                <!--div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-align_absolute-center slds-p-around_medium"
+                                >
+                                    <lightning-button
+                                        label={labels.createEditNewBp}
+                                        variant="neutral"
+                                        onclick={handleChangeNewBP}
+                                    ></lightning-button>
+                                </div-->
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-align_absolute-center slds-p-around_medium"
+                                >
+                                    <lightning-button
+                                        label={labels.proceedCreateCa}
+                                        variant="brand"
+                                        onclick={goToCaSection}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={selectBP}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <c-a-q-p_-p-c_-record-info-card-lwc
+                                recordinfo={bpList}
+                                onfooterclicked={handleFooterSelectBP}
+                                no-record-found={noRecordFound}
+                                no-record-message={noRecordMessage}
+                            ></c-a-q-p_-p-c_-record-info-card-lwc>
+                        </div>
+                        <!-- Data Richiesta: 20260429 - Rework NuovoAllaccio condominio: estensione del flag isVoltura tramite canCreateBpInline per consentire la CTA "Crea nuovo BP" anche al condominio in NuovoAllaccio quando ha BP gia' associati. -->
+                        <template if:true={canCreateBpInline}>
+                            <template if:false={existBp}>
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_medium slds-align_absolute-center"
+                                >
+                                    <lightning-button
+                                        label={labels.createNewBp}
+                                        onclick={handleCreateBP}
+                                        variant="brand"
+                                    ></lightning-button></div></template
+                        ></template>
+                        <template if:false={canCreateBpInline}>
+                            <template if:false={existBp}>
+                                <div
+                                    class="slds-grid slds-wrap slds-align_absolute-center"
+                                >
+                                    <div
+                                        class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center"
+                                    >
+                                        <span
+                                            ><p>
+                                                {labels.associaBpMessage}
+                                            </p></span
+                                        >
+                                    </div>
+                                    <div
+                                        class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center"
+                                    >
+                                        <span>
+                                            <lightning-button
+                                                variant="brand"
+                                                label={labels.associaBpButton}
+                                                title={labels.associaBpButton}
+                                                class="slds-m-left_x-small"
+                                                onclick={goToAssociaBP}
+                                                stretch
+                                            ></lightning-button>
+                                        </span>
+                                    </div></div></template
+                        ></template>
+                    </template></div
+            ></template>
+
+            <template if:true={renderCaSection}>
+                <div
+                    class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-m-top_large"
+                >
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <div class="slds-m-vertical_medium">
+                            <h3
+                                class="slds-text-heading_medium slds-m-bottom_x-small slds-text-align_center"
+                            >
+                                {caSectionTitle}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <template if:true={createCA}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <template for:each={datiCa} for:item="section">
+                                <div
+                                    key={section.sectionName}
+                                    class="slds-grid slds-wrap"
+                                >
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                                    >
+                                        <div class="slds-m-vertical_medium">
+                                            <h3
+                                                class="slds-text-heading_small slds-m-bottom_x-small"
+                                            >
+                                                {section.sectionName}
+                                            </h3>
+                                            <div class="slds-grid slds-wrap">
+                                                <template
+                                                    for:each={section.fields}
+                                                    for:item="field"
+                                                >
+                                                    <template
+                                                        if:true={field.picklistValues}
+                                                    >
+                                                        <div
+                                                            key={field.name}
+                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_small"
+                                                        >
+                                                            <lightning-combobox
+                                                                name={field.name}
+                                                                data-id={field.name}
+                                                                label={field.label}
+                                                                options={field.picklistValues}
+                                                                required={field.required}
+                                                                disabled={field.disabled}
+                                                                value={field.value}
+                                                                placeholder={field.placeholder}
+                                                                field-level-help={field.helpText}
+                                                                class="slds-p-around_small slds-text-body_regular"
+                                                            >
+                                                            </lightning-combobox>
+                                                        </div>
+                                                    </template>
+
+                                                    <template
+                                                        if:false={field.picklistValues}
+                                                    >
+                                                        <!--*************************INDIRIZZO DI FATTURAZIONE***************************************-->
+                                                        <template
+                                                            if:true={field.address}
+                                                        >
+                                                            <template
+                                                                if:true={field.isFatturazione}
+                                                            >
+                                                                <template
+                                                                    if:false={coincidenzaIndirizzi}
+                                                                >
+                                                                    <div
+                                                                        key={field.name}
+                                                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+                                                                    >
+                                                                        <lightning-input
+                                                                            type="toggle"
+                                                                            label={labels.foreignAddress}
+                                                                            message-toggle-active={labels.optionYes}
+                                                                            message-toggle-inactive={labels.optionNo}
+                                                                            checked={isForeignAddressCA}
+                                                                            onchange={handleForeignToggleCA}
+                                                                        >
+                                                                        </lightning-input>
+                                                                    </div>
+                                                                    <template
+                                                                        if:false={isForeignAddressCA}
+                                                                        ><div
+                                                                            key={field.name}
+                                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                                                                        >
+                                                                            <lightning-input-address
+                                                                                data-id={field.name}
+                                                                                show-address-lookup
+                                                                                address-label={field.label}
+                                                                                street-label={field.streetLabel}
+                                                                                street={field.streetValue}
+                                                                                city-label={field.cityLabel}
+                                                                                city={field.cityValue}
+                                                                                country={field.countryValue}
+                                                                                country-label={field.countryLabel}
+                                                                                province-label={field.provinceLabel}
+                                                                                province={field.provinceValue}
+                                                                                postal-code-label={field.postalCodeLabel}
+                                                                                postal-code={field.postalCodeValue}
+                                                                                country-lookup-filter={countries}
+                                                                                required
+                                                                            ></lightning-input-address>
+                                                                            <div
+                                                                                class="slds-grid slds-wrap"
+                                                                            >
+                                                                                <template
+                                                                                    for:each={field.extraField}
+                                                                                    for:item="extraField"
+                                                                                    ><div
+                                                                                        key={extraField.name}
+                                                                                        class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                    >
+                                                                                        <lightning-input
+                                                                                            name={extraField.name}
+                                                                                            data-id={extraField.name}
+                                                                                            type={extraField.type}
+                                                                                            label={extraField.label}
+                                                                                            required={extraField.required}
+                                                                                            disabled={extraField.disabled}
+                                                                                            placeholder={extraField.placeholder}
+                                                                                            value={extraField.value}
+                                                                                            field-level-help={extraField.helpText}
+                                                                                            class="slds-text-body_regular"
+                                                                                        >
+                                                                                        </lightning-input>
+                                                                                    </div>
+                                                                                </template>
+                                                                            </div></div
+                                                                    ></template>
+                                                                    <template
+                                                                        if:true={isForeignAddressCA}
+                                                                    >
+                                                                        <div
+                                                                            key={field.name}
+                                                                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                                                                        >
+                                                                            <lightning-input-address
+                                                                                data-id={field.name}
+                                                                                address-label={field.label}
+                                                                                street-label={field.streetLabel}
+                                                                                street={field.streetValue}
+                                                                                city-label={field.cityLabel}
+                                                                                city={field.cityValue}
+                                                                                country={field.countryValue}
+                                                                                country-label={field.countryLabel}
+                                                                                province-label={field.provinceLabel}
+                                                                                province={field.provinceValue}
+                                                                                country-options={getForeignCountryOptions}
+                                                                                province-options={getForeignProvinceOptionsCA}
+                                                                                postal-code-label={field.postalCodeLabel}
+                                                                                postal-code={field.postalCodeValue}
+                                                                                onchange={handleChangeForeignCA}
+                                                                                required
+                                                                            ></lightning-input-address>
+                                                                            <div
+                                                                                class="slds-grid slds-wrap"
+                                                                            >
+                                                                                <template
+                                                                                    for:each={field.extraField}
+                                                                                    for:item="extraField"
+                                                                                    ><div
+                                                                                        key={extraField.name}
+                                                                                        class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-p-horizontal_xx-small"
+                                                                                    >
+                                                                                        <lightning-input
+                                                                                            name={extraField.name}
+                                                                                            data-id={extraField.name}
+                                                                                            type={extraField.type}
+                                                                                            label={extraField.label}
+                                                                                            required={extraField.required}
+                                                                                            disabled={extraField.disabled}
+                                                                                            placeholder={extraField.placeholder}
+                                                                                            value={extraField.value}
+                                                                                            field-level-help={extraField.helpText}
+                                                                                            class="slds-text-body_regular"
+                                                                                        >
+                                                                                        </lightning-input>
+                                                                                    </div>
+                                                                                </template>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                </template>
+                                                                <template
+                                                                    if:true={coincidenzaIndirizzi}
+                                                                    ><div
+                                                                        key={field.name}
+                                                                    >
+                                                                        <span
+                                                                            class="slds-text-body_regular"
+                                                                        >
+                                                                            {coincidenzaMessage}
+                                                                            {indirizzoResidenzaTemp}
+                                                                        </span>
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                        </template>
+                                                        <template
+                                                            if:false={field.address}
+                                                        >
+                                                            <template
+                                                                if:true={field.isCoincidenzaIndirizzi}
+                                                            >
+                                                                <div
+                                                                    key={field.name}
+                                                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small"
+                                                                >
+                                                                    <lightning-input
+                                                                        type="toggle"
+                                                                        label={field.label}
+                                                                        name={field.name}
+                                                                        message-toggle-active={labels.optionYes}
+                                                                        message-toggle-inactive={labels.optionNo}
+                                                                        checked={coincidenzaIndirizzi}
+                                                                        onchange={handleCoincidenzaIndirizzi}
+                                                                    ></lightning-input>
+                                                                </div>
+                                                            </template>
+
+                                                            <template
+                                                                if:false={field.isCoincidenzaIndirizzi}
+                                                                ><div
+                                                                    key={field.name}
+                                                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-p-around_small"
+                                                                >
+                                                                    <!-- Data Richiesta: 20260402 - 20260402_UAT_Contrattualistica_Varie_Revisione.md - Item 8 -->
+                                                                    <lightning-input
+                                                                        name={field.name}
+                                                                        data-id={field.name}
+                                                                        type={field.type}
+                                                                        label={field.label}
+                                                                        required={field.required}
+                                                                        disabled={field.disabled}
+                                                                        placeholder={field.placeholder}
+                                                                        value={field.value}
+                                                                        max-length={field.maxLength}
+                                                                        field-level-help={field.helpText}
+                                                                        class="slds-p-around_small slds-text-body_regular"
+                                                                    >
+                                                                    </lightning-input>
+                                                                </div>
+                                                            </template>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_medium slds-align_absolute-center"
+                        >
+                            <div class="slds-grid slds-wrap">
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                                >
+                                    <lightning-button
+                                        label={labels.backToBpSection}
+                                        variant="neutral"
+                                        onclick={goToBpSection}
+                                    ></lightning-button>
+                                </div>
+                                <div
+                                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                                >
+                                    <lightning-button
+                                        label={labels.createNewCa}
+                                        variant="neutral"
+                                        onclick={createNewCA}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <!--template if:true={showCA}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <c-a-q-p_-p-c_-record-detail-card-lwc
+                                recordinfo={caInfo}
+                            ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                        </div>
+                        <div
+                            class="slds-grid slds-wrap slds-align_absolute-center"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_medium"
+                            >
+                                <lightning-button
+                                    label={labels.createNewCa}
+                                    variant="neutral"
+                                    onclick={handleChangeNewCA}
+                                ></lightning-button>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                            >
+                                <lightning-button
+                                    label={labels.backToBpSection}
+                                    variant="neutral"
+                                    onclick={goToBpSection}
+                                ></lightning-button>
+                            </div>
+                        </div>
+                    </template-->
+                </div></template
+            >
+
+            <template if:false={isContactDrivenFlow}>
+                <div
+                    class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-p-around_small slds-m-top_large"
+                >
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <div class="slds-m-vertical_medium">
+                            <h3
+                                class="slds-text-heading_medium slds-m-bottom_x-small slds-text-align_center"
+                            >
+                                {contactSectionTitle}
+                            </h3>
+                        </div>
+                    </div>
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <c-a-q-p_-p-c_-record-detail-card-lwc
+                            recordinfo={contactInfo}
+                        ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                    </div>
+                </div>
+            </template>
+            </template>
+        </template>
+
+        <template if:true={fullRecapSection}>
+            <div
+                class="slds-grid slds-wrap slds-tabs_card roundedTilesBottom slds-p-around_small"
+            >
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                >
+                    <div class="slds-m-vertical_medium">
+                        <h3
+                            class="slds-text-heading_medium slds-m-bottom_x-small slds-text-align_center"
+                        >
+                            {labels.summaryCreatedData}
+                        </h3>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <c-a-q-p_-p-c_-record-detail-card-lwc
+                            recordinfo={bpInfo}
+                        ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                    </div>
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                    >
+                        <c-a-q-p_-p-c_-record-detail-card-lwc
+                            recordinfo={caInfo}
+                        ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                    </div>
+                    <template if:false={isContactDrivenFlow}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <c-a-q-p_-p-c_-record-detail-card-lwc
+                                recordinfo={contactInfo}
+                            ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                        </div>
+                    </template>
+                    <!--div
+                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_medium slds-align_absolute-center"
+                    >
+                        <lightning-button
+                            label={labels.createNewCa}
+                            variant="neutral"
+                            onclick={handlefullRecap}
+                        ></lightning-button>
+                    </div-->
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_medium slds-align_absolute-center">
+                        <lightning-button
+                            label={labels.backToBpSection}
+                            variant="neutral"
+                            onclick={goToBpSection}
+                            data-testid="create-bp-recap-back-to-bp-button"
+                        ></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+</template>

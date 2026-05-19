@@ -1,0 +1,145 @@
+<template>
+    <!--Page Header-->
+    <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                <lightning-icon icon-name="standard:channel_program_levels" alternative-text={nomeScheda} title={nomeScheda}></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span class="slds-page-header__title slds-truncate"><strong>Stampa PDR</strong></span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <div>Sono stati trovati {numeroRecord} risultati</div>
+                            <!-- <div>{contesto}</div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-combobox 
+                                label="Numero righe mostrate" 
+                                value={rowPerPageRender} 
+                                options={numberOfResultPerPage} 
+                                onchange={handleRowPerPage} 
+                                dropdown-alignment="auto">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--GESTIONE FILTRI-->
+            <div class="slds-p-around_x-small">
+                <lightning-layout>
+                    <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small">
+                        <lightning-combobox 
+                            name="CAfilter" 
+                            label="Conto Contrattuale" 
+                            value={selectedCA} 
+                            placeholder="Conto Contrattuale" 
+                            options={CAOptions} 
+                            onchange={handleCAFilterChange} 
+                            class={CAfilterClass} 
+                            disabled={disableCACombobox}>
+                        </lightning-combobox>
+                        <div class="slds-form-element__help slds-p-top_xx-small slds-text-color_error">{messCANonCompilato}</div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <template if:false={hasPianoRateizzazione}>
+                    <lightning-button label="Cerca" variant="brand" onclick={searchData} disabled={searchDisabledButton}></lightning-button>
+                </template>
+            </div>
+        </div>
+    </article>
+
+    <template if:true={errorMessages}>
+        <div class="slds-text-color_error slds-m-top_small slds-m-bottom_medium">
+            <template for:each={errorMessages} for:item="msg">
+                <p key={msg} class="slds-p-bottom_xx-small">- {msg}</p>
+            </template>
+        </div>
+    </template>
+    <template if:false={isDataFound}>
+        <div class="slds-align_absolute-center slds-p-around_x-small">
+            {noResultsMessage}
+            <template if:true={isDataEmpty}>
+                <lightning-button label="Aggiorna" onclick={handleRefresh} class="slds-m-left_small"></lightning-button>
+            </template>
+        </div>
+    </template>
+    <template if:true={errorMessageFromSrv}>
+        <div class="slds-text-color_error slds-m-top_small slds-m-bottom_medium">
+            <template for:each={errorMessageFromSrv} for:item="msg">
+                <p key={msg} class="slds-p-bottom_xx-small">- {msg}</p>
+            </template>
+        </div>
+    </template>
+    <!--LISTA RISULTATI-->
+    <div class="slds-m-top_medium">
+        <lightning-card>
+            <template if:true={showSpinner}>
+                <div class="spinner-overlay">
+                    <lightning-spinner alternative-text="Caricamento..."></lightning-spinner>
+                </div>
+            </template>
+            <template if:true={isDataFound}>
+                <template if:false={hasPianoRateizzazione}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={dataToDisplay}
+                        columns={columns}
+                        sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        onsort={doSorting}
+                        hide-checkbox-column
+                        onrowaction={handleRowAction}
+                        column-widths-mode="auto">
+                    </lightning-datatable>
+                </template>
+
+                <!-- PAGINAZIONE -->
+                <div class="slds-align_absolute-center paddingPages slds-m-top_medium">
+                    <template if:false={disablePrevious}>
+                        <lightning-button variant="base" label="Indietro" onclick={handlePrevious}></lightning-button>
+                        &nbsp;
+                    </template>
+                    <lightning-formatted-number value={page}></lightning-formatted-number>
+                    &nbsp;/&nbsp;
+                    <lightning-formatted-number value={totalPages}></lightning-formatted-number>
+                    <template if:false={disableNext}>
+                        &nbsp;
+                        <lightning-button variant="base" label="Avanti" onclick={handleNext}></lightning-button>
+                    </template>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+    <!--
+    <template if:true={schedaSintesiFromSrv}>
+        <div class="slds-m-top_small slds-m-bottom_medium slds-box slds-theme_default">
+            <lightning-card title="Scheda Sintesi" class="slds-m-top_small slds-m-bottom_medium">
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-text-color-weak slds-m-top_small slds-m-bottom_medium">
+                        <lightning-formatted-rich-text 
+                            value={formattedSchedaSintesi}
+                            class="slds-rich-text-editor__output">
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </lightning-card>
+        </div>
+    </template>
+    -->
+</template>

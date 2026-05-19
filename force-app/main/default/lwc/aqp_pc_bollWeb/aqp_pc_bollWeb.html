@@ -1,0 +1,765 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 10-28-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <template if:true={isLoading}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div
+                class="slds-spinner_container"
+                style="position: fixed; z-index: 9999999"
+            >
+                <div
+                    role="status"
+                    class="slds-spinner slds-spinner_medium slds-spinner_brand"
+                >
+                    <span class="slds-assistive-text">{labels.h_loading}</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <section
+        class="slds-grid slds-grid_align-spread slds-wrap slds-theme_default"
+        data-testid="bollweb-page"
+    >
+        <div
+            class="slds-size_1-of-1 slds-large-size_12-of-12 slds-p-top_medium slds-p-bottom_medium"
+        >
+            <h1 class="slds-text-heading_large">{labels.h_bollettamail}</h1>
+            <p
+                class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+            >
+                {labels.h_qui_sar_possibile_attivare_o_disattivare_sulle_t}
+            </p>
+
+            <div class="slds-badge slds-theme_info slds-m-top_small">
+                {labels.h_boll_Badge}
+            </div>
+        </div>
+    </section>
+
+    <section class="slds-p-top_medium slds-p-bottom_medium">
+        <article class="slds-card">
+            <div class="slds-card__body slds-card__body_inner" data-testid="bollweb-form">
+                <h3 class="slds-text-heading_small">
+                    {labels.h_attivazione_disattivazione_bollettamail}
+                </h3>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    {labels.h_seleziona_le_forniture_dove_si_vuole_attivare_o_}
+                </p>
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12 slds-p-around_small slds-float_right"
+                    >
+                        &nbsp;
+                    </div>
+
+                    <template if:false={enableDisattivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        ></div>
+                    </template>
+                    <template if:true={enableAttivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    data-testid="bollweb-activate-button"
+                                    label={labels.h_attivazione}
+                                    title={labels.h_attivazione}
+                                    class="slds-m-left_x-small"
+                                    onclick={attivaCanaleBollettaMail}
+                                    stretch
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+
+                    <template if:false={enableAttivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        ></div>
+                    </template>
+
+                    <template if:true={enableDisattivazione}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    data-testid="bollweb-deactivate-button"
+                                    label={labels.h_disattivazione}
+                                    title={labels.h_disattivazione}
+                                    class="slds-m-left_x-small"
+                                    onclick={disattivaCanaleBollettaMail}
+                                    stretch
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+                    <template if:true={showInfoContract}>
+                        <div
+                            class="slds-col_bump-left slds-col slds-align-right slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_2-of-12 slds-p-around_small slds-float_right"
+                        >
+                            <span>
+                                <lightning-button
+                                    variant="brand"
+                                    data-testid="bollweb-change-bp-button"
+                                    label={labels.h_modifica_bp}
+                                    title={labels.h_modifica_bp}
+                                    class="slds-m-left_x-small"
+                                    onclick={changeBP}
+                                    stretch
+                                ></lightning-button>
+                            </span>
+                        </div>
+                    </template>
+                </div>
+                <form class="slds-form slds-form_stacked">
+                    <div
+                        class="slds-grid slds-wrap slds-gutters slds-m-top_small"
+                    >
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                        >
+                            <template if:true={connectedCallbackDone}>
+                                <template if:false={showInfoContract}>
+                                    <c-a-q-p_-p-c_-record-info-card-lwc
+                                        recordinfo={recordList}
+                                        onfooterclicked={handleFooterSelect}
+                                        no-record-found={noRecordFound}
+                                        no-record-message={noRecordMessage}
+                                    ></c-a-q-p_-p-c_-record-info-card-lwc> </template
+                            ></template>
+
+                            <template if:true={showInfoContract}>
+                                <div class="slds-assistive-text" role="status" aria-live="polite">{a11yStatusMessage}</div>
+                                <div
+                                    class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small"
+                                    style="margin-bottom: 0.75rem"
+                                >
+                                    <div class="filters-toggle-wrap">
+                                        <lightning-button
+                                            data-id="filtersToggleButton"
+                                            data-testid="bollweb-filters-toggle-button"
+                                            label={labels.buttonFilterLabel}
+                                            icon-name="utility:filterList"
+                                            icon-position="left"
+                                            class="customborder"
+                                            variant="brand-outline"
+                                            onclick={toggleFilter}
+                                            onkeydown={handleFiltersToggleKeydown}
+                                            aria-expanded={isFilterOpen}
+                                            aria-controls="filters-panel"
+                                        ></lightning-button>
+                                    </div>
+
+                                    <template if:true={isFilterOpen}>
+                                        <div class={cssFilter} id="filters-panel" onkeydown={handleFiltersPanelKeydown} data-testid="bollweb-filters-panel">
+                                            <h3 class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small">
+                                                <span>Filtri</span>
+                                            </h3>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-combobox data-id="statusFilter" data-testid="bollweb-status-filter" label={labels.contractStatus} options={optionsStatus} class="slds-p-around_small" onchange={handleFilterChange}></lightning-combobox>
+                                                </div>
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-input data-id="addressFilter" data-testid="bollweb-address-filter" label={labels.h_indirizzo_fornitura} class="slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                                </div>
+                                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                                                    <lightning-input data-id="contractNumberFilter" data-testid="bollweb-contract-number-filter" label={labels.contractNumber} class="slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                                </div>
+                                            </div>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                                    <lightning-button variant="brand" data-testid="bollweb-search-button" label={labels.labelRicerca} title={labels.labelRicerca} class="slds-m-left_x-small" onclick={searchContracts} stretch></lightning-button>
+                                                    <button type="button" class="reset-filters-link slds-m-left_small" onclick={resetFilters} data-testid="bollweb-reset-filters-button">Reset</button>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <template if:true={showFilteredNoResult}>
+                                    <div class="slds-align_absolute-center slds-p-around_small" data-testid="bollweb-empty-filter-result">
+                                        <p>{labels.filterZeroResult}</p>
+                                    </div>
+                                </template>
+                                <template if:false={showFilteredNoResult}>
+                                    <template if:true={showContractList}>
+                                        <c-a-q-p_-p-c_selectable-card-list
+                                            recordlist-complete={contractList}
+                                            onrecordclicked={handleRecordSelected}
+                                        ></c-a-q-p_-p-c_selectable-card-list>
+                                    </template>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </article>
+    </section>
+    <template if:true={showModalAttivazione}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            data-testid="bollweb-activation-modal"
+        >
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close">
+                    <lightning-icon
+                        variant="inverse"
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text={labels.h_check_alt}
+                        title={labels.h_check_title}
+                        onclick={chiudiModalAttivazione}
+                    ></lightning-icon>
+                    <span class="slds-assistive-text"
+                        >{labels.h_cancel_and_close}</span
+                    >
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-01"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {labels.h_attivazione_bollettamail}
+                    </h1>
+                </div>
+
+                <div class="slds-modal__content slds-p-around_large">
+                    <div class="slds-grid slds-wrap">
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small"
+                        >
+                            <!-- BSN: commentata sezione informativa su richiesta BSN (Revisione Testi 2). Non cancellare. -->
+                            <!--
+                            <article class="slds-card">
+                                <div>
+                                    <h3 class="slds-text-heading_small">
+                                        {labels.h_informativa_sottoscrizione_servizio}
+                                    </h3>
+                                    <p
+                                        class="slds-text-body_small slds-text-color_weak"
+                                    >
+                                        {labels.h_testo_da_definire}
+                                    </p>
+                                    <div
+                                        class="slds-form-element slds-m-top_small slds-m-bottom_xxx-small"
+                                    >
+                                        <div class="slds-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                id="consenso1"
+                                                data-testid="bollweb-consent-checkbox"
+                                                onchange={handleConsenso1Change}
+                                            />
+                                            <label
+                                                class="slds-checkbox__label"
+                                                for="consenso1"
+                                            >
+                                                <span
+                                                    class="slds-checkbox_faux"
+                                                ></span>
+                                                <span
+                                                    class="slds-form-element__label"
+                                                    >{labels.h_ho_preso_visione_dell_informativa}</span
+                                                >
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-section slds-m-bottom_xxx-small section-privacy"
+                                        data-wrap="privacy"
+                                    >
+                                        <h3 class="slds-section__title">
+                                            <button
+                                                class="slds-button noFocusbutton"
+                                                aria-controls="sec-privacy"
+                                                aria-expanded="true"
+                                                data-section="privacy"
+                                                onclick={toggleSection}
+                                                data-testid="bollweb-privacy-accordion-toggle"
+                                            >
+                                                <lightning-button-icon
+                                                    class="toggle-icon noFocusbutton"
+                                                    variant="bare"
+                                                    size="small"
+                                                    alternative-text={labels.h_espandi_comprimi}
+                                                    icon-name={privacyIcon}
+                                                ></lightning-button-icon>
+                                                <span
+                                                    class="slds-truncate slds-p-left_x-small"
+                                                    style="margin-top: 5px"
+                                                    title={labels.h_leggi_l_informativa_completa}
+                                                    >{labels.h_leggi_l_informativa_completa}</span
+                                                >
+                                            </button>
+                                        </h3>
+                                        <div
+                                            class="slds-section__content"
+                                            id="sec-privacy"
+                                        >
+                                            <p
+                                                class="slds-text-color_weak slds-text-body_small slds-m-left_large"
+                                            >
+                                                {labels.h_testo_da_definire}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            -->
+                        </div>
+                        <div class="slds-size_1-of-1 slds-large-size_1-of-1">
+                            <hr style="margin: 5px" />
+                        </div>
+                        <div
+                            class="slds-grid slds-wrap slds-p-around_small slds-col"
+                        >
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_2-of-2"
+                            >
+                                <p
+                                    class="slds-text-body_small slds-text-color_weak"
+                                >
+                                    {labels.h_se_si_modificano_i_dati_di_contatto_bisogner_pro}
+                                </p>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div
+                                    class="slds-form-element slds-m-top_small slds-m-bottom_xxx-small"
+                                >
+                                    <div class="slds-checkbox">
+                                        <input
+                                            type="checkbox"
+                                            checked={enableEmail}
+                                            id="enableEmail"
+                                            data-testid="bollweb-enable-email-checkbox"
+                                            onchange={handleEnableEmailChange}
+                                        />
+                                        <label
+                                            class="slds-checkbox__label"
+                                            for="enableEmail"
+                                        >
+                                            <span
+                                                class="slds-checkbox_faux"
+                                            ></span>
+                                            <span
+                                                class="slds-form-element__label"
+                                                >{labels.h_attiva_notifiche_email}</span
+                                            >
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <template if:true={enableEmail}>
+                                    <span>
+                                        <!-- Data Richiesta: 20260402 - 20260402_UAT_Contrattualistica_Varie_Revisione.md - Item 9 -->
+                                        <!-- Data Richiesta: 20260403 - 20260403_Revisione Testi MyAqp_03042026.md - Item 4 -->
+                                        <lightning-input
+                                            disabled={emailDisabled}
+                                            data-id="email"
+                                            data-testid="bollweb-email-input"
+                                            label={labels.emailPecHelpText}
+                                            field-level-help={labels.emailPecHelpText}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            value={email}
+                                            onchange={changeEmail}
+                                        ></lightning-input>
+                                    </span>
+
+                                    <template
+                                        if:false={emailFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.h_cambia_il_tuo_indirizzo_email}
+                                            variant="brand"
+                                            data-testid="bollweb-change-email-button"
+                                            onclick={changeEmailNumber}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                    </template>
+                                    <template
+                                        if:true={emailFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.h_invia_codice_di_verifica}
+                                            variant="neutral"
+                                            data-testid="bollweb-send-email-otp-button"
+                                            onclick={sendEmailOtp}
+                                            disabled={isOTPEmailBTNDisabled}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                        <template if:true={emailOtpSentMsg}>
+                                            <div
+                                                class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small"
+                                                aria-live="polite"
+                                                data-testid="bollweb-email-otp-sent-message"
+                                            >
+                                                {emailOtpSentMsg}
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:true={emailValidated}>
+                                        <div
+                                            class="slds-text-color_success slds-p-around_small"
+                                            aria-live="polite"
+                                            data-testid="bollweb-email-validated-message"
+                                        >
+                                            <b>{labels.h_email_validata}</b>
+                                        </div>
+                                    </template>
+                                    <template if:true={showEmailOtpSection}>
+                                        <div
+                                            class="slds-p-bottom_small slds-p-right_small slds-p-left_small"
+                                        >
+                                            <div
+                                                class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular"
+                                                data-testid="bollweb-email-otp-section"
+                                            >
+                                                <lightning-input
+                                                    label={labels.h_inserisci_codice_di_verifica_otp}
+                                                    value={emailOtp}
+                                                    class="slds-m-bottom_small"
+                                                    autocomplete="one-time-code"
+                                                    icon-name="utility:key"
+                                                    data-id="otpEmailInput"
+                                                    data-testid="bollweb-email-otp-input"
+                                                    maxlength="5"
+                                                ></lightning-input>
+                                                <template
+                                                    if:true={otpEmailError}
+                                                >
+                                                    <div
+                                                        class="slds-text-color_error slds-m-bottom_x-small"
+                                                        aria-live="assertive"
+                                                        data-testid="bollweb-email-otp-error-message"
+                                                    >
+                                                        {otpEmailError}
+                                                    </div>
+                                                </template>
+                                                <lightning-button
+                                                    label={labels.h_conferma}
+                                                    variant="brand"
+                                                    data-testid="bollweb-confirm-email-otp-button"
+                                                    onclick={verifyEmailOtp}
+                                                ></lightning-button>
+                                                &nbsp;
+                                                <lightning-button
+                                                    label={labels.h_reinvia_otp}
+                                                    variant="brand Outline"
+                                                    data-testid="bollweb-resend-email-otp-button"
+                                                    onclick={reSendEmailOtp}
+                                                ></lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                            <!-- Canale SMS disabilitato finchè SAP non sarà pronto.
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12"
+                            >
+                                <div
+                                    class="slds-form-element slds-m-top_small slds-m-bottom_xxx-small"
+                                >
+                                    <div class="slds-checkbox">
+                                        <input
+                                            type="checkbox"
+                                            id="enablePhone"
+                                            checked={enablePhone}
+                                            onchange={handleEnablePhoneChange}
+                                        />
+                                        <label
+                                            class="slds-checkbox__label"
+                                            for="enablePhone"
+                                        >
+                                            <span
+                                                class="slds-checkbox_faux"
+                                            ></span>
+                                            <span
+                                                class="slds-form-element__label"
+                                                >{labels.h_attiva_notifiche_sms}</span
+                                            >
+                                        </label>
+                                    </div>
+                                </div>
+                                <template if:true={enablePhone}>
+                                    <span>
+                                        <lightning-input
+                                            disabled={phoneDisabled}
+                                            data-id="cellulare"
+                                            label={labels.h_cellulare}
+                                            class="slds-p-around_small slds-text-body_regular"
+                                            value={cellulare}
+                                            onchange={changePhone}
+                                        ></lightning-input>
+                                    </span>
+                                    <template
+                                        if:false={phoneFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.h_cambia_il_numero_di_telefono}
+                                            variant="brand"
+                                            onclick={changePhoneNumber}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                    </template>
+                                    <template
+                                        if:true={phoneFirstSendOtpSection}
+                                    >
+                                        <lightning-button
+                                            label={labels.h_invia_codice_di_verifica}
+                                            variant="neutral"
+                                            onclick={sendPhoneOtp}
+                                            disabled={isOTPPhoneBTNDisabled}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                        <template if:true={phoneOtpSentMsg}>
+                                            <div
+                                                class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small"
+                                                aria-live="polite"
+                                            >
+                                                {phoneOtpSentMsg}
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:true={phoneValidated}>
+                                        <div
+                                            class="slds-text-color_success slds-p-around_small"
+                                            aria-live="polite"
+                                        >
+                                            <b
+                                                >{labels.h_numero_di_tuo_telefono_validato}</b
+                                            >
+                                        </div>
+                                    </template>
+                                    <template if:true={showPhoneOtpSection}>
+                                        <div
+                                            class="slds-p-bottom_small slds-p-right_small slds-p-left_small"
+                                        >
+                                            <div
+                                                class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular"
+                                            >
+                                                <lightning-input
+                                                    label={labels.h_inserisci_codice_di_verifica_otp}
+                                                    value={phoneOtp}
+                                                    class="slds-m-bottom_small"
+                                                    autocomplete="one-time-code"
+                                                    icon-name="utility:key"
+                                                    data-id="otpInput"
+                                                    maxlength="5"
+                                                ></lightning-input>
+                                                <template
+                                                    if:true={otpPhoneError}
+                                                >
+                                                    <div
+                                                        class="slds-text-color_error slds-m-bottom_x-small"
+                                                        aria-live="assertive"
+                                                    >
+                                                        {otpPhoneError}
+                                                    </div>
+                                                </template>
+                                                <lightning-button
+                                                    label={labels.h_conferma}
+                                                    variant="brand"
+                                                    onclick={verifyPhoneOtp}
+                                                ></lightning-button>
+                                                &nbsp;
+                                                <lightning-button
+                                                    label={labels.h_reinvia_otp}
+                                                    variant="brand Outline"
+                                                    onclick={reSendPhoneOtp}
+                                                ></lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_indietro}
+                        variant="neutral"
+                        data-testid="bollweb-activation-back-button"
+                        onclick={chiudiModalAttivazione}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_conferma}
+                        variant="brand"
+                        data-testid="bollweb-activation-confirm-button"
+                        onclick={attivaBolletta}
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+        <template if:true={isLoading}>
+            <div
+                class="slds-backdrop slds-backdrop_open"
+                style="z-index: 9999999"
+                role="presentation"
+            ></div>
+        </template>
+    </template>
+
+    <template if:true={showModalGhostWarning}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-ghost-warning"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            data-testid="bollweb-ghost-warning-modal"
+        >
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close">
+                    <lightning-icon
+                        variant="inverse"
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text={labels.h_check_alt}
+                        title={labels.h_check_title}
+                        onclick={annullaGhostWarning}
+                    ></lightning-icon>
+                    <span class="slds-assistive-text">{labels.h_cancel_and_close}</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-ghost-warning"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {labels.ghostWarningTitle}
+                    </h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_large">
+                    <p class="slds-text-body_regular slds-m-bottom_small">
+                        {labels.ghostWarningText}
+                    </p>
+                    <template if:true={ghostImpactedContractsText}>
+                        <p class="slds-text-body_small slds-text-color_weak">
+                            {labels.ghostWarningImpactedContracts}: {ghostImpactedContractsText}
+                        </p>
+                    </template>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_indietro}
+                        variant="neutral"
+                        data-testid="bollweb-ghost-warning-back-button"
+                        onclick={annullaGhostWarning}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_conferma}
+                        variant="brand"
+                        data-testid="bollweb-ghost-warning-confirm-button"
+                        onclick={confermaGhostWarning}
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <template if:true={showModalDisattivazione}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            data-testid="bollweb-deactivation-modal"
+        >
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close">
+                    <lightning-icon
+                        variant="inverse"
+                        icon-name="utility:close"
+                        size="large"
+                        alternative-text={labels.h_check_alt}
+                        title={labels.h_check_title}
+                        onclick={chiudiModalDisattivazione}
+                    ></lightning-icon>
+                    <span class="slds-assistive-text"
+                        >{labels.h_cancel_and_close}</span
+                    >
+                </button>
+                <div class="slds-modal__header">
+                    <h1
+                        id="modal-heading-02"
+                        class="slds-modal__title slds-hyphenate"
+                        tabindex="-1"
+                    >
+                        {labels.h_disattivazione_bollettamail}
+                    </h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_large">
+                    <div class="slds-grid slds-wrap">
+                        <div
+                            class="slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_8-of-12 slds-p-around_small slds-align_absolute-center"
+                        >
+                            <p
+                                class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small slds-p-right_xx-large"
+                            >
+                                {labels.h_sicuro_di_voler_disattivare_l_bollettamail_sui_c}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_indietro}
+                        variant="neutral"
+                        data-testid="bollweb-deactivation-back-button"
+                        onclick={chiudiModalDisattivazione}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-p-left_medium"
+                        label={labels.h_conferma}
+                        variant="brand"
+                        data-testid="bollweb-deactivation-confirm-button"
+                        onclick={disattivaBolletta}
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+        <template if:true={isLoading}>
+            <div
+                class="slds-backdrop slds-backdrop_open"
+                style="z-index: 9999999"
+                role="presentation"
+            ></div>
+        </template>
+    </template>
+</template>

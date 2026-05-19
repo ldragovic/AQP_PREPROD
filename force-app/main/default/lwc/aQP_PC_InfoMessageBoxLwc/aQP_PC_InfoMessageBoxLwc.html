@@ -1,0 +1,92 @@
+<!--
+  @description       : 
+  @author            : s.piccinelli@almaviva.it
+  @group             : 
+  @last modified on  : 09-23-2025
+  @last modified by  : s.piccinelli@almaviva.it
+-->
+<template>
+    <template if:true={isInfoBanner}>
+        <!--<div class="slds-grid slds-wrap slds-align_absolute-center slds-m-vertical-large">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                <div class="infoBanner neutralBanner" role="alert">
+                    <div class="slds-grid slds-grid_vertical">
+                        
+                        <div class="slds-col slds-align_absolute-center">
+                            <span class="slds-text-heading_medium whiteText">{bannerTitle}</span>
+                        </div>
+                        <div class="slds-col slds-align_absolute-center">
+                            <span class="slds-text-heading_medium whiteText">{bannerMessage}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+        <div class="demo-only" style="height: 6rem; position: relative" data-testid="shared-info-banner-loading">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        <div style="border-color: var(--aqp-triade-1); background-color: var(--aqp-mono-4)" class="slds-card slds-p-around_large slds-text-align_center slds-theme_info slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="shared-info-banner">
+            <!--<div class="slds-col slds-align_absolute-center">
+                <lightning-spinner alternative-text="Caricamento..." size="medium"></lightning-spinner>
+            </div>-->
+            <!--<lightning-icon icon-name="utility:success" size="large" alternative-text="Pagamento completato" class="slds-m-bottom_medium custom-icon-success"></lightning-icon>-->
+            <h1 style="color: white" class="slds-text-heading_medium slds-text-color_success" data-testid="shared-info-banner-title">{bannerTitle}</h1>
+            <p style="color: white" class="slds-m-top_small" data-testid="shared-info-banner-message">{bannerMessage}</p>
+        </div>
+    </template>
+    <template if:true={isErrorBanner}>
+        <div style="border-color: #d76f51; background-color: #fdf0f1" class="slds-card slds-p-around_large slds-text-align_center slds-theme_error slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="shared-error-banner">
+            <lightning-icon icon-name="utility:error" size="large" alternative-text="Pagamento non riuscito" class="slds-m-bottom_medium custom-icon-error"></lightning-icon>
+            <h1 style="color: #b9463c" class="slds-text-heading_medium slds-text-color_error" data-testid="shared-error-banner-title">{bannerTitle}</h1>
+            <p style="color: #b9463c" class="slds-m-top_small" data-testid="shared-error-banner-message">{bannerMessage}</p>
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button variant="neutral" label="Indietro" title="Back" class="slds-m-left_x-small slds-m-top_x-small" onclick={handleprevious} data-testid="shared-error-banner-back-button"></lightning-button>
+                <lightning-button variant="brand" label="Torna alla pagina iniziale" title="Home" class="slds-m-left_x-small slds-m-top_x-small" onclick={gohome} data-testid="shared-error-banner-home-button"></lightning-button>
+            </div>
+        </div>
+    </template>
+    <template if:true={isSuccessBanner}>
+        <!-- WCAG 2.1 4.1.3 (Verifica Contatore): annuncio stato di successo creazione ticket ai lettori di schermo -->
+        <div role="status" aria-live="polite" aria-atomic="true" style="border-color: #227525; background-color: #ecf9ec" class="slds-card slds-p-around_large slds-text-align_center slds-theme_success slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="shared-success-banner">
+            <lightning-icon icon-name="utility:success" size="large" alternative-text="Pagamento completato" class="slds-m-bottom_medium custom-icon-success"></lightning-icon>
+            <h1 style="color: #1a471d" class="slds-text-heading_medium slds-text-color_success" data-testid="shared-success-banner-title">{bannerTitle}</h1>
+            <p style="color: #1a471d" class="slds-m-top_small" data-testid="shared-success-banner-message">{bannerMessage}</p>
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button variant="neutral" label="Torna alla pagina iniziale" title="Home" class="slds-m-left_x-small slds-m-top_x-small" onclick={gohome} data-testid="shared-success-banner-home-button"></lightning-button>
+                <template if:true={showGoToRecordDetail}>
+                    <lightning-button variant="brand" label="Vai al dettaglio del ticket" title="Back" class="slds-m-left_x-small slds-m-top_x-small" onclick={gotorecorddetail} data-testid="shared-success-banner-record-detail-button"></lightning-button>
+                </template>
+            </div>
+        </div>
+    </template>
+    <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 -->
+    <template if:true={isWarningBanner}>
+        <div role="status" aria-live="polite" aria-atomic="true" style="border-color: #f9b74d; background-color: #fff4de" class="slds-card slds-p-around_large slds-text-align_center slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="shared-warning-banner">
+            <lightning-icon icon-name="utility:in_progress" size="large" alternative-text={bannerTitle} class="slds-m-bottom_medium custom-icon-warning"></lightning-icon>
+            <h1 style="color: #7a4e00" class="slds-text-heading_medium" data-testid="shared-warning-banner-title">{bannerTitle}</h1>
+            <p style="color: #7a4e00" class="slds-m-top_small" data-testid="shared-warning-banner-message">{bannerMessage}</p>
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button variant="neutral" label="Torna alla pagina iniziale" title="Home" class="slds-m-left_x-small slds-m-top_x-small" onclick={gohome} data-testid="shared-warning-banner-home-button"></lightning-button>
+                <template if:true={showGoToRecordDetail}>
+                    <lightning-button variant="brand" label="Vai al dettaglio del ticket" title="Back" class="slds-m-left_x-small slds-m-top_x-small" onclick={gotorecorddetail} data-testid="shared-warning-banner-record-detail-button"></lightning-button>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <!--START 20/11/2025 AM - U67-->
+    <template if:true={isInfoBannerMessage}>
+        <div style="border-color: var(--aqp-triade-1); background-color: var(--aqp-mono-4)" class="slds-card slds-p-around_large slds-text-align_center slds-theme_info slds-m-around_medium slds-box slds-box_xx-small slds-theme_alert-texture" data-testid="shared-info-message-banner">
+            <h1 style="color: white" class="slds-text-heading_medium slds-text-color_success" data-testid="shared-info-message-banner-title">{bannerTitle}</h1>
+            <p style="color: white" class="slds-m-top_small" data-testid="shared-info-message-banner-message">{bannerMessage}</p>
+        </div>
+    </template>
+    <!--END 20/11/2025 AM - U67-->
+</template>

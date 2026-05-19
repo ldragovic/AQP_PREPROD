@@ -1,0 +1,276 @@
+<!--
+ - Created by fabriziocitro on 31/07/25.
+ -->
+
+<!-- AQP PC My Aqp Tabs -->
+<template>
+  <div
+    class="slds-border_bottom slds-m-bottom_medium"
+    data-testid="profile-tabs"
+  >
+    <template if:false={isMobileView}>
+      <!-- WCAG 2.1 1.4.10 (Le Mie Forniture): tablist con wrapping per evitare overflow orizzontale a zoom elevato -->
+      <ul
+        class="slds-grid slds-list_horizontal slds-border_bottom slds-align_absolute-center myaqp-tabs-list"
+        role="tablist"
+        onkeydown={handleKeyDown}
+        onfocusin={handleTabListFocusIn}
+        aria-label="Sezioni MyAQP"
+      >
+        <li class="myaqp-tab-item">
+          <button
+            class="slds-button slds-button_reset slds-p-horizontal_large slds-p-vertical_large slds-text-heading_medium tab-button"
+            aria-selected={isMyProfileActive}
+            tabindex="0"
+            role="tab"
+            aria-controls="panel-myProfile"
+            onclick={handleTabChange}
+            data-value="myProfile"
+            data-testid="profile-tab-my-profile"
+          >
+            {labels.myProfile}
+          </button>
+        </li>
+        <li class="myaqp-tab-item">
+          <button
+            class="slds-button slds-button_reset slds-p-horizontal_large slds-p-vertical_large slds-text-heading_small tab-button"
+            aria-selected={isEditPrivacyActive}
+            tabindex="0"
+            role="tab"
+            aria-controls="panel-editPrivacy"
+            onclick={handleTabChange}
+            data-value="editPrivacy"
+            data-testid="profile-tab-privacy"
+          >
+            {labels.privacy}
+          </button>
+        </li>
+        <li class="myaqp-tab-item">
+          <button
+            class="slds-button slds-button_reset slds-p-horizontal_large slds-p-vertical_large slds-text-heading_small tab-button"
+            aria-selected={isFornitureActive}
+            tabindex="0"
+            role="tab"
+            aria-controls="panel-forniture"
+            onclick={handleTabChange}
+            data-value="forniture"
+            data-testid="profile-tab-forniture"
+          >
+            {labels.forniture}
+          </button>
+        </li>
+
+        <li class="myaqp-tab-item">
+          <button
+            class="slds-button slds-button_reset slds-p-horizontal_large slds-p-vertical_large slds-text-heading_small tab-button"
+            aria-selected={isPraticheActive}
+            tabindex="0"
+            role="tab"
+            aria-controls="panel-pratiche"
+            onclick={handleTabChange}
+            data-value="pratiche"
+            data-testid="profile-tab-pratiche"
+          >
+            {labels.myRequests}
+          </button>
+        </li>
+
+        <li class="myaqp-tab-item">
+          <button
+            class="slds-button slds-button_reset slds-p-horizontal_large slds-p-vertical_large slds-text-heading_small tab-button"
+            aria-selected={isDocumentiActive}
+            tabindex="0"
+            role="tab"
+            aria-controls="panel-documenti"
+            onclick={handleTabChange}
+            data-value="documenti"
+            data-testid="profile-tab-documenti"
+          >
+            {labels.documents}
+          </button>
+        </li>
+      </ul>
+    </template>
+
+    <template if:true={isMobileView}>
+      <!-- WCAG 2.1 1.4.10 (Le Mie Forniture): su mobile la navigazione sezione diventa menu compatto per ridurre spazio occupato -->
+      <!-- WCAG 2.1 2.4.3 (Le Mie Forniture): menu tastierabile con ordine focus coerente -->
+      <div class="mobile-tab-nav" onfocusout={handleMobileMenuFocusOut}>
+        <button
+          type="button"
+          class="mobile-tab-trigger"
+          aria-haspopup="true"
+          aria-expanded={mobileMenuExpanded}
+          onclick={toggleMobileMenu}
+          data-testid="profile-mobile-tab-trigger"
+        >
+          <span class="mobile-tab-trigger-label">{currentTabLabel}</span>
+          <lightning-icon
+            icon-name={mobileMenuIcon}
+            size="x-small"
+            alternative-text=""
+            title=""
+          ></lightning-icon>
+        </button>
+
+        <template if:true={isMobileMenuOpen}>
+          <ul
+            class="mobile-tab-menu"
+            role="menu"
+            onkeydown={handleMobileMenuKeyDown}
+          >
+            <template for:each={tabOptions} for:item="option">
+              <li key={option.value} role="none">
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={option.isActive}
+                  class={option.cssClass}
+                  data-value={option.value}
+                  onclick={handleMobileTabSelect}
+                >
+                  {option.label}
+                </button>
+              </li>
+            </template>
+          </ul>
+        </template>
+      </div>
+    </template>
+  </div>
+  <main id="main-content" tabindex="-1">
+    <template if:true={isMyProfileActive}>
+      <h1 class="slds-assistive-text">{labels.myProfile}</h1>
+      <!-- <c-aqp-pc-il-mio-profilo></c-aqp-pc-il-mio-profilo> -->
+
+      <div
+        class="slds-theme_default slds-m-top_medium myProfile"
+        role="tabpanel"
+        id="panel-myProfile"
+        tabindex="-1"
+        data-testid="profile-tabpanel-my-profile"
+      >
+        <c-aqp-pc-modifica-dati-anagrafici
+          personal-data={personalData}
+          onpersonalupdated={handlePersonalDataUpdated}
+        ></c-aqp-pc-modifica-dati-anagrafici>
+      </div>
+
+      <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 17 -->
+      <section class="slds-theme_default slds-m-top_medium profile-edit-shell">
+        <div class="slds-tabs_card roundedCardTop profile-edit-summary">
+          <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_9-of-12">
+              <h2 class="slds-text-heading_medium">{labels.email}</h2>
+              <p class="slds-text-body_small slds-text-color_weak">
+                {labels.updateEmail}
+              </p>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-large-size_3-of-12 slds-text-align_right"
+            >
+              <button
+                class="slds-button slds-button_neutral profile-edit-toggle"
+                onclick={toggleEmailEditor}
+                data-testid="profile-email-toggle-button"
+              >
+                {emailActionLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+        <template if:true={isEmailEditorOpen}>
+          <c-aqp-pc-modifica-email
+            compact-mode
+            email-data={emailData}
+            onemailupdated={handleEmailUpdated}
+          ></c-aqp-pc-modifica-email>
+        </template>
+      </section>
+
+      <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 17 -->
+      <section class="slds-theme_default slds-m-top_medium profile-edit-shell">
+        <div class="slds-tabs_card roundedCardTop profile-edit-summary">
+          <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_9-of-12">
+              <h2 class="slds-text-heading_medium">{labels.changePassword}</h2>
+              <p class="slds-text-body_small slds-text-color_weak">
+                {labels.changePasswordDesc}
+              </p>
+            </div>
+            <div
+              class="slds-col slds-size_1-of-1 slds-large-size_3-of-12 slds-text-align_right"
+            >
+              <button
+                class="slds-button slds-button_neutral profile-edit-toggle"
+                onclick={togglePasswordEditor}
+                data-testid="profile-password-toggle-button"
+              >
+                {passwordActionLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+        <template if:true={isPasswordEditorOpen}>
+          <c-aqp-pc-modifica-password compact-mode></c-aqp-pc-modifica-password>
+        </template>
+      </section>
+
+      <div class="slds-theme_default slds-m-top_medium">
+        <c-aqp-pc-cancella-profilo></c-aqp-pc-cancella-profilo>
+      </div>
+    </template>
+    <template if:true={isEditPrivacyActive}>
+      <div
+        class="editPrivacy"
+        role="tabpanel"
+        id="panel-editPrivacy"
+        tabindex="-1"
+        data-testid="profile-tabpanel-privacy"
+      >
+        <c-aqp-pc-privacy-e-consensi
+          privacy-data={privacyData}
+          onprivacyupdated={handlePrivacyUpdated}
+        ></c-aqp-pc-privacy-e-consensi>
+      </div>
+    </template>
+    <template if:true={isFornitureActive}>
+      <div
+        class="forniture"
+        role="tabpanel"
+        id="panel-forniture"
+        tabindex="-1"
+        data-testid="profile-tabpanel-forniture"
+      >
+        <c-a-q-p_-p-c_-forniture-list-lwc></c-a-q-p_-p-c_-forniture-list-lwc>
+      </div>
+    </template>
+    <template if:true={isPraticheActive}>
+      <div
+        class="pratiche"
+        role="tabpanel"
+        id="panel-pratiche"
+        tabindex="-1"
+        data-testid="profile-tabpanel-pratiche"
+      >
+        <c-a-q-p_-p-c_-record-tiles-cmp></c-a-q-p_-p-c_-record-tiles-cmp>
+      </div>
+    </template>
+    <template if:true={isDocumentiActive}>
+      <div
+        class="documenti"
+        role="tabpanel"
+        id="panel-documenti"
+        tabindex="-1"
+        data-testid="profile-tabpanel-documenti"
+      >
+        <c-a-q-p-_-p-c-_-documenti
+          doc-data={docData}
+          pick-data={pickData}
+          ondocumentupdated={handleDocumentUpdated}
+          onpicklistupdated={handlePicklistUpdated}
+        ></c-a-q-p-_-p-c-_-documenti>
+      </div>
+    </template>
+  </main>
+</template>

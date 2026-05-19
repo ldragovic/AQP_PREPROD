@@ -1,0 +1,249 @@
+<template>
+  <div class="slds-assistive-text" role="status" aria-live="polite">
+    {a11yStatusMessage}
+  </div>
+  <template if:true={isLoadingDocument}>
+    <lightning-spinner
+      alternative-text={labels.alt_loading}
+      size="medium"
+      data-testid="profile-documents-loading"
+    ></lightning-spinner>
+  </template>
+  <div
+    class="slds-tabs_card roundedCardTop"
+    data-testid="profile-documents-page"
+  >
+    <header class="slds-media slds-media_center">
+      <div class="slds-media__figure">
+        <!-- WCAG 2.1 1.1.1 (Documenti): icona utente resa decorativa con testo alternativo vuoto -->
+        <span class="slds-icon_container slds-icon-standard-user">
+          <lightning-icon
+            icon-name="standard:user"
+            size="medium"
+            alternative-text=""
+          ></lightning-icon>
+        </span>
+      </div>
+      <div class="slds-media__body">
+        <h2
+          class="slds-text-heading_medium slds-m-bottom_xx-small"
+          data-testid="profile-documents-title"
+        >
+          {labels.title}
+        </h2>
+        <p class="slds-text-body_small slds-text-color_weak">{labels.intro}</p>
+      </div>
+    </header>
+  </div>
+  <div class="slds-tabs_card roundedCardBottom" id="mainContent" tabindex="-1">
+    <!-- Upload File -->
+    <div class="slds-m-top_large">
+      <h3 class="slds-text-title_caps slds-m-bottom_small">
+        {labels.section_copydoc}
+      </h3>
+      <!--
+            <template if:true={fileName}>
+                <p class="slds-text-body_small slds-m-bottom_small"> {labels.msg_selected_prefix} {fileName}
+                </p> 
+            </template>
+            -->
+
+      <lightning-input
+        type="file"
+        label={labels.input_select_document}
+        accept=".pdf,.docx,.jpg,.jpeg,.png"
+        onchange={handleFileSelected}
+        disabled={isDocReadOnly}
+        data-testid="profile-documents-upload-input"
+      >
+      </lightning-input>
+
+      <template lwc:if={fileName}>
+        <template lwc:if={selectedFile}>
+          <div
+            class="slds-m-top_small"
+            aria-live="assertive"
+            data-testid="profile-documents-selected-file-message"
+          >
+            {labels.msg_selected_prefix} {fileName}
+            <p class="slds-text-body_small slds-text-color_weak">
+              {labels.msg_complete_and_save}
+            </p>
+          </div>
+        </template>
+        <template lwc:elseif={hasPersistedDocument}>
+          <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 16 -->
+          <div
+            class="uploaded-document-banner slds-m-top_small slds-m-bottom_small"
+            aria-live="polite"
+            data-testid="profile-documents-uploaded-file-message"
+          >
+            <div class="uploaded-document-banner__header">
+              <lightning-icon
+                icon-name="utility:success"
+                size="x-small"
+                alternative-text=""
+                class="uploaded-document-banner__icon"
+              ></lightning-icon>
+              <strong>{labels.msg_uploaded_prefix}</strong>
+            </div>
+            <a
+              href="javascript:void(0)"
+              class="file-link uploaded-document-banner__link"
+              data-document-id={documentId}
+              onclick={handleDownloadDocument}
+              >{fileName}</a
+            >
+          </div>
+        </template>
+      </template>
+      <template lwc:else>
+        <div
+          class="slds-text-color_error slds-m-top_small"
+          aria-live="assertive"
+          data-testid="profile-documents-empty-state"
+        >
+          {labels.msg_no_id_uploaded}
+        </div>
+      </template>
+
+      <!--
+            <lightning-file-upload
+                label="Seleziona Documento"
+                accept=".pdf,.docx,.jpg,.jpeg,.png"
+                onuploadfinished={handleFileSelected}
+                multiple>
+            </lightning-file-upload>
+            -->
+    </div>
+
+    <form
+      class="slds-grid slds-wrap slds-gutters_medium"
+      onsubmit={preventSubmit}
+    >
+      <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+        <!-- <lightning-input class="slds-m-bottom_small" type="text" label="Tipo" value={tipoDoc} onchange={handleTipoChange} autocomplete="given-name" placeholder="" icon-name="standard:visitor" required="true"></lightning-input> -->
+        <!-- Data Richiesta: 20260413 - 20260413_Dettaglio_ISSUE_13042026.md - Item 80 -->
+        <lightning-combobox
+          name="tipoDoc"
+          label={labels.field_tipo_documento}
+          value={tipoDoc}
+          placeholder={labels.ph_tipo_documento}
+          options={tipoDocOptions}
+          onchange={handleTipoChange}
+          disabled={isDocReadOnly}
+          data-testid="profile-documents-type-input"
+        >
+        </lightning-combobox>
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+        <lightning-input
+          class="slds-m-bottom_small"
+          type="text"
+          label={labels.field_numero}
+          value={numeroDoc}
+          onchange={handleNumeroChange}
+          autocomplete="family-name"
+          placeholder=""
+          icon-name="custom:custom53"
+          required="true"
+          disabled={isDocReadOnly}
+          data-testid="profile-documents-number-input"
+        ></lightning-input>
+      </div>
+      <div
+        class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 my-custom-input"
+      >
+        <!-- <lightning-input class="slds-m-bottom_small" type="text" label="Data Rilascio" value={rilascioDoc} onchange={handleRilascioChange} autocomplete="given-name" placeholder="" icon-name="standard:visitor" required="true"></lightning-input> -->
+        <lightning-input
+          type="date"
+          label={labels.field_data_rilascio}
+          value={rilascioDoc}
+          onchange={handleRilascioChange}
+          required
+          disabled={isDocReadOnly}
+          data-testid="profile-documents-issue-date-input"
+        >
+        </lightning-input>
+      </div>
+      <div
+        class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 my-custom-input"
+      >
+        <!-- <lightning-input class="slds-m-bottom_small" type="text" label="Data Scadenza" value={scadenzaDoc} onchange={handleScadenzaChange} autocomplete="family-name" placeholder="" icon-name="custom:custom53" required="true"></lightning-input> -->
+        <lightning-input
+          type="date"
+          label={labels.field_data_scadenza}
+          value={scadenzaDoc}
+          onchange={handleScadenzaChange}
+          required
+          disabled={isDocReadOnly}
+          data-testid="profile-documents-expiry-date-input"
+        >
+        </lightning-input>
+      </div>
+      <div class="slds-col slds-size_1-of-1">
+        <lightning-input
+          class="slds-m-bottom_small"
+          type="text"
+          label={labels.field_autorita_rilasciante}
+          value={rilascianteDoc}
+          onchange={handleRilascianteChange}
+          placeholder=""
+          icon-name="standard:visitor"
+          required="true"
+          disabled={isDocReadOnly}
+          data-testid="profile-documents-issuer-input"
+        ></lightning-input>
+      </div>
+    </form>
+
+    <div
+      class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+    >
+      <template if:true={successDocMessage}>
+        <div
+          class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+          aria-live="polite"
+          data-testid="profile-documents-success-message"
+        >
+          {successDocMessage}
+        </div>
+      </template>
+      <template if:true={docError}>
+        <div
+          class="slds-text-color_error slds-m-top_small"
+          aria-live="assertive"
+          data-testid="profile-documents-error-message"
+        >
+          {docError}
+        </div>
+      </template>
+    </div>
+    <!-- Data Richiesta: 20260413 - 20260413_Dettaglio_ISSUE_13042026.md - Item 80 -->
+    <div class="slds-text-align_right slds-m-top_medium">
+      <!-- WCAG 2.1 1.4.3 (Documenti): contrasto testo/sfondo garantito anche sullo stato disabled -->
+      <!-- WCAG 2.1 1.4.11 (Documenti): contrasto non testuale del controllo mantenuto in stato disabled -->
+      <template if:true={isDocReadOnly}>
+        <button
+          class="slds-button slds-button_neutral slds-m-right_x-small"
+          type="button"
+          onclick={handleEnableEdit}
+          data-testid="profile-documents-edit-button"
+        >
+          {labels.btn_edit}
+        </button>
+      </template>
+      <template if:false={isDocReadOnly}>
+        <button
+          class="slds-button slds-button_brand slds-m-right_x-small save-button custom-save"
+          type="submit"
+          onclick={handleSave}
+          disabled={isSaveDisabled}
+          data-testid="profile-documents-save-button"
+        >
+          {labels.btn_save}
+        </button>
+      </template>
+    </div>
+  </div>
+</template>

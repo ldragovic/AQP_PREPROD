@@ -1,0 +1,69 @@
+<template>
+    <section class="bg" style={bgStyle} role="region" aria-label="Manutenzione MyAQP">
+        <div class="overlay">
+            <div class="card">
+                <img class="logo" src={logoUrl} alt="AQP" />
+                <h1 class="title">Sito in manutenzione</h1>
+
+                <p class="subtitle">
+                    Stiamo effettuando attività di manutenzione per migliorare il servizio.
+                </p>
+
+                <template lwc:if={hasTargetDate}>
+                    <p class="when">
+                        Tornerà disponibile a partire da:
+                        <span class="whenStrong">{humanDate}</span>
+                    </p>
+
+                    <template lwc:if={isFuture}>
+                        <div class="countdown" aria-live="polite">
+                            <div class="cdItem">
+                                <div class="cdNum">{cdDays}</div>
+                                <div class="cdLabel">giorni</div>
+                            </div>
+
+                            <div class="cdSep">:</div>
+
+                            <div class="cdItem">
+                                <div class="cdNum">{cdHours}</div>
+                                <div class="cdLabel">ore</div>
+                            </div>
+
+                            <div class="cdSep">:</div>
+
+                            <div class="cdItem">
+                                <div class="cdNum">{cdMinutes}</div>
+                                <div class="cdLabel">min</div>
+                            </div>
+
+                            <div class="cdSep">:</div>
+
+                            <div class="cdItem">
+                                <div class="cdNum">{cdSeconds}</div>
+                                <div class="cdLabel">sec</div>
+                            </div>
+                        </div>
+
+                        <p class="hint">
+                            Grazie per la pazienza. Riprovare più tardi.
+                        </p>
+                    </template>
+
+                    <template lwc:else>
+                        <p class="hint">
+                            La manutenzione dovrebbe essere terminata. Se continui a vedere questa pagina,
+                            prova a ricaricare.
+                        </p>
+                    </template>
+                </template>
+
+                <template lwc:else>
+                    <p class="error">
+                        Data di ripristino non configurata o non valida (Custom Label:
+                        AQP_PC_Maintenance_Datetime_End).
+                    </p>
+                </template>
+            </div>
+        </div>
+    </section>
+</template>

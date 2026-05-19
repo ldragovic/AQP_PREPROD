@@ -1,0 +1,55 @@
+/**
+ * Created by fabriziocitro on 08/07/25.
+ */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  position: relative;
+}
+
+.login-button {
+  background-color: #00619c;
+  color: white;
+  border: none;
+  padding: 0.4rem 3rem;
+  font-size: 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  min-width: 240px;
+  text-align: center;
+}
+
+.login-button:hover {
+  background-color: #005a8c;
+}
+
+/* iframe recaptcha posizionato sotto il bottone, leggermente spostato a destra */
+.recaptcha-frame {
+  margin-top: 2rem;
+  align-self: flex-end;
+  width: 320px;
+  height: 75px;
+  border: none;
+  background-color: transparent;
+  position: fixed;
+  bottom: 72px;
+  right: 0px;
+  width: 300px;
+  height: 200px;
+  z-index: 1000;
+  border-width: initial;
+  border-style: none;
+  border-color: initial;
+  border-image: initial;
+  pointer-events: none;
+}
+
+.message{
+    color: #d9534f;
+    font-size: 0.95rem;
+    font-weight: 500;
+}

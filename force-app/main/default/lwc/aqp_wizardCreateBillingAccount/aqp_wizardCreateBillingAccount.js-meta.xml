@@ -38,6 +38,13 @@
         type="String"
         label="Json dell'oggeto account popolato con i valori del form"
       />
+
+      <property
+        name="caseId"
+        type="String"
+        label="Case Id"
+        role="inputOnly"
+      />
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

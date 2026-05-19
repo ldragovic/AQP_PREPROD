@@ -1,0 +1,131 @@
+.toggle-icon {
+  vertical-align: middle;
+}
+
+.noFocusbutton:focus:not(:focus-visible) {
+  outline: 0px !important;
+  border: 0px !important;
+  box-shadow: none !important;
+}
+
+:host {
+  z-index: 9999;
+  /* WCAG 2.1 2.4.7 (PrivacyEConsensi): rinforzo indicatore focus per controlli nativi e SLDS */
+  --slds-c-button-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+  /* Bottoni disabilitati uniformati: testo bianco su sfondo #4d4d4d */
+  --slds-c-button-color-background-disabled: #ecebea;
+  --slds-c-button-color-border-disabled: #4d4d4d;
+  --slds-c-button-text-color-disabled: #222222;
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --slds-c-button-neutral-color-background-disabled: #ecebea;
+  --slds-c-button-neutral-color-border-disabled: #4d4d4d;
+  --slds-c-button-neutral-text-color-disabled: #222222;
+  --slds-c-button-neutral-disabled-color-background: #ecebea;
+  --slds-c-button-neutral-disabled-color-border: #4d4d4d;
+  --slds-c-button-neutral-disabled-text-color: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+  --slds-c-checkbox-toggle-shadow-focus: 0 0 0 3px rgba(3, 45, 96, 0.28);
+  /* WCAG 2.1 1.4.11 (PrivacyEConsensi): miglioramento contrasto toggle on/off */
+  --slds-c-checkbox-toggle-color-background: #5c5f66;
+  --slds-c-checkbox-toggle-color-border: #4d4d4d;
+  --slds-c-checkbox-toggle-color-background-checked: #005fb2;
+  --slds-c-checkbox-toggle-color-border-checked: #004a8f;
+}
+
+.slds-modal__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Scuro e centrato */
+.slds-modal__content {
+  text-align: center;
+}
+
+/* Regolare l'opacità dello sfondo */
+.slds-backdrop_open {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.section-privacy .slds-button:focus-visible,
+:host lightning-button:focus-visible,
+:host lightning-button-icon:focus-visible {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.1 1.4.3 (PrivacyEConsensi): sottotitolo card top allineato al contrasto di RecordTiles */
+.roundedCardTop .slds-text-color_weak {
+  color: #222222 !important;
+}
+
+/* WCAG 2.1 1.4.3 (PrivacyEConsensi): rinforzo contrasto testi secondari e titoli card */
+.roundedCardBottom .slds-text-color_weak {
+  color: #222222 !important;
+}
+
+.roundedCardBottom .slds-text-title_caps {
+  color: #222222;
+}
+
+/* WCAG 2.1 2.4.7 (PrivacyEConsensi): focus ben visibile su elementi interattivi della form */
+.roundedCardBottom a:focus-visible,
+.roundedCardBottom button:focus-visible,
+.roundedCardBottom [role="button"]:focus-visible {
+  outline: 3px solid #032d60;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.1 2.4.7 (PrivacyEConsensi): focus molto evidente sui toggle solo in navigazione tastiera */
+:host(.keyboard-nav) .roundedCardBottom lightning-input:focus-within {
+  outline: 4px solid #005fb2;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 6px rgba(0, 95, 178, 0.3);
+}
+
+/* WCAG 2.1 1.4.3/1.4.11 (PrivacyEConsensi): toggle non modificabile con contrasto esplicito in stato disabled. */
+.disabled-privacy-toggle {
+  --slds-c-checkbox-toggle-color-background-disabled: #4d4d4d;
+  --slds-c-checkbox-toggle-color-border-disabled: #4d4d4d;
+  --slds-c-checkbox-toggle-color-background-checked-disabled: #4d4d4d;
+  --slds-c-checkbox-toggle-color-border-checked-disabled: #4d4d4d;
+  --slds-c-checkbox-toggle-text-color: #ffffff;
+  --slds-c-checkbox-toggle-text-color-disabled: #ffffff;
+}
+
+/* WCAG 2.1 1.4.3 (PrivacyEConsensi): bottone disabilitato leggibile e coerente. */
+.disabled-action-button {
+  --slds-c-button-brand-disabled-color-background: #ecebea;
+  --slds-c-button-brand-disabled-color-border: #4d4d4d;
+  --slds-c-button-brand-disabled-text-color: #222222;
+  --slds-c-button-brand-color-background-disabled: #ecebea;
+  --slds-c-button-brand-color-border-disabled: #4d4d4d;
+  --slds-c-button-brand-text-color-disabled: #222222;
+  --sds-c-button-brand-disabled-color-background: #ecebea;
+  --sds-c-button-brand-disabled-color-border: #4d4d4d;
+  --sds-c-button-brand-disabled-text-color: #222222;
+  --sds-c-button-brand-color-background-disabled: #ecebea;
+  --sds-c-button-brand-color-border-disabled: #4d4d4d;
+  --sds-c-button-brand-text-color-disabled: #222222;
+}
+
+.custom-save:disabled,
+.custom-save[disabled] {
+  background-color: #ecebea !important;
+  border-color: #4d4d4d !important;
+  color: #222222 !important;
+  opacity: 1;
+}

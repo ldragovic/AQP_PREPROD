@@ -1,0 +1,565 @@
+/**
+ * Custom Header - versione ottimizzata per gestione JS/LWC
+ */
+
+/* --- Stili comuni al Custom Header --- */
+.custom-header {
+  background-color: rgb(20, 46, 72);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.skip-link-header {
+  position: fixed;
+  left: -9999px;
+  top: 0.75rem;
+  display: inline-block;
+  background: #ffffff !important;
+  color: #0a2a46 !important;
+  border: 2px solid #0a2a46 !important;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-family: Arial, sans-serif;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+  box-sizing: border-box;
+  z-index: 2147483647;
+  text-shadow: none;
+  mix-blend-mode: normal;
+  isolation: isolate;
+}
+
+.skip-link-header:focus,
+.skip-link-header:focus-visible {
+  left: 1rem;
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 1), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+/* --- Desktop/Tablet Header --- */
+.desktop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  height: 100px;
+}
+.desktop-header .header-left {
+  display: flex;
+  flex-direction: column;
+}
+.desktop-header .bottom-row {
+  display: flex;
+  align-items: center;
+}
+.desktop-header .logo-link {
+  margin-right: 20px;
+}
+.desktop-header .logo {
+  height: 50px;
+  width: auto;
+}
+.desktop-header .nav-links a {
+  margin-right: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.desktop-header .nav-links a:hover {
+  color: #add8e6;
+}
+.desktop-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.desktop-header .search-container {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+.desktop-header button.search-icon {
+  cursor: pointer;
+  margin-right: 10px;
+  transition: fill 0.3s;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.desktop-header .icon-search {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+.desktop-header button.search-icon:hover .icon-search {
+  fill: #add8e6;
+}
+.desktop-header .search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
+  background-color: #fff;
+  color: #000;
+}
+.desktop-header .search-input.open {
+  width: 150px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+.desktop-header .user-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s;
+  outline: none;
+}
+
+.user-menu-trigger {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+
+.desktop-header .user-menu-trigger:hover,
+.desktop-header .user-menu-trigger:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.desktop-header .user-menu:hover .user-name,
+.desktop-header .user-menu:focus .user-name {
+  color: #add8e6;
+}
+
+.custom-header a:focus-visible,
+.custom-header button:focus-visible,
+.custom-header [role="button"]:focus-visible {
+  outline: 3px solid #add8e6;
+  outline-offset: 2px;
+}
+.desktop-header .user-name {
+  font-size: 18px;
+  margin-right: 5px;
+  white-space: nowrap;
+}
+.desktop-header .icon-caret {
+  width: 10px;
+  height: 10px;
+  fill: #fff;
+}
+.custom-user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  color: rgb(20, 46, 72);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  min-width: 220px;
+  margin-top: 6px;
+  z-index: 1001;
+}
+
+.custom-language-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  color: rgb(20, 46, 72);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  min-width: 76px;
+  margin-top: 6px;
+  z-index: 1001;
+}
+
+.slds-dropdown__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.slds-dropdown__item a,
+.slds-dropdown__item button {
+  display: block; /* blocco per gestire padding e testo */
+  position: relative; /* per posizionare icona assoluta */
+  width: 100%;
+  /*padding-left: 28px; /* spazio per icona */
+  padding-top: 12px;
+  padding-bottom: 12px;
+  color: rgb(20, 46, 72);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center; /* centra testo */
+  line-height: 1; /* riduce gap verticale testo */
+  background: none;
+  border: none;
+}
+
+/* Icona posizionata a sinistra e verticalmente centrata */
+.slds-dropdown__item a lightning-icon,
+.slds-dropdown__item button lightning-icon {
+  position: absolute;
+  left: 8px; /* distanza dal bordo sinistro */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.slds-dropdown__item a:hover,
+.slds-dropdown__item button:hover,
+.slds-dropdown__item a:focus,
+.slds-dropdown__item button:focus {
+  background-color: #f3f6fb;
+  color: #0d2a51;
+  outline: none;
+}
+.slds-icon_container {
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slds-text-body_small {
+  font-size: 12px;
+  margin-top: 2px;
+  color: #6b7a8a;
+}
+
+/* --- Mobile Header --- */
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  height: 100px;
+  position: relative;
+  background-color: rgb(20, 46, 72);
+  color: #fff;
+}
+.mobile-left,
+.mobile-center,
+.mobile-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-left {
+  justify-content: flex-start;
+}
+.mobile-right {
+  justify-content: flex-end;
+}
+.logo-home-wrapper-mobile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mobile-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mobile-login-trigger {
+  min-height: 32px;
+}
+.mobile-language-icon {
+  --slds-c-icon-color-foreground-default: #ffffff;
+  --slds-c-icon-color-foreground: #ffffff;
+  --sds-c-icon-color-foreground-default: #ffffff;
+  --sds-c-icon-color-foreground: #ffffff;
+  --lwc-colorTextIconDefault: #ffffff;
+  --lwc-colorTextIconInverse: #ffffff;
+  color: #ffffff;
+}
+.small-logo {
+  height: 30px;
+  width: auto;
+  cursor: pointer;
+}
+button.search-icon {
+  margin-right: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 30px !important;
+}
+.mobile-header .search-input {
+  width: 120px;
+  opacity: 1;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #000;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
+}
+.custom-user-dropdown-mobile {
+  position: absolute;
+  top: 100px; /* altezza header mobile */
+  right: 10px;
+  background-color: #fff;
+  color: rgb(20, 46, 72);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 170px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.custom-user-dropdown-mobile .slds-dropdown__item a {
+  position: relative; /* per posizionare icona */
+  padding-left: 28px; /* spazio per icona */
+  text-align: center; /* centro testo */
+  display: block; /* più semplice del flex */
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Icona mobile posizionata a sinistra */
+.custom-user-dropdown-mobile .slds-dropdown__item a lightning-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.custom-user-dropdown-mobile .slds-dropdown__item a:hover {
+  background-color: #f2f2f2;
+  color: #000;
+}
+.user-menu-mobile {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-menu-mobile:hover,
+.user-menu-mobile:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.user-initials {
+  background-color: #fff;
+  color: rgb(20, 46, 72);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  user-select: none;
+}
+
+/* --- User menu mobile (full width section) --- */
+.mobile-user-fullmenu {
+  background: #fff;
+  color: rgb(20, 46, 72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 0;
+  z-index: 1001;
+  position: relative;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.menu-header-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.mobile-user-fullmenu .user-fullname {
+  font-size: 16px;
+  font-weight: bold;
+  color: rgb(20, 46, 72);
+}
+
+.mobile-user-fullmenu .slds-text-title {
+  font-size: 13px;
+  color: #6b7a8a;
+}
+
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 15px 20px;
+}
+
+.mobile-menu-link {
+  padding: 14px 0;
+  color: rgb(20, 46, 72);
+  text-decoration: none;
+  border-bottom: 1px solid #f3f6fb;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.mobile-menu-link:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link:active {
+  background: #f3f6fb;
+  color: #0d2a51;
+  text-decoration: none;
+}
+
+/* --- Icona utente visibile (colorata) sia desktop che mobile --- */
+.colored-user-icon lightning-primitive-icon,
+.colored-user-icon svg {
+  fill: #1a60bf !important; /* blu brand o altro colore visibile */
+  color: #1a60bf !important;
+}
+
+.clickable-text:focus {
+  outline: 2px solid #0070d2; /* blu Salesforce */
+  outline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Wrapper logo + home */
+.logo-home-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* spazio tra logo e icona */
+}
+
+/* Link icona home */
+.home-link {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.desktop-header .home-link {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 3.25rem;
+  text-decoration: none;
+}
+
+.desktop-header .home-label {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.homeIcon {
+  --slds-c-icon-color-foreground-default: #ffffff;
+  --slds-c-icon-color-foreground: #ffffff;
+  --sds-c-icon-color-foreground-default: #ffffff;
+  --sds-c-icon-color-foreground: #ffffff;
+
+  --lwc-colorTextIconDefault: #ffffff;
+  --lwc-colorTextIconInverse: #ffffff;
+
+  color: #ffffff;
+}
+
+.home-link:hover .homeIcon,
+.home-link:focus .homeIcon {
+  --slds-c-icon-color-foreground-default: #add8e6;
+  --slds-c-icon-color-foreground: #add8e6;
+  --sds-c-icon-color-foreground-default: #add8e6;
+  --sds-c-icon-color-foreground: #add8e6;
+  --lwc-colorTextIconDefault: #add8e6;
+  --lwc-colorTextIconInverse: #add8e6;
+  color: #add8e6;
+}
+
+.desktop-header .home-link:hover .home-label,
+.desktop-header .home-link:focus .home-label,
+.desktop-header .home-link:focus-visible .home-label {
+  color: #add8e6;
+}
+
+@media (max-width: 1100px) {
+  /* WCAG 2.1 1.4.10 (Home): evita overflow orizzontale dell'header con zoom elevato */
+  .desktop-header {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .desktop-header .header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+
+  .desktop-header .user-name {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Data Richiesta: 20260410 - 20260410_Dettaglio_ISSUE_10042026.md - Item ID65 */
+/* Data Richiesta: 20260421 - Header sticky su mobile */
+@media (max-width: 768px) {
+  /* Sticky sull'host element: necessario in LWR perché il shadow DOM interno
+     non partecipa direttamente allo scrolling context della pagina */
+  :host {
+    position: sticky;
+    top: 0;
+    z-index: 9000;
+    display: block;
+    width: 100%;
+  }
+  .custom-header {
+    position: sticky;
+    top: 0;
+    z-index: 9000;
+  }
+}

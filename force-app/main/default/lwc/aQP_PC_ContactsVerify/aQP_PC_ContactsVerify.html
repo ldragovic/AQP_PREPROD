@@ -1,0 +1,321 @@
+<template>
+    <template if:true={phoneOtpSending}>
+        <section
+            role="dialog"
+            class="slds-modal slds-fade-in-open slds-modal_small"
+        >
+            <div class="slds-modal__container">
+                <div
+                    class="slds-modal__content slds-p-around_large"
+                    style="background: transparent; box-shadow: none"
+                >
+                    <lightning-spinner
+                        alternative-text={labels.loading}
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <div
+        class="slds-page-header slds-tabs_card roundedTilesTop"
+        style="background-color: white"
+        data-testid="contacts-verify-header"
+    >
+        <div class="slds-page-header__row" style="border-bottom: none">
+            <div
+                class="slds-page-header__col-title"
+                style="border-bottom: none"
+            >
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span
+                            class="slds-icon_container slds-icon-standard-opportunity"
+                            title={verifyContactsLabel}
+                        >
+                            <span class="slds-assistive-text"
+                                >{verifyContactsLabel}</span
+                            >
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <div>
+                                    <span
+                                        class="slds-page-header__title slds-truncate slds-text-heading_medium"
+                                        title={verifyContactsLabel}
+                                        >{verifyContactsLabel}</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div
+        class="slds-tabs_card roundedTilesBottom"
+        style="background-color: white"
+        data-testid="contacts-verify-form"
+    >
+        <div class="slds-grid slds-wrap">
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+                <span>
+                    <lightning-input
+                        label={emailLabel}
+                        aria-label={emailLabel}
+                        class="slds-p-around_small slds-text-body_regular"
+                        data-id="email"
+                        value={email}
+                        onchange={handleEmailChange}
+                        autocomplete="email"
+                        required="true"
+                        aria-required="true"
+                        data-testid="contacts-verify-email-input"
+                    >
+                    </lightning-input>
+                </span>
+            </div>
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+                <span>
+                    <lightning-input
+                        label={emailConfirmLabel}
+                        aria-label={emailConfirmLabel}
+                        data-id="emailConfirm"
+                        class="slds-p-around_small slds-text-body_regular"
+                        field-level-help={emailConfHelpLabel}
+                        onchange={handleConfirmEmailChange}
+                        autocomplete="email"
+                        required="true"
+                        aria-required="true"
+                        data-testid="contacts-verify-email-confirm-input"
+                    >
+                    </lightning-input>
+                </span>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12"
+            >
+                <span>
+                    <lightning-button
+                        variant="brand"
+                        label={emailVerifyLabel}
+                        title={emailVerifyLabel}
+                        icon-name="utility:email"
+                        class="slds-m-left_x-small"
+                        onclick={sendEmailOtp}
+                        disabled={isOTPEmailBTNDisabled}
+                        stretch
+                        data-testid="contacts-verify-email-send-otp-button"
+                    ></lightning-button>
+                </span>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <template if:true={emailError}>
+                    <div
+                        class="slds-text-color_error slds-m-bottom_small"
+                        aria-live="assertive"
+                        data-testid="contacts-verify-email-error-message"
+                    >
+                        {emailError}
+                    </div>
+                </template>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <!-- OTP Section -->
+                <template if:true={showEmailOtpSection}>
+                    <template if:true={emailOtpSentMsg}>
+                        <div
+                            class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+                            aria-live="polite"
+                            data-testid="contacts-verify-email-otp-sent-message"
+                        >
+                            {emailOtpSentMsg}
+                        </div>
+                    </template>
+                    <div
+                        class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small"
+                        data-testid="contacts-verify-email-otp-section"
+                    >
+                        <lightning-input
+                            data-id="otpEmail"
+                            label={labels.otpInput}
+                            aria-label={labels.otpInput}
+                            value={emailOtp}
+                            onchange={handleEmailOtpChange}
+                            class="slds-m-bottom_small"
+                            autocomplete="one-time-code"
+                            icon-name="utility:key"
+                            data-testid="contacts-verify-email-otp-input"
+                        ></lightning-input>
+                        <template if:true={otpError}>
+                            <div
+                                class="slds-text-color_error slds-m-bottom_small"
+                                aria-live="assertive"
+                                data-testid="contacts-verify-email-otp-error-message"
+                            >
+                                {otpError}
+                            </div>
+                        </template>
+                        <lightning-button
+                            label={labels.confirm}
+                            aria-label={labels.confirm}
+                            variant="brand"
+                            onclick={verifyEmailOtp}
+                            data-testid="contacts-verify-email-otp-confirm-button"
+                        ></lightning-button
+                        >&nbsp;
+                        <lightning-button
+                            label={labels.resendEmail}
+                            aria-label={labels.resendEmail}
+                            variant="brand Outline"
+                            onclick={reSendEmailOtp}
+                            data-testid="contacts-verify-email-otp-resend-button"
+                        ></lightning-button>
+                    </div>
+                </template>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <template if:true={successMessage}>
+                    <div
+                        class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+                        aria-live="polite"
+                        data-testid="contacts-verify-email-success-message"
+                    >
+                        {successMessage}
+                    </div>
+                </template>
+            </div>
+            <div
+                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+            >
+                <span>
+                    <lightning-input
+                        label={mobilePhoneLabel}
+                        aria-label={mobilePhoneLabel}
+                        data-id="phone"
+                        onchange={handlePhoneChange}
+                        class="slds-p-around_small slds-text-body_regular"
+                        required="true"
+                        aria-required="true"
+                        data-testid="contacts-verify-phone-input"
+                    >
+                    </lightning-input>
+                </span>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12"
+            >
+                <span>
+                    <lightning-button
+                        variant="brand"
+                        label={phoneVerifyLabel}
+                        aria-label={phoneVerifyLabel}
+                        title={phoneVerifyLabel}
+                        icon-name="utility:call"
+                        class="slds-m-left_x-small"
+                        onclick={sendPhoneOtp}
+                        disabled={isOTPPhoneBTNDisabled}
+                        stretch
+                        data-testid="contacts-verify-phone-send-otp-button"
+                    ></lightning-button>
+                </span>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <template if:true={phoneError}>
+                    <div
+                        class="slds-text-color_error slds-m-bottom_small"
+                        aria-live="assertive"
+                        data-testid="contacts-verify-phone-error-message"
+                    >
+                        {phoneError}
+                    </div>
+                </template>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <!-- OTP Section -->
+                <template if:true={showPhoneOtpSection}>
+                    <template if:true={phoneOtpSentMsg}>
+                        <div
+                            class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+                            aria-live="polite"
+                            data-testid="contacts-verify-phone-otp-sent-message"
+                        >
+                            {phoneOtpSentMsg}
+                        </div>
+                    </template>
+                    <div
+                        class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small"
+                        data-testid="contacts-verify-phone-otp-section"
+                    >
+                        <lightning-input
+                            data-id=" otpPhone"
+                            label={labels.otpInput}
+                            aria-label={labels.otpInput}
+                            value={phoneOtp}
+                            onchange={handlePhoneOtpChange}
+                            class="slds-m-bottom_small"
+                            autocomplete="one-time-code"
+                            icon-name="utility:key"
+                            data-testid="contacts-verify-phone-otp-input"
+                        ></lightning-input>
+                        <template if:true={otpPhoneError}>
+                            <div
+                                class="slds-text-color_error slds-m-bottom_small"
+                                aria-live="assertive"
+                                data-testid="contacts-verify-phone-otp-error-message"
+                            >
+                                {otpPhoneError}
+                            </div>
+                        </template>
+                        <lightning-button
+                            label={labels.confirm}
+                            aria-label={labels.confirm}
+                            variant="brand"
+                            onclick={verifyPhoneOtp}
+                            data-testid="contacts-verify-phone-otp-confirm-button"
+                        ></lightning-button
+                        >&nbsp;
+                        <lightning-button
+                            label={labels.resendSms}
+                            aria-label={labels.resendSms}
+                            variant="brand Outline"
+                            onclick={reSendPhoneOtp}
+                            data-testid="contacts-verify-phone-otp-resend-button"
+                        ></lightning-button>
+                    </div>
+                </template>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <template if:true={successPhoneMessage}>
+                    <div
+                        class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+                        aria-live="polite"
+                        data-testid="contacts-verify-phone-success-message"
+                    >
+                        {successPhoneMessage}
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

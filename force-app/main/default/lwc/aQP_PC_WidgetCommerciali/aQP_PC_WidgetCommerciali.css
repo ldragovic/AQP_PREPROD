@@ -1,0 +1,32 @@
+/*.roundedTiles {
+  border-radius: 1rem;
+  border-width: 0.1rem;
+  border-left: 0.4rem solid #00609c;
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.08);
+}
+
+.section-header-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-left: 0.5rem;
+}
+
+.section-header-line {
+  width: 0.25rem;
+  height: 2.5rem;
+  background-color: #00609c; 
+  border-radius: 1rem;
+  margin-right: 1rem;
+}
+
+.section-header-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-style {
+  --slds-c-icon-color-foreground-default: #00609c;
+}
+*/

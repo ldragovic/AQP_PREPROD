@@ -1,0 +1,29 @@
+.customborder {
+  --slds-c-button-color-border-hover: var(--dxp-g-neutral-3) !important;
+}
+
+.filters-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.reset-filters-link {
+  background: none;
+  border: 0;
+  color: #032d60;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  padding: 0;
+  margin-top: 0.35rem;
+  display: block;
+  margin-left: auto !important;
+  margin-right: 0;
+  width: fit-content;
+}
+
+.reset-filters-link:hover {
+  color: #014486;
+}

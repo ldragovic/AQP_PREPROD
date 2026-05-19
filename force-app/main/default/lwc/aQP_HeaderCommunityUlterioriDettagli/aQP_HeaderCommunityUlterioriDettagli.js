@@ -40,7 +40,7 @@ export default class AQP_HeaderCommunityUlterioriDettagli extends LightningEleme
             // Logica per mostrare i componenti
             this.isClosed = this.recordStatus === "Chiuso";
             this.isOpenAndNuovoAllaccio = this.recordStatus === "Aperto" && this.recordTypeDeveloperName === "Ulteriori_Dettagli_Nuovo_Allaccio";
-            this.isOpenAndInnovazione = this.recordStatus === "Aperto" && this.recordTypeDeveloperName === "AQP_Ulteriori_Dettagli_Innovazione_Preventivo";
+            this.isOpenAndInnovazione = this.recordStatus === "Aperto" && (this.recordTypeDeveloperName === "AQP_Ulteriori_Dettagli_Innovazione_Preventivo" ||this.recordTypeDeveloperName === "AQP_Ulteriori_Dettagli_Rec_Type") ;
             this.isOpenAndNuovoContratto = this.recordStatus === "Aperto" && this.recordTypeDeveloperName === "Ulteriori_Dettagli_Nuovo_Contratto";
             this.isOpenAndVoltura = this.recordStatus === "Aperto" && this.recordTypeDeveloperName === "Ulteriori_Dettagli_Voltura";
 

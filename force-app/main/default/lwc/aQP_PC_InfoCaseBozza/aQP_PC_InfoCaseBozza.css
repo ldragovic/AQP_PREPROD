@@ -1,0 +1,39 @@
+.info-case-bozza {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.info-case-bozza__grid {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 1.25rem;
+    row-gap: 0.2rem;
+    justify-content: end;
+    justify-items: end;
+    max-width: 100%;
+}
+
+.info-case-bozza__item {
+    min-width: 0;
+}
+
+.info-case-bozza__text {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.info-case-bozza__label,
+.info-case-bozza__value {
+    white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+    .info-case-bozza__grid {
+        grid-template-columns: max-content;
+        row-gap: 0.1rem;
+    }
+}

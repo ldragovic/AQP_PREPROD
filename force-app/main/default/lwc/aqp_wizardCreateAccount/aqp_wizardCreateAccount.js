@@ -8,7 +8,7 @@
 import { LightningElement, api, track } from "lwc";
 import { FlowNavigationNextEvent, FlowAttributeChangeEvent, FlowNavigationBackEvent } from "lightning/flowSupport";
 import decodeFiscalCode from "@salesforce/apex/AQP_WizardAnagraficaController.decodeFiscalCode";
-import CheckFiscalCode from "@salesforce/apex/AQP_Codice_Fiscale_check.CheckFiscalCode";
+import CheckFiscalCode from "@salesforce/apex/AQP_Codice_Fiscale_check.CheckFiscalCodeOnlyCF";
 import getSobjectPicklistValuesByRT from "@salesforce/apex/AQP_WizardAnagraficaController.getPicklistValueByRecordType";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import createBPfromFlow from "@salesforce/apex/AQP_callSAPWS.createBPfromFlow";
@@ -24,6 +24,7 @@ export default class AqpWizardCreateAccount extends LightningElement {
     @api cfBpInput; //In input assume il valore del cf ricercato. Viene poi sovrascritto con il cf utilizzato per creare il BP. E comunicato 'creaContact'
     @api pIvaInput;
     @api isNuovoAllaccio;
+    @api caseId;
 
     //system
     @track showSpinner = false;
@@ -74,6 +75,8 @@ export default class AqpWizardCreateAccount extends LightningElement {
     @track categoriaOptions = [];
     @track ipaB2G; //Tutti, Indipendentemente dalla tipologia
     @track ipaB2B; //Tutti, Indipendentemente dalla tipologia
+    @track dataDetermina; //Tutti, Indipendentemente dalla tipologia
+    @track numeroDetermina;
     @track cig; //Tutti, Indipendentemente dalla tipologia  -- string
     @track cup; //Tutti, Indipendentemente dalla tipologia  -- string
     @track indirizzoFatturazione = {}; //Tutti, Indipendentemente dalla tipologia
@@ -109,6 +112,7 @@ export default class AqpWizardCreateAccount extends LightningElement {
     //Variabili comunicazione - parent->child
 
     @track comuneNonCensito = false;
+    isCA = false;
 
     get tipoBPOptions() {
         return [
@@ -302,6 +306,10 @@ export default class AqpWizardCreateAccount extends LightningElement {
             this.ipaB2G = event.detail.value;
         } else if (formElementName === "provImpElem") {
             this.provinciaImpianto = event.detail.value;
+        } else if (formElementName === "dataDetermina") {
+            this.dataDetermina = event.detail.value;
+        } else if (formElementName === "numeroDetermina") {
+            this.numeroDetermina = event.detail.value;
         }
     }
 
@@ -587,6 +595,9 @@ export default class AqpWizardCreateAccount extends LightningElement {
         this.jsonAccountOutput.AQP_CUP__c = this.cup;
         this.jsonAccountOutput.AQP_Provincia_impianto__c = this.provinciaImpianto;
 
+        this.jsonAccountOutput.AQP_Data_Determina__c = this.dataDetermina;
+        this.jsonAccountOutput.AQP_Numero_Determina__c = this.numeroDetermina;
+
         //In questo modo dovrei avere una struttura con solo i campi popolati
         //console.log('jsonOutputStringfy: ', JSON.stringify(this.jsonAccountOutput));
         this.makeCalloutWSSAP();
@@ -634,38 +645,25 @@ export default class AqpWizardCreateAccount extends LightningElement {
         this.jsonForCallout.newAccIPA_B2G = this.jsonAccountOutput.AQP_Codice_Univoco_PA__c;
         this.jsonForCallout.newAccCIG = this.jsonAccountOutput.AQP_CIG__c;
         this.jsonForCallout.newAccCUP = this.jsonAccountOutput.AQP_CUP__c;
-        var isNumericPIVA = false;
-        if (!this.selectedPrivato) {
-            isNumericPIVA = this.tryParseNumber(this.jsonAccountOutput.AQP_Codice_Fiscale_P_iva__c) != null ? true : false;
-        }
-        if (this.selectedPrivato || !isNumericPIVA || this.jsonAccountOutput.AQP_Codice_Fiscale_P_iva__c.startsWith("8") || this.jsonAccountOutput.AQP_Codice_Fiscale_P_iva__c.startsWith("9")) {
+        if (this.selectedPrivato) {
             var tipoCFPI = "IT1";
             this.jsonForCallout.newAccTipoCFPI = tipoCFPI;
-            if (this.selectedPrivato) {
-                this.jsonForCallout.newAccCF_PIVA = this.jsonAccountOutput.AQP_Codice_Fiscale__c;
-            } else {
-                this.jsonForCallout.newAccCF_PIVA = this.jsonAccountOutput.AQP_Codice_Fiscale_P_iva__c;
-            }
-            console.log("***IT1********test24/02 ", this.jsonForCallout.newAccCF_PIVA);
+            this.jsonForCallout.newAccCF_PIVA = this.jsonAccountOutput.AQP_Codice_Fiscale__c;
         } else {
             var tipoCFPI = "IT2";
             this.jsonForCallout.newAccTipoCFPI = tipoCFPI;
             this.jsonForCallout.newAccCF_PIVA = this.jsonAccountOutput.AQP_Codice_Fiscale_P_iva__c;
-            console.log("***IT2********test24/02 ", this.jsonForCallout.newAccCF_PIVA);
-            console.log("***IT2****22****test24/02 ", JSON.stringify(this.jsonAccountOutput));
         }
+        this.jsonForCallout.newAcc_dataDetermina = this.dataDetermina;
+        this.jsonForCallout.newAcc_numeroDetermina = this.numeroDetermina;
         //console.log('json for callout: ',this.jsonForCallout);
-    }
-
-    tryParseNumber(str) {
-        let num = Number(str);
-        return Number.isFinite(num) ? num : null;
+        console.log('json for callout: ',JSON.stringify(this.jsonForCallout));
     }
 
     makeCalloutWSSAP() {
         this.showSpinner = true;
         this.componiStrutturaCallWSSAP();
-        createBPfromFlow({ input: JSON.stringify(this.jsonForCallout) })
+        createBPfromFlow({ input: JSON.stringify(this.jsonForCallout), caseId: this.caseId })
             .then((res) => {
                 console.log("BP WS res: ", res);
                 //[START MOD 15/01/2024] @Author:do.migliaccio@almaviva.it @Description: In caso di unfreeze, se ne occupa il servizio a creare tutta la catena commericale 'BP,CA, Indirizzi' cit. Leo
@@ -690,6 +688,8 @@ export default class AqpWizardCreateAccount extends LightningElement {
                             this.handleNext();
                         });
                     //[END MOD 15/01/2024] @Author:do.migliaccio@almaviva.it @Description: In caso di unfreeze, se ne occupa il servizio a creare tutta la catena commericale 'BP,CA, Indirizzi' cit. Leo
+                } else if (res.esito == "Voltura" || res.esito == "InnovazioneVoltura") {
+                    this.callInsertBPandCA(true);
                 } else {
                     this.jsonAccountOutput.BPCodeWS = res;
                     //Qui chiamo anche il WS del CA così avrò anche il codiceCA e ho tutte le info per inserire i due account
@@ -704,15 +704,13 @@ export default class AqpWizardCreateAccount extends LightningElement {
                                 this.flagErrorCA = res.esito == "KO";
                                 this.jsonAccountOutput.errorCA = res.errore;
                                 this.errorCA = res.errore;
-                                //this.showToast('Successo', 'Account BP e CA creati con successo.', 'success')
                                 setTimeout(() => {
-                                    this.callInsertBPandCA();
+                                    this.callInsertBPandCA(false);
                                 }, 1000);
                             })
                             .catch((err) => {
                                 console.error("Error CA makeCalloutWSSAP => ", err?.message);
                                 this.showSpinner = false;
-                                //this.showToast('Errore', 'Errore in creazione o comunicazione Account BP o CA.', 'error')
                                 this.disableProcediButton = true;
                             });
                     } else {
@@ -728,16 +726,13 @@ export default class AqpWizardCreateAccount extends LightningElement {
             });
     }
 
-    callInsertBPandCA() {
-        /* START MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
+    callInsertBPandCA(noBP_CA) {
+        if (noBP_CA) {
+            this.flagErrorCA = false;
+        }
         this.showSpinner = true;
-        /* END MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
-        insertBPandCA({ jsonAccount: JSON.stringify(this.jsonAccountOutput) })
+        insertBPandCA({ jsonAccount: JSON.stringify(this.jsonAccountOutput), noBP_CA: noBP_CA })
             .then((res) => {
-                //console.log(res);
-                //res dovrebbe essere una mappa
-                // 'IdBusinessPartner : valore '
-                // 'IdCustomerAccount : valore '
                 if (res) {
                     var bpIdRes = res.IdBusinessPartner;
                     this.IdBusinessPartner = bpIdRes;

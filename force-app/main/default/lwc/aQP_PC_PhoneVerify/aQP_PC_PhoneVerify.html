@@ -1,0 +1,48 @@
+<template>
+    <div class="slds-grid slds-wrap slds-grid_align-center" style="background-color: white;" data-testid="phone-verify-form">
+        <div class="slds-text-align_center slds-p-around_medium custom-container slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            {labels.intro}
+        </div>
+        <!-- Campo phone -->
+        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small">
+            <span>
+                <lightning-input
+                    label={labels.phone}
+                    class="slds-p-around_small slds-text-body_regular"
+                    required="true"
+                    onchange={handlePhoneChange}
+                    autocomplete="phone"
+                    data-testid="phone-verify-input"
+                ></lightning-input>
+            </span>
+                
+            <template if:true={phoneError}>
+                <div class="slds-text-color_error slds-m-bottom_small" aria-live="assertive" data-testid="phone-verify-error-message">{phoneError}</div>
+            </template>
+            <lightning-button
+                label={labels.sendOtp}
+                variant="neutral"
+                onclick={sendPhoneOtp}
+                data-testid="phone-verify-send-otp-button"
+                >
+            </lightning-button>
+        
+        <!-- OTP Section -->
+        <template if:true={showPhoneOtpSection}>
+            <template if:true={ohoneOtpSentMsg}>
+                <div class="slds-text-color_success slds-m-top_small slds-m-bottom_small" aria-live="polite" data-testid="phone-verify-otp-sent-message">{phoneOtpSentMsg}</div>
+            </template>
+            <div class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small" data-testid="phone-verify-otp-section">
+                <lightning-input label={labels.otpInput} value={phoneOtp} onchange={handlePhoneOtpChange} class="slds-m-bottom_small" autocomplete="one-time-code" icon-name="utility:key" data-testid="phone-verify-otp-input"></lightning-input>
+                <template if:true={otpError}>
+                    <div class="slds-text-color_error slds-m-bottom_small" aria-live="assertive" data-testid="phone-verify-otp-error-message">{otpError}</div>
+                </template>
+                <lightning-button label={labels.confirm} variant="neutral" onclick={verifyPhoneOtp} data-testid="phone-verify-otp-confirm-button"></lightning-button>
+            </div>
+        </template>
+        <template if:true={successMessage}>
+            <div class="slds-text-color_success slds-m-top_small slds-m-bottom_small" aria-live="polite" data-testid="phone-verify-success-message">{successMessage}</div>
+        </template>
+        </div>
+    </div>
+</template>

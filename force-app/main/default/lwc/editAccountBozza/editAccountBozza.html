@@ -1,0 +1,156 @@
+<template>
+    <lightning-quick-action-panel header="Modifica Account (Bozza)">
+        <lightning-record-edit-form
+                object-api-name="Account"
+                record-id={recordId}
+                onsuccess={handleSuccess}
+                onerror={handleError}>
+            <template if:true={isCA}>
+                <lightning-card title="Modifica Dati Account" class="slds-m-top_medium">
+                    <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Name" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Provincia_impianto__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Codice_Univoco_PA__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Codice_Univoco_Privati_B2B__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_CIG__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_CUP__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Data_Attivazione_FEPA__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Data_Determina__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AQP_Numero_Determina__c" variant="label-stacked"></lightning-input-field>
+                        </div>
+                    </div>
+                </lightning-card>
+                <lightning-card title="Modifica Dati Indirizzo" class="slds-m-top_medium">
+                    <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Via" value={streetAddress} onchange={handleChangeStreetAddress}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Numero Civico" value={unitNumber} onchange={handleChangeUnitNumber}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Città" value={city} onchange={handleChangeCity}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="CAP" value={postalCode} onchange={handleChangePostalCode}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Frazione" value={frazione} onchange={handleChangeFrazione}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Paese" value={country} onchange={handleChangeCountry}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Provincia / Stato" value={state} onchange={handleChangeState}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Presso" value={presso} onchange={handleChangePresso}></lightning-input>
+                        </div>
+                    </div>
+                </lightning-card>
+            </template>
+            <template if:true={isBP}>
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Name" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Nome__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Cognome__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Email__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Ragione_Sociale__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Codice_Fiscale_P_iva__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Tipo_Registro__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field
+                                field-name="AQP_Numero_Identificativo_Iscrizione__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Classe_conto__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Categoria__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Luogo_di_nascita__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Data_di_nascita__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Sesso__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_IVA_in_uso__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Telefono__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="AQP_Cellulare__c" variant="label-stacked"></lightning-input-field>
+                    </div>
+                </div>
+                <lightning-card title="Modifica Dati Indirizzo" class="slds-m-top_medium">
+                    <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Via" value={streetAddress} onchange={handleChangeStreetAddress}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Numero Civico" value={unitNumber} onchange={handleChangeUnitNumber}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Città" value={city} onchange={handleChangeCity}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="CAP" value={postalCode} onchange={handleChangePostalCode}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Frazione" value={frazione} onchange={handleChangeFrazione}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Paese" value={country} onchange={handleChangeCountry}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Provincia / Stato" value={state} onchange={handleChangeState}></lightning-input>
+                        </div>
+                    </div>
+                </lightning-card>
+            </template>
+            <div class="slds-m-top_medium slds-text-align_center">
+                <lightning-button
+                        variant="brand"
+                        type="submit"
+                        label="Salva"
+                ></lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </lightning-quick-action-panel>
+</template>

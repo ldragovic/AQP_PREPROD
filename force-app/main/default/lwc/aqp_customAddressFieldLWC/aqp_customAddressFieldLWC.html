@@ -4,47 +4,118 @@
 
 <!-- Aqp Custom Address Field Lwc -->
 <template>
-    <div>
-        <!--if:true={showResidenza}-->
-        <p>Nei campi VIA ed INDIRIZZO RESIDENZA NON INSERIRE IL CIVICO</p>
-        <lightning-input-address address-label={addressLabel} street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={resstreet} city={rescity} country={rescountry} province={resprovince} postal-code={respostalCode} required field-level-help="Seleziona l'indirizzo di residenza/sede Legale" show-address-lookup onchange={handleResidenzaChange}></lightning-input-address>
-        <div class="slds-grid slds-wrap">
-            <div class="slds-size_4-of-6">
-                <lightning-input type="text" value={resLocalita} label="Frazione" onchange={handleChangeResidenzaLocalita} required></lightning-input>
+    <template if:false={isca}>
+        <div>
+            <!--if:true={showResidenza}-->
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_4-of-6">
+                    <p>Nei campi VIA ed INDIRIZZO RESIDENZA NON INSERIRE IL CIVICO</p>
+                </div>
+
+                <div class="slds-size_2-of-6">
+                    <lightning-input type="toggle" onchange={handleToggleChangeResidenza} checked={residenzaEstera} label="Indirizzo Estero?" name="input1" class="slds-float_right"></lightning-input>
+                </div>
             </div>
-            <div class="slds-size_2-of-6">
-                <lightning-input class="ml05rm" value={resNumCivico} type="number" label="Numero civico" onchange={handleChangeResidenzaNcivico} required></lightning-input>
-            </div>
+            <template if:false={residenzaEstera}>
+                <lightning-input-address address-label={addressLabel} street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={resstreet} city={rescity} country={rescountry} province={resprovince} postal-code={respostalCode} required field-level-help="Seleziona l'indirizzo di residenza/sede Legale" show-address-lookup onchange={handleResidenzaChange}></lightning-input-address>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-size_4-of-6">
+                        <lightning-input type="text" value={resLocalita} label="Frazione" onchange={handleChangeResidenzaLocalita} required></lightning-input>
+                    </div>
+                    <div class="slds-size_2-of-6">
+                        <lightning-input class="ml05rm" value={resNumCivico} type="number" label="Numero civico" onchange={handleChangeResidenzaNcivico} required></lightning-input>
+                    </div>
+                </div>
+            </template>
+            <template if:true={residenzaEstera}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-size_6-of-6">
+                        <lightning-input type="text" value={resstreet} name="Via" label="Via" onchange={handleChangeResidenzaEstera} required></lightning-input>
+                    </div>
+                    <div class="slds-size_4-of-6">
+                        <lightning-input type="text" value={rescity} name="Località" label="Località" onchange={handleChangeResidenzaEstera} required></lightning-input>
+                    </div>
+                    <div class="slds-size_2-of-6">
+                        <lightning-combobox class="ml05rm" value={rescountry} name="Paese" label="Paese" placeholder="" options={paesiEsteri} onchange={getRegioniFromPaesiResidenza} required></lightning-combobox>
+                    </div>
+                    <div class="slds-size_4-of-6">
+                        <lightning-input type="text" value={respostalCode} name="CAP" label="CAP" onchange={handleChangeResidenzaEstera} required></lightning-input>
+                    </div>
+                    <div class="slds-size_2-of-6">
+                        <lightning-combobox class="ml05rm" value={resprovince} label="Provincia" name="Provincia" placeholder="" options={regioniEstere} disabled={regioneDisabled} onchange={handleChangeResidenzaEstera} required></lightning-combobox>
+                    </div>
+                    <div class="slds-size_4-of-6">
+                        <lightning-input type="text" value={resLocalita} name="Frazione" label="Frazione" onchange={handleChangeResidenzaEstera} required></lightning-input>
+                    </div>
+                    <div class="slds-size_2-of-6">
+                        <lightning-input class="ml05rm" value={resNumCivico} name="NumeroCivico" type="number" label="Numero civico" onchange={handleChangeResidenzaEstera} required></lightning-input>
+                    </div>
+                </div>
+            </template>
         </div>
-    </div>
 
-    <div class="slds-form-element mt1rm">
-        <label class="slds-checkbox_toggle slds-grid">
-            <span class="slds-form-element__label slds-m-bottom_none">Indirizzo Fatturazione (Se diverso da residenza/sede legale):</span>
-            <input type="checkbox" id="fatturazioneCheck" data-field="fatturazioneCheck" data-label="Fatturazione checkbox" onclick={fillFatturazioneAddress} />
-            <span id="checkbox-toggle-15" class="slds-checkbox_faux_container">
-                <span class="slds-checkbox_faux"></span>
-                <span class="slds-checkbox_on">Enabled</span>
-                <span class="slds-checkbox_off">Disabled</span>
-            </span>
-        </label>
-    </div>
+        <div class="slds-form-element mt1rm">
+            <label class="slds-checkbox_toggle slds-grid">
+                <span class="slds-form-element__label slds-m-bottom_none">Indirizzo Fatturazione (Se diverso da residenza/sede legale):</span>
+                <input type="checkbox" id="fatturazioneCheck" data-field="fatturazioneCheck" data-label="Fatturazione checkbox" onclick={fillFatturazioneAddress} />
+                <span id="checkbox-toggle-15" class="slds-checkbox_faux_container">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-checkbox_on">Enabled</span>
+                    <span class="slds-checkbox_off">Disabled</span>
+                </span>
+            </label>
+        </div>
 
-    <div class="slds-size_4-of-6">
-        <lightning-input type="text" label="Presso" value={fattPresso} onchange={handleChangeFatturazionePresso}></lightning-input>
-    </div>
-
+        <div class="slds-size_4-of-6">
+            <lightning-input type="text" label="Presso" value={fattPresso} onchange={handleChangeFatturazionePresso}></lightning-input>
+        </div>
+    </template>
     <div if:true={showFatturazione}>
         <br />
-        <p>Nei campi VIA ed INDIRIZZO FATTURAZIONE NON INSERIRE IL CIVICO</p>
-        <lightning-input-address address-label="Indirizzo di Fatturazione" street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={fattstreet} city={fattcity} country={fattcountry} province={fattprovince} postal-code={fattpostalCode} required field-level-help="Seleziona l'indirizzo di Fatturazione" show-address-lookup onchange={handleFatturazioneChange}></lightning-input-address>
         <div class="slds-grid slds-wrap">
             <div class="slds-size_4-of-6">
-                <lightning-input type="text" label="Frazione" value={fattLocalita} onchange={handleChangeFatturazioneLocalita}></lightning-input>
+                <p>Nei campi VIA ed INDIRIZZO FATTURAZIONE NON INSERIRE IL CIVICO</p>
             </div>
+
             <div class="slds-size_2-of-6">
-                <lightning-input class="ml05rm" type="number" value={fattNumCivico} label="Numero civico" onchange={handleChangeFatturazioneNcivico} required></lightning-input> 
+                <lightning-input type="toggle" onchange={handleToggleChangeFatturazione} checked={fatturazioneEstera} label="Indirizzo Estero?" name="input1" class="slds-float_right"></lightning-input>
             </div>
         </div>
+        <template if:false={fatturazioneEstera}>
+            <lightning-input-address address-label="Indirizzo di Fatturazione" street-label="Via" city-label="Località" country-label="Paese" province-label="Provincia (Sigla)" postal-code-label="CAP" street={fattstreet} city={fattcity} country={fattcountry} province={fattprovince} postal-code={fattpostalCode} required field-level-help="Seleziona l'indirizzo di Fatturazione" show-address-lookup onchange={handleFatturazioneChange}></lightning-input-address>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_4-of-6">
+                    <lightning-input type="text" label="Frazione" value={fattLocalita} onchange={handleChangeFatturazioneLocalita} required></lightning-input>
+                </div>
+                <div class="slds-size_2-of-6">
+                    <lightning-input class="ml05rm" type="number" value={fattNumCivico} label="Numero civico" onchange={handleChangeFatturazioneNcivico} required></lightning-input>
+                </div>
+            </div>
+        </template>
+        <template if:true={fatturazioneEstera}>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_6-of-6">
+                    <lightning-input type="text" value={fattstreet} name="Via" label="Via" onchange={handleChangeFatturazioneEstera} required></lightning-input>
+                </div>
+                <div class="slds-size_4-of-6">
+                    <lightning-input type="text" value={fattcity} name="Località" label="Località" onchange={handleChangeFatturazioneEstera} required></lightning-input>
+                </div>
+                <div class="slds-size_2-of-6">
+                    <lightning-combobox class="ml05rm" value={fattcountry} name="Paese" label="Paese" placeholder="" options={paesiEsteri} onchange={getRegioniFromPaesiFatturazione} required></lightning-combobox>
+                </div>
+                <div class="slds-size_4-of-6">
+                    <lightning-input type="text" value={fattpostalCode} name="CAP" label="CAP" onchange={handleChangeFatturazioneEstera} required></lightning-input>
+                </div>
+                <div class="slds-size_2-of-6">
+                    <lightning-combobox class="ml05rm" value={fattprovince} name="Provincia" label="Provincia" placeholder="" options={regioniEstereFatt} onchange={handleChangeFatturazioneEstera} disabled={regioneFattDisabled} required></lightning-combobox>
+                </div>
+                <div class="slds-size_4-of-6">
+                    <lightning-input type="text" value={fattLocalita} name="Frazione" label="Frazione" onchange={handleChangeFatturazioneEstera} required></lightning-input>
+                </div>
+                <div class="slds-size_2-of-6">
+                    <lightning-input class="ml05rm" value={fattNumCivico} name="NumeroCivico" type="number" label="Numero civico" onchange={handleChangeFatturazioneEstera} required></lightning-input>
+                </div>
+            </div>
+        </template>
     </div>
 </template>

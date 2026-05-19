@@ -1,0 +1,30 @@
+C:\Users\L.Dragovic\Documents\VSCODE\Almaviva\AQP\AQP_PREPROD>python MIGRATION-TOOL\scripts\migrator_imprese.py --auth-mode jwt --phase all --input MIGRATION-TOOL\scripts\input\Imprese_PROD.csv
+[01:16:05] Phase 0 - starting Account lookup for 226 BP keys
+[01:16:05] Phase 0 - query chunk 1/2 (200 BP keys)
+[01:16:08] Phase 0 - partial progress: accounts found=199, account map=2, account PIVA map=2
+[01:16:08] Phase 0 - query chunk 2/2 (26 BP keys)
+[01:16:10] Phase 0 - partial progress: accounts found=225, account map=2, account PIVA map=2
+[01:16:10] Phase 0 - Source BP keys: 226
+[01:16:10] Phase 0 - Accounts found: 225
+[01:16:10] Phase 0 - Account map entries: 2
+[01:16:10] Phase 0 - Account PIVA map entries: 2
+[01:16:10] Phase 0 - BP not found in org: 1
+[01:16:10] Phase 0 - BP wrong record type: 220
+[01:16:10] Phase 0 - BP excluded by filters: 3
+[01:16:11] Phase 1 - preparing Contacts from 229 source rows
+[01:16:11] Phase 1 - prepared 2 Contacts, phase0 rejects=227
+[01:16:11] Phase 1 - sync insert Contacts: 2
+[01:16:12] Phase 1 - sync Contacts done: created=0, failed=2
+[01:16:12] Phase 1 - Contact prepared: 2
+[01:16:12] Phase 1 - Contact rejects: 229
+[01:16:12] Phase 2 - preparing ACR from 0 created Contacts
+[01:16:12] Phase 2 - sync insert ACR: 0
+[01:16:12] Phase 2 - ACR prepared: 0
+[01:16:12] Phase 2 - ACR rejects: 0
+[01:16:12] Phase 3 - CommunityNickname next index: 1
+[01:16:12] Phase 3 - preparing Users from 0 created Contacts
+[01:16:12] Phase 3 - sync insert Users: 0
+[01:16:12] Phase 3 - sync Users done: created=0, failed=0
+[01:16:12] Phase 3 - User prepared: 0
+[01:16:12] Phase 3 - User rejects: 0
+Input rows: 229

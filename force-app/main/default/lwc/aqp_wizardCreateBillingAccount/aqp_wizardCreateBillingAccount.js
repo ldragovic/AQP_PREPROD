@@ -10,6 +10,7 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
     //Variabili input
     @api bpAccountIdInput; //0017a00002NJDT5AAP
     @api bpCode;
+    @api caseId;
     //Variabili input
 
     //Variabili sistema
@@ -19,6 +20,8 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
     @track cup; //Tutti, Indipendentemente dalla tipologia  -- string
     @track provinciaImpianto;
     @track provinciaImpiantoOptions = [];
+    @track dataDetermina;
+    @track numeroDetermina;
 
     @track SFaddressSelectedNewCA; //da mandare a sap
     @track SAPaddressSelectedNewCAP; //da mandare a sap
@@ -44,6 +47,15 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
     /* START MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047*/
     @track showSpinner = false;
     /* END MOD 15/03/2024 Author:a.musto@almaviva.it BG-001047*/
+
+    @api newAddress = false;
+    isCA = true;
+    indirizzo;
+    childAddressFieldsAreCorrect;
+
+    handleToggleChange() {
+        this.newAddress = !this.newAddress;
+    }
 
     connectedCallback() {
         console.log("BP ID From Past element: ", this.bpAccountIdInput);
@@ -96,7 +108,21 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
             this.ipaB2G = event.detail.value;
         } else if (formElementName === "provImpElem") {
             this.provinciaImpianto = event.detail.value;
+        } else if (formElementName === "dataDetermina") {
+            this.dataDetermina = event.detail.value;
+        } else if (formElementName === "numeroDetermina") {
+            this.numeroDetermina = event.detail.value;
         }
+    }
+
+    handleCheckChildAddressFields(event) {
+        //console.log('childAddressFieldsAreCorrect from child: ', event.detail);
+        this.childAddressFieldsAreCorrect = event.detail;
+    }
+
+    handleGetIndirizzoFatturazione(event) {
+        console.log("handleGetResidenza from child: ", event.detail);
+        this.indirizzo = event.detail;
     }
 
     getAddessCAValues(event) {
@@ -111,9 +137,11 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
     validateBeforeNext() {
         /* START MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
         this.showSpinner = true;
+
+        if (this.newAddress) this.template.querySelector("c-aqp_custom-address-field-l-w-c").checkValitidyFieldsChildComponentAddressLWC();
         /* END MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
         var allowCallCreaCA = false;
-        if (this.SFaddressSelectedNewCA && this.SAPaddressSelectedNewCAP) {
+        if ((this.SFaddressSelectedNewCA && this.SAPaddressSelectedNewCAP && this.newAddress == false) || (this.newAddress == true && this.childAddressFieldsAreCorrect)) {
             allowCallCreaCA = true;
             if (this.isPAbp && !this.ipaB2G) {
                 allowCallCreaCA = false;
@@ -135,7 +163,16 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
             /* START MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
             this.showSpinner = false;
             /* END MOD 13/03/2024 Author:a.musto@almaviva.it BG-001047*/
-            this.showToast("Errore", 'Il campo "Seleziona un indirizzo" è obbligatorio', "error");
+            if (this.newAddress == false) {
+                this.showToast("Errore", 'Il campo "Seleziona un indirizzo" è obbligatorio', "error");
+            } else {
+                var checkRes = JSON.parse(this.indirizzo);
+                if (!checkRes.province || checkRes.province.length != 2) {
+                    this.showToast("Errore", "Compilare correttamente il campo obbligatorio: Provincia (Residenza)", "error");
+                } else {
+                    this.showToast("Errore", "Compilare correttamente i campi obbligatori.", "error");
+                }
+            }
         }
         /* END MOD 14/03/2024 Author:a.musto@almaviva.it BG-001047*/
 
@@ -146,25 +183,35 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
 
     creaStrutturaCalloutAndInsert() {
         this.jsonCallout = {};
+        this.jsonForInsert = {};
 
         this.jsonCallout.newAccProvImpianto = this.provinciaImpianto;
         this.jsonCallout.newAccIPA_B2B = this.ipaB2B;
         this.jsonCallout.newAccIPA_B2G = this.ipaB2G;
         this.jsonCallout.newAccCIG = this.cig;
         this.jsonCallout.newAccCUP = this.cup;
-        this.jsonCallout.newCA_SAP_AddressSelectId = this.SAPaddressSelectedNewCAP;
-        this.jsonCallout.newCA_SF_AddressSelectId = this.SFaddressSelectedNewCA;
+        this.jsonCallout.newAcc_dataDetermina = this.dataDetermina;
+        this.jsonCallout.newAcc_numeroDetermina = this.numeroDetermina;
+        if (this.newAddress) {
+            this.jsonForInsert.IndirizzoFatturazione = this.indirizzo ? JSON.parse(this.indirizzo) : {};
+            this.jsonCallout.IndirizzoFatturazione = this.indirizzo ? JSON.parse(this.indirizzo) : {};
+        } else {
+            this.jsonCallout.newCA_SAP_AddressSelectId = this.SAPaddressSelectedNewCAP;
+            this.jsonCallout.newCA_SF_AddressSelectId = this.SFaddressSelectedNewCA;
+        }
 
         console.log("jsAcc: ", JSON.stringify(this.jsonCallout));
 
-        this.jsonForInsert = {};
         this.jsonForInsert.AQP_Codice_Univoco_Privati_B2B__c = this.ipaB2B;
         this.jsonForInsert.AQP_Codice_Univoco_PA__c = this.ipaB2G;
         this.jsonForInsert.AQP_CIG__c = this.cig;
         this.jsonForInsert.AQP_CUP__c = this.cup;
         this.jsonForInsert.AQP_Provincia_impianto__c = this.provinciaImpianto;
         this.jsonForInsert.vlocity_cmt__PremisesId__c = this.SFaddressSelectedNewCA;
+        this.jsonForInsert.IdFatturazioneAddress = this.SFaddressSelectedNewCA;
         this.jsonForInsert.IdBusinessPartner = this.bpAccountIdInput;
+        this.jsonForInsert.AQP_Data_Determina__c = this.dataDetermina;
+        this.jsonForInsert.AQP_Numero_Determina__c = this.numeroDetermina;
 
         console.log("jsonForInsert: ", JSON.stringify(this.jsonForInsert));
         this.callCreaCAWSandInsert();
@@ -172,21 +219,25 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
 
     callCreaCAWSandInsert() {
         this.showSpinner = true;
-        createCAFromFlow({ input: JSON.stringify(this.jsonCallout), BPCode: this.bpCode })
+        createCAFromFlow({ input: JSON.stringify(this.jsonCallout), BPCode: this.bpCode, caseId: this.caseId })
             .then((res) => {
                 console.log(res);
-                this.showSpinner = false;
-                this.jsonForInsert.CACodeWS = res.ca;
-                this.jsonForInsert.flagErrorCA = res.esito == "KO";
-                this.jsonForInsert.errorCA = res.errore;
-                console.log("jsonForInsert After Integrz: ", JSON.stringify(this.jsonForInsert));
-
-                if (this.jsonForInsert.flagErrorCA) {
-                    this.showToast("Errore", res.errore, "error");
-                    this.disableProcediButton = false;
+                if (res.esito == "Voltura" || res.esito == "InnovazioneVoltura") {
+                    this.callInsertCA(true);
                 } else {
-                    this.showToast("Successo", "Account CA comunicato con successo.", "success");
-                    this.callInsertCA();
+                    this.showSpinner = false;
+                    this.jsonForInsert.CACodeWS = res.ca;
+                    this.jsonForInsert.flagErrorCA = res.esito == "KO";
+                    this.jsonForInsert.errorCA = res.errore;
+                    console.log("jsonForInsert After Integrz: ", JSON.stringify(this.jsonForInsert));
+
+                    if (this.jsonForInsert.flagErrorCA) {
+                        this.showToast("Errore", res.errore, "error");
+                        this.disableProcediButton = false;
+                    } else {
+                        this.showToast("Successo", "Account CA comunicato con successo.", "success");
+                        this.callInsertCA();
+                    }
                 }
             })
             .catch((err) => {
@@ -197,11 +248,11 @@ export default class Aqp_wizardCreateBillingAccount extends LightningElement {
             });
     }
 
-    callInsertCA() {
+    callInsertCA(noBP_CA) {
         /* START MOD 14/03/2024 Author:a.musto@almaviva.it BG-001047*/
         this.showSpinner = true;
         /* END MOD 14/03/2024 Author:a.musto@almaviva.it BG-001047*/
-        insertCA({ jsonAccount: JSON.stringify(this.jsonForInsert) }).then((res) => {
+        insertCA({ jsonAccount: JSON.stringify(this.jsonForInsert), noBP_CA: noBP_CA }).then((res) => {
             if (res) {
                 if (res.startsWith("Errore")) {
                     this.showToast("Errore", "Errore in creazione CA.", "error");

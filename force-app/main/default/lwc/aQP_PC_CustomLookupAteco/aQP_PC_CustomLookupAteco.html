@@ -1,0 +1,72 @@
+<template>
+    <div class="slds-form-element lookup">
+        <label class="slds-form-element__label" for="lookup-input">{label}</label>
+        <div class="slds-form-element__control">
+            <template if:false={isValueSelected}>
+                <div class="slds-combobox_container slds-has-token-list">
+                    <div class={comboboxClass} aria-expanded={showDropdown} aria-haspopup="listbox" role="combobox">
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded={showDropdown} aria-haspopup="listbox" role="combobox">
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                                <input id="lookup-input" class="slds-input slds-combobox__input" type="text" placeholder={placeholder} value={displayInputValue} oninput={onSearchKeyChange} onfocus={onInputFocus} disabled={disabledValue} />
+                                <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                    <lightning-icon size="x-small" icon-name="utility:search" alternative-text="search"></lightning-icon>
+                                </span>
+                            </div>
+                            <template if:true={hasError}>
+                                <div class="slds-form-element__help">{errorMessage}</div>
+                            </template>
+                            <template if:true={showDropdown}>
+                                <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid">
+                                    <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                        <template for:each={results} for:item="item">
+                                            <li key={item.Id} role="presentation" class="slds-listbox__item" onmousedown={selectItem} data-id={item.Id} data-name={item.Name}>
+                                                <div class="slds-listbox__option slds-listbox__option_entity" role="option">
+                                                    <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                        <template if:true={showdesc}>
+                                                            <lightning-icon icon-name={iconName} size="small" alternative-text="icon"></lightning-icon>
+                                                            &nbsp; {item.Name} &nbsp; - &nbsp; {item.AQP_Descrizione__c}
+                                                        </template>
+                                                        <template if:false={showdesc}>
+                                                            <lightning-icon icon-name={iconName} size="small" alternative-text="icon"></lightning-icon>
+                                                            &nbsp; {item.Name}
+                                                        </template>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                        <template if:true={noResults}>
+                                            <li class="slds-listbox__item" role="presentation">
+                                                <div class="slds-listbox__option slds-listbox__option_plain" role="option">
+                                                    <span class="slds-listbox__option-text">Nessun risultato</span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:true={isValueSelected}>
+                <div tabindex="0" class="slds-combobox_container slds-has-selection">
+                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right" role="none">
+                            <span class="slds-icon_container slds-icon-standard-account slds-combobox__input-entity-icon" title="Account">
+                                <lightning-icon icon-name={iconName} alternative-text={iconName} size="x-small"></lightning-icon>
+                            </span>
+                            <button type="button" class="slds-input_faux slds-combobox__input slds-combobox__input-value" aria-labelledby="combobox-label-id-34 combobox-id-5-selected-value" id="combobox-id-5-selected-value" aria-controls="listbox-id-5" aria-expanded="false" aria-haspopup="listbox">
+                                <span class="slds-truncate" style="line-height: 30px" id="combobox-value-id-19">{displaySelectedValue}</span>
+                            </button>
+                            <template if:false={disabledValue}>
+                                <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" title="Remove selected option" onclick={handleCommit}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="Remove selected option" size="x-small"></lightning-icon>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

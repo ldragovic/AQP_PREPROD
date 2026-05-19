@@ -1,0 +1,58 @@
+<template>
+  <div
+    class="slds-grid slds-wrap slds-grid_align-center"
+    style="background-color: white"
+    data-testid="tax-data-form"
+  >
+    <div
+      class="slds-text-align_center slds-p-around_medium custom-container slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      {introText}
+    </div>
+    <div
+      class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      <span>
+        <lightning-input
+          label={taxIdLabel}
+          name="taxId"
+          data-id="taxId"
+          class="slds-p-around_small slds-text-body_regular"
+          required="true"
+          data-testid="tax-data-tax-id-input"
+        >
+        </lightning-input>
+      </span>
+    </div>
+    <template if:true={isImpresaOrPA}>
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+      >
+        <span
+          ><lightning-input
+            name="taxIdBusiness"
+            data-id="taxIdBusiness"
+            label={labels.companyTaxCode}
+            class="slds-p-around_small slds-text-body_regular"
+            required={isBusinessTaxIdRequired}
+            data-testid="tax-data-company-tax-id-input"
+          ></lightning-input
+        ></span>
+      </div>
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+      >
+        <span>
+          <lightning-input
+            label={labels.vatNumber}
+            name="iva"
+            data-id="iva"
+            class="slds-p-around_small slds-text-body_regular"
+            data-testid="tax-data-vat-number-input"
+          >
+          </lightning-input>
+        </span>
+      </div>
+    </template>
+  </div>
+</template>

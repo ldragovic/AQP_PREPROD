@@ -1,0 +1,28 @@
+/**
+ * Created by A.Musto on 04/12/2023.
+ */
+.alignText {
+  text-align: center;
+}
+
+.pdl1r {
+  padding-left: 1rem;
+}
+
+.my-modal-footer {
+  --slds-c-modal-footer-color-background: White;
+  --slds-c-modal-sizing-border: 0px;
+  --slds-c-modal-shadow: 0;
+}
+
+.testCard {
+  position: relative !important;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 2px 0px !important;
+  padding: 0px !important;
+  background: padding-box rgb(255, 255, 255) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: rgb(221, 219, 218) !important;
+  border-image: initial !important;
+  border-radius: 0.25rem !important;
+}

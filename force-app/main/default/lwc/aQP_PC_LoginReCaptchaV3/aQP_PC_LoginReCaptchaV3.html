@@ -1,0 +1,46 @@
+<!--
+ - Created by fabriziocitro on 08/07/25.
+ -->
+
+<!-- AQP PC Login ReCaptcha V3 -->
+
+<template>
+
+    <div class="container" data-testid="login-recaptcha-container">
+
+
+        <lightning-button
+            data-testid="login-submit"
+            variant="brand"
+            label={accediLabel}
+            title={accediLabel}
+            onclick={requestLoginFromParent}
+        ></lightning-button>
+
+        <iframe
+            data-testid="login-recaptcha-frame"
+            class="recaptcha-frame"
+            src={vfPageUrl}
+            onload={handleIframeLoaded}
+            tabindex="-1"
+            aria-hidden="true"
+            title="reCAPTCHA"
+        ></iframe>
+
+        <template if:true={message}>
+            <p
+                data-testid="login-feedback-message"
+                class="slds-m-top_medium message"
+                role={messageRole}
+                aria-live={messageAriaLive}
+                aria-atomic="true"
+            >
+                {message}
+            </p>
+        </template>
+
+        <!-- <template if:true={token}>
+            <p class="slds-m-top_medium">Token generato: {token}</p>
+        </template>-->
+    </div>
+</template>

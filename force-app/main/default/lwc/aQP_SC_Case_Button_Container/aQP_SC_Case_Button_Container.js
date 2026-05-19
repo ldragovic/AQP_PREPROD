@@ -30,7 +30,11 @@ export default class X extends NavigationMixin(LightningElement) {
     }
 
     get isVoltura() {
-        return this.recordTypeName === 'Voltura';
+        if(this.recordTypeName === 'Voltura' || this.recordTypeName === 'Innovazione Con Voltura'){
+            return true;
+        }else{
+            return false;
+        }
     }
 
     handleOnClick() {

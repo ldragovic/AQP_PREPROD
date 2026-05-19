@@ -1,0 +1,31 @@
+<template>
+    
+    <div class="slds-page-header__col-actions">
+        <div class="bgWhite">
+            <!--<button class="slds-button slds-button_neutral slds-align_absolute-center slds-m-around_medium" onclick={openModal}>Gestione Anagrafica</button>-->
+            <lightning-button label="Gestione Anagrafica" icon-name="utility:adduser" stretch onclick={openModal} class="slds-align_absolute-center slds-m-around_medium"></lightning-button>
+        </div>
+    </div>
+            
+    <!-- Modale che contiene il Flow -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Chiudi" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Chiudi" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Gestione Anagrafica</h2>
+                </header>
+
+                <!-- Contenuto -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-flow flow-api-name="AQP_Wizard_Anagrafica_ScreenFlow" onstatuschange={handleStatusChange} flow-input-variables={flowVariables}></lightning-flow>
+                </div>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

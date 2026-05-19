@@ -1,0 +1,484 @@
+<template>
+    <lightning-tabset variant="scoped">
+        <lightning-tab label="Path – Progress Indicator (Wizard)">
+            <!--PATH SECTION-->
+            <h1 style="text-align: center; font-size: 28px;color:#00609C;">WIZARD CON PATH</h1></br>
+            <lightning-card title="Hello" hide-header="true">
+                <div class="slds-path" style="padding-left: 20px; padding-right: 20px; padding-top: 30px">
+                    <div class="slds-grid slds-path__track">
+                        <div class="slds-grid slds-path__scroller-container">
+                            <div class="slds-path__scroller" role="application">
+                                <div class="slds-path__scroller_inner">
+                                    <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                                        <li class="slds-path__item slds-is-complete" role="presentation">
+                                            <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                <span class="slds-path__stage">
+                                                    <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                                    <span class="slds-assistive-text">Stage Complete</span>
+                                                </span>
+                                                <span class="slds-path__title">Step 1</span>
+                                            </a>
+                                        </li>
+                                        <li class="slds-path__item slds-is-complete" role="presentation">
+                                            <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-17" role="option" tabindex="-1">
+                                                <span class="slds-path__stage">
+                                                    <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+
+                                                    <span class="slds-assistive-text">Stage Complete</span>
+                                                </span>
+                                                <span class="slds-path__title">Step 2</span>
+                                            </a>
+                                        </li>
+                                        <li class="slds-path__item slds-is-current" role="presentation">
+                                            <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                                <span class="slds-path__stage">
+                                                    <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                                        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                                    </svg>
+                                                    <span class="slds-assistive-text">Current Stage:</span>
+                                                </span>
+                                                <span class="slds-path__title">Step 3</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 40px">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam egestas urna eget facilisis pretium. Vestibulum ullamcorper erat quis ultrices maximus. Sed elementum tempor neque, mattis ullamcorper neque luctus eget. In ullamcorper lorem ac placerat aliquam. Maecenas ac felis id justo consectetur eleifend nec vitae ipsum. Etiam bibendum dui at lorem mollis, iaculis egestas ante viverra. Nullam condimentum a magna vitae accumsan. Praesent vestibulum interdum tortor nec vestibulum. Suspendisse consectetur sed tortor ac semper. Fusce ut orci molestie, accumsan felis eget, feugiat urna. Sed vel augue vel magna viverra vestibulum. In vel lorem et ligula egestas vehicula ut sit amet tortor. In hac habitasse platea dictumst. Fusce bibendum augue vel neque varius convallis. Morbi tortor dolor, faucibus vel tristique sit amet, gravida et tellus. Proin volutpat pretium orci eget mollis. In tristique sed justo sit amet dignissim. Duis gravida dictum posuere. Nunc varius molestie magna, in molestie ipsum ultrices ac. Pellentesque sagittis egestas elementum. Sed et est ac mauris maximus mattis. Nulla orci dolor, pretium placerat fringilla non, vehicula sed neque. Aenean a enim pellentesque libero aliquet mollis ac ac lacus. Ut eu urna velit. Integer lacinia augue velit, sollicitudin sodales felis venenatis vitae. Quisque condimentum felis ac commodo tristique. Nullam vulputate orci eu lacus ornare, ac vehicula metus tincidunt. In hac habitasse platea dictumst. Cras dolor nisl, mattis sed sapien quis, rutrum scelerisque magna. Curabitur tellus ex, vulputate non luctus eu, efficitur a nunc. Curabitur ut congue dui, id laoreet mi. Vivamus interdum iaculis orci. Nulla non euismod sem. Sed semper odio vitae mi tincidunt, faucibus commodo orci volutpat. Praesent finibus imperdiet euismod. Fusce laoreet luctus bibendum. Suspendisse varius, nisi ut sollicitudin elementum, enim ligula cursus elit, vitae accumsan tellus metus sit amet tortor. Vestibulum venenatis convallis lectus eget dapibus. Etiam ac fermentum turpis. Mauris faucibus urna massa, nec suscipit lacus efficitur eu. Mauris in tellus vitae nibh mollis accumsan. Mauris convallis ullamcorper ullamcorper. Maecenas magna metus, facilisis eget ipsum non, imperdiet dignissim nulla. Fusce faucibus turpis ut tortor tincidunt bibendum quis sed odio.</div>
+            </lightning-card>
+            <!--PATH SECTION-->
+            <!--PROGRESS INDICATOR SECTION H-->
+            </br><h1 style="text-align: center; font-size: 28px;color:#00609C;">WIZARD CON PROGRESS INDICATOR</h1></br>
+            <lightning-card title="Hello" hide-header="true">
+                <div style="padding-left: 20px; padding-right: 20px; padding-top: 30px">
+                <lightning-progress-indicator current-step="3" type="base" variant="base">
+                    <lightning-progress-step label="Step 1" value="1"></lightning-progress-step>
+                    <lightning-progress-step label="Step 2" value="2"></lightning-progress-step>
+                    <lightning-progress-step label="Step 3" value="3"></lightning-progress-step>
+                    <lightning-progress-step label="Step 4" value="4"></lightning-progress-step>
+                </lightning-progress-indicator>
+                </div>
+                <div style="padding: 40px">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam egestas urna eget facilisis pretium. Vestibulum ullamcorper erat quis ultrices maximus. Sed elementum tempor neque, mattis ullamcorper neque luctus eget. In ullamcorper lorem ac placerat aliquam. Maecenas ac felis id justo consectetur eleifend nec vitae ipsum. Etiam bibendum dui at lorem mollis, iaculis egestas ante viverra. Nullam condimentum a magna vitae accumsan. Praesent vestibulum interdum tortor nec vestibulum. Suspendisse consectetur sed tortor ac semper. Fusce ut orci molestie, accumsan felis eget, feugiat urna. Sed vel augue vel magna viverra vestibulum. In vel lorem et ligula egestas vehicula ut sit amet tortor. In hac habitasse platea dictumst. Fusce bibendum augue vel neque varius convallis. Morbi tortor dolor, faucibus vel tristique sit amet, gravida et tellus. Proin volutpat pretium orci eget mollis. In tristique sed justo sit amet dignissim. Duis gravida dictum posuere. Nunc varius molestie magna, in molestie ipsum ultrices ac. Pellentesque sagittis egestas elementum. Sed et est ac mauris maximus mattis. Nulla orci dolor, pretium placerat fringilla non, vehicula sed neque. Aenean a enim pellentesque libero aliquet mollis ac ac lacus. Ut eu urna velit. Integer lacinia augue velit, sollicitudin sodales felis venenatis vitae. Quisque condimentum felis ac commodo tristique. Nullam vulputate orci eu lacus ornare, ac vehicula metus tincidunt. In hac habitasse platea dictumst. Cras dolor nisl, mattis sed sapien quis, rutrum scelerisque magna. Curabitur tellus ex, vulputate non luctus eu, efficitur a nunc. Curabitur ut congue dui, id laoreet mi. Vivamus interdum iaculis orci. Nulla non euismod sem. Sed semper odio vitae mi tincidunt, faucibus commodo orci volutpat. Praesent finibus imperdiet euismod. Fusce laoreet luctus bibendum. Suspendisse varius, nisi ut sollicitudin elementum, enim ligula cursus elit, vitae accumsan tellus metus sit amet tortor. Vestibulum venenatis convallis lectus eget dapibus. Etiam ac fermentum turpis. Mauris faucibus urna massa, nec suscipit lacus efficitur eu. Mauris in tellus vitae nibh mollis accumsan. Mauris convallis ullamcorper ullamcorper. Maecenas magna metus, facilisis eget ipsum non, imperdiet dignissim nulla. Fusce faucibus turpis ut tortor tincidunt bibendum quis sed odio.</div>
+            </lightning-card>            
+            <!--PROGRESS INDICATOR SECTION-->
+            
+            <!--PROGRESS INDICATOR SECTION V-->
+            </br><h1 style="text-align: center; font-size: 28px;color:#00609C;">WIZARD CON PROGRESS INDICATOR VERTICALE</h1></br>
+            <lightning-card title="Hello" hide-header="true">
+                <div class="demo-only demo-only--sizing slds-grid slds-wrap">
+                    <div class="slds-size_2-of-12">
+                            <div style="padding-left: 20px; padding-right: 20px;">
+                                </br><h1 style="text-align: center;">DESCRIZIONE WIZARD</h1></br>
+                                <div class="slds-progress slds-progress_vertical slds-align_absolute-center">
+                                    <ol class="slds-progress__list">
+                                        <li class="slds-progress__item slds-is-completed">
+                                        <span class="slds-icon_container slds-icon-utility-success slds-progress__marker slds-progress__marker_icon" title="Complete">                                            
+                                            <lightning-icon icon-name="utility:success" variant="success" size="xx-small" alternative-text="Check!" title="Check"></lightning-icon>                                            
+                                            <span class="slds-assistive-text">Complete</span>
+                                        </span>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">Step 1</div>
+                                        </li>
+                                        <li class="slds-progress__item slds-is-active">
+                                        <div class="slds-progress__marker">
+                                            <span class="slds-assistive-text">Active</span>
+                                        </div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">Step 2</div>
+                                        </li>
+                                        <li class="slds-progress__item">
+                                        <div class="slds-progress__marker"></div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">Step 3</div>
+                                        </li>
+                                        <li class="slds-progress__item">
+                                        <div class="slds-progress__marker"></div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">Step 4</div>
+                                        </li>
+                                        <li class="slds-progress__item">
+                                        <div class="slds-progress__marker"></div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">Step 5</div>
+                                        </li>
+                                    </ol>
+                                    <div aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" role="progressbar">
+                                        <span class="slds-assistive-text">Progress: 25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="slds-size_10-of-12">
+                            <div style="padding: 40px"></br></br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam egestas urna eget facilisis pretium. Vestibulum ullamcorper erat quis ultrices maximus. Sed elementum tempor neque, mattis ullamcorper neque luctus eget. In ullamcorper lorem ac placerat aliquam. Maecenas ac felis id justo consectetur eleifend nec vitae ipsum. Etiam bibendum dui at lorem mollis, iaculis egestas ante viverra. Nullam condimentum a magna vitae accumsan. Praesent vestibulum interdum tortor nec vestibulum. Suspendisse consectetur sed tortor ac semper. Fusce ut orci molestie, accumsan felis eget, feugiat urna. Sed vel augue vel magna viverra vestibulum. In vel lorem et ligula egestas vehicula ut sit amet tortor. In hac habitasse platea dictumst. Fusce bibendum augue vel neque varius convallis. Morbi tortor dolor, faucibus vel tristique sit amet, gravida et tellus. Proin volutpat pretium orci eget mollis. In tristique sed justo sit amet dignissim. Duis gravida dictum posuere. Nunc varius molestie magna, in molestie ipsum ultrices ac. Pellentesque sagittis egestas elementum. Sed et est ac mauris maximus mattis. Nulla orci dolor, pretium placerat fringilla non, vehicula sed neque. Aenean a enim pellentesque libero aliquet mollis ac ac lacus. Ut eu urna velit. Integer lacinia augue velit, sollicitudin sodales felis venenatis vitae. Quisque condimentum felis ac commodo tristique. Nullam vulputate orci eu lacus ornare, ac vehicula metus tincidunt. In hac habitasse platea dictumst. Cras dolor nisl, mattis sed sapien quis, rutrum scelerisque magna. Curabitur tellus ex, vulputate non luctus eu, efficitur a nunc. Curabitur ut congue dui, id laoreet mi. Vivamus interdum iaculis orci. Nulla non euismod sem. Sed semper odio vitae mi tincidunt, faucibus commodo orci volutpat. Praesent finibus imperdiet euismod. Fusce laoreet luctus bibendum. Suspendisse varius, nisi ut sollicitudin elementum, enim ligula cursus elit, vitae accumsan tellus metus sit amet tortor. Vestibulum venenatis convallis lectus eget dapibus. Etiam ac fermentum turpis. Mauris faucibus urna massa, nec suscipit lacus efficitur eu. Mauris in tellus vitae nibh mollis accumsan. Mauris convallis ullamcorper ullamcorper. Maecenas magna metus, facilisis eget ipsum non, imperdiet dignissim nulla. Fusce faucibus turpis ut tortor tincidunt bibendum quis sed odio.</div>
+                            
+                    </div>
+                </div>
+                                    
+                 </lightning-card>            
+            <!--PROGRESS INDICATOR SECTION-->
+
+
+
+            
+        </lightning-tab>
+        <lightning-tab label="Caricamenti">
+            <h1 style="text-align: center; font-size: 28px;color:#00609C;">SPINNER NEUTRO</h1></br>
+            <lightning-card title="Hello" hide-header="true">
+                <div style="height: 100px;">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </lightning-card>  </br></br>
+            
+            <h1 style="text-align: center; font-size: 28px;color:#00609C;">SPINNER BRAND</h1></br>
+             <lightning-card title="Hello" hide-header="true">
+                <div style="height: 100px;">
+                    <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+                </div>
+            </lightning-card> </br></br>
+            
+            <h1 style="text-align: center; font-size: 28px;color:#00609C;">SPINNER INVERSE</h1></br>
+            <lightning-card title="Hello" hide-header="true">
+                <div style="height: 100px;background-color: #444444;">
+                    <lightning-spinner alternative-text="Loading" variant="inverse"></lightning-spinner>
+                </div>
+            </lightning-card> 
+            
+                    
+
+        </lightning-tab>
+        <lightning-tab label="Fields &amp; Buttons">
+                
+                <div class="slds-size_1-of-1" style="padding:20px;">
+                <h1 style="text-align: center; font-size: 28px;color:#00609C;">FIELD E COMPONENTI FORM</h1>
+                 </div>
+                 
+                <lightning-card title="Hello" hide-header="true">
+            <div class="demo-only demo-only--sizing slds-grid slds-wrap" style="padding:20px;">
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="text" label="Enter some text"></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="date" name="input1" label="Enter a date" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="password" label="Enter your password" name="input1" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="text" disabled="true" label="Enter some text"></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="date" disabled="true" name="input1" label="Enter a date" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="password" disabled="true" label="Enter your password" name="input1" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="text" required="true" label="Enter some text"></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="date" required="true" name="input1" label="Enter a date" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="password" required="true" label="Enter your password" name="input1" ></lightning-input>
+                    </div>
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="checkbox" label="Basic option" name="input1"></lightning-input>
+                    </div> 
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-input type="toggle" label="Basic option" name="input1"></lightning-input>
+                    </div>
+                    
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <lightning-file-upload label="Attach receipt" name="fileUploader" multiple></lightning-file-upload>
+                    </div>
+                    </div>
+                </lightning-card>
+            </br>
+                <div class="slds-size_1-of-1" style="padding:20px;">
+                <h1 style="text-align: center; font-size: 28px;color:#00609C;">STILI BOTTONI</h1>
+                </div>
+            <lightning-card title="Hello" hide-header="true">
+                    
+                <div class="demo-only demo-only--sizing slds-grid slds-wrap" style="padding:20px;">
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <button class="slds-button slds-button_neutral">Neutral</button></br></br>
+                        <button class="slds-button slds-button_brand">Brand</button></br></br>
+                        <button class="slds-button slds-button_success buttonSuccess">Success</button></br></br> 
+                        <button class="slds-button slds-button_destructive">Destructive</button></br></br>
+                    </div>
+                    
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <button class="slds-button slds-button_neutral button1">Neutral</button></br></br>
+                        <button class="slds-button slds-button_brand button1brand">Brand</button></br></br>
+                        <button class="slds-button slds-button_success button1Success">Success</button></br> </br>
+                        <button class="slds-button slds-button_destructive button1">Destructive</button></br></br>
+                    </div>                
+                    <div class="slds-size_1-of-3" style="padding:20px;">
+                        <button class="slds-button slds-button_neutral button2">Neutral</button></br></br>
+                        <button class="slds-button slds-button_brand button2brand">Brand</button></br></br>
+                        <button class="slds-button slds-button_success button2Success">Success</button></br> </br>
+                        <button class="slds-button slds-button_destructive button2">Destructive</button></br></br>
+                    </div>  
+                </div>              
+            </lightning-card>
+        </lightning-tab>
+
+        <lightning-tab label="Widget">
+            
+            <!--INIZIO WIDGET VERTICALE-->
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+            <h1 style="text-align: center; font-size: 28px;color:#00609C;">SCELTA WIDGET VERTICALE</h1>
+            </div>
+            </br>
+            
+            <lightning-card title="Hello" class="slds-align_absolute-center " hide-header="true">
+                <fieldset class="slds-form-element slds-p-around_x-large" role="radiogroup">
+                    <legend class="slds-form-element__legend slds-form-element__label">Seleziona l'item</legend>
+                    <div class="slds-form-element__control">
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                        <input type="radio" id="visual-picker-110" value="visual-picker-110" name="example-unique-name-42" />
+                        <label for="visual-picker-110">
+                            <span class="slds-visual-picker__figure slds-visual-picker__text ">
+                            <span>
+                                <span class="slds-text-heading_medium slds-m-bottom_x-small">Item 1</span>
+                                <span class="slds-text-title">DESCRIZIONE ITEM 1.</span>
+                            </span>
+                            </span>
+                            <span class="slds-icon_container slds-visual-picker__text-check">
+                                <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                            </span>
+                        </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                        <input type="radio" id="visual-picker-111" value="visual-picker-111" name="example-unique-name-42" />
+                        <label for="visual-picker-111">
+                            <span class="slds-visual-picker__figure slds-visual-picker__text ">
+                            <span>
+                                <span class="slds-text-heading_medium slds-m-bottom_x-small">Item 2</span>
+                                <span class="slds-text-title">DESCRIZIONE ITEM 2.</span>
+                            </span>
+                            </span>
+                            <span class="slds-icon_container slds-visual-picker__text-check">
+                                <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                            </span>
+                        </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                        <input type="radio" id="visual-picker-112" value="visual-picker-112" name="example-unique-name-42" />
+                        <label for="visual-picker-112">
+                            <span class="slds-visual-picker__figure slds-visual-picker__text ">
+                            <span>
+                                <span class="slds-text-heading_medium slds-m-bottom_x-small">Item 3</span>
+                                <span class="slds-text-title">DESCRIZIONE ITEM 3.</span>
+                            </span>
+                            </span>
+                            <span class="slds-icon_container slds-visual-picker__text-check">
+                                <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                            </span>
+                        </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </lightning-card>
+                <!--FINE WIDGET VERTICALE-->
+
+                <!--INIZIO WIDGET CHECKBOX-->
+                
+            <div class="demo-only demo-only--sizing slds-grid slds-wrap" style="padding:20px;">
+                    
+                <div class="slds-size_1-of-2">
+                    <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                    <h1 style="text-align: center; font-size: 28px;color:#00609C;">SCELTA WIDGET BOX CON COVERAGE</h1>
+                    </div>
+                    </br>
+                    <lightning-card title="Hello"  class="slds-align_absolute-center " hide-header="true">
+                    <fieldset class="slds-form-element slds-p-around_x-large" role="radiogroup">
+                        <legend class="slds-form-element__legend slds-form-element__label">Seleziona un Item</legend>
+                        <div class="slds-form-element__control">
+                            <div class="slds-visual-picker slds-visual-picker_medium">
+                            <input type="radio" id="visual-picker-118" value="visual-picker-118" name="example-unique-name-44" />
+                            <label for="visual-picker-118">
+                                <span class="slds-visual-picker__figure slds-visual-picker__icon slds-align_absolute-center">
+                                <span class="slds-is-selected">
+                                    <span class="slds-icon_container">                                
+                                        <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                    </span>
+                                </span>
+                                <span class="slds-is-not-selected">
+                                    <span class="slds-icon_container">
+                                        <lightning-icon icon-name="utility:connected_apps" size="large" alternative-text="connected_apps!" title="connected_apps"></lightning-icon>
+                                    </span>
+                                    <span class="slds-text-title">ITEM 1</span>
+                                </span>
+                                </span>
+                                <span class="slds-visual-picker__body">
+                                </span>
+                            </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_medium">
+                            <input type="radio" id="visual-picker-119" value="visual-picker-119" name="example-unique-name-44" />
+                            <label for="visual-picker-119">
+                                <span class="slds-visual-picker__figure slds-visual-picker__icon slds-align_absolute-center">
+                                <span class="slds-is-selected">
+                                    <span class="slds-icon_container">                                
+                                        <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                    </span>
+                                </span>
+                                <span class="slds-is-not-selected">
+                                    <span class="slds-icon_container">                                    
+                                        <lightning-icon icon-name="utility:custom_apps" size="large" alternative-text="custom_apps!" title="custom_apps"></lightning-icon>
+                                    </span>
+                                <span class="slds-text-title">ITEM 2</span>
+                                </span>
+                                </span>
+                                <span class="slds-visual-picker__body">
+                                </span>
+                            </label>
+                            </div>
+                        </div>
+                        </fieldset>
+                        </lightning-card>
+                </div>
+
+                <div class="slds-size_1-of-2">
+                    <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                        <h1 style="text-align: center; font-size: 28px;color:#00609C;">SCELTA WIDGET BOX SENZA COVERAGE</h1>
+                    </div>
+                    </br>
+                    <lightning-card title="Hello"  class="slds-align_absolute-center " hide-header="true">
+                    <fieldset class="slds-form-element slds-p-around_x-large" role="radiogroup">
+                        <legend class="slds-form-element__legend slds-form-element__label">Seleziona un Item</legend>
+                        <div class="slds-form-element__control">
+                            <div class="slds-visual-picker slds-visual-picker_medium">
+                            <input type="radio" id="visual-picker-120" value="visual-picker-120" name="example-unique-name-46" />
+                            <label for="visual-picker-120">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                <span>
+                                    <span class="slds-text-heading_large">Item 1</span>
+                                    <span class="slds-text-title">Questo è l'item 1</span>
+                                </span>
+                                </span>
+                                <span class="slds-visual-picker__body">
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                
+                                        <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                </span>
+                            </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_medium">
+                            <input type="radio" id="visual-picker-121" value="visual-picker-121" name="example-unique-name-46" />
+                            <label for="visual-picker-121">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                <span>
+                                    <span class="slds-text-heading_large">Item 2</span>
+                                    <span class="slds-text-title">Questo è l'item 2</span>
+                                </span>
+                                </span>
+                                <span class="slds-visual-picker__body">
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                
+                                        <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                </span>
+                            </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_medium">
+                            <input type="radio" id="visual-picker-122" value="visual-picker-122" name="example-unique-name-46" disabled="" />
+                            <label for="visual-picker-122">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                <span>
+                                    <span class="slds-text-heading_large">Item 3</span>
+                                    <span class="slds-text-title">Questo è l'item 3</span>
+                                </span>
+                                </span>
+                                <span class="slds-visual-picker__body">
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                
+                                        <lightning-icon icon-name="utility:check" variant="inverse" size="x-small" alternative-text="Check!" title="Check"></lightning-icon>
+                                </span>
+                            </label>
+                            </div>
+                        </div>
+                        </fieldset>
+                        </lightning-card>
+                </div>
+            </div>
+        </lightning-tab>
+        
+        <lightning-tab label="Informative e messaggi">
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                        <h1 style="text-align: center; font-size: 28px;color:#00609C;">ALERT DI PAGINA</h1>
+                    </div>
+                    </br>
+            <lightning-card title="Hello"  hide-header="true">
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                <div class="slds-notify slds-notify_alert" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-user slds-m-right_x-small" title="Description of icon when needed">
+                        <lightning-icon icon-name="utility:info" variant="inverse" size="x-small" alternative-text="info!" title="info"></lightning-icon>
+                    </span>
+                    <h2>Alert informativo. &nbsp;&nbsp;
+                        <a href="#">Azione possibile</a>
+                    </h2>
+                    <div class="slds-notify__close">
+                        <button class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse" title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="x-small" alternative-text="Close!" title="Close"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-user slds-m-right_x-small" title="Description of icon when needed">
+                        <lightning-icon icon-name="utility:warning" variant="inverse" size="x-small" alternative-text="warning!" title="warning"></lightning-icon>
+                    </span>
+                    <h2>Alert di Warning. &nbsp;&nbsp;
+                        <a href="#">Azione possibile</a>
+                    </h2>
+                    <div class="slds-notify__close">
+                        <button class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse" title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="x-small" alternative-text="Close!" title="Close"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-user slds-m-right_x-small" title="Description of icon when needed">
+                        <lightning-icon icon-name="utility:error" variant="inverse" size="x-small" alternative-text="error!" title="error"></lightning-icon>
+                    </span>
+                    <h2>Alert informativo. &nbsp;&nbsp;
+                        <a href="#">Azione possibile</a>
+                    </h2>
+                    <div class="slds-notify__close">
+                        <button class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse" title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="x-small" alternative-text="Close!" title="Close"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </lightning-card>
+        </br></br>
+            <div class="slds-size_1-of-1" style="padding-bottom:20px;padding-top: 20px;">
+                        <h1 style="text-align: center; font-size: 28px;color:#00609C;">ALERT A COMPARSA</h1>
+                    </div>
+                    </br>
+                    
+            <lightning-card title="Hello" hide-header="true">
+                <div class="slds-align_absolute-center">
+                        <div style="padding:20px;" >
+                        <button class="slds-button slds-button_brand button2brand" onclick={showToast1}>Brand</button></br></br> 
+                        <button class="slds-button slds-button_success button2Success" onclick={showToast2}>Success</button></br> </br>
+                        <button class="slds-button slds-button_destructive button2" onclick={showToast3}>Destructive</button></br></br>
+                    </div>  
+                </div>
+            </lightning-card>
+
+        </lightning-tab>
+    </lightning-tabset>
+
+    </template>

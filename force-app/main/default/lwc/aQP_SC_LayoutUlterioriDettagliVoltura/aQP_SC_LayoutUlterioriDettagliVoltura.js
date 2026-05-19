@@ -1,5 +1,5 @@
 /**
- * Created by fabriziocitro on 11/03/25.
+ * Created by fabriziocitro on 13/03/25.
  */
 
 import { LightningElement, wire, api, track } from "lwc";
@@ -12,7 +12,7 @@ import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import { CurrentPageReference } from "lightning/navigation";
 import { CloseActionScreenEvent } from "lightning/actions";
 import { getPicklistValues } from "lightning/uiObjectInfoApi";
-import USO_SERVIZIO from "@salesforce/schema/AQP_Ulteriori_Dettagli__c.AQP_Uso_Servizio__c";
+import USO_SERVIZIO from "@salesforce/schema/AQP_Ulteriori_Dettagli__c.AQP_Uso_Servizio_Dipendente__c";
 import USO_DOM from "@salesforce/schema/AQP_Ulteriori_Dettagli__c.AQP_Dettaglio_Uso_Domestico__c";
 import CAUSALE_DIS from "@salesforce/schema/AQP_Ulteriori_Dettagli__c.AQP_Causale_Non_disalimentabilita__c";
 import NON_DIS from "@salesforce/schema/AQP_Ulteriori_Dettagli__c.AQP_Non_Disalimentabile__c";
@@ -22,18 +22,32 @@ import { RefreshEvent } from "lightning/refresh";
 import { updateRecord } from "lightning/uiRecordApi";
 import { loadStyle } from "lightning/platformResourceLoader";
 import toastCss from "@salesforce/resourceUrl/toastCss";
-/*import modalCommunityStyle from "@salesforce/resourceUrl/modalCommunityStyle";*/
+//import modalCommunityStyle from "@salesforce/resourceUrl/modalCommunityStyle";
+
+/* START MOD 13/02/2024 Author:a.musto@almaviva.it BG-000949*/
+import getFieldDependencies from "@salesforce/apex/AQP_LayoutUlterioriDettagliNuovoAllaccio.getFieldDependencies";
+/* END MOD 13/02/2024 Author:a.musto@almaviva.it BG-000949*/
 
 export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElement {
     @track currentStep = "1";
-
+    @track isDisableServizio = false;
+    @track showModal = true;
     steps = [
         { label: "Tipologia", value: "1" },
-        { label: "Autorizzazione Conferimento Reflui (Fossa IMHOFF)", value: "2" },
-        { label: "Autorizzazione allo Scarico Industriale (AUA)", value: "3" },
-        { label: "Sezione Dati Catastali", value: "4" },
-        { label: "Titolare", value: "5" },
-        { label: "Domiciliazione bancaria", value: "6" }
+        { label: "Uso e Codice ATECO", value: "2" },
+        { label: "Immobile da servire", value: "3" },
+        { label: "Composizione immobile", value: "4" },
+        { label: "Fonti idriche alternative", value: "5" },
+        /*{ label: "Servizi di Somministrazione forniti da AQP", value: "6" },*/
+        { label: "Estremi Dichiarazione", value: "7" },
+        { label: "Contratto di Affitto", value: "8" },
+        { label: "Dati Catastali", value: "9" },
+        /*{ label: "Camera di commercio", value: "10" },*/
+        { label: "Autorizzazione conferimento reflui (IMHOFF)", value: "11" },
+        { label: "Autorizzazione allo scarico industriale", value: "12" },
+        /*{ label: "Estremi per fatturazione elettronica", value: "13" },*/
+        { label: "Rilascio Info per Privacy", value: "14" },
+        { label: "Domiciliazione bancaria", value: "15" }
     ];
 
     @api recordId;
@@ -43,7 +57,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
 
     connectedCallback() {
         this.recordId = window.location.href.split("/")[6];
-        console.log("RT Voltura - this.recordId: ", this.recordId);
+        console.log("RT Innovazione - this.recordId: ", this.recordId);
         this.initCallback();
     }
     showSpinner = false;
@@ -58,10 +72,12 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
     flagScarico = false;
     isDisableNuovoAllaccio = false;
     showNumComp = false;
+    showDataFineContratto = false;
+    isDisableInnSenzaPrev = false;
     showDocAgg = false;
 
     idAteco = "";
-    section = ["A", "B", "C", "D", "E", "F"];
+    section = ["A", "B", "C", "E", "F", "G", "H", "I", "L", "M", "N", "O", "P", "Q", "R"];
     uso_servizioPicklist = [];
     uso_domPicklist = [];
     non_disPicklist = [];
@@ -79,7 +95,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
 
     renderedCallback() {
         loadStyle(this, toastCss).then(() => {});
-        /*loadStyle(this, modalCommunityStyle).then(() => {});*/
+        /* loadStyle(this, modalCommunityStyle).then(() => {});*/
     }
 
     /*@wire(getPicklistValues, { recordTypeId: "012000000000000AAA", fieldApiName: USO_SERVIZIO })
@@ -138,21 +154,24 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         }
         console.log(openSections);
     }
+    closeModal() {
+        this.showModal = false;
+    }
 
     initUsoServizio() {
-        var usoServizioPickTemp = [];
         var isDom = false;
         for (var us of this.uso_servizioPicklistTemp) {
             if (us.value != "012_DOMESTICO_COND" && us.value != "011_DOMESTICO_NR" && us.value != "010_DOMESTICO") {
-                usoServizioPickTemp.push({ label: us.label, value: us.value });
+                this.uso_servizioPicklist.push({ label: us.label, value: us.value });
             } else {
                 isDom = true;
             }
         }
+
         if (isDom) {
-            usoServizioPickTemp.push({ label: "Domestico", value: "Domestico" });
+            this.uso_servizioPicklist.push({ label: "Domestico", value: "Domestico" });
         }
-        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "Domestico") {
+        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico") {
             this.showDettaglioDom = true;
         } else {
             this.showDettaglioDom = false;
@@ -162,8 +181,15 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         } else {
             this.showAteco = false;
         }*/
-        this.uso_servizioPicklist = usoServizioPickTemp;
         this.initConfigCausali();
+    }
+
+    evaluateUsoServizioState() {
+        if (this.ulterioriDettagliRecord.AQP_Case__r.AQP_Sottocategoria__c === 'Servizio') {
+            this.isDisableServizio = true;
+        } else {
+            this.isDisableServizio = false;
+        }
     }
 
     changeTipoScarico(event) {
@@ -176,14 +202,14 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
     }
 
     initConfigCausali(init) {
-        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c != undefined) {
+        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c != undefined) {
             var objConfig = {};
             var us = this.ulterioriDettagliRecord;
-            if (us.AQP_Uso_Servizio__c == "012_DOMESTICO_COND" || us.AQP_Uso_Servizio__c == "011_DOMESTICO_NR" || us.AQP_Uso_Servizio__c == "010_DOMESTICO") {
+            if (us.AQP_Uso_Servizio_Dipendente__c == "012_DOMESTICO_COND" || us.AQP_Uso_Servizio_Dipendente__c == "011_DOMESTICO_NR" || us.AQP_Uso_Servizio_Dipendente__c == "010_DOMESTICO") {
                 objConfig = this.configDisalim["Domestico"];
-                this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = "Domestico";
+                this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = "Domestico";
             } else {
-                objConfig = this.configDisalim[this.ulterioriDettagliRecord.AQP_Uso_Servizio__c];
+                objConfig = this.configDisalim[this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c];
             }
             this.editableDis = !objConfig.editabile;
             if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Non_Disalimentabile__c)) this.ulterioriDettagliRecord.AQP_Non_Disalimentabile__c = objConfig.default;
@@ -200,7 +226,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 }
                 this.causale_disPicklist = [];
                 for (var x of this.causale_disPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.causale_disPicklist.push(x);
                     }
                 }
@@ -209,7 +235,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 this.causale_disPicklist = [];
                 this.causale_disPicklist.push({ label: "--None--", value: "" });
                 for (var x of this.causale_disPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.causale_disPicklist.push(x);
                     }
                 }
@@ -232,7 +258,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                     allowItem.push("AT_RFTDM");
                 }
                 for (var x of this.tipo_scaricoPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.tipo_scaricoPicklist.push(x);
                     }
                 }
@@ -243,23 +269,27 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 this.tipo_scaricoPicklist = [];
                 this.tipo_scaricoPicklist.push({ label: "--None--", value: "" });
                 for (var x of this.tipo_scaricoPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.tipo_scaricoPicklist.push(x);
                     }
                 }
             }
+            if (this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c == "AT_RFADM" && this.showTipoScarico) {
+                this.showDocAgg = true;
+            } else {
+                this.showDocAgg = false;
+            }
         }
     }
-
     configCausali() {
-        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c != undefined) {
+        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c != undefined) {
             var objConfig = {};
             var us = this.ulterioriDettagliRecord;
-            if (us.AQP_Uso_Servizio__c == "012_DOMESTICO_COND" || us.AQP_Uso_Servizio__c == "011_DOMESTICO_NR" || us.AQP_Uso_Servizio__c == "010_DOMESTICO") {
+            if (us.AQP_Uso_Servizio_Dipendente__c == "012_DOMESTICO_COND" || us.AQP_Uso_Servizio_Dipendente__c == "011_DOMESTICO_NR" || us.AQP_Uso_Servizio_Dipendente__c == "010_DOMESTICO") {
                 objConfig = this.configDisalim["Domestico"];
-                this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = "Domestico";
+                this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = "Domestico";
             } else {
-                objConfig = this.configDisalim[this.ulterioriDettagliRecord.AQP_Uso_Servizio__c];
+                objConfig = this.configDisalim[this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c];
             }
             this.editableDis = !objConfig.editabile;
             this.ulterioriDettagliRecord.AQP_Non_Disalimentabile__c = objConfig.default;
@@ -274,7 +304,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 }
                 this.causale_disPicklist = [];
                 for (var x of this.causale_disPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.causale_disPicklist.push(x);
                     }
                 }
@@ -283,7 +313,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 this.causale_disPicklist = [];
                 this.causale_disPicklist.push({ label: "--None--", value: "" });
                 for (var x of this.causale_disPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.causale_disPicklist.push(x);
                     }
                 }
@@ -298,7 +328,10 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c = objConfig.defaultScarico;
                 this.tipo_scaricoPicklist = [];
                 this.tipo_scaricoPicklist.push({ label: "--None--", value: "" });
-                var allowItem = ["AT_RFIND"];
+                var allowItem = [];
+                if (this.flagScarico) {
+                    allowItem.push("AT_RFIND");
+                }
                 if (this.flagletteraAB) {
                     allowItem.push("AT_RFADM");
                 }
@@ -306,7 +339,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                     allowItem.push("AT_RFTDM");
                 }
                 for (var x of this.tipo_scaricoPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.tipo_scaricoPicklist.push(x);
                     }
                 }
@@ -317,22 +350,27 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 this.tipo_scaricoPicklist = [];
                 this.tipo_scaricoPicklist.push({ label: "--None--", value: "" });
                 for (var x of this.tipo_scaricoPicklistTemp) {
-                    if (allowItem.indexOf(x.value) >= 0) {
+                    if (allowItem.indexOf(x.value) >= 0 || allowItem.indexOf(x.label) >= 0) {
                         this.tipo_scaricoPicklist.push(x);
                     }
                 }
             }
+            if (this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c == "AT_RFADM" && this.showTipoScarico) {
+                this.showDocAgg = true;
+            } else {
+                this.showDocAgg = false;
+            }
         }
     }
     initModuli() {
-        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "Domestico") {
+        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico") {
             var arrayCharAt = ["0", "1", "8", "9"];
             if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c > 8) {
                 this.uso_domPicklist = [{ label: "Domestico Condominio", value: "012_DOMESTICO_COND" }];
-                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c)) this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
+                this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
             } else if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c <= 8 && this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c >= 2 && this.ulterioriDettagliRecord.AQP_Case__r.Account.AQP_Codice_Fiscale__c != null && arrayCharAt.indexOf(this.ulterioriDettagliRecord.AQP_Case__r.Account.AQP_Codice_Fiscale__c.charAt(0)) >= 0) {
                 this.uso_domPicklist = [{ label: "Domestico Condominio", value: "012_DOMESTICO_COND" }];
-                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c)) this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
+                this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
             } else if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c <= 8 && this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c >= 2) {
                 this.uso_domPicklist = [
                     { label: "Domestico", value: "010_DOMESTICO" },
@@ -359,7 +397,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
     }
     setModuli(event) {
         this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c = parseInt(event.detail.value);
-        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "Domestico") {
+        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico") {
             var arrayCharAt = ["0", "1", "8", "9"];
             if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c > 8) {
                 this.uso_domPicklist = [{ label: "Domestico Condominio", value: "012_DOMESTICO_COND" }];
@@ -395,7 +433,6 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             }, 200);
         }
     }
-
     changeComune(event) {
         var value = event.detail.value[0];
         this.ulterioriDettagliRecord.AQP_Comune__c = value;
@@ -426,21 +463,29 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                     this.flagletteraAT = res.AQP_Lettera_Categoria_Attivita_AT__c != undefined;
                     this.flagletteraAB = res.AQP_Lettera_Categoria_Attivit_AB__c != undefined;
                     this.flagScarico = res.AQP_Scarico_da_Autorizzare__c;
-                    this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = res.AQP_Uso_del_servizio__c;
+                    if(this.ulterioriDettagliRecord.AQP_Case__r.AQP_Sottocategoria__c !== 'Servizio'){
+                        this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = res.AQP_Uso_del_servizio__c;
+                        this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = res.AQP_Uso_del_servizio__c;
+                        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "080_OCCASIONALE") {
+                            this.showDataFineContratto = true;
+                        } else {
+                            this.showDataFineContratto = false;
+                        }
+                    }
                     //this.initUsoServizio();
                     //[START MOD A.A. 04/12/2023]  @Author:a.alberini@almaviva.it @Description:
-                    if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "012_DOMESTICO_COND" || this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "011_DOMESTICO_NR" || this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "010_DOMESTICO") {
+                    if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "012_DOMESTICO_COND" || this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "011_DOMESTICO_NR" || this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "010_DOMESTICO") {
                         //objConfig = this.configDisalim["Domestico"];
-                        this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = "Domestico";
+                        this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = "Domestico";
                     }
-                    if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "Domestico") {
+                    if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico") {
                         this.showDettaglioDom = true;
                         var arrayCharAt = ["0", "1", "8", "9"];
                         if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c > 8) {
                             this.uso_domPicklist = [{ label: "Domestico Condominio", value: "012_DOMESTICO_COND" }];
                             this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
                             this.showNumComp = true;
-                        } else if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c <= 8 && this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c >= 2 && this.ulterioriDettagliRecord.AQP_Case__r.Account != null && this.ulterioriDettagliRecord.AQP_Case__r.Account.AQP_Codice_Fiscale__c != null && arrayCharAt.indexOf(this.ulterioriDettagliRecord.AQP_Case__r.Account.AQP_Codice_Fiscale__c.charAt(0)) >= 0) {
+                        } else if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c <= 8 && this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c >= 2 && arrayCharAt.indexOf(this.ulterioriDettagliRecord.AQP_Case__r.Account.AQP_Codice_Fiscale__c.charAt(0)) >= 0) {
                             this.uso_domPicklist = [{ label: "Domestico Condominio", value: "012_DOMESTICO_COND" }];
                             this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = "012_DOMESTICO_COND";
                             this.showNumComp = true;
@@ -472,6 +517,8 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         this.showDettaglioDom = false;
                         this.showNumComp = false;
                     }
+
+                    this.initConfigDisalimentabilita();
                     //[END MOD A.A. 04/12/2023] @Author:a.alberini@almaviva.it @Description:
                     this.configCausali();
                 })
@@ -485,6 +532,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             this.ulterioriDettagliRecord.AQP_Codice_Ateco__c = "";
             this.listaValoriCausaliCommerciale = [];
             this.flagletteraAT = false;
+            this.flagScarico = false;
             this.flagletteraAB = false;
             this.configCausali();
         }
@@ -516,13 +564,17 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         } else {
             this.showTipoScarico = false;
         }
-
+        if (this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c == "AT_RFADM" && this.showTipoScarico) {
+            this.showDocAgg = true;
+        } else {
+            this.showDocAgg = false;
+        }
         /* START MOD 12/02/2024 Author:a.musto@almaviva.it BG-000949*/
-        /*this.uso_servizioPicklist = [];
+        this.uso_servizioPicklist = [];
         console.log(event.detail.value);
         //console.log(selectedLabel);
-        this.getDependentOptions('AQP_Ulteriori_Dettagli__c','AQP_Desc_Tipo_Impianto__c','AQP_Uso_Servizio__c',event.detail.value);
-        /* END MOD 12/02/2024 Author:a.musto@almaviva.it BG-000949*/
+        this.getDependentOptions("AQP_Ulteriori_Dettagli__c", "AQP_Desc_Tipo_Impianto__c", "AQP_Uso_Servizio_Dipendente__c", event.detail.value);
+        //END MOD 12/02/2024 Author:a.musto@almaviva.it BG-000949*/
     }
 
     initTipoScarico() {
@@ -532,13 +584,16 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         } else {
             this.showTipoScarico = false;
         }
+
+        this.getDependentOptions("AQP_Ulteriori_Dettagli__c", "AQP_Desc_Tipo_Impianto__c", "AQP_Uso_Servizio_Dipendente__c", this.ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c);
         this.initConfigCausali();
     }
 
     setUsoServizio(event) {
         try {
+            this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = event.detail.value;
             this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = event.detail.value;
-            if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "Domestico") {
+            if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico") {
                 this.showDettaglioDom = true;
                 var arrayCharAt = ["0", "1", "8", "9"];
                 if (this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c > 8) {
@@ -576,6 +631,10 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             } else {
                 this.showDettaglioDom = false;
                 this.showNumComp = false;
+                this.showDataFineContratto = false;
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == '080_OCCASIONALE') {
+                    this.showDataFineContratto = true;
+                }
             }
             /*if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "030_INDUSTRIALE" || this.ulterioriDettagliRecord.AQP_Uso_Servizio__c == "020_COMMERCIALE") {
                 this.showAteco = true;
@@ -591,7 +650,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             this.configCausali();
             const fields = {};
             fields[ID_FIELD.fieldApiName] = this.ulterioriDettagliRecord.Id;
-            fields[USO_SERVIZIO.fieldApiName] = this.ulterioriDettagliRecord.AQP_Uso_Servizio__c;
+            fields[USO_SERVIZIO.fieldApiName] = this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c;
             const recordInput = {
                 fields: fields
             };
@@ -617,20 +676,26 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         objConfig["030_INDUSTRIALE"].default = "NO";
         objConfig["030_INDUSTRIALE"].editabile = false;
         objConfig["030_INDUSTRIALE"].listaValori = [];
-        objConfig["030_INDUSTRIALE"].defaultScarico = "AT_RFIND";
+        if (this.flagScarico) {
+            objConfig["030_INDUSTRIALE"].defaultScarico = "AT_RFIND";
+        } else if (this.flagletteraAB) {
+            objConfig["030_INDUSTRIALE"].defaultScarico = "AT_RFADM";
+        } else if (this.flagletteraAT) {
+            objConfig["030_INDUSTRIALE"].defaultScarico = "AT_RFTDM";
+        }
         objConfig["030_INDUSTRIALE"].listaValoriScarico = "ATECO";
 
         objConfig["050_PUBBLICO_ANNUO"] = {};
         objConfig["050_PUBBLICO_ANNUO"].default = "SI";
         objConfig["050_PUBBLICO_ANNUO"].editabile = true;
-        objConfig["050_PUBBLICO_ANNUO"].listaValori = ["Istituti scolastici di ogni ordine e grado", "Ospedali e strutture ospedaliere", "Carceri", "Case di cura e di assistenza", "Presidi operativi di emergenza relativi a Strutture militari e di vigilanza", "Servizi essenziali"];
+        objConfig["050_PUBBLICO_ANNUO"].listaValori = ["e", "a", "d", "b", "c", "f"];
         objConfig["050_PUBBLICO_ANNUO"].defaultScarico = "AT_RFDOM";
         objConfig["050_PUBBLICO_ANNUO"].listaValoriScarico = ["AT_RFADM", "AT_RFTDM", "AT_RFIND", "AT_RFDOM"];
 
         objConfig["040_PUBBLICO_GIORN"] = {};
         objConfig["040_PUBBLICO_GIORN"].default = "SI";
         objConfig["040_PUBBLICO_GIORN"].editabile = true;
-        objConfig["040_PUBBLICO_GIORN"].listaValori = ["Servizi essenziali", "Uso antincendio"];
+        objConfig["040_PUBBLICO_GIORN"].listaValori = ["f", "g"];
         objConfig["040_PUBBLICO_GIORN"].defaultScarico = "AT_RFDOM";
         objConfig["040_PUBBLICO_GIORN"].listaValoriScarico = ["AT_RFADM", "AT_RFTDM", "AT_RFIND", "AT_RFDOM"];
 
@@ -645,22 +710,35 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         objConfig["020_COMMERCIALE"].default = "NO";
         objConfig["020_COMMERCIALE"].editabile = true;
         objConfig["020_COMMERCIALE"].listaValori = "ATECO";
-        objConfig["020_COMMERCIALE"].defaultScarico = "AT_RFIND";
+        if (this.flagScarico) {
+            objConfig["020_COMMERCIALE"].defaultScarico = "AT_RFIND";
+        } else if (this.flagletteraAB) {
+            objConfig["020_COMMERCIALE"].defaultScarico = "AT_RFADM";
+        } else if (this.flagletteraAT) {
+            objConfig["020_COMMERCIALE"].defaultScarico = "AT_RFTDM";
+        }
         objConfig["020_COMMERCIALE"].listaValoriScarico = "ATECO";
 
         objConfig["090_ANTINCENDIO_CM"] = {};
         objConfig["090_ANTINCENDIO_CM"].default = "SI";
         objConfig["090_ANTINCENDIO_CM"].editabile = false;
-        objConfig["090_ANTINCENDIO_CM"].listaValori = ["Uso antincendio"];
+        objConfig["090_ANTINCENDIO_CM"].listaValori = ["g"];
         objConfig["090_ANTINCENDIO_CM"].defaultScarico = "";
         objConfig["090_ANTINCENDIO_CM"].listaValoriScarico = "";
 
         objConfig["140_FONTE_ALTER"] = {};
         objConfig["140_FONTE_ALTER"].default = "SI";
         objConfig["140_FONTE_ALTER"].editabile = true;
-        objConfig["140_FONTE_ALTER"].listaValori = ["Fonte Idrica Alternativa"];
+        objConfig["140_FONTE_ALTER"].listaValori = ["h"];
         objConfig["140_FONTE_ALTER"].defaultScarico = "AT_RFDOM";
         objConfig["140_FONTE_ALTER"].listaValoriScarico = ["AT_RFADM", "AT_RFTDM", "AT_RFIND", "AT_RFDOM"];
+
+        objConfig["120_GRATUITO"] = {};
+        objConfig["120_GRATUITO"].default = "SI";
+        objConfig["120_GRATUITO"].editabile = true;
+        objConfig["120_GRATUITO"].listaValori = "*";
+        objConfig["120_GRATUITO"].defaultScarico = "AT_RFDOM";
+        objConfig["120_GRATUITO"].listaValoriScarico = ["AT_RFADM", "AT_RFTDM", "AT_RFIND", "AT_RFDOM"];
 
         this.configDisalim = objConfig;
     }
@@ -668,7 +746,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
     scaricoTemp = "";
     initCallback() {
         this.initConfigDisalimentabilita();
-        console.log("recordId: ", this.recordId);
+        console.log(this.recordId);
         getUlterioriDettagliDetails({ recordId: this.recordId })
             .then((res) => {
                 this.ulterioriDettagliRecord = res.ultDett;
@@ -679,22 +757,40 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         this.uso_servizioPicklistTemp.push({ attributes: null, label: data.label, validFor: [], value: data.value });
                     }
                 }
+                if (this.ulterioriDettagliRecord.AQP_Case__r.AQP_Contract__c == null) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il Contratto è obbligatorio per procedere alla compilazione dell'ulteriori dettagli",
+                            variant: "error"
+                        })
+                    );
+                    this.closeModal();
+                    return;
+                }
                 if (this.ulterioriDettagliRecord.AQP_Case__r.Account == null) {
                     this.dispatchEvent(
                         new ShowToastEvent({
                             title: "",
-                            message: "Il BP è obbligatorio per procedere alla compilazione dell'ulteriori dettagli",
+                            message: "Il BP è obbligatorio per procedere alla compilazione dell'ulteriori dettagli, procedere con la selezione attraverso il wizard 'Gestione Anagrafica'",
                             variant: "error"
                         })
                     );
-                    this.dispatchEvent(new CloseActionScreenEvent());
+                    this.closeModal();
                     return;
                 }
+                if (this.ulterioriDettagliRecord.AQP_Case__r.AQP_Processo__c == "InnovazioneSenzaPreventivo") {
+                    this.isDisableInnSenzaPrev = true;
+                }
                 this.scaricoTemp = this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c;
-                this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = this.ulterioriDettagliRecord.AQP_Uso_Servizio__c;
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "010_DOMESTICO") {
+                    this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c = this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c;
+                }
+
                 this.initDisalimentabilita();
                 this.initTipoScarico();
                 this.initUsoServizio();
+                this.evaluateUsoServizioState();
                 getAtecoDesc({ recordId: this.ulterioriDettagliRecord.AQP_Codice_Ateco__c })
                     .then((res) => {
                         this.ulterioriDettagliRecord.AQP_Descrizione__c = res.AQP_Descrizione__c;
@@ -703,9 +799,18 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         this.flagletteraAT = res.AQP_Lettera_Categoria_Attivita_AT__c != undefined;
                         this.flagletteraAB = res.AQP_Lettera_Categoria_Attivit_AB__c != undefined;
                         this.flagScarico = res.AQP_Scarico_da_Autorizzare__c;
-                        this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = res.AQP_Uso_del_servizio__c;
+                        if(this.ulterioriDettagliRecord.AQP_Case__r.AQP_Sottocategoria__c !== 'Servizio'){
+                            this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = res.AQP_Uso_del_servizio__c;
+                            if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "080_OCCASIONALE") {
+                                this.showDataFineContratto = true;
+                            } else {
+                                this.showDataFineContratto = false;
+                            }
+                            this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = res.AQP_Uso_del_servizio__c;
+                        }
                         this.initTipoScarico();
                         this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c = this.scaricoTemp;
+                        this.initConfigDisalimentabilita();
                     })
                     .catch((error) => {
                         console.error("Errore: ", error);
@@ -721,6 +826,7 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                     });
                 this.uso_domPicklist = this.uso_domPicklistTemp;
                 this.non_disPicklist = this.non_disPicklistTemp;
+                console.log('** non dis:'+JSON.stringify(this.non_disPicklist));
                 this.causale_disPicklist = this.causale_disPicklistTemp;
                 this.tipo_scaricoPicklist = this.tipo_scaricoPicklistTemp;
                 if (this.ulterioriDettagliRecord.AQP_Case__r.AQP_Processo__c == "NuovoAllaccio") {
@@ -733,6 +839,11 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                 } else {
                     this.showNumComp = false;
                 }
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "080_OCCASIONALE") {
+                    this.showDataFineContratto = true;
+                } else {
+                    this.showDataFineContratto = false;
+                }
                 this.initModuli();
                 setTimeout(() => {
                     //DEFAULT VALUE
@@ -741,10 +852,10 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         picklistTemp.value = "";
                         if (this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c) picklistTemp.value = this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c;
                     }
-                    picklistTemp = this.template.querySelector('[data-id="AQP_Uso_Servizio__c"]');
+                    picklistTemp = this.template.querySelector('[data-id="AQP_Uso_Servizio_Dipendente__c"]');
                     if (picklistTemp) {
                         picklistTemp.value = "";
-                        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio__c) picklistTemp.value = this.ulterioriDettagliRecord.AQP_Uso_Servizio__c;
+                        if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c) picklistTemp.value = this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c;
                     }
                     picklistTemp = this.template.querySelector('[data-id="AQP_Dettaglio_Uso_Domestico__c"]');
                     if (picklistTemp) {
@@ -765,7 +876,6 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             })
             .catch((error) => {
                 this.error = error.message;
-                console.log(this.error);
             });
     }
 
@@ -775,48 +885,53 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
 
     handleAnnulla() {
         this.dispatchEvent(new CloseActionScreenEvent());
+        //[START MOD]f.citro - Evento per chiusura modale in community
+        const event = new CustomEvent("closemodal", {
+            bubbles: true // E' necessario affinche l'evento si propaghi nel DOM
+        });
+        document.dispatchEvent(event);
+        //[END MOD]f.citro - Evento per chiusura modale in community
     }
 
-    handleSubmit() {
+    handleSubmit(event) {
         /* START MOD 11/01/2024 Author:a.musto@almaviva.it BG-000847*/
-        console.log("this.ulterioriDettagliRecord: ", JSON.stringify(this.ulterioriDettagliRecord));
         var arrayImpiantoFossaIMHOFF = ["IDMA", "IDSM", "IDSE", "IDMP", "IDDV"];
-        var arrayUsoFossaIMHOFF = ["090_ANTINCENDIO_ChandleSubmitM", "080_OCCASIONALE", "040_PUBBLICO_GIORN"];
-        debugger;
+        var arrayUsoFossaIMHOFF = ["090_ANTINCENDIO_CM", "080_OCCASIONALE", "040_PUBBLICO_GIORN"];
         if (this.ulterioriDettagliRecord.AQP_Case__r.AQP_Processo__c === "CostruzioneTronchi") {
-            if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Tipo_Somministrazione__c)) {
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: "",
-                        message: "Il campo 'Tipo Somministrazione' è obbligatorio",
-                        variant: "error"
-                    })
-                );
-                return;
-            }
-            if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Impianto__c)) {
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: "",
-                        message: "Il campo 'Impianto' è obbligatorio",
-                        variant: "error"
-                    })
-                );
-                return;
-            }
-            if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Tipo_allaccio_da_realizzare__c)) {
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: "",
-                        message: "Il campo 'Tipo allaccio da realizzare' è obbligatorio",
-                        variant: "error"
-                    })
-                );
-                return;
+            if (this.isStep1) {
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_Somministrazione_Dipendente__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Tipo Somministrazione' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Impianto__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Impianto' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                /*if (this.isDisableInnSenzaPrev == false && this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_allaccio_da_realizzare_Dipend__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Tipo allaccio da realizzare' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }*/
             }
             /* END MOD 11/01/2024 Author:a.musto@almaviva.it BG-000847*/
         } else {
-            this.ulterioriDettagliRecord.AQP_Immobile__c = "";
             if (this.ulterioriDettagliRecord.AQP_Documenti_Aggiuntivi__c == undefined || this.showDocAgg == false) {
                 this.ulterioriDettagliRecord.AQP_Documenti_Aggiuntivi__c = "";
             }
@@ -830,26 +945,19 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             if (!this.showCausaliDis) {
                 this.ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c = "";
             }
+            if (!this.showTipoScarico) {
+                this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c = "";
+            }
             if (!this.showNumComp) {
                 this.ulterioriDettagliRecord.AQP_Nr_Componenti_familiari__c = "";
             }
+
             if (this.isStep1) {
-                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_Somministrazione__c"]').value)) {
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_Somministrazione_Dipendente__c"]').value)) {
                     this.dispatchEvent(
                         new ShowToastEvent({
                             title: "",
                             message: "Il campo 'Tipo Somministrazione' è obbligatorio",
-                            variant: "error"
-                        })
-                    );
-                    return;
-                }
-
-                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Uso_Servizio__c"]').value)) {
-                    this.dispatchEvent(
-                        new ShowToastEvent({
-                            title: "",
-                            message: "Il campo 'Uso Servizio' è obbligatorio",
                             variant: "error"
                         })
                     );
@@ -866,41 +974,233 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                     );
                     return;
                 }
-                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c)) {
+
+                /*if (this.isDisableInnSenzaPrev == false && this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_allaccio_da_realizzare_Dipend__c"]').value)) {
                     this.dispatchEvent(
                         new ShowToastEvent({
                             title: "",
-                            message: "Il Numero moduli contrattuali è obbligatorio.",
+                            message: "Il campo 'Tipo allaccio da realizzare' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }*/
+            }
+
+            if (this.isStep14) {
+                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Promo__c) || this.isEmpty(this.ulterioriDettagliRecord.AQP_Dati_Sensibili__c)) {
+                        this.dispatchEvent(
+                            new ShowToastEvent({
+                                title: "",
+                            message: "Completare la Sezione Rilascio Info Privacy",
+                                variant: "error"
+                            })
+                        );
+                        return;
+                    }
+                }
+
+            if (this.isStep2) {
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Uso_Servizio_Dipendente__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Uso Servizio' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                } else {
+                    this.ulterioriDettagliRecord.AQP_Uso_Servizio__c = this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c;
+                }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Moduli_Impegnativi_Contr_Nr__c"]').value) && this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c != "080_OCCASIONALE" && this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c != "090_ANTINCENDIO_CM" && this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c != "140_FONTE_ALTER") {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Moduli/Impegnativi Contr. Nr.' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "020_COMMERCIALE" || this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "030_INDUSTRIALE") {
+                    if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Codice_Ateco__c)) {
+                        this.dispatchEvent(
+                            new ShowToastEvent({
+                                title: "",
+                                message: "Il codice Ateco è obbligatorio.",
+                                variant: "error"
+                            })
+                        );
+                        return;
+                    }
+                }
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == "Domestico" && (this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c == "010_DOMESTICO" || this.ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c == "012_DOMESTICO_COND") && this.isEmpty(this.template.querySelector('[data-id="AQP_Nr_Componenti_familiari__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Nr. Componenti Familiari' è obbligatorio",
                             variant: "error"
                         })
                     );
                     return;
                 }
             }
-            /*if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Dati_Sensibili__c)) {
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: "",
-                        message: "Il campo 'Dati Sensibili' è obbligatorio",
-                        variant: "error"
-                    })
-                );
-                return;
+
+            if (this.isStep3) {
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Immobile__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Realizzazione' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.ulterioriDettagliRecord.AQP_Immobile__c == "4") {
+                    if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Nr_Domanda_Sanatoria__c)) {
+                        this.dispatchEvent(
+                            new ShowToastEvent({
+                                title: "",
+                                message: "Il campo 'Nr Domanda Sanatoria' è obbligatorio",
+                                variant: "error"
+                            })
+                        );
+                        return;
+                    }
+                    if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Domanda_in_Sanatoria_presentata_a__c)) {
+                        this.dispatchEvent(
+                            new ShowToastEvent({
+                                title: "",
+                                message: "Il campo 'Domanda Sanatoria Presentata a' è obbligatorio",
+                                variant: "error"
+                            })
+                        );
+                        return;
+                    }
+                    if (this.isEmpty(this.ulterioriDettagliRecord.AQP_In_Data__c)) {
+                        this.dispatchEvent(
+                            new ShowToastEvent({
+                                title: "",
+                                message: "Il campo 'Data domanda in Sanatoria' è obbligatorio",
+                                variant: "error"
+                            })
+                        );
+                        return;
+                    }
+                }
             }
-            if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Promo__c)) {
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: "",
-                        message: "Il campo 'Promo' è obbligatorio",
-                        variant: "error"
-                    })
-                );
-                return;
-            }*/
-            if (this.isStep2) {
-                if (this.ulterioriDettagliRecord.AQP_Case__r != null && this.ulterioriDettagliRecord.AQP_Case__r.ParentId != null && this.ulterioriDettagliRecord.AQP_Case__r.Parent.AQP_Processo__c == "InnovazioneVoltura") {
-                    console.log("Siamo figli delle stelle (innovazione)");
-                } else if (arrayImpiantoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c) >= 0 && arrayUsoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Uso_Servizio__c) < 0) {
+
+            if (this.isStep7) {
+                if (this.template.querySelector('[data-id="AQP_Di_essere__c"]').value === "3" && (this.template.querySelector('[data-id="AQP_Titolare__c"]').value === null || this.template.querySelector('[data-id="AQP_Titolare__c"]').value === "" || this.template.querySelector('[data-id="AQP_Titolare__c"]').value === undefined)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Altro titolo' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Essere_dal__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Essere dal' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Di_essere__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Di essere' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Di_essere__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Di essere' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+            if (this.isStep8) {
+                if (this.ulterioriDettagliRecord.AQP_Di_essere__c === "2" && this.isEmpty(this.template.querySelector('[data-id="AQP_Nr_Contratto_Affitto__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Nr Contratto affitto' è obbligatorio con Di Essere: Locatario",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.ulterioriDettagliRecord.AQP_Di_essere__c === "2" && this.isEmpty(this.template.querySelector('[data-id="AQP_Registrato_il__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Registrato Il' è obbligatorio con Di Essere: Locatario",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+            if (this.isStep9) {
+                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Comune__c)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Comune' (Dati Catastali) è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Sezione_urbana__c)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Sezione Urbana' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Foglio_di_mappa__c)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Foglio di mappa' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+                if (this.isEmpty(this.ulterioriDettagliRecord.AQP_Particella__c)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo 'Particella' è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+
+            if (this.isStep11) {
+                if (arrayImpiantoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c) >= 0 && arrayUsoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c) < 0) {
                     if (this.isEmpty(this.template.querySelector('[data-id="AQP_Il__c"]').value) || this.isEmpty(this.template.querySelector('[data-id="AQP_Dal_Comune__c"]').value) || this.isEmpty(this.template.querySelector('[data-id="AQP_Nr_Autorizzazione__c"]').value)) {
                         this.dispatchEvent(
                             new ShowToastEvent({
@@ -912,9 +1212,20 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         return;
                     }
                 }
+                if (this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_Allaccio_fogna__c"]').value)) {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Il campo Tipo Allaccio Fogna è obbligatorio",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
             }
-            if (this.isStep3) {
-                if (this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c == "AT_RFIND") {
+
+            if (this.isStep12) {
+                if (this.flagScarico && this.ulterioriDettagliRecord.AQP_Tipo_di_scarico__c == "AT_RFIND") {
                     if (this.isEmpty(this.template.querySelector('[data-id="AQP_Nr_Autorizzazione_AUA__c"]').value) || this.isEmpty(this.template.querySelector('[data-id="AQP_Data_rilascio_AUA__c"]').value)) {
                         this.dispatchEvent(
                             new ShowToastEvent({
@@ -929,19 +1240,105 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             }
         }
 
+        if (this.isStep9) {
+            if (!this.isEmpty(this.ulterioriDettagliRecord.AQP_Sezione_urbana__c)) {
+                var letters = /^[A-Za-z]+$/;
+                if (this.ulterioriDettagliRecord.AQP_Sezione_urbana__c.match(letters)) {
+                    this.ulterioriDettagliRecord.AQP_Sezione_urbana__c = this.ulterioriDettagliRecord.AQP_Sezione_urbana__c.toUpperCase();
+                } else {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Per la Sezione Urbana non sono previsti caratteri speciali o numerici.",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+            if (!this.isEmpty(this.ulterioriDettagliRecord.AQP_Particella__c)) {
+                var letters = /^[0-9]+$/;
+                if (this.ulterioriDettagliRecord.AQP_Particella__c.match(letters)) {
+                    this.ulterioriDettagliRecord.AQP_Particella__c = this.ulterioriDettagliRecord.AQP_Particella__c.toUpperCase();
+                } else {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Per la Particella sono previsti solo numeri",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+            if (!this.isEmpty(this.ulterioriDettagliRecord.AQP_Foglio_di_mappa__c)) {
+                var letters = /^[0-9]+$/;
+                if (this.ulterioriDettagliRecord.AQP_Foglio_di_mappa__c.match(letters)) {
+                    this.ulterioriDettagliRecord.AQP_Foglio_di_mappa__c = this.ulterioriDettagliRecord.AQP_Foglio_di_mappa__c.toUpperCase();
+                } else {
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: "",
+                            message: "Per il Foglio di mappa sono previsti solo numeri.",
+                            variant: "error"
+                        })
+                    );
+                    return;
+                }
+            }
+        }
+        if (this.isStep5) {
+            if (this.isEmpty(this.template.querySelector('[data-id="AQP_Disponibilita_Fonti_Idriche__c"]').value)) {
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: "",
+                        message: "Il campo Disponibilità fonti idriche è obbligatorio",
+                        variant: "error"
+                    })
+                );
+                return;
+            }
+            if (this.isEmpty(this.template.querySelector('[data-id="AQP_Tipo_fonte_idrica__c"]').value) && this.template.querySelector('[data-id="AQP_Disponibilita_Fonti_Idriche__c"]').value == 'Dispone') {
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: "",
+                        message: "Il campo Tipo Fonte idrica è obbligatorio se la Disponibilità fonti idriche è settata su 'Dispone' ",
+                        variant: "error"
+                    })
+                );
+                return;
+            }
+            if (this.isEmpty(this.template.querySelector('[data-id="AQP_Gestore__c"]').value) && this.template.querySelector('[data-id="AQP_Disponibilita_Fonti_Idriche__c"]').value == 'Dispone') {
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: "",
+                        message: "Il campo Gestore è obbligatorio se la Disponibilità fonti idriche è settata su 'Dispone' ",
+                        variant: "error"
+                    })
+                );
+                return;
+            }
+        }
+
+        if (this.isStep15) {
+            this.ulterioriDettagliRecord.AQP_Stato__c = "Chiuso";
+        }
         this.ulterioriDettagliRecord.AQP_SC_CurrentStep__c = this.currentStep;
 
         this.showSpinner = true;
         updatetUlterioriDettagli({ jsonUpdateDettagli: JSON.stringify(this.ulterioriDettagliRecord) })
             .then((res) => {
                 var arrayProcessiNoIMHOFF = ["Nuovo Contratto"]; // MOD 12/01/2024 Author:d.basso@almaviva.it
-                console.log(this.ulterioriDettagliRecord);
+                var arrayImpiantoFossaIMHOFF = ["IDMA", "IDSM", "IDSE", "IDMP", "IDDV"];
+                var arrayUsoFossaIMHOFF = ["090_ANTINCENDIO_CM", "080_OCCASIONALE", "040_PUBBLICO_GIORN"];
+
+                console.log("this.ulterioriDettagliRecord", this.ulterioriDettagliRecord);
                 if (res == "OK") {
                     debugger;
                     var messaggio = "";
                     if (!arrayProcessiNoIMHOFF.includes(this.ulterioriDettagliRecord.AQP_Case__r.AQP_Processo__c)) {
                         // MOD 12/01/2024 Author:d.basso@almaviva.it
-                        if (arrayImpiantoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c) >= 0 && arrayUsoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Uso_Servizio__c) < 0) {
+                        if (arrayImpiantoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Desc_Tipo_Impianto__c) >= 0 && arrayUsoFossaIMHOFF.indexOf(this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c) < 0) {
                             messaggio = "\nE' richiesto l'inserimento del documento fossa IMHOFF.";
                         }
                     } // MOD 12/01/2024 Author:d.basso@almaviva.it
@@ -957,8 +1354,9 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
 
                     //this.isDisable = true;
                     updateRecord({ fields: { Id: this.recordId } });
+                    //this.dispatchEvent(new CloseActionScreenEvent());
 
-                    if (this.isStep6) {
+                    if (this.isStep15) {
                         this.dispatchEvent(
                             new ShowToastEvent({
                                 title: "",
@@ -967,9 +1365,12 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                                 mode: modeCustom
                             })
                         );
-                        this.dispatchEvent(new CloseActionScreenEvent());
+                        const event = new CustomEvent("closemodal", {
+                            bubbles: true // E' necessario affinche l'evento si propaghi nel DOM
+                        });
+                        document.dispatchEvent(event);
+                        window.location.reload();
                     }
-
                     this.nextStep();
                 } else if (res == "KO-ATECO") {
                     this.dispatchEvent(
@@ -980,10 +1381,12 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
                         })
                     );
                 }
+
                 this.showSpinner = false;
             })
             .catch((error) => {
                 debugger;
+
                 this.showSpinner = false;
                 this.dispatchEvent(
                     new ShowToastEvent({
@@ -1010,6 +1413,11 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             value = event.detail.checked;
         }
         this.ulterioriDettagliRecord[fieldName] = value;
+        if (fieldName == "AQP_Tipo_allaccio_da_realizzare_Dipend__c") {
+            this.ulterioriDettagliRecord["AQP_Tipo_allaccio_da_realizzare__c"] = value;
+        } else if (fieldName == "AQP_Tipo_Somministrazione_Dipendente__c") {
+            this.ulterioriDettagliRecord["AQP_Tipo_Somministrazione__c"] = value;
+        }
     }
 
     isEmpty(value) {
@@ -1031,6 +1439,65 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
         this.ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c = event.detail.value;
     }
 
+    /* START MOD 12/02/2024 Author:a.musto@almaviva.it BG-000949*/
+    getDependentOptions(objName, ctrlFieldName, depFieldName, valueSelected) {
+        let dependentOptions = [];
+        getFieldDependencies({ objectName: objName, controllingField: ctrlFieldName, dependentField: depFieldName })
+            .then((res) => {
+                let depList = [];
+                res.forEach((elCtrl) => {
+                    if (elCtrl.label === valueSelected) {
+                        depList = elCtrl.depItemList;
+                    }
+                });
+                dependentOptions.push({ label: "--None--", value: "" });
+                var listValueUsoAllow = [];
+                for (var x of this.uso_servizioPicklistTemp) {
+                    listValueUsoAllow.push(x.value);
+                }
+                var flagDom = false;
+                depList.forEach((elDep) => {
+                    if (listValueUsoAllow.indexOf(elDep.value) < 0) {
+                        return;
+                    }
+                    if (elDep.value != "012_DOMESTICO_COND" && elDep.value != "011_DOMESTICO_NR" && elDep.value != "010_DOMESTICO") {
+                        dependentOptions.push({
+                            label: elDep.label,
+                            value: elDep.value
+                        });
+                    } else {
+                        flagDom = true;
+                    }
+                });
+                if (flagDom) {
+                    dependentOptions.push({ label: "Domestico", value: "Domestico" });
+                }
+                console.log(JSON.stringify(dependentOptions));
+                if (this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c == undefined) {
+                    this.ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c = "";
+                }
+                this.uso_servizioPicklist = dependentOptions;
+                if (dependentOptions.length < 2) {
+                    this.noTipoUso = true;
+                } else {
+                    this.noTipoUso = false;
+                }
+            })
+            .catch((err) => {
+                console.log("##Error in getFieldDependencies => ", err.message);
+                console.log("##Error => ", err);
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: "Errore",
+                        message: "Errore di sistema",
+                        variant: "error"
+                    })
+                );
+                this.uso_servizioPicklist = [];
+            });
+    }
+    /* END MOD 12/02/2024 Author:a.musto@almaviva.it BG-000949*/
+
     get isStep1() {
         return this.currentStep === "1";
     }
@@ -1049,19 +1516,54 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
     get isStep6() {
         return this.currentStep === "6";
     }
+    get isStep7() {
+        return this.currentStep === "7";
+    }
+    get isStep8() {
+        return this.currentStep === "8";
+    }
+    get isStep9() {
+        return this.currentStep === "9";
+    }
+    get isStep10() {
+        return this.currentStep === "10";
+    }
+    get isStep11() {
+        return this.currentStep === "11";
+    }
+    get isStep12() {
+        return this.currentStep === "12";
+    }
+    get isStep13() {
+        return this.currentStep === "13";
+    }
+    get isStep14() {
+        return this.currentStep === "14";
+    }
+    get isStep15() {
+        return this.currentStep === "15";
+    }
+    get isStep16() {
+        return this.currentStep === "16";
+    }
     get disablePrevious() {
         return this.currentStep === "1";
     }
-    get disableNext() {
-        return this.currentStep === "7";
-    }
+    /*get disableNext() {
+        return this.currentStep === "16";
+    }*/
     get nextButtonLabel() {
-        return this.isStep6 ? "Invia" : "Avanti";
+        return this.isStep15 ? "Invia" : "Avanti";
     }
 
     previousStep() {
+        const skippedSteps = [6,10,13];
         if (parseInt(this.currentStep, 10) > 1) {
-            this.currentStep = (parseInt(this.currentStep, 10) - 1).toString();
+            let prevStep = parseInt(this.currentStep, 10) - 1;
+            while (skippedSteps.includes(prevStep)) {
+                prevStep--;
+            }
+            this.currentStep = prevStep.toString();
         }
     }
 
@@ -1076,8 +1578,13 @@ export default class AQP_SC_LayoutUlterioriDettagliVoltura extends LightningElem
             );
             return;
         }
-        if (parseInt(this.currentStep, 10) < 7) {
-            this.currentStep = (parseInt(this.currentStep, 10) + 1).toString();
+        const skippedSteps = [6,10,13];
+        if (parseInt(this.currentStep, 10) < 16) {
+            let nextStep = parseInt(this.currentStep, 10) + 1;
+            while (skippedSteps.includes(nextStep)) {
+                nextStep++;
+            }
+            this.currentStep = nextStep.toString();
         }
     }
 }

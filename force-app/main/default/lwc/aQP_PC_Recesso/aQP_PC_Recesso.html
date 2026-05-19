@@ -1,0 +1,395 @@
+<template>
+    <template if:true={showModalBozze}>
+        <c-a-q-p_-p-c_seleziona-bozza recordlist={draftCaseList} onbozzaselezionata={handleBozzaSelect} ondraftdeleted={handleBozzaDelete}></c-a-q-p_-p-c_seleziona-bozza>
+    </template>
+
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc is-info-banner={isLoading} banner-title={labels.spinnerTitle} banner-message={labels.spinnerMessage}></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <template if:false={isLoading}>
+        <!------------------------------------------FORM SINGOLA CARD ATTORNO TITOLO------------------------------------>
+
+        <template if:true={compilazioneForm}>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                    <div class="slds-box slds-theme_default externalCard slds-p-around_small" data-testid="recesso-flow">
+                        <!---------------------------------------------------------------PATH------------------------------------------------------>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                                <lightning-progress-indicator current-step={currentStepValue} type="path" has-error="true" variant="base" data-testid="recesso-step-indicator">
+                                    <lightning-progress-step label={pathStepOneLabel} value="1"></lightning-progress-step>
+                                    <lightning-progress-step label={pathStepTwoLabel} value="2"></lightning-progress-step>
+                                    <lightning-progress-step label={pathStepThreeLabel} value="3"></lightning-progress-step>
+                                    <lightning-progress-step label={pathStepFourLabel} value="4"></lightning-progress-step>
+                                </lightning-progress-indicator>
+                            </div>
+                        </div>
+                        <!-----------------------------TITOLO FORM---------------------------------->
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small">
+                                <span>
+                                    <h1 class="slds-text-heading_medium">{formTitle}</h1>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small">
+                                <c-a-q-p_-p-c_-info-case-bozza
+                                    draft-case-number={draftCaseNumber}
+                                    draft-last-modified-date={draftLastModifiedData}
+                                    contract-number={draftContractNumber}
+                                    bp-code={draftBpCode}
+                                ></c-a-q-p_-p-c_-info-case-bozza>
+                                <div class="slds-m-top_small slds-text-align_right">
+                                    <lightning-button variant="neutral" label={labels.draftSaveButton} title={labels.draftSaveButton} class="slds-m-left_x-small" onclick={saveDraft} data-testid="recesso-draft-save-button"></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <template if:false={isFourthStep}>
+                            <div class="slds-page-header slds-tabs_card roundedTilesTop slds-p-around_small">
+                                <div class="slds-page-header__row" style="border-bottom: none">
+                                    <div class="slds-page-header__col-title" style="border-bottom: none">
+                                        <div class="slds-media">
+                                            <div class="slds-media__figure">
+                                                <span class="slds-icon_container slds-icon-standard-opportunity" title={stepTitle}>
+                                                    <span class="slds-assistive-text">{stepTitle}</span>
+                                                </span>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <div class="slds-page-header__name">
+                                                    <div class="slds-page-header__name-title">
+                                                        <div>
+                                                            <span class="slds-page-header__title slds-truncate slds-text-heading_small" title={stepTitle}>{stepTitle}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <!------------------------------------------FORM SINGOLA CARD INPUT------------------------------------>
+                        <template if:true={isFirstStep}>
+                            <div class="slds-tabs_card roundedTilesBottom slds-p-around_small">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                                        <template if:false={showInfoContract}>
+                                            <template if:true={isBpSelectionMode}>
+                                                <c-a-q-p_-p-c_-b-p_-selector bps={bpList} onbpselected={handleFooterSelect} no-record-found={noRecordFound} no-record-message={noRecordMessage}></c-a-q-p_-p-c_-b-p_-selector>
+                                            </template>
+                                            <template if:true={isContractSelectionMode}>
+                                                <c-a-q-p_-p-c_-contract_-selector contracts={contractFullList} oncontractselected={handleFooterSelect} no-record-found={noRecordFound} no-record-message={noRecordMessage}></c-a-q-p_-p-c_-contract_-selector>
+                                            </template>
+
+                                            <template if:true={showAssociaOtherBp}>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center">
+                                                        <span><p>{labels.associaBpMessage}</p></span>
+                                                    </div>
+                                                    <div class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center">
+                                                        <span>
+                                                            <lightning-button variant="brand" label={labels.associaBpButton} title={labels.associaBpButton} class="slds-m-left_x-small" onclick={goToAssociaBP} stretch data-testid="recesso-step-1-associa-bp-button"></lightning-button>
+                                                        </span>
+                                                    </div></div
+                                            ></template>
+                                        </template>
+                                        <template if:true={showInfoContract}>
+                                            <template if:true={canChangeContract}>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                                        <span>
+                                                            <lightning-button variant="neutral" label={labels.changeContractButton} title={labels.changeContractButton} class="slds-m-left_x-small" onclick={modificaContratto} stretch data-testid="recesso-step-1-change-contract-button"></lightning-button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            <c-a-q-p_-p-c_-record-detail-card-lwc show-footer={showFooterDetail} record-id={contractId}></c-a-q-p_-p-c_-record-detail-card-lwc>
+                                        </template>
+                                        <template if:true={reselectBp}>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center">
+                                                    <span>
+                                                        <lightning-button variant="neutral" label={labels.changeContractButton} title={labels.changeContractButton} class="slds-m-left_x-small" onclick={modificaContratto} stretch></lightning-button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:true={associaBp}>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center">
+                                                    <span>
+                                                        <lightning-button variant="brand" label={labels.associaBpButton} title={labels.associaBpButton} class="slds-m-left_x-small" onclick={goToAssociaBP} stretch data-testid="recesso-step-1-associa-bp-button"></lightning-button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={isSecondStep}>
+                            <div class="slds-tabs_card roundedTilesBottom slds-p-around_small">
+                                <div class="slds-grid slds-wrap">
+                                    <!--
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <span
+                                            ><lightning-textarea
+                                                data-id="ubicazioneInput"
+                                                label="Ubicazione del contatore"
+                                                class="slds-p-around_small slds-text-body_regular"
+                                                required="true"
+                                                value={ubicazioneValue}
+                                            ></lightning-textarea
+                                        ></span>
+                                    </div>
+                                    -->
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <span> <lightning-combobox name="accessibile" label={labels.accessibileLabel} data-id="accessibileInput" value={accessibileValue} placeholder={labels.accessibilePlaceholder} options={optionsAccessibile} onchange={handleAccessibileCheck} class="slds-p-around_small slds-text-body_regular slds-grid_vertical-align-center" required data-testid="recesso-step-2-accessibility-input"></lightning-combobox></span>
+                                        <!-- Data Richiesta: 20260409 - 20260409_Revisione Testi MyAQP_09042026.md - Item 15 -->
+                                        <template if:true={showAccessibileWarning}>
+                                            <div class="slds-box slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular" aria-live="polite" data-testid="recesso-step-2-contatore-inaccessibile-warning">
+                                                {labels.contatoreInaccessibileMsg}
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <!-- Input cellulare occupa quasi tutta la colonna -->
+                                        <lightning-input class="slds-m-bottom_small slds-p-around_small slds-text-body_regular" type="tel" data-id="phoneInput" label={labels.afconsChangePhone} value={phoneValue} autocomplete="tel" icon-name="utility:call" required="true" disabled={phoneDisabled} onchange={changePhone} data-testid="recesso-step-2-phone-input"></lightning-input>
+                                        <!--
+                                        <template if:true={phoneError}>
+                                            <div class="slds-text-color_error slds-p-around_small" aria-live="polite">
+                                                {phoneError}
+                                            </div>
+                                        </template>
+                                        -->
+                                        <!-- Data Richiesta: 20260409 - 20260409_Revisione Testi MyAQP_09042026.md - Item 15 -->
+                                        <lightning-button label="Cambia numero di cellulare" variant="brand" onclick={changePhoneNumber} class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular" data-testid="recesso-step-2-change-phone-button"></lightning-button>
+                                        <!-- Bottone sotto di default, affianco su large -->
+                                        <template if:true={phoneFirstSendOtpSection}>
+                                            <span class="slds-m-right_small"></span>
+                                            <lightning-button label={labels.sendOtp} variant="neutral" onclick={sendPhoneOtp} disabled={isOTPPhoneBTNDisabled} class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular" data-testid="recesso-step-2-send-phone-otp-button"></lightning-button>
+                                            <template if:true={phoneOtpSentMsg}>
+                                                <div class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small" aria-live="polite" data-testid="recesso-step-2-phone-otp-sent-message">{phoneOtpSentMsg}</div>
+                                            </template>
+                                        </template>
+                                        <template if:true={phoneValidated}>
+                                            <div class="slds-text-color_success slds-p-around_small" aria-live="polite">
+                                                <b>{labels.phoneValidatedMsg}</b>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <template if:true={showPhoneOtpSection}>
+                                            <div class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular">
+                                                <lightning-input label={labels.otpInput} value={phoneOtp} class="slds-m-bottom_small" autocomplete="one-time-code" icon-name="utility:key" data-id="otpInput" maxlength="5" data-testid="recesso-step-2-phone-otp-input"></lightning-input>
+                                                <template if:true={otpPhoneError}>
+                                                    <div class="slds-text-color_error slds-m-bottom_x-small" aria-live="assertive" data-testid="recesso-step-2-phone-otp-error-message">{otpPhoneError}</div>
+                                                </template>
+                                                <lightning-button label={labels.confirmButton} variant="brand" onclick={verifyPhoneOtp} data-testid="recesso-step-2-confirm-phone-otp-button"></lightning-button>&nbsp;
+                                                <lightning-button label={labels.resendSms} variant="brand Outline" onclick={reSendPhoneOtp} data-testid="recesso-step-2-resend-phone-otp-button"></lightning-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <!-- Input email occupa quasi tutta la colonna -->
+                                        <lightning-input class="slds-m-bottom_small slds-p-around_small slds-text-body_regular" type="tel" data-id="emailInput" label={labels.emailAddress} value={emailValue} autocomplete="email" icon-name="utility:email" required="true" disabled={emailDisabled} data-testid="recesso-step-2-email-input"></lightning-input>
+                                        <template if:true={emailError}>
+                                            <div class="slds-text-color_error slds-m-top_small slds-m-bottom_x-small" aria-live="assertive" data-testid="recesso-step-2-email-error-message">{emailError}</div>
+                                        </template>
+                                        <lightning-button label={labels.afconsButtonChangeEmail} variant="brand" onclick={changeEmailNumber} class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular" data-testid="recesso-step-2-change-email-button"></lightning-button>
+                                        <!-- Bottone sotto di default, affianco su large -->
+                                        <template if:true={emailFirstSendOtpSection}>
+                                            <lightning-button label={labels.sendOtp} variant="neutral" onclick={sendEmailOtp} disabled={isOTPEmailBTNDisabled} class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular" data-testid="recesso-step-2-send-email-otp-button"></lightning-button>
+                                            <template if:true={emailOtpSentMsg}>
+                                                <div class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small" aria-live="polite" data-testid="recesso-step-2-email-otp-sent-message">{emailOtpSentMsg}</div>
+                                            </template>
+                                        </template>
+                                        <template if:true={emailValidated}>
+                                            <div class="slds-text-color_success slds-p-around_small" aria-live="polite">
+                                                <b>{labels.afconsEmailVerified}</b>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <template if:true={showEmailOtpSection}>
+                                            <div class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular">
+                                                <lightning-input label={labels.otpInput} value={emailOtp} class="slds-m-bottom_small" autocomplete="one-time-code" icon-name="utility:key" data-id="otpEmailInput" maxlength="5" data-testid="recesso-step-2-email-otp-input"></lightning-input>
+                                                <template if:true={otpEmailError}>
+                                                    <div class="slds-text-color_error slds-m-bottom_x-small" aria-live="assertive" data-testid="recesso-step-2-email-otp-error-message">{otpEmailError}</div>
+                                                </template>
+                                                <lightning-button label={labels.confirmButton} variant="brand" onclick={verifyEmailOtp} data-testid="recesso-step-2-confirm-email-otp-button"></lightning-button>&nbsp;
+                                                <lightning-button label={labels.resendEmail} variant="brand Outline" onclick={reSendEmailOtp} data-testid="recesso-step-2-resend-email-otp-button"></lightning-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12">
+                                        <span style="white-space: pre-line;"><p class="slds-p-around_small">{labels.avvertenzaText}</p></span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12">
+                                        <span>
+                                            <lightning-input type="checkbox" name="avvertenza" data-id="avvertenzaInput" label={labels.avvertenzaCheck} checked={avvertenzaValue} onchange={handleAvvertenzaCheck} required data-testid="recesso-step-2-warning-checkbox"> </lightning-input>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12">
+                                        <span style="white-space: pre-line;"><p class="slds-p-around_small">{labels.informativaMorositaText}</p></span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12">
+                                        <span>
+                                            <lightning-input type="checkbox" name="informativaMor" data-id="informativaMorInput" label={labels.informativaMorositaCheck} checked={informativaMorValue} onchange={handleInformativaMorCheck} required data-testid="recesso-step-2-morosita-checkbox"> </lightning-input>
+                                        </span>
+                                    </div>
+                                </div>
+                                <!--
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <span>
+                                            <lightning-input
+                                            type="checkbox"
+                                            name="informativaMor"
+                                            data-id="informativaMorInput"
+                                            label="Informativa su eventuali morosità: il cliente dichiara di essere consapevole che la cessazione comporta il saldo dell'eventuale debito residuo maturato, a conguaglio della lettura acquisita in campo e riportata nella fattura di chiusura."
+                                            checked={informativaMorValue}
+                                            onchange={handleInformativaMorCheck}
+                                            required>
+                                            </lightning-input>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                        <span>
+                                            <lightning-input
+                                            type="checkbox"
+                                            name="avvertenza"
+                                            data-id="avvertenzaInput"
+                                            label="Dichiaro di essere informato che al momento dell’intervento, AQP provvede alla sospen-sione della fornitura ed alla rimozione del misuratore."
+                                            checked={avvertenzaValue}
+                                            onchange={handleAvvertenzaCheck}
+                                            required>
+                                            </lightning-input>
+                                        </span>
+                                    </div>
+                                </div>
+                                -->
+                            </div>
+                        </template>
+
+                        <template if:true={isThirdStep}>
+                            <div class="slds-tabs_card roundedTilesBottom slds-p-around_small">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12">
+                                        <span>
+                                            <!-- Data Richiesta: 20260403 - 20260403_Dettaglio_ISSUE_03042026.md - Item 44 -->
+                                            <lightning-file-upload label={labels.uploadFiscalDoc} name="fileCodiceFiscaleUploader" record-id={currentUserId} onuploadfinished={handleUploadCodiceFiscale} data-id={uploadFiscalCodeInput} class="slds-p-around_small" disabled={uploadedPhotoDocument.length} data-testid="recesso-step-3-fiscal-document-upload"> </lightning-file-upload>
+                                            <template if:true={showMissingFiscalCodeDocument}>
+                                                <div class="slds-text-color_error slds-p-left_small" aria-live="assertive" data-testid="recesso-step-3-fiscal-document-missing-message">{labels.requiredDocument}</div>
+                                            </template>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12">
+                                        <template if:true={uploadedPhotoDocument.length}>
+                                            <div class="slds-m-top_medium">
+                                                <h3 class="slds-text-title_bold slds-m-bottom_x-small">{labels.docUploadedPrefix}</h3>
+                                                <ul class="slds-list_dotted">
+                                                    <template for:each={uploadedPhotoDocument} for:item="f">
+                                                        <li key={f.documentId}>
+                                                            <div>
+                                                                <span><a href="javascript:void(0)" data-document-id={f.documentId} onclick={handleDownloadDocument}>{f.name}</a> <lightning-button-icon icon-name="utility:delete" alternative-text={labels.altDelete} variant="bare" onclick={handleDeleteCodiceFiscale} data-id={f.documentId}> </lightning-button-icon></span>
+                                                            </div>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12">
+                                        <span>
+                                            <lightning-file-upload label={labels.uploadIdDoc} name="fileCartaIdentitaUploader" record-id={currentUserId} onuploadfinished={handleUploadCartaIdentita} data-id={uploadCartaIdentitaInput} disabled="true" class="slds-p-around_small" data-testid="recesso-step-3-id-document-upload"> </lightning-file-upload>
+                                            <template if:false={uploadedCartaIdentitaDocument.length}
+                                                ><div class="slds-text-color_error slds-p-left_small" data-testid="recesso-step-3-id-document-missing-message">
+                                                    {labels.idDocMissingMessage}
+                                                    <a onclick={goToMyAQP}> {labels.clickHereButton}</a>
+                                                </div></template
+                                            >
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12">
+                                        <template if:true={uploadedCartaIdentitaDocument.length}>
+                                            <div class="slds-m-top_medium">
+                                                <h3 class="slds-text-title_bold slds-m-bottom_x-small">{labels.uploadedIdDoc}</h3>
+                                                <ul class="slds-list_dotted">
+                                                    <template for:each={uploadedCartaIdentitaDocument} for:item="f">
+                                                        <li key={f.documentId}>
+                                                            <div>
+                                                                <span>{labels.cartaIdentita}</span>
+                                                            </div>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <!-- BSN: rimosso lorem ipsum informativa e checkbox presa visione (Revisione Testi 2) -->
+                                <!--<div class="slds-m-vertical-medium"></div>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12">
+                                        <span><p class="slds-p-around_small">{labels.informativaGeneraleText}</p></span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12">
+                                        <span><lightning-input type="checkbox" label={labels.infoCheckbox} name="informativa" data-id="informativaInput" class="slds-p-around_small slds-text-body_regular slds-grid_vertical-align-center" onchange={handleInformativaCheck} checked={informativaValue} required="true" data-testid="recesso-step-3-general-info-checkbox"></lightning-input></span>
+                                    </div>
+                                </div>-->
+                            </div>
+                        </template>
+
+                        <template if:true={isFourthStep}>
+                            <c-a-q-p_-p-c_-record-detail-card-lwc recordinfo={fieldInputMap}></c-a-q-p_-p-c_-record-detail-card-lwc>
+                            <c-a-q-p_-p-c_-informativa-apertura-case
+                                checked={informativaAperturaCaseChecked}
+                                onprivacychange={handleInformativaAperturaCaseChange}
+                            ></c-a-q-p_-p-c_-informativa-apertura-case>
+                        </template>
+
+                        <!---------------BOTTONI IN FONDO ---------------------->
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                <span>
+                                    <lightning-button variant="neutral" label={labels.backButton} title={labels.backButton} class="slds-m-left_x-small" onclick={handlePrevious} disabled={isFirstStep} stretch data-testid="recesso-back-button"></lightning-button>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                <span>
+                                    <lightning-button variant="brand" label={buttonNextLabel} title={buttonNextLabel} class="slds-m-left_x-small" onclick={handleNext} disabled={isSubmitDisabled} stretch data-testid="recesso-next-button"></lightning-button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:false={compilazioneForm}>
+            <template if:true={isTicketSuccess}>
+                <c-a-q-p_-p-c_-info-message-box-lwc data-testid="recesso-success-message" is-success-banner={isTicketSuccess} banner-title={labels.toastTitleSuccess} banner-message={ticketResultMessage} ongohome={goToHome} ongotorecorddetail={goToRecordDetail} ongoback={handlePrevious} show-go-to-record-detail={isTicketSuccess}></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+            <template if:true={isTicketError}>
+                <c-a-q-p_-p-c_-info-message-box-lwc data-testid="recesso-error-message" is-error-banner={isTicketError} banner-title={labels.toastTitleError} banner-message={ticketResultMessage} ongohome={goToHome} ongotorecorddetail={goToRecordDetail} ongoback={handlePrevious}></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+        </template>
+    </template>
+</template>

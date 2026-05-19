@@ -1,0 +1,58 @@
+/**
+ * Created by fabriziocitro on 15/07/25.
+ */
+.externalCard {
+  border-radius: 1rem;
+}
+
+.noBorder {
+  border: 0rem;
+}
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input {
+  padding-right: 2.75rem;
+}
+
+.password-toggle.slds-input__icon.slds-input__icon_right {
+  line-height: 1;
+  border: none !important;
+  box-shadow: none !important;
+  top: 50% !important;
+  right: 0.75rem !important;
+  transform: translateY(-50%);
+}
+
+.slds-input__icon {
+  pointer-events: auto !important;
+}
+
+.noBoxShadow:focus-within {
+  box-shadow: none !important;
+  --slds-c-button-shadow-focus: 0 0 0 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+lightning-button:focus-within,
+lightning-button-icon:focus-within {
+  outline: 3px solid #add8e6;
+  outline-offset: 2px;
+}
+
+.slds-box {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  padding-top: 1rem !important;
+  padding-top: 1rem !important;
+}
+
+@media only screen and (max-width: 769px) {
+  .externalCard {
+    border-radius: 1rem;
+    padding: 40px !important;
+  }
+}

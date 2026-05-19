@@ -1,0 +1,38 @@
+/* WCAG 2.1 1.4.3 (Verifica Contatore): migliora contrasto del bottone di chiusura modale su backdrop. */
+.slds-modal__close {
+  background-color: rgba(3, 45, 96, 0.95);
+  border-radius: 9999px;
+  border: 1px solid #ffffff;
+}
+
+/* WCAG 2.1 2.4.7 (Verifica Contatore): focus visibile sugli elementi interattivi della modale. */
+.slds-modal__container button:focus,
+.slds-modal__container button:focus-visible {
+  outline: 2px solid #032d60;
+  outline-offset: 2px;
+}
+
+/* Modal footer layout: ordinato su desktop, leggibile su mobile. */
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-footer-button {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .modal-footer-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .modal-footer-button {
+    width: 100%;
+  }
+}

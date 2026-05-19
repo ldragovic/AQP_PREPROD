@@ -1,0 +1,15 @@
+.custom-icon-success { 
+ --slds-c-icon-color-foreground-default: #30833A!important;
+}
+
+.custom-icon-success::part(icon) {
+    fill: #30833A;
+}
+.custom-icon-error { 
+ --slds-c-icon-color-foreground-default: #BA463D!important;
+}
+
+
+.custom-icon-error::part(icon) {
+    fill: #BA463D;
+}

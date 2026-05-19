@@ -1,0 +1,28 @@
+.recaptcha-frame {
+  margin-top: 2rem;
+  align-self: flex-end;
+  width: 320px;
+  height: 75px;
+  border: none;
+  background-color: transparent;
+  position: fixed;
+  bottom: 72px;
+  right: 0px;
+  width: 300px;
+  height: 200px;
+  z-index: 1000;
+  border-width: initial;
+  border-style: none;
+  border-color: initial;
+  border-image: initial;
+  pointer-events: none;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 1rem;
+  position: relative;
+}

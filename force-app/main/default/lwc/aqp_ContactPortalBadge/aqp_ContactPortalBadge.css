@@ -1,0 +1,26 @@
+.aqp-portal-badge-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #e8f7e9;
+    border: 1px solid #2e844a;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.aqp-portal-badge-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.aqp-portal-badge-title {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #1a5e2a;
+}
+
+.aqp-portal-badge-username {
+    font-size: 0.8125rem;
+    color: #2e844a;
+    word-break: break-all;
+}

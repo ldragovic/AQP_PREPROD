@@ -1,0 +1,88 @@
+<template>
+    <template if:true={showError}>
+        <c-a-q-p_-p-c_-info-message-box-lwc is-error-banner={showError} banner-title={labels.toastTitleError} banner-message={ticketResultMessage} ongohome={goToHome} ongoback={handlePrevious}></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc is-info-banner={isLoading} banner-title={labels.spinnerTitle} banner-message={labels.spinnerMessage}></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <!--START 20/11/2025 AM - U67-->
+    <template if:true={isDraft}>
+        <c-a-q-p_-p-c_-info-message-box-lwc is-info-banner-message={isDraft} banner-title={labels.draftTitle} ></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+    <!--END 20/11/2025 AM - U67-->
+
+    <template if:false={isLoading}>
+        <template if:false={showError}>
+            <div class="aqp-record-list-card">
+                <div class="aqp-card-accent-line"></div>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                        <h2 class="slds-text-heading_medium">{recordTitle}</h2>
+                    </div>
+
+                    <template if:true={isDraft}>
+                        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_6-of-12">
+                            <lightning-button onclick={deleteDraft} variant="destructive" label={labels.draftButton}></lightning-button>
+                            <template if:true={showEditDraftButton}>
+                                <lightning-button onclick={editDraft} variant="brand" label={labels.draftEditButton} class="slds-m-left_x-small"></lightning-button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+<!--
+                <template if:true={isDraft}>
+                    <div class="watermark"></div>
+                </template>
+-->
+                <template for:each={recordinfo} for:item="record">
+                    <div key={record.sectionName.label} class="aqp-card-item">
+                        <div class="aqp-record-content">
+                            <h3 class="slds-text-heading_small">
+                                <strong>{record.sectionName.label}</strong>
+                            </h3>
+
+                            <div class="slds-grid slds-wrap">
+                                <template for:each={record.sectionFields} for:item="field">
+                                    <div key={field.label} class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_1-of-4 slds-p-around_x-small">
+                                        <p class="slds-text-body_small slds-text-color_weak">{field.label}</p>
+                                        <template if:true={field.isButton}>
+                                            <template if:true={field.isSollecito}>
+                                                <lightning-button onclick={sendSollecito} variant="neutral" label={field.value} disabled={field.sollecitoDisabled}></lightning-button>
+                                            </template>
+                                            <template if:true={field.isDisassocia}>
+                                                <lightning-button onclick={redirectDisassocia} variant="neutral" label={field.value}></lightning-button>
+                                            </template>
+                                        </template>
+                                        <template if:false={field.isButton}>
+                                            <template if:true={field.isLink}>
+                                                <p class="slds-text-body_regular">
+                                                    <a href="javascript:void(0);" onclick={handleLinkClick} data-action={field.linkAction}>{field.value}</a>
+                                                </p>
+                                            </template>
+                                            <template if:false={field.isLink}>
+                                                <template if:false={field.isDescription}>
+                                                    <p class="slds-text-body_regular">{field.value}</p>
+                                                </template>
+                                                <template if:true={field.isDescription}>
+                                                    <p class="slds-text-body_regular preserve-newlines">{field.value}</p>
+                                                </template>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showFooter}>
+                    <div class="aqp-footer-card-link">
+                        <a href="#" class="aqp-footer-card-view-all">{footerLabel} →</a>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+</template>

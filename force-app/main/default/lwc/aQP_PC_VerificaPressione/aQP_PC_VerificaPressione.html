@@ -1,0 +1,674 @@
+<template>
+    <template if:true={showModalBozze}>
+        <c-a-q-p_-p-c_seleziona-bozza
+            recordlist={draftCaseList}
+            onbozzaselezionata={handleBozzaSelect}
+            ondraftdeleted={handleBozzaDelete}
+        ></c-a-q-p_-p-c_seleziona-bozza>
+    </template>
+
+    <template if:true={isLoading}>
+        <c-a-q-p_-p-c_-info-message-box-lwc
+            is-info-banner={isLoading}
+            banner-title={labels.spinnerTitle}
+            banner-message={labels.spinnerMessage}
+        ></c-a-q-p_-p-c_-info-message-box-lwc>
+    </template>
+
+    <template if:false={isLoading}>
+        <!------------------------------------------FORM SINGOLA CARD ATTORNO TITOLO------------------------------------>
+
+        <template if:true={compilazioneForm}>
+            <div class="slds-grid slds-wrap">
+                <div
+                    class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                >
+                    <div
+                        class="slds-box slds-theme_default externalCard slds-p-around_small"
+                        data-testid="verifica-pressione-form"
+                    >
+                        <!---------------------------------------------------------------PATH------------------------------------------------------>
+                        <div class="slds-grid slds-wrap">
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                            >
+                                <lightning-progress-indicator
+                                    current-step={currentStepValue}
+                                    type="path"
+                                    has-error="true"
+                                    variant="base"
+                                    data-testid="verifica-pressione-step-indicator"
+                                >
+                                    <lightning-progress-step
+                                        label={labels.pathStepOneLabel}
+                                        value="1"
+                                    ></lightning-progress-step>
+                                    <lightning-progress-step
+                                        label={labels.pathStepTwoLabel}
+                                        value="2"
+                                    ></lightning-progress-step>
+                                    <lightning-progress-step
+                                        label={labels.pathStepThreeLabel}
+                                        value="3"
+                                    ></lightning-progress-step>
+                                    <lightning-progress-step
+                                        label={labels.pathStepFourLabel}
+                                        value="4"
+                                    ></lightning-progress-step>
+                                </lightning-progress-indicator>
+                            </div>
+                        </div>
+                        <!-----------------------------TITOLO FORM---------------------------------->
+                        <div class="slds-grid slds-wrap">
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                            >
+                                <span>
+                                    <h1 class="slds-text-heading_medium">
+                                        {labels.formTitle}
+                                    </h1>
+                                </span>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small"
+                            >
+                                <c-a-q-p_-p-c_-info-case-bozza
+                                    draft-case-number={draftCaseNumber}
+                                    draft-last-modified-date={draftLastModifiedData}
+                                    contract-number={draftContractNumber}
+                                    bp-code={draftBpCode}
+                                ></c-a-q-p_-p-c_-info-case-bozza>
+                                <div class="slds-m-top_small slds-text-align_right">
+                                    <lightning-button
+                                        variant="neutral"
+                                        data-testid="verifica-pressione-draft-save-button"
+                                        label={labels.draftSaveButton}
+                                        title={labels.draftSaveButton}
+                                        class="slds-m-left_x-small"
+                                        onclick={saveDraft}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <template if:false={isFourthStep}>
+                            <div
+                                class="slds-page-header slds-tabs_card roundedTilesTop slds-p-around_small"
+                            >
+                                <div
+                                    class="slds-page-header__row"
+                                    style="border-bottom: none"
+                                >
+                                    <div
+                                        class="slds-page-header__col-title"
+                                        style="border-bottom: none"
+                                    >
+                                        <div class="slds-media">
+                                            <div class="slds-media__figure">
+                                                <span
+                                                    class="slds-icon_container slds-icon-standard-opportunity"
+                                                    title={stepTitle}
+                                                >
+                                                    <span
+                                                        class="slds-assistive-text"
+                                                        >{stepTitle}</span
+                                                    >
+                                                </span>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <div
+                                                    class="slds-page-header__name"
+                                                >
+                                                    <div
+                                                        class="slds-page-header__name-title"
+                                                    >
+                                                        <div>
+                                                            <span
+                                                                class="slds-page-header__title slds-truncate slds-text-heading_small"
+                                                                title={stepTitle}
+                                                                >{stepTitle}</span
+                                                            >
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <!------------------------------------------FORM SINGOLA CARD INPUT------------------------------------>
+                        <template if:true={isFirstStep}>
+                            <div
+                                class="slds-tabs_card roundedTilesBottom slds-p-around_small"
+                            >
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+                                    >
+                                        <template if:false={showInfoContract}>
+                                            <template if:true={isBpSelectionMode}>
+                                                <c-a-q-p_-p-c_-b-p_-selector
+                                                    bps={bpList}
+                                                    onbpselected={handleFooterSelect}
+                                                    no-record-found={noRecordFound}
+                                                    no-record-message={noRecordMessage}
+                                                ></c-a-q-p_-p-c_-b-p_-selector>
+                                            </template>
+                                            <template if:true={isContractSelectionMode}>
+                                                <c-a-q-p_-p-c_-contract_-selector
+                                                    contracts={contractFullList}
+                                                    oncontractselected={handleFooterSelect}
+                                                    no-record-found={noRecordFound}
+                                                    no-record-message={noRecordMessage}
+                                                ></c-a-q-p_-p-c_-contract_-selector>
+                                            </template>
+
+                                            <template
+                                                if:true={showAssociaOtherBp}
+                                            >
+                                                <div
+                                                    class="slds-grid slds-wrap"
+                                                >
+                                                    <div
+                                                        class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center"
+                                                    >
+                                                        <span
+                                                            ><p>
+                                                                {labels.associaBpMessage}
+                                                            </p></span
+                                                        >
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small slds-align_absolute-center"
+                                                    >
+                                                        <span>
+                                                            <lightning-button
+                                                                variant="brand"
+                                                                data-testid="verifica-pressione-associa-bp-button"
+                                                                label={labels.buttonAssociaBp}
+                                                                title={labels.buttonAssociaBp}
+                                                                class="slds-m-left_x-small"
+                                                                onclick={goToAssociaBP}
+                                                                stretch
+                                                            ></lightning-button>
+                                                        </span>
+                                                    </div></div
+                                            ></template>
+                                        </template>
+                                        <template if:true={showInfoContract}>
+                                            <template if:true={canChangeContract}>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+                                                    >
+                                                        <span>
+                                                            <lightning-button
+                                                                variant="neutral"
+                                                                data-testid="verifica-pressione-change-contract-button"
+                                                                label={labels.changeContractButton}
+                                                                title={labels.changeContractButton}
+                                                                class="slds-m-left_x-small"
+                                                                onclick={modificaContratto}
+                                                                stretch
+                                                            ></lightning-button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            <c-a-q-p_-p-c_-record-detail-card-lwc
+                                                show-footer={showFooterDetail}
+                                                record-id={contractId}
+                                            ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                                        </template>
+                                        <template if:true={reselectBp}>
+                                            <div class="slds-grid slds-wrap">
+                                                <div
+                                                    class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center"
+                                                >
+                                                    <span>
+                                                        <lightning-button
+                                                            variant="neutral"
+                                                            data-testid="verifica-pressione-reselect-contract-button"
+                                                            label={labels.changeContractButton}
+                                                            title={labels.changeContractButton}
+                                                            class="slds-m-left_x-small"
+                                                            onclick={modificaContratto}
+                                                            stretch
+                                                        ></lightning-button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:true={associaBp}>
+                                            <div class="slds-grid slds-wrap">
+                                                <div
+                                                    class="slds-col slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small slds-align_absolute-center"
+                                                >
+                                                    <span>
+                                                        <lightning-button
+                                                            variant="brand"
+                                                            data-testid="verifica-pressione-go-associa-bp-button"
+                                                            label={labels.buttonAssociaBp}
+                                                            title={labels.buttonAssociaBp}
+                                                            class="slds-m-left_x-small"
+                                                            onclick={goToAssociaBP}
+                                                            stretch
+                                                        ></lightning-button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={isSecondStep}>
+                            <div
+                                class="slds-tabs_card roundedTilesBottom slds-p-around_small"
+                            >
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <span
+                                            ><lightning-input
+                                                data-id="dataAppuntamentoInput"
+                                                data-testid="verifica-pressione-date-input"
+                                                label={labels.labelDateProposta}
+                                                field-level-help={labels.helpTextDataAppuntamento}
+                                                class="slds-p-around_small slds-text-body_regular my-custom-input my-date-input"
+                                                required="true"
+                                                value={dataPropostaValue}
+                                                type="date"
+                                                min={minDataAppuntamento}
+                                                max={maxDataAppuntamento}
+                                            ></lightning-input
+                                        ></span>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <span>
+                                            <lightning-combobox
+                                                name="presenteAppuntamento"
+                                                label={labels.labelPresenteAppuntamento}
+                                                field-level-help={labels.helpTextPresenteAppuntamento}
+                                                data-id="presenteAppuntamentoInput"
+                                                data-testid="verifica-pressione-presente-appuntamento-input"
+                                                value={presenteAppuntamentoValue}
+                                                placeholder={labels.placeholderPresenteAppuntamento}
+                                                options={optionsAppuntamento}
+                                                onchange={handleIntestatarioCheck}
+                                                class="slds-p-around_small slds-text-body_regular slds-grid_vertical-align-center"
+                                                required
+                                            ></lightning-combobox
+                                        ></span>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <span
+                                            ><lightning-textarea
+                                                data-id="motivazioneInput"
+                                                data-testid="verifica-pressione-motivazione-input"
+                                                label={labels.labelMotivazione}
+                                                class="slds-p-around_small slds-text-body_regular"
+                                                required="true"
+                                                value={motivazioneValue}
+                                            ></lightning-textarea
+                                        ></span>
+                                    </div>
+                                </div>
+
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <!-- Input cellulare occupa quasi tutta la colonna -->
+                                        <lightning-input
+                                            class="slds-m-bottom_small slds-p-around_small slds-text-body_regular"
+                                            type="tel"
+                                            data-id="phoneInput"
+                                            data-testid="verifica-pressione-phone-input"
+                                            label={labels.labelPhone}
+                                            value={phoneValue}
+                                            autocomplete="tel"
+                                            icon-name="utility:call"
+                                            required="true"
+                                            disabled={phoneDisabled}
+                                            onchange={changePhone}
+                                        ></lightning-input>
+                                        <template if:true={phoneError}>
+                                            <div
+                                                class="slds-text-color_error slds-m-top_small slds-m-bottom_x-small"
+                                                aria-live="assertive"
+                                                data-testid="verifica-pressione-phone-error-message"
+                                            >
+                                                {phoneError}
+                                            </div>
+                                        </template>
+                                        <lightning-button
+                                            data-testid="verifica-pressione-change-phone-button"
+                                            label={labels.buttonChangeValidatePhone}
+                                            variant="brand"
+                                            onclick={changePhoneNumber}
+                                            class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                        ></lightning-button>
+                                        <!-- Bottone sotto di default, affianco su large -->
+                                        <template if:true={showPhoneOtpSection}>
+                                            <span class="slds-m-right_small"></span>
+                                            <lightning-button
+                                                data-testid="verifica-pressione-send-otp-button"
+                                                label={labels.buttonSendOtp}
+                                                variant="neutral"
+                                                onclick={handleClickOtp}
+                                                disabled={isOTPPhoneBTNDisabled}
+                                                class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none slds-p-around_small slds-text-body_regular"
+                                            ></lightning-button>
+                                            <template if:true={phoneOtpSentMsg}>
+                                                <div
+                                                    class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small"
+                                                    aria-live="polite"
+                                                    data-testid="verifica-pressione-otp-sent-message"
+                                                >
+                                                    {phoneOtpSentMsg}
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:true={phoneValidated}>
+                                            <div
+                                                class="slds-text-color_success slds-p-around_small"
+                                                aria-live="polite"
+                                                data-testid="verifica-pressione-phone-validated-message"
+                                            >
+                                                <b
+                                                    >{labels.textPhoneValidated}</b
+                                                >
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12"
+                                    >
+                                        <template if:true={showPhoneOtpSection}>
+                                            <div
+                                                class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small slds-p-around_small slds-text-body_regular"
+                                                data-testid="verifica-pressione-otp-section"
+                                            >
+                                                <lightning-input
+                                                    label={labels.labelEnterOtp}
+                                                    value={phoneOtp}
+                                                    class="slds-m-bottom_small"
+                                                    autocomplete="one-time-code"
+                                                    icon-name="utility:key"
+                                                    data-id="otpInput"
+                                                    data-testid="verifica-pressione-otp-input"
+                                                    maxlength="5"
+                                                ></lightning-input>
+                                                <template
+                                                    if:true={otpPhoneError}
+                                                >
+                                                    <div
+                                                        class="slds-text-color_error slds-m-bottom_x-small"
+                                                        aria-live="assertive"
+                                                        data-testid="verifica-pressione-otp-error-message"
+                                                    >
+                                                        {otpPhoneError}
+                                                    </div>
+                                                </template>
+                                                <lightning-button
+                                                    data-testid="verifica-pressione-confirm-otp-button"
+                                                    label={labels.buttonConfirm}
+                                                    variant="brand"
+                                                    onclick={verifyPhoneOtp}
+                                                ></lightning-button
+                                                >&nbsp;
+                                                <lightning-button
+                                                    data-testid="verifica-pressione-resend-otp-button"
+                                                    label={labels.buttonResendSms}
+                                                    variant="brand Outline"
+                                                    onclick={reSendPhoneOtp}
+                                                ></lightning-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={isThirdStep}>
+                            <div
+                                class="slds-tabs_card roundedTilesBottom slds-p-around_small"
+                            >
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12"
+                                    >
+                                        <span>
+                                            <lightning-file-upload
+                                                label={labels.uploadPhotoMeter}
+                                                name="fileCodiceFiscaleUploader"
+                                                record-id={currentUserId}
+                                                onuploadfinished={handleUploadFotoMisuratore}
+                                                data-id={uploadFiscalCodeInput}
+                                                data-testid="verifica-pressione-meter-photo-upload"
+                                                disabled={uploadedPhotoDocument.length}
+                                                class="slds-p-around_small"
+                                            >
+                                            </lightning-file-upload>
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12"
+                                    >
+                                        <template
+                                            if:true={uploadedPhotoDocument.length}
+                                        >
+                                            <div class="slds-m-top_medium" data-testid="verifica-pressione-meter-photo-list">
+                                                <h3
+                                                    class="slds-text-title_bold slds-m-bottom_x-small"
+                                                >
+                                                    {labels.titlePhotoUploaded}
+                                                </h3>
+                                                <ul class="slds-list_dotted">
+                                                    <template
+                                                        for:each={uploadedPhotoDocument}
+                                                        for:item="f"
+                                                    >
+                                                        <li key={f.documentId}>
+                                                            <div>
+                                                                <span
+                                                                    ><a
+                                                                        href="javascript:void(0)"
+                                                                        data-document-id={f.documentId}
+                                                                        onclick={handleDownloadDocument}
+                                                                        >{f.name}</a
+                                                                    >
+                                                                    <lightning-button-icon
+                                                                        icon-name="utility:delete"
+                                                                        alternative-text={labels.errorFileRemove}
+                                                                        variant="bare"
+                                                                        onclick={handleDeleteFotoMisuratore}
+                                                                        data-id={f.documentId}
+                                                                    >
+                                                                    </lightning-button-icon
+                                                                ></span>
+                                                            </div>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12"
+                                    >
+                                        <span>
+                                            <lightning-file-upload
+                                                label={labels.uploadIdDoc}
+                                                name="fileCartaIdentitaUploader"
+                                                record-id={currentUserId}
+                                                onuploadfinished={handleUploadCartaIdentita}
+                                                data-id={uploadCartaIdentitaInput}
+                                                data-testid="verifica-pressione-id-document-upload"
+                                                disabled="true"
+                                                class="slds-p-around_small"
+                                            >
+                                            </lightning-file-upload>
+                                            <template
+                                                if:false={uploadedCartaIdentitaDocument.length}
+                                                ><div
+                                                    class="slds-text-color_error slds-p-left_small"
+                                                    data-testid="verifica-pressione-id-document-missing-message"
+                                                >
+                                                    {labels.messageIdMissing}
+                                                    <a onclick={goToMyAQP}>
+                                                        {labels.linkClickHere}</a
+                                                    >
+                                                </div></template
+                                            >
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12"
+                                    >
+                                        <template
+                                            if:true={uploadedCartaIdentitaDocument.length}
+                                        >
+                                            <div class="slds-m-top_medium" data-testid="verifica-pressione-id-document-list">
+                                                <h3
+                                                    class="slds-text-title_bold slds-m-bottom_x-small"
+                                                >
+                                                    {labels.titleIdUploaded}
+                                                </h3>
+                                                <ul class="slds-list_dotted">
+                                                    <template
+                                                        for:each={uploadedCartaIdentitaDocument}
+                                                        for:item="f"
+                                                    >
+                                                        <li key={f.documentId}>
+                                                            <div>
+                                                                <span
+                                                                    >{labels.cartaIdentita}</span
+                                                                >
+                                                            </div>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-m-vertical-medium"></div>
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_9-of-12"
+                                    >
+                                        <span style="white-space: pre-line;"
+                                            ><p class="slds-p-around_small">
+                                                {labels.loremIpsum}
+                                            </p>
+                                            <p class="slds-p-horizontal_small slds-m-top_small"><a href="https://www.aqp.it/clienti/regolamento-qualita-contrattuale/regolamento-servizio-idrico" target="_blank" rel="noopener noreferrer">Regolamento del Servizio Idrico Integrato</a></p>
+                                            <p class="slds-p-horizontal_small slds-m-top_small">{labels.informativaCosto}</p></span
+                                        >
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12"
+                                    >
+                                        <span
+                                            ><lightning-input
+                                                type="checkbox"
+                                                label={labels.checkboxInformativa}
+                                                name="informativa"
+                                                data-id="informativaInput"
+                                                data-testid="verifica-pressione-informativa-checkbox"
+                                                class="slds-p-around_small slds-text-body_regular slds-grid_vertical-align-center"
+                                                onchange={handleInformativaCheck}
+                                                checked={informativaValue}
+                                                required="true"
+                                            ></lightning-input
+                                        ></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={isFourthStep}>
+                            <c-a-q-p_-p-c_-record-detail-card-lwc
+                                recordinfo={fieldInputMap}
+                            ></c-a-q-p_-p-c_-record-detail-card-lwc>
+                            <c-a-q-p_-p-c_-informativa-apertura-case
+                                checked={informativaAperturaCaseChecked}
+                                onprivacychange={handleInformativaAperturaCaseChange}
+                            ></c-a-q-p_-p-c_-informativa-apertura-case>
+                        </template>
+
+                        <!---------------BOTTONI IN FONDO ---------------------->
+                        <div class="slds-grid slds-wrap">
+                            <div
+                                class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+                            >
+                                <span>
+                                    <lightning-button
+                                        variant="neutral"
+                                        data-testid="verifica-pressione-back-button"
+                                        label={labels.backButton}
+                                        title={labels.backButton}
+                                        class="slds-m-left_x-small"
+                                        onclick={handlePrevious}
+                                        disabled={isFirstStep}
+                                        stretch
+                                    ></lightning-button>
+                                </span>
+                            </div>
+                            <div
+                                class="slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small"
+                            >
+                                <span>
+                                    <lightning-button
+                                        variant="brand"
+                                        data-testid="verifica-pressione-next-button"
+                                        label={buttonNextLabel}
+                                        title={buttonNextLabel}
+                                        class="slds-m-left_x-small"
+                                        onclick={handleNext}
+                                        disabled={isSubmitDisabled}
+                                        stretch
+                                    ></lightning-button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:false={compilazioneForm}>
+            <template if:true={isTicketSuccess}>
+                <c-a-q-p_-p-c_-info-message-box-lwc
+                    is-success-banner={isTicketSuccess}
+                    banner-title={labels.toastTitleSuccess}
+                    banner-message={ticketResultMessage}
+                    ongohome={goToHome}
+                    ongotorecorddetail={goToRecordDetail}
+                    ongoback={handlePrevious}
+                    show-go-to-record-detail={isTicketSuccess}
+                ></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+            <template if:true={isTicketError}>
+                <c-a-q-p_-p-c_-info-message-box-lwc
+                    is-error-banner={isTicketError}
+                    banner-title={labels.toastTitleError}
+                    banner-message={ticketResultMessage}
+                    ongohome={goToHome}
+                    ongotorecorddetail={goToRecordDetail}
+                    ongoback={handlePrevious}
+                ></c-a-q-p_-p-c_-info-message-box-lwc>
+            </template>
+        </template>
+    </template>
+</template>

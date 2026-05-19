@@ -1,0 +1,269 @@
+<!--
+ - Created by fabriziocitro on 28/07/25.
+ -->
+
+<!-- AQP PC Modifica Email -->
+<template>
+  <template if:true={isLoading}>
+    <section
+      role="dialog"
+      class="slds-modal slds-fade-in-open slds-modal_small"
+    >
+      <div class="slds-modal__container">
+        <div
+          class="slds-modal__content slds-p-around_large"
+          style="background: transparent; box-shadow: none"
+        >
+          <lightning-spinner
+            alternative-text={labels.loading}
+            size="medium"
+          ></lightning-spinner>
+        </div>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 17 -->
+  <template if:false={compactMode}>
+    <div
+      class="slds-tabs_card roundedCardTop"
+      data-testid="profile-email-header"
+    >
+      <header class="slds-media slds-media_center">
+        <div class="slds-media__figure">
+          <lightning-icon
+            icon-name="utility:email"
+            size="medium"
+            alternative-text="Email"
+          ></lightning-icon>
+        </div>
+        <div class="slds-media__body">
+          <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">
+            {labels.email}
+          </h2>
+          <p class="slds-text-body_small slds-text-color_weak">
+            {labels.updtEmail}
+          </p>
+        </div>
+      </header>
+    </div>
+  </template>
+  <div
+    class="slds-tabs_card roundedCardBottom"
+    data-testid="profile-email-form"
+  >
+    <!-- Campo email -->
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_small"
+      >
+        <lightning-input
+          class="slds-m-bottom_small"
+          data-id="email"
+          label={labels.emailAddress}
+          value={email}
+          onchange={handleEmailChange}
+          onblur={handleEmailBlur}
+          disabled={areEmailInputsDisabled}
+          autocomplete="email"
+          icon-name="utility:email"
+          placeholder=""
+          required="true"
+          data-testid="profile-email-input"
+        ></lightning-input>
+        <template if:true={emailError}>
+          <div
+            class="slds-text-color_error slds-m-bottom_small"
+            aria-live="assertive"
+            data-testid="profile-email-error-message"
+          >
+            {emailError}
+          </div>
+        </template>
+        <lightning-button
+          label="Invia codice di verifica"
+          variant="neutral"
+          onclick={sendEmailOtp}
+          class="slds-m-bottom_small"
+          disabled={isOTPEmailBTNDisabled}
+          data-testid="profile-email-send-otp-button"
+        ></lightning-button>
+      </div>
+
+      <div
+        class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_small"
+      >
+        <lightning-input
+          class="slds-m-bottom_small"
+          data-id="email2"
+          label={labels.confirmEmailAddress}
+          value={email2}
+          onchange={handleEmailChange2}
+          onblur={handleEmail2Blur}
+          disabled={areEmailInputsDisabled}
+          autocomplete="email"
+          icon-name="utility:email"
+          placeholder=""
+          required="true"
+          data-testid="profile-email-confirm-input"
+        ></lightning-input>
+        <template if:true={emailError2}>
+          <div
+            class="slds-text-color_error slds-m-bottom_small"
+            aria-live="assertive"
+            data-testid="profile-email-confirm-error-message"
+          >
+            {emailError2}
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- OTP Section -->
+    <template if:true={showEmailOtpSection}>
+      <template if:true={emailOtpSentMsg}>
+        <div
+          class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+          aria-live="polite"
+          data-testid="profile-email-otp-sent-message"
+        >
+          {emailOtpSentMsg}
+        </div>
+      </template>
+      <div
+        class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small"
+        data-testid="profile-email-otp-section"
+      >
+        <lightning-input
+          label={labels.enterOtp}
+          value={emailOtp}
+          onchange={handleEmailOtpChange}
+          class="slds-m-bottom_small"
+          autocomplete="one-time-code"
+          icon-name="utility:key"
+          data-testid="profile-email-otp-input"
+        ></lightning-input>
+        <template if:true={otpEmailError}>
+          <div
+            class="slds-text-color_error slds-m-bottom_small"
+            aria-live="assertive"
+            data-testid="profile-email-otp-error-message"
+          >
+            {otpEmailError}
+          </div>
+        </template>
+        <lightning-button
+          label={labels.confirmButton}
+          variant="brand"
+          onclick={verifyEmailOtp}
+          data-testid="profile-email-otp-confirm-button"
+        ></lightning-button>
+        <lightning-button
+          label="Reinvia EMail"
+          variant="brand Outline"
+          onclick={reSendEmailOtp}
+          data-testid="profile-email-otp-resend-button"
+        ></lightning-button>
+      </div>
+    </template>
+    <div
+      class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+    >
+      <template if:true={successMessage}>
+        <div
+          class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+          aria-live="polite"
+          data-testid="profile-email-success-message"
+        >
+          {successMessage}
+        </div>
+      </template>
+    </div>
+
+    <!--<div class="slds-text-align_right slds-m-top_medium">
+            <button
+                class="slds-button slds-button_brand slds-m-right_x-small custom-save"
+                type="submit"
+                onclick={handleSave}
+                disabled={isSaveDisabled}
+                data-testid="profile-email-save-button"
+            >
+                {labels.save}
+            </button>
+        </div>-->
+  </div>
+
+  <template if:true={showModalSave}>
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-modal="true"
+      aria-labelledby="modal-heading-01"
+      class="slds-modal slds-fade-in-open slds-modal_medium"
+      data-testid="profile-email-confirm-modal"
+    >
+      <div class="slds-modal__container">
+        <button class="slds-button slds-button_icon slds-modal__close">
+          <lightning-icon
+            variant="inverse"
+            icon-name="utility:close"
+            size="large"
+            alternative-text="Check!"
+            title="Check"
+            onclick={chiudiModalSave}
+          ></lightning-icon>
+          <span class="slds-assistive-text">{labels.cancelClose}</span>
+        </button>
+        <div class="slds-modal__header">
+          <h1
+            id="modal-heading-01"
+            class="slds-modal__title slds-hyphenate"
+            tabindex="-1"
+          >
+            {labels.confirmEmailChange}
+          </h1>
+        </div>
+
+        <div class="slds-modal__content slds-p-around_large">
+          <div class="slds-grid slds-wrap">
+            <div
+              class="slds-col slds-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small"
+            >
+              <div>
+                <h3 class="slds-text-heading_small">
+                  {labels.descConfirmEmailChange}
+                </h3>
+                <p class="slds-text-body_small slds-text-color_weak"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slds-modal__footer">
+          <lightning-button
+            class="slds-p-left_medium"
+            label={labels.cancelButton}
+            variant="neutral"
+            onclick={chiudiModalSave}
+            data-testid="profile-email-confirm-cancel-button"
+          ></lightning-button>
+          <lightning-button
+            class="slds-p-left_medium"
+            label={labels.confirmButton}
+            variant="brand"
+            onclick={performSave}
+            data-testid="profile-email-confirm-submit-button"
+          ></lightning-button>
+        </div>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+    <template if:true={isLoading}>
+      <div
+        class="slds-backdrop slds-backdrop_open"
+        style="z-index: 9999999"
+        role="presentation"
+      ></div>
+    </template>
+  </template>
+</template>

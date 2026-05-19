@@ -1,0 +1,76 @@
+<template>
+  <!-- WCAG 2.1 4.1.3 (Home): annunci discreti dei cambi dinamici del widget -->
+  <div
+    class="slds-assistive-text"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    {a11yStatusMessage}
+  </div>
+
+  <section
+    class="slds-box externalCard slds-is-relative"
+    role="region"
+    aria-labelledby="widgetTitle"
+    data-testid="commercial-widget"
+  >
+    <template if:true={isLoading}>
+      <lightning-spinner
+        alternative-text="Caricamento in corso"
+        size="medium"
+        class="slds-is-absolute"
+        data-testid="commercial-widget-spinner"
+      ></lightning-spinner>
+    </template>
+    <div class="section-header-container">
+      <div class="section-header-line"></div>
+
+      <div class="section-header-content">
+        <lightning-icon
+          icon-name="utility:apps"
+          alternative-text=""
+          size="medium"
+          class="icon-style"
+          aria-hidden="true"
+        ></lightning-icon>
+
+        <h1
+          id="widgetTitle"
+          class="slds-text-heading_medium"
+          data-id="widgetTitleId"
+          tabindex="-1"
+          data-testid="commercial-widget-title"
+        >
+          {titoloWidget}
+        </h1>
+      </div>
+    </div>
+
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+      >
+        <c-a-q-p_-p-c_-dynamic-boxes-cmp
+          menuvoices={dynamicVoices}
+          onsceltowidget={handleWidgetSelect}
+        ></c-a-q-p_-p-c_-dynamic-boxes-cmp>
+      </div>
+    </div>
+
+    <div class="slds-grid slds-wrap">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12"
+      >
+        <template if:true={showBack}>
+          <!-- WCAG 2.1 2.4.6 (Home): etichetta pulsante già descrittiva e coerente con testo visibile -->
+          <lightning-button
+            onclick={handleGoBack}
+            label={labels.backButtonLabel}
+            data-testid="commercial-widget-back-button"
+          ></lightning-button>
+        </template>
+      </div>
+    </div>
+  </section>
+</template>

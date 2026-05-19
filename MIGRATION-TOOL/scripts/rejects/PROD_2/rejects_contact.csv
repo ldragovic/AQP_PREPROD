@@ -1,0 +1,263 @@
+FIRSTNAME;LASTNAME;AQP_CODICE_FISCALE__C;ACCOUNTID;EMAIL;MOBILEPHONE;MOTIVO_ERRORE;DETTAGLIO_ERRORE
+Elena;Gioffreda;GFFLNE35C54F842C;1002453354;lumisa76@gmail.com;3498135309;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Caforio;CFRMPS61B44E882M;1001456282;nicolapetronelli@gmail.com;3482631273;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Anna;Fiore;FRINNA45H56L571I;1000218591;na.marzulli2018@gmail.com;3491831050;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Vangi;VNGMRA47S65C983N;1000633564;vincenzopetrone@libero.it;808983857;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Immacolata;D'Elia;DLEMCL38B49E630O;1000852215;iezzi.maria@libero.it;3288357319;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Caterina;Caroli;CRLMCT56E64G187G;1002221059;claudiazangallo@gmail.com;3285938406;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Vita;Natale;NTLMVT60S44B809J;1000423108;vitobrandi93@libero.it;3476433114;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Pace;PCAMRA51E61G291X;1002204320;marcomacina350@yahoo.it;3478175479;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Domenico;POTI';PTODNC55S11F101Q;1000485759;d.poti@alice.it;3394141328;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+NUNZIA;VENTOLONE;VNTNNZ29H51A048Z;1002189311;neroazzurro_1964@libero.it;3803482004;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ORONZO DONATO;MANCA;MNCRZD37A06F970N;1002790186;ORONZO.MANCA@GMAIL.COM;3389618144;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Rosaria;Melle;MLLMRS57H48E882L;1001306584;eligiostranieri@libero.it;3386550369;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Luigi Salvatore;Campa;CMPLSL48A01H757O;1002238834;amalialupan73@gmail.com;3450323045;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+rosa;MUSARO;MSRRSO30R52A281V;1002067972;michelepreite990@gmail.com;3881738883;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Valentina;De Bartolo;DBRVNT69E52H501J;1002289716;antoniomellone@gmail.com;3391040084;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+EMANUELE;LANZILLOTTI;LNZMNL28B20F027U;1000303683;alessandra.fiorenti.96@gmail.com;3318684174;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Teresa;Pasca;PSCTRS36R55E506M;1000812787;marco.guarino1973@libero.it;3391932833;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Pasquale;Fiore;FRIPQL56B08H128R;1002334487;ninnofiore@outlook.com;3481518343;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Oronzina;Toro;TRORZN42M66F970X;1002815911;avvocatomarusso@gmail.com;3383132340;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ALFREDINA;GENNARI;GNNLRD60C42E882F;1000250753;carme.dilo@libero.it;3207033679;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+LUCA;SEMOLA;SMLLCU75L06B936P;1002070601;lucaegiovanna@hotmail.it;3497251543;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MARIA;DEL MEDICO;DLMMRA46B42L425L;1000160287;mariarosaria@omniaimballaggi.it;3479682930;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giuseppa;Lattarulo;LTTGPP40R42F784W;1001370699;gerri70_2007@libero.it;3392807455;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Giuseppa;Bufano;BFNMGS24T51L920D;1000004932;leo.laneve11@gmail.com;3397408225;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+CATERINA;TONDI;TNDCRN68D70E815C;1001386834;luigigrasso@inwind.it;3284584901;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MAURIZIO;CARDO;CRDMRZ66E10F376K;1002068208;mauriziocardo@libero.it;3208708639;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+costanina;nuzzo;NZZCTN36E71D305T;1002465904;roccocarrozzo@gmail.com;3288917968;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+VINCENZA;FERRANTINO;FRRVCN78D52L858R;1002166927;info@casevacanzeporticello.com;3408704848;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+SHYAMALA;KARUNANITHY;KRNSYM74T60Z209E;1002409388;pandogiordano@ymail.com;3292149998;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Domenico;POTI';PTODNC55S11F101Q;1000485759;d.poti@alice.it;3394141328;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+STEA;SALVATORE;STESVT41T13I053K;1000588847;sarasann@libero.it;3771060357;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Patrizia;Montinaro;MNTPRZ64E66F101R;1002201352;vito.antonio.garrisi@alice.it;3381069247;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ROCCO;ROMANELLO;RMNRCC44R04E563U;1000516963;roccoromanello@gmail.com;3467713317;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Patrizia;Montinaro;MNTPRZ64E66F101R;1002201352;vito.antonio.garrisi@alice.it;3381069247;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Angela;Leone;LNENGL51C69B915R;1000298826;marcodambra@gmail.com;3494014021;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Antonietta;Toma;TMOMNT66B52L419F;1002192405;antonietta.toma@libero.it;3397135429;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;Lippolis;LPPNTN66M30C975S;1002104059;antoniolippolis8@gmail.com;3477024849;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ALDO;GIANNOTTA;GNNLDA26R25B936K;1000250539;vgiannotta@alice.it;3758258073;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Luigi;Micelli;MCLLGU68S16Z133A;1001308625;fabrizio.antonio88@gmail.com;3295877826;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Caterina;D'Errico;DRRCRN34B56C741F;1002414543;oro910397@gmail.com;3346494582;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+STEFANIA;URGESE;RGSSFN73R62F152U;1002872140;JENNIS2010@HOTMAIL.IT;3290615606;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+CATERINA;RAGUSA;RGSCRN57P58E506Y;1002154254;caterina.ragusa57@gmail.com;3296115933;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Valentina;Castronovo;CSTVNT94E62L049X;1002638510;valecastronovo38@gmail.com;3492625440;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giovanni Battista;Castellano;CSTGNN34S01B923A;1000119348;gianfranco.castellano92@gmail.com;3427066120;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;DAntuono;DNTNCL84P07F262X;1002533321;niko.sony2009@gmail.com;3409242797;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Iacovazzi;CVZNCL54C28D508A;1000130000;didalo@libero.it;3296160983;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+COSIMO;SOLAZZO;SLZCSM43P06E995T;1000561114;ferdinando.solazzo@gmail.com;3407045512;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+alessio;parata;PRTLSS83M05D883J;1002868724;alessioparata25@gmail.com;3713697398;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicolas;Bruno;BRNNLS72L28Z614K;1001488309;nicolas.bruno@tiscali.it;3396321871;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Carmela;Tamburrano;TMBCML66L71E986H;1002204253;carmela.tamburrano@gmail.com;3895016900;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+EVARISTO;PERRONE;PRRVST67M24F052R;1001452577;perrone.evaristo@libero.it;3382868200;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria;Maggiolini;MGGMRA42E71C741F;1002304553;fn.maggiolini.fnm@gmail.com;3453633402;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+VITO;DILORENZO;DLRVTI80P03C975L;1001515638;nicoladilorenzo@euro-infissi.it;804761029;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+COSIMO;DE SALICE;DSLCSM69P22I119P;1000196398;COSIDESAL@YAHOO.IT;3492934810;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+DOMENICO;GIULIANI;GLNDNC36P14E986P;1000243769;dott.stefanizzi@gmail.com;3280019010;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+vanessa;dimartino;DMRVSS93H45A048E;1002788341;vanessadimartino@hotmail.com;3342351268;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giovanni;Lacatena;LCTGNN58A29D883L;1000282726;aqp@stetolo.com;3405358573;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ROSA;cARPARO;SCRRSO26D66B180K;1000552178;olivacosimomaria@gmail.com;3200689732;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Maria Fontana;Andriulo;NDRMFN70C51D761S;1000409802;dr.roccopa@gmail.com;3791174384;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+STEFANIA;MENDUNO;MNDSFN66T60E716F;1002832094;stefaniamenduno@gmail.com;3483506782;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Ciro;Zinzanella;ZNZCRI85P24E205H;1002366134;CIRO.ZINZANELLA@GMAIL.COM;3471177633;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Zefferino;cacciatore;CCCZFR73D06F623I;1001528946;zefferino.cacciatore@gmail.com;3938501175;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+COSIMO ANTONIO;PIZZOLANTE;PZZCMN62C12Z133R;1000491836;pizzolante.cosimo@libero.it;3393112490;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Alexandra;Toma;TMOLND93L54Z129F;1002871671;alexandra.d.toma93@gmail.com;3533071176;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Domenica;Batti;BTTMDM65P45F916Q;1002829632;mariadomenica.batti@gmail.com;3801451827;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+STEFANIA;MENDUNO;MNDSFN66T60E716F;1002832094;stefaniamenduno@gmail.com;3483506782;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Luigi;Nocco;NCCLGU68P28E979R;1002880950;lnocco.arte@live.it;3333958099;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+SIMONA;CAUSIO;CSASMN76P52Z112K;1001346992;fernandoforte@virgilio.it;3204863680;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Jiri;Sedlak;SDLJRI70P30Z156J;1002870866;ji.se@seznam.cz;3334484239;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ALESSIO;EMANUELE;MNLLSS52D25H568C;1002442861;patty.e@virgilio.it;3479507758;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Massimo;BACCA;BCCMSM64E14F970L;1002669919;massimobacca@gmail.com;3313698860;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Rosanna;Menini;MNNRNN49R58G224R;1002880429;rmenini@yahoo.it;3200860626;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Giovanna;Papagno;PPGMGV83E53H926N;1002848859;fabiomastro@yahoo.com;3388018348;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Emanuela;Scaramuzzi;SCRMNL79E59H926P;1002681840;michelerussopiz@gmail.com;3496697158;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+bruno;marsella;MRSBRN39D28E815U;1000379286;giulia.marsella@libero.it;3711293250;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Andrea;De Salve;DSLNDR86S21B936P;1002818417;andreadesalve@gmail.com;3381872862;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Celozzi;CLZNCL97R14D643N;1002664336;celozzinicola176@gmail.com;3429980443;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Rosa;Locorotondo;LCRRSO27B66D171W;1000849606;erbafel@libero.it;3313617109;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ROSA ANNA;EPIFANI;PFNRNN42L44I119G;1002738413;PINTOMARZO@ALICE.IT;3472915501;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Gustavo;Caputo;CPTGTV28D17L419Z;1000087783;gmusaro@libero.it;3917504150;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Salvatore;Gioffredi;GFFSVT35T21B809T;1000238395;aldo.gioffredi@gmail.com;3293528260;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+DONATO;FONSDITURI;FNSDNT73M11I968R;1001344265;fonsdituri.donato@libero.it;3475434899;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+maria addolorata;soldato;SLDMDD71B47Z112S;1002248874;giusypugliese03@icloud.com;3278836491;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Armando;Russo;RSSRND71R01B565H;1002823386;armandorusso4@gmail.com;3381622878;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+giusi;corso;CRSGPP70P44L858P;1002006200;cpina70@gmail.com;3312769366;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+BIANCO ANNA;SANTA;BNCSTN59R59B506S;1001440186;vito.talesco@hotmail.it;3495951568;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Lino;Maglio;MGLLNI64H08D862Z;1001506760;mluceb66@yahoo.it;3409394194;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mario;Scivetti;SCVMRA35A15E047T;1000553798;mik.scivetti@gmail.com;3400806613;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Agnese Elisabetta;Russi;RSSGSL77A61H926N;1002791817;agneseelisabetta.russi@gmail.com;3475921589;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MARIA;BRESCIA;BRSMRA41T48F839O;1002807641;sansonettimariagrazia@gmail.com;3930456522;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+donato;lenoci;LNCDNT96B22A048S;1002724563;donato4455@hotmail.it;3468829304;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Elisa Lucia;Elia;LEILLC67S59Z110B;1002095421;salentoelia@yahoo.it;3476062799;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Amber;Burchell;BRCMRD93R57Z114E;1002456274;adb115@hotmail.com;3473443074;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+piermatteo;milano;MLNPMT93R11A662E;1002771271;p.milano9313@gmail.com;3287679661;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+LUCIA;DEANTONIIS;DNTLCU28E61E155Q;1001336800;adelindadi@hotmail.it;3282408153;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIACOMO;BUONGIORNO;BNGGCM56C21D508I;1000014812;angelanapoletano@yahoo.it;3349054830;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Celozzi;CLZNCL97R14D643N;1002664336;celozzinicola176@gmail.com;3429980443;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;maglione;MGLNTN87M20D643O;1002726381;maglionefrutta@yahoo.com;3457181174;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Meri;Dellatti;DLLMRE63T58C448G;1002272108;meridellatti@gmail.com;3280168355;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+leonarda lucia;stano;STNLRD49S46E882C;1000843121;schitogiovanna@alice.it;999791159;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Elena;Chiummarulo;CHMLNE75B56D643G;1002830136;ellyfrancy@tiscali.it;3455017033;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+anna;antelmi;NTLNNA46R58B809I;1000760048;avv.antelmi@libero.it;3807994482;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Andrea;Ferrari;FRRNDR91M21D851O;1002816630;andrea_ferrari_91@live.it;3807997867;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MARISTELLA;LABBATE;LBBMST61C68A662Q;1002720258;maristellalabbate@gmail.com;3394178975;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Massimo;Di Tullio;DTLMSM71S24I054A;1002832161;massimo.ditullio@live.it;3518109771;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giuseppe;Abate;BTAGPP42P26D862E;1002239836;giuseppe.abate@tim.it;3701315869;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Santina Rosaria;Valentini;VLNSTN67A50A662L;1002862659;pino.valentini@gmail.com;3346711870;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Valerio;Zecca;ZCCVLR53C11E563U;1000646711;antoniozecca79@gmail.com;3683538525;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANTONIO;CURRI;CRRNTN48B20L049X;1000107572;antonio.curri@libero.it;3338700595;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Germana;Foppiano;FPPGMN78A66L049W;1002821497;germanafoppiano08@gmail.com;3332290339;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Michele;Ferrulli;FRRMHL88H12A225S;1002589892;mikeleferrulli88@gmail.com;3451025683;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Emanuele;Blasi;BLSMNL76P25I119H;1002037764;paolafrisenna@libero.it;3295461121;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Antonietta;Rizzo;RZZMNT47H60E506X;1002184203;o.molendini@tin.it;832393681;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicoletta;De Pascalis;DPSNLT35T60E815K;1002834623;depascalisnicoletta1935@gmail.com;3291666714;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIUSEPPE;MUSIELLO;MSLGPP80E12F152J;1002854238;fabiola.noah@hotmail.it;3493683373;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mattia;De Carlo;DCRMTT02R20Z404P;1002819706;sabribri@mac.com;3314014035;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANTONIO;PINTO;PNTNTN72H21C975V;1002343179;pignatellimariateresa@gmail.com;3396012958;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Celozzi;CLZNCL97R14D643N;1002664336;celozzinicola176@gmail.com;3429980443;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicoletta;De Giosa;DGSNLT79M64E506W;1002849118;nicolettadegiosa@hotmail.it;3925067958;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Isabella;D'Addabbo;DDDMSB62C51B923W;1000140975;domenico.calabrese92@gmail.com;3478410384;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Angela;Morelli;MRLMNG35P44L219N;1000370663;danielamarzio1670@gmail.com;3925337951;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Ungaro;NGRNCL52P04F923V;1000414352;chiarau31@gmail.com;3664995146;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MARIANGELA;ANGELICCHIO;NGLMNG58D62L842Q;1000411764;felice.romagnolo@tiscali.it;3392402547;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Marino Vito;Maselli;MSLMNV46B09F027Y;1002060306;monac.com1973@gmail.com;3927524493;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Sandrine;Thibaudier;THBSDR74E66Z110L;1002500942;espo.sand@gmail.com;3451440050;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Davide;Carrozza;CRRDVD74A27B936X;1001429714;davidecarrozza74@gmail.com;3286456726;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vincenzo;Dell Anna;DLLVCN66C10D862S;1002076674;tittidac@libero.it;3891618769;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Luigi;De Nigris;DNGLGU63H20L383W;1001459392;info@luigidenigris.it;3338384352;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Emiliano;Selluto;SLLMLN86E09B936V;1002830445;emilianoselluto@gmail.com;3495369246;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Anna Franca;Ceino;CNENFR66S67H708N;1002741430;afceino66@gmail.com;3924851747;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Michele;Celeste;CLSMHL60B19F205Y;1002871555;michele.celeste@outlook.com;3319958441;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giorgio;Stella;STLGRG33S15L049Y;1000591097;ilaria1902@virgilio.it;3293387155;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Ettore;de Nittis;DNTTTR44M12D643U;1001280685;ettore.denittis@hotmail.it;3383941839;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Anna Maria;Minutello;MNTNMR68A46L419W;1002126371;am.minutello@libero.it;3388694325;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Salvatora;Cuccovillo;CCCSVT44C50A662F;1002584620;vgraziaisabella@gmail.com;809934226;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+luigi;falconieri;FLCLGU89B01F842G;1002586171;alessandra.chianella15@gmail.com;3290861442;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Berardino;Mangiacotti;MNGBRD97R12D643Z;1002823430;mangia.dino@gmail.com;3275843597;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mario;Scivetti;SCVMRA35A15E047T;1000553798;mik.scivetti@gmail.com;3400806613;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;Vallese;VLLNTN62D03I119W;1002873338;antonio.vallese@yahoo.com;3791733002;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+vito;capozzo;CPZVTI68L15A662X;1002817326;appulolucano@live.com;3203683394;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giulia;Labate;LBTGLI74E48H096S;1001519883;giulialabate.gl@gmail.com;3934636794;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Luigi;Ferilli;FRLLGU83B05D851M;1002513958;ferilli.luigi@gmail.com;3281030507;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Adina;Lecci;LCCDNA91P56F152Q;1002849585;adina.lecci@gmail.com;3391838475;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mario;Barsella;BRSMRA24S25D192Y;1000027486;oldebiasi@libero.it;831996364;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Celozzi;CLZNCL97R14D643N;1002664336;nicolacelozzi168@gmail.com;3429980443;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Bianca Pompea;Arranga;RRNBCP32B51I641D;1000524399;ma.cafiero@hotmail.com;3292627943;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Rosario;De Nola;DNLRSR83C30A225R;1002114915;damianodenola@virgilio.it;3336278117;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vita;Frascella;FRSVTI72R52H090K;1002466398;ricciecapricci72@gmail.com;3487773283;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maria Gabriella;Lefons;LFNMGB62C70E984Z;1001512692;gabriellalefons@gmail.com;3391532400;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giuseppe;Guglielmi;GGLGPP75H18G787A;1002809031;rosastoppa@libero.it;3292931506;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giovanni;Ravanello;RVNGNN25E19A059A;1000534983;ravanello.alice@gmail.com;33781276369;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Valentina;Fraccaro;FRCVNT83C44C933M;1002457448;valentina1piu8@live.it;3288037646;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ELISABETTA;CAZZATO;CZZLBT86A53D851S;1002003989;INFO@STUDIOCAZZATO.ORG;3333532437;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Simonetta;Russo;RSSSNT71S66D862X;1001478034;simorusso2019@gmail.com;3286816170;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIUSEPPE;MONTICELLI;MNTGPP56S13H090W;1002832327;giuseppemonticelli@orange.fr;3,3064868009e+011;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANTONIO;CAPONE;CPNNTN64C02C334A;1000083164;lauracapone1992@gmail.com;3288214726;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Marco;Fuso;FSUMRC90L26D862O;1002802734;fuso-marco@virgilio.it;3925599565;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+antonio;spadavecchia;SPDNTN01L13A893T;1002862539;antoniospadavecchia42@gmail.com;3735109017;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Massimiliano;Zaccaria;ZCCMSM77R29H882E;1002881665;zaccaria.massimilian@libero.it;3889712340;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Bartolomeo Emilio;Biuso;BSIBTL66L21L273Q;1002103227;studiolegalebiuso@tiscali.it;3335494473;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Anna;Pisanello;PSNNMR35A58A185R;1000480721;tarantino.walter@libero.it;3332698725;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Decataldo;Luciano;DCTLCN42A02I467F;1000140179;hobbydebby@hotmail.it;999746351;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Domenico;Larizza;LRZDNC61E14F376I;1002757538;domenicolarizza61@gmail.com;3386829826;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIUSEPPE;AVELLINO;VLLGPP58P08L273S;1000627933;studiotributarioavellino@gmail.com;3294452172;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+VITTORIO;ANTONAZZO;NTNVTR56E15H047A;1001443477;antonazzo.vitto@gmail.com;3494473449;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Francesco;Fusillo;FSLFNC56A10H096M;1001132420;francescofusillo@gmail.com;336767021;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+CARMELA;PETRONELLI;PTRCML57B65A893F;1000486030;gvtarantino@libero.it;3480383126;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Rocco;Casarano;CSRRCC62C28H632Y;1000117213;casarano.rocco2015@libero.it;3332572293;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Rocco;Casarano;CSRRCC62C28H632Y;1000117213;casarano.rocco2015@libero.it;3332572293;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIORGIO;SPEDICATO;SPDGRG83D28D883L;1002799700;g.spedicato1983@gmail.com;3406257059;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+immacolata;maffucci;MFFMCL77R53C514D;1002227640;immacolatamaffucci@gmail.com;3470103776;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vincenza;perrelli;PRRVCN64R61A662W;1001298160;perrellivincenza@gmail.com;3342829463;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+susanna;rolli;RLLSNN55E51H501W;1002034409;susa_rolli@libero.it;3400997047;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+DIEGO;POPOLIZIO;PPLDGI36D11A225L;1000461187;studio@studiopopolizio.it;803116956;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Stefano Giuseppe;Capone;CPNSFN75T26B506K;1002848170;miroslava1979@libero.it;3793097804;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Massimo;Renna;RNNMSM54S03E506P;1000521441;massimorenna1954@gmail.com;3405349389;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Stefano;Campobasso;CMPSFN77S03E506J;1002826009;stefanocampobasso@hotmail.com;3203498708;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Filomena;Sanso;SNSFMN69A68D883E;1002102352;grecomatteo29@gmail.com;3274207435;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+marco;lomartire;LMRMRC84D19E205Q;1002084693;lomartiremarco@libero.it;3475632134;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Francesco Emanuele;Ianne;NNIFNC87T24C978X;1001454808;francesco.ianne1987@gmail.com;3,938944874e+011;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+MICHELE;D'AMBROSIO;DMBMHL83D24B619H;1002393731;mdambrosio83@yahoo.it;3200897650;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ROCCO;ROMANELLO;RMNRCC44R04E563U;1000516963;roccoromanello@gmail.com;3467713317;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Massimo;Renna;RNNMSM54S03E506P;1000521441;massimorenna1954@gmail.com;3405349389;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Natalia;Giuliani;GLNNTL95T62I158L;1002859476;nataliagiuliani@libero.it;3284077063;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vincenza;perrelli;PRRVCN64R61A662W;1001298160;perrellivincenza@gmail.com;3342829463;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+saida;Tifaoui;TFISDA83B41A474K;1002660609;saida.tifaoui@live.it;3246004824;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Celozzi;CLZNCL97R14D643N;1002664336;nicolacelozzi168@gmail.com;3429980443;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+patrizia;rubino;RBNPRZ68M61A042E;1002368466;rubino7@icloud.com;3473214240;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Silvana;COLACI;CLCSVN58D54F052Q;1001367341;silvanacolaci@gmail.com;3388468998;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Claudio;Martina;MRTCLD60D04E506R;1001430490;cmartina60@gmail.com;3313716664;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giovanni;Laporta;LPRGNN57M10E223U;1000306271;giannilaporta10@libero.it;3933360238;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Igor;Dubravec;DBRGRI71C09Z155V;1002837591;igordubravec@gmail.com;3447359277;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vittoria;Conte;CNTVTR35C47G098B;1000758688;carboneannarita78@gmail.com;3277911220;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Filomena;Mancini;MNCFMN54B52B923A;1000347016;antonio.fabbroni@gmail.com;3476467695;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+paola;Trapani;TRPPLA65M50L049E;1002746325;trapanipaola65@gmail.com;3401421088;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Nicola;Marzo;MRZNCL61T20H729L;1001370346;nicola.marzo@outlook.com;3494258386;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Micaela;Nicoletti;NCLMCL03C61A662R;1002771371;nicolettimicaela68@gmail.com;3478664428;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANGELA;GALIANO;GLNNGL58E56I467T;1001326704;angelagaliano58@gmail.com;3288092276;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Stefano;Previtero;PRVSFN89S07B936P;1002802209;stefanoprevitero89@gmail.com;3461010609;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+alberino;papoli;PPLLRN41T04A463F;1000461470;alberinopapoli@gmail.com;3337993146;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+gaetano;savino;SVNGTN88R17A225D;1002194327;savinogaetano1988@libero.it;3487460093;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Albina;Solazzo;SLZLBN30C49F970L;1001215449;rucco.giovanni@libero.it;3477514169;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Vito;Frisenda;FRSVTI87A04C978O;1002743391;vito874@msn.com;3292596452;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonia;Lonuzzo;LNZNTN36E45H501J;1000303894;vale.cirilli@hotmail.it;3926223595;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Francesco;Forte;FRTFNC56A01A509V;1002825407;frforte@gmail.com;3356515500;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Sebastiano;Loprieno;LPRSST83R14A662M;1002057194;sebastiano.loprieno@alice.it;3922717403;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;Valenziano;VLNNTN70P28L328F;1002451665;antoniovalenziano769@gmail.com;3701057716;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Michela;Fini;FNIMHL69L42B300B;1002191635;studio.consulenza@hotmail.com;3402317267;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonia;Paterno;PTRNTN77B49A662P;1002036987;paternoantonia9@gmail.com;3383751976;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giacomo;Capobianco;CPBGCM50P14D843Y;1002823451;capobiancogiacomo@libero.it;3396957098;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GAETANO;SAVINO;SVNGTN44L06L245V;1001384999;mutleypax@gmail.com;3478515924;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Gianna;Nogara;NGRGNN98H57C514K;1002513439;gianna.nogara.1998@gmail.com;3,9350150526e+011;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+enzo;zurlo;ZRLNZE72P04D643O;1001397550;zurloenzo7@gmail.com;3389685000;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Maudo Iero;Embalo;MBLMDR90A10Z320O;1002642699;maudoembalo30@gmail.com;3801714933;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Zaccaria;Giovanna;ZCCGNN48A47E995Z;1000645379;deliamassimiliano@tiscali.it;3494300557;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:le prime 6 lettere del Codice Fiscale non corrispondono a Nome e Cognome Inseriti:AQP_Codice_Fiscale__c --
+Francesco;Velluto;VLLFNC88R17D643E;1002040000;ing.velluto@gmail.com;3737641381;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Michele;Volgarino;VLGMHL77P24L273O;1002372933;mvolgarino@libero.it;329011565;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Doanto;Violante;VLNDNT88H03F262Z;1002789533;infodonatoviolante@gmail.com;3894338067;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+vito;lorusso;LRSVTI49A02A662W;1002516993;lorvit1949@gmail.com;3472955866;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+TERESA;DEMATTIA;DMTTRS33A54F923I;1001254616;luigi.battista1@tin.it;804745476;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Victoria;Montanari;MNTVTR01E47Z138U;1002836535;victoriamontanari23@gmail.com;3272738518;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANGELA;GALIANO;GLNNGL58E56I467T;1001326704;angelagaliano58@gmail.com;3288092276;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+francesco;Vavalle;VVLFNC96P04C975O;1002815841;francescovavalle@icloud.com;3939922119;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Pasquale;Fornari;FRNPQL61T09I467R;1000223060;lfornari@libero.it;3398120116;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+corrado;guzzanti;GZZCRD65E17H501N;1002867989;corguz@gmail.com;3395235533;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Loredana;Panarese;PNRLDN72H58H632P;1001486516;panarese171@gmail.com;3299309022;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;Miccoli;MCCNTN91C21B619C;1002819106;totomc91@gmail.com;3421005707;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Antonio;Albanese;LBNNTN72A20C741H;1002545035;manuelapatscot@gmail.com;3497565499;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Gianfranco;De Giorgi;DGRGFR76M08D862U;1002700451;saradeggy@icloud.com;3895987276;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giuseppe;Ricciardelli;RCCGPP61E07L858F;1002457431;giuseppe.ricciardelli@alice.it;3463191710;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+rosanna;sergi;SRGRNN68M65I549S;1002305338;soldalucia6@gmail.com;3,9371112442e+011;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Giuseppe;Guglielmi;GGLGPP75H18G787A;1002809031;rosastoppa@libero.it;3292931506;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+lino;latagliata;LTGLNI89H08C136F;1002792374;latagliatalino1989@gmail.com;3791430213;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Pasqualino;Capoluongo;CPLPQL69T21A509A;1002867399;p.capoluongo69@gmail.com;3485995708;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+rosanna;sergi;SRGRNN68M65I549S;1002305338;soldalucia6@gmail.com;3,9371112442e+011;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Pasquale;Gugliersi;GGLPQL48A06L484X;1000239498;gugliersigloria@gmail.com;3807145956;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+STEFANO;RIZZELLO;RZZSFN89R13F842V;1002441067;RIZZELLOSTEFANO@LIBERO.IT;3396578887;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Ferruccio;Natali;NTLFRC59S19L462P;1000422790;nataliferruccio10@gmail.com;3200252754;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Loredana;Panarese;PNRLDN72H58H632P;1001486516;panarese171@gmail.com;3299309022;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ORONZA;CARROZZO;CRRRNZ43E52D422M;1001388450;elektra.5@libero.it;3387659756;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+GIUSEPPE;MUSIELLO;MSLGPP80E12F152J;1002854238;fabiola.noah@hotmail.it;3493683373;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+DARIO;DE GIORGI;DGRDRA84E12L219E;1002806259;dariodegiorgi.doc@gmail.com;3290092714;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Viviana;Viva;VVIVVN66M43D862V;1002880655;vivianaviva@libero.it;3479161888;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Tullio;Panteca;PNTTLL83C23E882G;1002752737;avv.panteca@gmail.com;3485238457;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+alessia;tutino;TTNLSS97B45A662J;1002815620;alessiatutino997@hotmail.com;3792177738;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+PANTALEO;PAPAGNI;PPGPTL69L01A662X;1002004350;pantaleo.papagni@libero.it;3204316262;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Cornelia;Santoro;SNTCNL85T47A225V;1002679351;cornelia-santoro@libero.it;3277505340;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ALESSANDRO COSIMO;D'AMICO;DMCLSN82P12L419C;1002693886;alessandroc.damico@gmail.com;3939181437;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Pasqualino;Capoluongo;CPLPQL69T21A509A;1002867399;p.capoluongo69@gmail.com;3485995708;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+marica;vulpio;VLPMRC99S51A225J;1002819611;maricavulpio98@gmail.com;3277505257;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Stefania;bray;BRYSFN89E46D862S;1002736351;braystefania0@gmail.com;3271222029;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ANGELA;GALIANO;GLNNGL58E56I467T;1001326704;angelagaliano58@gmail.com;3288092276;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+ROSALBA;RUSSO;RSSRLB49R41A944U;1002165807;RADOGNA.ANT@GMAIL.COM;3491604689;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mirko;Signore;SGNMRK97B27D862S;1002754156;mirkosgn@gmail.com;3292003485;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Anna Maria;Minutello;MNTNMR68A46L419W;1002126371;am.minutello@libero.it;3388694325;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Valentina;Castronovo;CSTVNT94E62L049X;1002638510;valecastronovo38@gmail.com;3492625440;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+emanuela;marra;MRRMNL86S54C978E;1002695833;gillogabri4@gmail.com;3891256641;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Loredana;Panarese;PNRLDN72H58H632P;1001486516;panarese171@gmail.com;3299309022;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Mauro;Crety;CRTMRA67A29E506E;1002182757;mauro.crety@gmail.com;3895229982;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Walter Giordano;Fischetti;FSCWTR65E09Z133S;1002835453;avvfischetti1583@gmail.com;3348388712;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+LORENZO;BIANCO;BNCLNZ83E20F784R;1002817152;enzobianco83@hotmail.it;3889741475;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --
+Paolo;Lunardelli;LNRPLA78E11F770F;1002825844;blu-78@hotmail.it;3470971740;INSERT_FAILED;FIELD_CUSTOM_VALIDATION_EXCEPTION:Esiste gia un Contact MyAQP con la stessa Email.:Email --

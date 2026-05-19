@@ -1,0 +1,79 @@
+.card-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1.5rem !important;
+}
+
+:host {
+  --slds-c-button-brand-disabled-color-background: #3e3e3c;
+  --slds-c-button-brand-disabled-color-border: #3e3e3c;
+  --slds-c-button-brand-disabled-text-color: #ffffff;
+  --sds-c-button-brand-disabled-color-background: #3e3e3c;
+  --sds-c-button-brand-disabled-color-border: #3e3e3c;
+  --sds-c-button-brand-disabled-text-color: #ffffff;
+}
+
+.customborder {
+  --slds-c-button-color-border-hover: var(--dxp-g-neutral-3) !important;
+}
+
+.filters-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.slds-text-color_weak {
+  color: #1e1e1c !important;
+}
+
+.toggle-icon {
+  vertical-align: middle;
+}
+
+.noFocusbutton:focus:not(:focus-visible) {
+  outline: 0px !important;
+  border: 0px !important;
+  box-shadow: none !important;
+}
+
+.is-focused {
+  outline: 2px solid #ff8c00 !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input[type="checkbox"]:focus + label .slds-checkbox_faux,
+input[type="checkbox"]:focus-visible + label .slds-checkbox_faux {
+  outline: 2px solid #ff8c00 !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* WCAG 2.1 2.4.7 (Alert Forti Consumi): focus visibile e con contrasto sul pulsante di chiusura modale. */
+.slds-modal__close:focus,
+.slds-modal__close:focus-visible {
+  outline: 2px solid #ff8c00 !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.reset-filters-link {
+  background: none;
+  border: 0;
+  color: #032d60;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  padding: 0;
+  margin-top: 0.35rem;
+  display: block;
+  margin-left: auto !important;
+  margin-right: 0;
+  width: fit-content;
+}
+
+.reset-filters-link:hover {
+  color: #014486;
+}

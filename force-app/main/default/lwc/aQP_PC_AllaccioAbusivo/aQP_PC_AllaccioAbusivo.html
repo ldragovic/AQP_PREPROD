@@ -1,0 +1,205 @@
+<template>
+    <template if:true={isLoadingSegnalazione}>
+        <section
+            role="dialog"
+            class="slds-modal slds-fade-in-open slds-modal_small spinner-modal"
+        >
+            <div class="slds-modal__container">
+                <div
+                    class="slds-modal__content slds-p-around_large"
+                    style="background: transparent; box-shadow: none"
+                >
+                    <lightning-spinner
+                        alternative-text={labels.loading}
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={compilazioneForm}>
+        <div class="slds-tabs_card roundedCardTop" data-testid="allaccio-abusivo-header">
+            <header class="slds-media slds-media_center">
+                <div class="slds-media__body">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.pageBadge}</h2>
+                    <p class="slds-text-body_small slds-text-color_weak">{labels.pageSubtitle}</p>
+                </div>
+            </header>
+        </div>
+        <div class="slds-tabs_card roundedCardBottom" data-testid="allaccio-abusivo-form">
+            <form
+                class="slds-grid slds-wrap slds-gutters_medium"
+                onsubmit={preventSubmit}
+            >
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1">
+                    <lightning-input
+                        class="slds-m-bottom_small"
+                        type="Address"
+                        label={labels.addressLabel}
+                        value={indirizzoInput}
+                        onchange={handleIndirizzoChange}
+                        placeholder=""
+                        icon-name="standard:visitor"
+                        required="true"
+                        data-testid="allaccio-abusivo-address-text-input"
+                    ></lightning-input>
+                    <lightning-input-address
+                        data-id={field.name}
+                        show-address-lookup
+                        address-label={field.label}
+                        street-label={field.streetLabel}
+                        street={field.streetValue}
+                        city-label={field.cityLabel}
+                        city={field.cityValue}
+                        country={field.countryValue}
+                        country-label={field.countryLabel}
+                        province-label={field.provinceLabel}
+                        province={field.provinceValue}
+                        postal-code-label={field.postalCodeLabel}
+                        postal-code={field.postalCodeValue}
+                        onchange={handleChangeIndirizzo}
+                        required
+                        data-testid="allaccio-abusivo-address-input"
+                    ></lightning-input-address>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-1">
+                    <lightning-textarea
+                        data-id="descrizioneInput"
+                        label={labels.descriptionLabel}
+                        class="slds-m-bottom_small"
+                        required="true"
+                        onchange={handleDescrizioneChange}
+                        value={descrizioneInput}
+                        data-testid="allaccio-abusivo-description-input"
+                    ></lightning-textarea>
+                </div>
+            </form>
+
+            <!-- Upload File -->
+            <div class="slds-m-top_large">
+                <p class="slds-text-title_caps slds-m-bottom_small">{labels.attachPhotoNote}</p>
+                <!--
+                <template if:true={fileName}>
+                    <p class="slds-text-body_small slds-m-bottom_small">
+                        Documento selezionato: {fileName}
+                    </p>
+                </template>
+                -->
+
+                <lightning-input
+                    type="file"
+                    label={labels.attachPhoto}
+                    accept=".jpg,.jpeg,.png"
+                    onchange={handleFileSelected}
+                    data-testid="allaccio-abusivo-file-input"
+                >
+                </lightning-input>
+
+                <template lwc:if={fileName}>
+                    <template lwc:if={selectedFile}>
+                        <div
+                            class="slds-text-color_error slds-m-top_small"
+                            aria-live="assertive"
+                        >
+                            {labels.imageSelectedPrefix} {fileName}
+                        </div>
+                    </template>
+                    <!--
+                    <template lwc:else>
+                        <div class="slds-text-color_success slds-m-top_small slds-m-bottom_small" aria-live="polite">
+                            Immagine caricata: <a href={fileDownloadUrl}>{fileName}</a>
+                        </div>
+                    </template>
+                    -->
+                </template>
+                <template lwc:else>
+                    <div
+                        class="slds-text-color_error slds-m-top_small"
+                        aria-live="assertive"
+                    >{labels.noImage}</div>
+                </template>
+
+                <!--
+                <lightning-file-upload
+                    label="Seleziona Documento"
+                    accept=".pdf,.docx,.jpg,.jpeg,.png"
+                    onuploadfinished={handleFileSelected}
+                    multiple>
+                </lightning-file-upload>
+                -->
+            </div>
+            <!-- Google reCAPTCHA -->
+            <!--            
+            <div class="slds-m-top_medium" id="recaptcha-container">
+                <div id="recaptcha"><iframe class="recaptcha-frame" src={vfPageUrl} onload={handleIframeLoaded}></iframe></div>
+            </div>
+            -->
+            <div class="container">
+                <iframe
+                    class="recaptcha-frame"
+                    src={vfPageUrl}
+                    onload={handleIframeLoaded}
+                    data-testid="allaccio-abusivo-recaptcha-frame"
+                ></iframe>
+            </div>
+            <div
+                class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+            >
+                <template if:true={successMessage}>
+                    <div
+                        class="slds-text-color_success slds-m-top_small slds-m-bottom_small"
+                        aria-live="polite"
+                        data-testid="allaccio-abusivo-success-message"
+                    >
+                        {successMessage}
+                    </div>
+                </template>
+                <template if:true={docError}>
+                    <div
+                        class="slds-text-color_error slds-m-top_small"
+                        aria-live="assertive"
+                        data-testid="allaccio-abusivo-error-message"
+                    >
+                        {docError}
+                    </div>
+                </template>
+            </div>
+            <div class="slds-text-align_right slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    type="submit"
+                    label={labels.submitButton}
+                    onclick={handleReq}
+                    class="slds-m-right_x-small"
+                    disabled={isSendDisabled}
+                    data-testid="allaccio-abusivo-submit-button"
+                ></lightning-button>
+            </div>
+        </div>
+    </template>
+    <template if:false={compilazioneForm}>
+        <template if:true={isTicketSuccess}>
+            <c-a-q-p_-p-c_-info-message-box-lwc
+                is-success-banner={isTicketSuccess}
+                banner-title={labels.toastTitleSuccess}
+                banner-message={ticketResultMessage}
+                ongohome={goToHome}
+                ongotorecorddetail={goToRecordDetail}
+                ongoback={handlePrevious}
+                show-go-to-record-detail={showRecDetail}
+            ></c-a-q-p_-p-c_-info-message-box-lwc>
+        </template>
+        <template if:true={isTicketError}>
+            <c-a-q-p_-p-c_-info-message-box-lwc
+                is-error-banner={isTicketError}
+                banner-title={labels.toastTitleError}
+                banner-message={ticketResultMessage}
+                ongohome={goToHome}
+                ongotorecorddetail={goToRecordDetail}
+                ongoback={handlePrevious}
+                show-go-to-record-detail={showRecDetail}
+            ></c-a-q-p_-p-c_-info-message-box-lwc>
+        </template>
+    </template>
+</template>

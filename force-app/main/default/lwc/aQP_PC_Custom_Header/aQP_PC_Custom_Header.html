@@ -1,0 +1,586 @@
+<!--
+ - Created by fabriziocitro on 23/07/25.
+ -->
+
+<!-- AQP PC Custom Header -->
+<template>
+  <header
+    class="custom-header"
+    onclick={handleHeaderInteraction}
+    onfocusin={handleHeaderInteraction}
+    data-testid="site-header"
+  >
+    <div
+      class="slds-assistive-text"
+      role="status"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      {menuStatusMessage}
+    </div>
+    <!-- WCAG 2.1 2.4.1 (Mie Pratiche): skip link agganciato al landmark main con id stabile -->
+    <a
+      href="#main-content"
+      class="skip-link skip-link-header"
+      onclick={handleSkipToMain}
+      data-testid="header-skip-to-main-link"
+    >
+      {labels.mainContentJump}
+    </a>
+
+    <template if:true={isDesktop}>
+      <!-- Desktop/Tablet Header: visibile per schermi larghi -->
+      <div class="desktop-header">
+        <div class="header-left">
+          <div class="bottom-row logo-home-wrapper">
+            <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 17 -->
+            <span class="logo-link">
+              <img src={logoAQP} alt={labels.logoAlt} class="logo" />
+            </span>
+
+            <a
+              onclick={handleNavigation}
+              data-page="Home"
+              class="home-link"
+              href="javascript:void(0)"
+              aria-label={labels.homeAria}
+              data-testid="header-home-link"
+            >
+              <lightning-icon
+                icon-name="utility:home"
+                alternative-text={labels.home}
+                size="medium"
+                title={labels.home}
+                variant="inverse"
+                class="homeIcon"
+              ></lightning-icon>
+              <span class="home-label">{labels.home}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!--<div class="search-container">
+                        <button class="search-icon slds-button slds-button_icon" onclick={toggleSearch} aria-label="Apri ricerca" title="Apri ricerca" aria-expanded={isSearchOpen}>
+                            <svg class="slds-button__icon icon-search apq-medium-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5C16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                            </svg>
+                        </button>
+                        <input type="text" class={searchInputClass} placeholder="Cerca..." onkeydown={handleSearchKeydown} onchange={handleSearchChange} aria-label="Campo di ricerca" />
+                    </div>-->
+
+          <template if:true={isUserLoggedIn}>
+            <!-- Trigger menu lingua (desktop) -->
+            <button
+              type="button"
+              class="user-menu user-menu-trigger"
+              aria-haspopup="menu"
+              aria-controls="language-menu-desktop"
+              aria-expanded={isLanguageMenuOpen}
+              aria-label={labels.languageSelectionAria}
+              onkeydown={handleLanguageKeydown}
+              onclick={toggleLanguageMenu}
+              data-testid="header-language-trigger"
+            >
+              <span class="user-name">{currentValueLabel}</span>
+              <svg
+                class="icon-caret"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 2.5 L5 7.5 L10 2.5 Z"></path>
+              </svg>
+            </button>
+
+            <template if:true={isLanguageMenuOpen}>
+              <section
+                class="slds-dropdown slds-dropdown_left slds-dropdown_actions slds-dropdown_length-3 custom-language-dropdown"
+                role="menu"
+                aria-label={labels.languageSelectionAria}
+                tabindex="-1"
+                id="language-menu-desktop"
+                onkeydown={handleMenuKeydown}
+              >
+                <ul class="slds-dropdown__list" role="none">
+                  <li class="slds-dropdown__item" role="presentation">
+                    <a
+                      onclick={closeMenusAndLanguageSelect}
+                      data-language="it"
+                      role="menuitem"
+                      href="javascript:void(0)"
+                      aria-label={labels.setLanguageItalianAria}
+                      data-testid="header-language-option"
+                    >
+                      <span>IT</span>
+                    </a>
+                  </li>
+                  <li class="slds-dropdown__item" role="presentation">
+                    <a
+                      onclick={closeMenusAndLanguageSelect}
+                      data-language="en-US"
+                      role="menuitem"
+                      href="javascript:void(0)"
+                      aria-label={labels.setLanguageEnglishAria}
+                      data-testid="header-language-option"
+                    >
+                      <span>EN</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </template>
+
+            <!-- Trigger menu utente (desktop) -->
+            <button
+              type="button"
+              class="user-menu user-menu-trigger"
+              aria-haspopup="menu"
+              aria-controls="user-menu-desktop"
+              aria-expanded={isUserMenuOpen}
+              aria-label={labels.userMenuTitle}
+              onkeydown={handleKeydown}
+              onclick={toggleUserMenu}
+              data-testid="header-user-menu-trigger"
+            >
+              <span class="user-name">{userFullName}</span>
+              <svg
+                class="icon-caret"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 2.5 L5 7.5 L10 2.5 Z"></path>
+              </svg>
+            </button>
+          </template>
+
+          <template if:false={isUserLoggedIn}>
+            <!-- Trigger menu lingua (desktop guest) -->
+            <button
+              type="button"
+              class="user-menu user-menu-trigger"
+              aria-haspopup="menu"
+              aria-controls="language-menu-desktop-guest"
+              aria-expanded={isLanguageMenuOpen}
+              aria-label={labels.languageSelectionAria}
+              onkeydown={handleLanguageKeydown}
+              onclick={toggleLanguageMenu}
+              data-testid="header-language-trigger"
+            >
+              <span class="user-name">{currentValueLabel}</span>
+              <svg
+                class="icon-caret"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 2.5 L5 7.5 L10 2.5 Z"></path>
+              </svg>
+            </button>
+
+            <template if:true={isLanguageMenuOpen}>
+              <section
+                class="slds-dropdown slds-dropdown_left slds-dropdown_actions slds-dropdown_length-3 custom-language-dropdown"
+                role="menu"
+                aria-label={labels.languageSelectionAria}
+                tabindex="-1"
+                id="language-menu-desktop-guest"
+                onkeydown={handleMenuKeydown}
+              >
+                <ul class="slds-dropdown__list" role="none">
+                  <li class="slds-dropdown__item" role="presentation">
+                    <a
+                      onclick={closeMenusAndLanguageSelect}
+                      data-language="it"
+                      role="menuitem"
+                      href="javascript:void(0)"
+                      aria-label={labels.setLanguageItalianAria}
+                      data-testid="header-language-option"
+                    >
+                      <span>IT</span>
+                    </a>
+                  </li>
+                  <li class="slds-dropdown__item" role="presentation">
+                    <a
+                      onclick={closeMenusAndLanguageSelect}
+                      data-language="en-US"
+                      role="menuitem"
+                      href="javascript:void(0)"
+                      aria-label={labels.setLanguageEnglishAria}
+                      data-testid="header-language-option"
+                    >
+                      <span>EN</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </template>
+
+            <!-- Login (desktop guest) -->
+            <button
+              type="button"
+              class="user-menu user-menu-trigger"
+              aria-label={labels.login}
+              onkeydown={handleKeydown}
+              onclick={redirectToLogin}
+              data-testid="header-login-button"
+            >
+              <span class="user-name">{labels.login}</span>
+            </button>
+          </template>
+
+          <!-- Menu utente desktop -->
+          <template if:true={isUserMenuOpen}>
+            <section
+              class="slds-dropdown slds-dropdown_right slds-dropdown_actions slds-dropdown_length-3 custom-user-dropdown"
+              role="menu"
+              aria-label={labels.userMenuTitle}
+              tabindex="-1"
+              id="user-menu-desktop"
+              onkeydown={handleMenuKeydown}
+              data-testid="header-user-menu"
+            >
+              <ul class="slds-dropdown__list" role="none">
+                <!-- Header menu -->
+                <li
+                  class="slds-dropdown__header slds-p-around_medium"
+                  role="presentation"
+                >
+                  <div class="slds-media slds-media_center">
+                    <div class="slds-media__body">
+                      <div class="slds-truncate">
+                        <strong
+                          class="slds-align_absolute-center slds-text-heading_x-small"
+                        >
+                          {userFullName}
+                        </strong>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="slds-dropdown__divider" role="separator"></li>
+
+                <li class="slds-dropdown__item" role="presentation">
+                  <a
+                    onclick={closeMenusAndNavigate}
+                    data-page="myAqp__c"
+                    data-tab="forniture"
+                    role="menuitem"
+                    href="javascript:void(0)"
+                    aria-label={labels.myAqp}
+                  >
+                    <lightning-icon
+                      icon-name="utility:home"
+                      size="x-small"
+                      class="slds-m-right_small"
+                    ></lightning-icon>
+                    {labels.myAqp}
+                  </a>
+                </li>
+
+                <li class="slds-dropdown__item" role="presentation">
+                  <a
+                    onclick={closeMenusAndNavigate}
+                    data-page="myAqp__c"
+                    data-tab="myProfile"
+                    role="menuitem"
+                    href="javascript:void(0)"
+                    aria-label={labels.profileManagement}
+                  >
+                    <lightning-icon
+                      icon-name="utility:user"
+                      size="x-small"
+                      class="slds-m-right_small"
+                    ></lightning-icon>
+                    {labels.profileManagement}
+                  </a>
+                </li>
+
+                <li class="slds-dropdown__item" role="presentation">
+                  <a
+                    onclick={closeMenusAndNavigate}
+                    data-page="myAqp__c"
+                    data-tab="editPrivacy"
+                    role="menuitem"
+                    href="javascript:void(0)"
+                    aria-label={labels.privacyConsents}
+                  >
+                    <lightning-icon
+                      icon-name="utility:shield"
+                      size="x-small"
+                      class="slds-m-right_small"
+                    ></lightning-icon>
+                    {labels.privacyConsents}
+                  </a>
+                </li>
+
+                <li class="slds-dropdown__item" role="presentation">
+                  <a
+                    onclick={closeMenusAndLogout}
+                    role="menuitem"
+                    href="javascript:void(0)"
+                    aria-label={labels.exit}
+                  >
+                    <lightning-icon
+                      icon-name="utility:logout"
+                      size="x-small"
+                      class="slds-m-right_small"
+                    ></lightning-icon>
+                    {labels.exit}
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <template if:true={isMobileView}>
+      <div class="mobile-header">
+        <div class="mobile-left">
+          <div class="logo-home-wrapper-mobile">
+            <a
+              class="logo-link"
+              href="https://www.aqp.it"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Acquedotto Pugliese (si apre in una nuova scheda)"
+            >
+              <img src={logoAQP} alt={labels.logoAlt} class="small-logo" />
+            </a>
+            <a
+              onclick={handleNavigation}
+              data-page="Home"
+              class="home-link"
+              href="javascript:void(0)"
+              aria-label={labels.homeAria}
+              data-testid="header-home-link"
+            >
+              <lightning-icon
+                icon-name="utility:home"
+                alternative-text={labels.home}
+                size="small"
+                title={labels.home}
+                variant="inverse"
+                class="homeIcon"
+              ></lightning-icon>
+            </a>
+          </div>
+        </div>
+
+        <div class="mobile-center">
+          <!-- search commented -->
+        </div>
+
+        <div class="mobile-right">
+          <div class="mobile-right-controls">
+            <!-- Lingua (mobile) -->
+            <button
+              class="user-menu-mobile slds-button slds-button_icon"
+              aria-haspopup="menu"
+              aria-controls="language-menu-mobile"
+              aria-expanded={isLanguageMenuMobileOpen}
+              aria-label={labels.languageSelectionAria}
+              tabindex="0"
+              onkeydown={handleLanguageKeydown}
+              onclick={toggleLanguageMenu}
+              title={labels.languageTitle}
+              data-testid="header-language-trigger"
+            >
+              <lightning-icon
+                icon-name="utility:world"
+                size="small"
+                alternative-text={labels.languageTitle}
+                title={labels.languageTitle}
+                class="mobile-language-icon"
+                variant="inverse"
+              ></lightning-icon>
+            </button>
+
+            <template if:true={isUserLoggedIn}>
+              <!-- Menu utente (mobile) -->
+              <button
+                class="user-menu-mobile slds-button slds-button_icon"
+                aria-haspopup="menu"
+                aria-controls="user-menu-mobile"
+                aria-expanded={isUserMenuMobileOpen}
+                aria-label={labels.userMenuTitle}
+                tabindex="0"
+                onkeydown={handleKeydown}
+                onclick={toggleUserMenu}
+                title={labels.userMenuTitle}
+                data-testid="header-user-menu-trigger"
+              >
+                <span class="user-initials">{userInitials}</span>
+              </button>
+            </template>
+
+            <template if:false={isUserLoggedIn}>
+              <button
+                type="button"
+                class="user-menu user-menu-trigger mobile-login-trigger"
+                aria-label={labels.login}
+                onkeydown={handleKeydown}
+                onclick={redirectToLogin}
+                data-testid="header-login-button"
+              >
+                <span class="user-name">{labels.login}</span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu utente mobile -->
+      <template if:true={isUserMenuMobileOpen}>
+        <section
+          class="mobile-user-fullmenu"
+          role="menu"
+          aria-label={labels.userMenuTitle}
+          id="user-menu-mobile"
+          onkeydown={handleMenuKeydown}
+        >
+          <div
+            class="slds-dropdown__header slds-p-around_medium menu-header-row"
+            role="presentation"
+          >
+            <div class="slds-media__body">
+              <div class="user-fullname">
+                <strong
+                  class="slds-align_absolute-center slds-text-heading_x-small"
+                >
+                  {userFullName}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <ul
+            class="slds-dropdown__list slds-dropdown_length-5 slds-dropdown_fluid"
+            role="none"
+          >
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndNavigate}
+                data-page="myAqp__c"
+                data-tab="forniture"
+                href="javascript:void(0)"
+                role="menuitem"
+                aria-label={labels.myAqp}
+              >
+                <lightning-icon
+                  icon-name="utility:home"
+                  size="x-small"
+                ></lightning-icon>
+                {labels.myAqp}
+              </a>
+            </li>
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndNavigate}
+                data-page="myAqp__c"
+                data-tab="myProfile"
+                href="javascript:void(0)"
+                role="menuitem"
+                aria-label={labels.profileManagement}
+              >
+                <lightning-icon
+                  icon-name="utility:user"
+                  size="x-small"
+                ></lightning-icon>
+                {labels.profileManagement}
+              </a>
+            </li>
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndNavigate}
+                data-page="myAqp__c"
+                data-tab="editPrivacy"
+                href="javascript:void(0)"
+                role="menuitem"
+                aria-label={labels.privacyConsents}
+              >
+                <lightning-icon
+                  icon-name="utility:shield"
+                  size="x-small"
+                ></lightning-icon>
+                {labels.privacyConsents}
+              </a>
+            </li>
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndLogout}
+                href="javascript:void(0)"
+                role="menuitem"
+                aria-label={labels.exit}
+              >
+                <lightning-icon
+                  icon-name="utility:logout"
+                  size="x-small"
+                ></lightning-icon>
+                {labels.exit}
+              </a>
+            </li>
+          </ul>
+        </section>
+      </template>
+
+      <!-- Menu lingua mobile -->
+      <template if:true={isLanguageMenuMobileOpen}>
+        <section
+          class="mobile-user-fullmenu"
+          role="menu"
+          aria-label={labels.languageSelectionAria}
+          id="language-menu-mobile"
+          onkeydown={handleMenuKeydown}
+        >
+          <div
+            class="slds-dropdown__header slds-p-around_medium menu-header-row"
+            role="presentation"
+          >
+            <div class="slds-media__body">
+              <div class="user-fullname">
+                <strong
+                  class="slds-align_absolute-center slds-text-heading_x-small"
+                >
+                  {currentValueLabel}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <ul
+            class="slds-dropdown__list slds-dropdown_length-5 slds-dropdown_fluid"
+            role="none"
+          >
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndLanguageSelect}
+                data-language="it"
+                role="menuitem"
+                href="javascript:void(0)"
+                aria-label={labels.setLanguageItalianAria}
+              >
+                <span>IT</span>
+              </a>
+            </li>
+            <li class="slds-dropdown__item" role="presentation">
+              <a
+                onclick={closeMenusAndLanguageSelect}
+                data-language="en-US"
+                role="menuitem"
+                href="javascript:void(0)"
+                aria-label={labels.setLanguageEnglishAria}
+              >
+                <span>EN</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </template>
+    </template>
+  </header>
+</template>

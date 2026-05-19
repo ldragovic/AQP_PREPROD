@@ -1,0 +1,173 @@
+/**
+ * Created by fabriziocitro on 31/07/25.
+ */
+/* ======== Desktop - Base Styles (rimangono invariati) ======== */
+
+.tab-button,
+.tab-button:focus,
+.tab-button:active,
+.tab-button[aria-selected="true"] {
+  border-radius: 0 !important;
+}
+
+.tab-button {
+  color: #032d60;
+  font-weight: 600;
+}
+
+.tab-button[aria-selected="true"] {
+  font-weight: 700;
+  border-bottom: 3px solid #032d60 !important;
+}
+
+.tab-button:focus-visible {
+  outline: 3px solid #032d60 !important;
+  outline-offset: 2px;
+  background-color: rgba(3, 45, 96, 0.08) !important;
+}
+
+.tab-button:focus:not(:focus-visible) {
+  outline: 0px !important;
+  border: 0px !important;
+  box-shadow: none !important;
+  background-color: rgb(230, 230, 230, 0.2) !important;
+}
+
+.mobile-tab-nav {
+  display: none;
+}
+
+/* Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 17 */
+.profile-edit-shell {
+  border-radius: 0.25rem;
+}
+
+.profile-edit-summary {
+  padding: 1rem;
+}
+
+.profile-edit-toggle {
+  min-width: 7rem;
+}
+
+/* // WCAG 2.1 1.4.10 (Le Mie Forniture): abilito il wrapping delle tab per evitare scroll orizzontale con zoom elevato. */
+.myaqp-tabs-list {
+  flex-wrap: wrap !important;
+  max-width: 100%;
+  overflow-x: visible;
+  align-items: stretch;
+}
+
+/* // WCAG 2.1 1.4.10 (Le Mie Forniture): ogni item puo restringersi e andare a capo senza forzare overflow. */
+.myaqp-tab-item {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* // WCAG 2.1 1.4.10 (Le Mie Forniture): testo tab multilinea per contenere etichette lunghe ad alto zoom. */
+.tab-button {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+/* // WCAG 2.1 1.4.10 (Le Mie Forniture): riduzione progressiva dei padding orizzontali su viewport medi. */
+@media only screen and (max-width: 1024px) {
+  .tab-button {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* Sotto i 480px: impila le tab verticalmente per usabilita */
+@media only screen and (max-width: 480px) {
+  .myaqp-tabs-list {
+    flex-direction: column !important;
+    overflow-x: visible;
+  }
+
+  .myaqp-tab-item {
+    width: 100%;
+  }
+
+  .tab-button {
+    width: 100%;
+    min-width: unset;
+    text-align: left;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  /* // WCAG 2.1 1.4.10 (Le Mie Forniture): menu compatto mobile al posto delle tab estese per ridurre spazio occupato. */
+  .mobile-tab-nav {
+    display: block;
+    position: relative;
+  }
+
+  .mobile-tab-trigger {
+    width: 100%;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    color: #032d60;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .mobile-tab-trigger:focus,
+  .mobile-tab-trigger:focus-visible {
+    outline: 3px solid #032d60;
+    outline-offset: 2px;
+  }
+
+  .mobile-tab-trigger-label {
+    word-break: break-word;
+  }
+
+  /* // WCAG 2.1 2.4.3 (Le Mie Forniture): opzioni menu in sequenza focus naturale e con stato attivo evidente. */
+  .mobile-tab-menu {
+    list-style: none;
+    margin: 0.375rem 0 0;
+    padding: 0;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .mobile-tab-option {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #eef1f6;
+    background: #ffffff;
+    color: #032d60;
+    text-align: left;
+    padding: 0.75rem 0.875rem;
+    font-weight: 500;
+  }
+
+  .mobile-tab-menu li:first-child .mobile-tab-option {
+    border-top: 0;
+  }
+
+  .mobile-tab-option.is-active {
+    background: #edf4fb;
+    font-weight: 700;
+  }
+
+  .mobile-tab-option:focus,
+  .mobile-tab-option:focus-visible {
+    outline: 3px solid #032d60;
+    outline-offset: -3px;
+  }
+}

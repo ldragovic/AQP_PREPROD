@@ -1,0 +1,202 @@
+<template>
+    <template if:true={showSpinner}>
+        <div class="demo-only" style="height: 6rem; position: relative">
+            <div class="slds-spinner_container" style="position: fixed; z-index: 9999999">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">{labels.loading}</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <div class="slds-p-around_small" data-testid="voltura-details-form">
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionTypology}</h3>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.serviceUseLabel} data-id="AQP_Uso_Servizio_Dipendente__c" disabled={isDisableServizio} value={ulterioriDettagliRecord.AQP_Uso_Servizio_Dipendente__c} placeholder="" options={uso_servizioPicklist} onchange={setUsoServizio} data-testid="voltura-service-use-combobox"></lightning-combobox>
+            </div>
+            <template if:true={showDettaglioDom}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox label={labels.domesticUseDetailLabel} data-id="AQP_Dettaglio_Uso_Domestico__c" value={ulterioriDettagliRecord.AQP_Dettaglio_Uso_Domestico__c} placeholder="" options={uso_domPicklist} onchange={changeFieldUsoDom} data-testid="voltura-domestic-use-detail-combobox"></lightning-combobox>
+                </div>
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox disabled="true" label={labels.supplyTypeLabel} options={tipo_somm} data-id="AQP_Tipo_Somministrazione_Dipendente__c" value={ulterioriDettagliRecord.AQP_Tipo_Somministrazione_Dipendente__c} onchange={changeField}></lightning-combobox>
+            </div>
+            <template if:true={showNumComp}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Nr_Componenti_familiari__c" name="AQP_Nr_Componenti_familiari__c" value={ulterioriDettagliRecord.AQP_Nr_Componenti_familiari__c} label={labels.fieldFamilyMembersCount} onchange={changeField} data-testid="voltura-family-members-input"></lightning-input>
+                </div>
+            </template>
+
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled="true" name="AQP_Moduli_Impegnativi_Contr_Nr__c" data-id="AQP_Moduli_Impegnativi_Contr_Nr__c" label={labels.modulesLabel} value={ulterioriDettagliRecord.AQP_Moduli_Impegnativi_Contr_Nr__c} onchange={setModuli}></lightning-input>
+            </div>
+
+            <template if:true={showAteco}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codAteco" data-testid="voltura-ateco-lookup" label={labels.atecoCodeLabel} placeholder={labels.atecoSearchPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Codice_Ateco__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                    <!--<lightning-input disabled={isDisable} label="AQP_Codice_Ateco__c" onchange={changeAteco} value={ulterioriDettagliRecord.AQP_Codice_Ateco__c}></lightning-input>-->
+                </div>
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox onchange={changeTipoScarico} label={labels.dischargeTypeLabel} data-id="AQP_Tipo_di_scarico__c" value={ulterioriDettagliRecord.AQP_Tipo_di_scarico__c} placeholder="" options={tipo_scaricoPicklist} data-testid="voltura-discharge-type-combobox"></lightning-combobox>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.nonDisconnectableLabel} disabled={editableDis} data-id="AQP_Non_Disalimentabile__c" data-testid="voltura-non-disconnectable-combobox" value={ulterioriDettagliRecord.AQP_Non_Disalimentabile__c} onchange={changeDisalimentabilita} placeholder="" options={non_disPicklist}></lightning-combobox>
+            </div>
+            <template if:true={showCausaliDis}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox label={labels.nonDisconnectabilityReasonLabel} data-id="AQP_Causale_Non_disalimentabilita__c" data-testid="voltura-non-disconnectability-reason-combobox" value={ulterioriDettagliRecord.AQP_Causale_Non_disalimentabilita__c} placeholder="" options={causale_disPicklist} onchange={changeFieldDis}></lightning-combobox>
+                </div>
+            </template>
+        </div>
+
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionRealization}</h3>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.realizationLabel} options={realizzazionePicklistTemp} name="AQP_Immobile__c" data-id="AQP_Immobile__c" value={ulterioriDettagliRecord.AQP_Immobile__c} onchange={changeField} data-testid="voltura-realization-combobox"></lightning-combobox>
+            </div>
+            <!--<div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isDisable} name="AQP_Immobile__c" data-id="AQP_Immobile__c" label={labels.realizationLabel} value={ulterioriDettagliRecord.AQP_Immobile__c} onchange={changeField}></lightning-input>
+            </div>-->
+            <template if:true={getShowConcessioni}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} name="AQP_Nr_Concessione_edilizia__c" data-id="AQP_Nr_Concessione_edilizia__c" data-testid="voltura-building-permit-number-input" label={labels.buildingPermitNumberLabel} value={ulterioriDettagliRecord.AQP_Nr_Concessione_edilizia__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="date" disabled={isDisable} data-id="AQP_Data_rilascio_concessione__c" name="AQP_Data_rilascio_concessione__c" data-testid="voltura-building-permit-release-date-input" label={labels.buildingPermitReleaseDateLabel} value={ulterioriDettagliRecord.AQP_Data_rilascio_concessione__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codComuneConc" label={labels.permitMunicipalityLabel} placeholder={labels.municipalitySearchPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_ComuneConcessione__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+            </template>
+            <template if:true={getShowSanatoria}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Nr_Domanda_Sanatoria__c" name="AQP_Nr_Domanda_Sanatoria__c" data-testid="voltura-sanatoria-request-number-input" label={labels.fieldSanatoriaRequestNumber} value={ulterioriDettagliRecord.AQP_Nr_Domanda_Sanatoria__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="date" disabled={isDisable} data-id="AQP_In_Data__c" label={labels.fieldSanatoriaDate} name="AQP_In_Data__c" value={ulterioriDettagliRecord.AQP_In_Data__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Domanda_in_Sanatoria_presentata_a__c" name="AQP_Domanda_in_Sanatoria_presentata_a__c" label={labels.fieldSanatoriaPresentedAt} value={ulterioriDettagliRecord.AQP_Domanda_in_Sanatoria_presentata_a__c} onchange={changeField}></lightning-input>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={getShowIMHOFF}>
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionImhoffAuthorization}</h3>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codComuneAutorizzazione" lookup-id="codComuneAutorizzazione" label={labels.fieldFromMunicipality} placeholder={labels.municipalitySearchPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Dal_Comune__c} data-testid="voltura-imhoff-municipality-lookup"></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input type="date" class="my-custom-input my-date-input" data-id="AQP_Il__c" disabled={isDisable} name="AQP_Il__c" label={labels.fieldAuthorizationReleaseDate} value={ulterioriDettagliRecord.AQP_Il__c} onchange={changeField} data-testid="voltura-imhoff-release-date-input"></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Nr_Autorizzazione__c" name="AQP_Nr_Autorizzazione__c" label={labels.fieldAuthorizationNumber} value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione__c} onchange={changeField} data-testid="voltura-imhoff-authorization-number-input"></lightning-input>
+                </div>
+            </div>
+        </template>
+
+        <template if:true={getShowAUA}>
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionIndustrialDischargeAuthorizationAua}</h3>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Nr_Autorizzazione_AUA__c" disabled={isDisable} name="AQP_Nr_Autorizzazione_AUA__c" label={labels.fieldAuaAuthorizationNumber} value={ulterioriDettagliRecord.AQP_Nr_Autorizzazione_AUA__c} onchange={changeField} data-testid="voltura-aua-authorization-number-input"></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Data_rilascio_AUA__c" type="date" class="my-custom-input my-date-input" disabled={isDisable} name="AQP_Data_rilascio_AUA__c" label={labels.fieldAuaReleaseDate} value={ulterioriDettagliRecord.AQP_Data_rilascio_AUA__c} max={todayDate} onchange={changeField} data-testid="voltura-aua-release-date-input"></lightning-input>
+                </div>
+            </div>
+        </template>
+
+        <!-- Data Richiesta: 20260421 - Dati Catastali obbligatori condizionali con flag Non Accatastato/Non Accatastabile -->
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionCadastralData} *</h3>
+
+        <div class="slds-grid slds-wrap">
+            <template if:true={getShowDatiCatastali}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <c-a-q-p-_-p-c_-custom-lookup-ateco data-id="codComune" label={labels.municipalityLabel} placeholder={labels.municipalitySearchPlaceholder} icon-name="standard:case" onlookupupdate={handleLookupSelection} search-key={ulterioriDettagliRecord.AQP_Comune__c}></c-a-q-p-_-p-c_-custom-lookup-ateco>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled="true" data-id="AQP_Codice__c" name="AQP_Codice__c" label={labels.municipalityCodeLabel} value={ulterioriDettagliRecord.AQP_Codice__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <!-- Data Richiesta: 20260402 - 20260402_Dettaglio_ISSUE_02042026.md - Item 31 -->
+                    <lightning-input disabled="true" data-id="AQP_Sezione_urbana__c" name="AQP_Sezione_urbana__c" label={labels.urbanSectionLabel} value={ulterioriDettagliRecord.AQP_Sezione_urbana__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Foglio_di_mappa__c" name="AQP_Foglio_di_mappa__c" label={labels.mapSheetLabel} max-length="4" value={ulterioriDettagliRecord.AQP_Foglio_di_mappa__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Particella__c" name="AQP_Particella__c" label={labels.parcelLabel} max-length="5" value={ulterioriDettagliRecord.AQP_Particella__c} onchange={changeField}></lightning-input>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input disabled={isDisable} data-id="AQP_Subalterno_particella__c" name="AQP_Subalterno_particella__c" label={labels.parcelSubunitLabel} value={ulterioriDettagliRecord.AQP_Subalterno_particella__c} onchange={changeField}></lightning-input>
+                </div>
+                <!-- RIMOSSO - campo Tipo Edificio non piu visibile sul front-end
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-combobox disabled={isDisable} data-id="AQP_Tipo_Edificio__c" name="AQP_Tipo_Edificio__c" label={labels.buildingTypeLabel} value={ulterioriDettagliRecord.AQP_Tipo_Edificio__c} onchange={changeField} options={tipoEdificioPicklistTemp}></lightning-combobox>
+                </div>
+                -->
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input type="checkbox" data-id="AQP_Non_Accatastato__c" name="AQP_Non_Accatastato__c" label={labels.fieldNotCadastralRegistered} value={ulterioriDettagliRecord.AQP_Non_Accatastato__c} onchange={changeField}></lightning-input>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input type="checkbox" data-id="AQP_Non_Accatastabile__c" name="AQP_Non_Accatastabile__c" label={labels.fieldNotCadastrable} value={ulterioriDettagliRecord.AQP_Non_Accatastabile__c} onchange={changeField}></lightning-input>
+            </div>
+        </div>
+
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionOwnership}</h3>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox label={labels.declareToBeLabel} options={diEsserePicklistTemp} name="AQP_Di_essere__c" data-id="AQP_Di_essere__c" value={ulterioriDettagliRecord.AQP_Di_essere__c} onchange={changeField} data-testid="voltura-ownership-role-combobox"></lightning-combobox>
+            </div>
+            <template if:true={getShowAltro}>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                    <lightning-input data-id="AQP_Titolare__c" name="AQP_Titolare__c" data-testid="voltura-other-title-input" value={ulterioriDettagliRecord.AQP_Titolare__c} label={labels.otherTitleLabel} onchange={changeField}></lightning-input>
+                </div>
+            </template>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <!-- Data Richiesta: 20260402 - 20260402_Dettaglio_ISSUE_02042026.md - Item 29 -->
+                <lightning-input type="date" data-id="AQP_Essere_dal__c" name="AQP_Essere_dal__c" max={todayDate} data-testid="voltura-since-date-input" value={ulterioriDettagliRecord.AQP_Essere_dal__c} label={labels.sinceDateLabel} onchange={changeField}></lightning-input>
+            </div>
+            <!-- RIMOSSO - campo Propr. muro non piu visibile sul front-end
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-combobox options={propMuroPicklistTemp} name="AQP_Dichiarazione_muro_del_contatore__c" data-testid="voltura-wall-ownership-combobox" label={labels.fieldWallOwnership} value={ulterioriDettagliRecord.AQP_Dichiarazione_muro_del_contatore__c} onchange={changeField}></lightning-combobox>
+            </div>
+            -->
+        </div>
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-align_absolute-center">{labels.sectionDirectDebit}</h3>
+        <!-- Data Richiesta: 20260409 - 20260409_Revisione Testi MyAQP_09042026.md - Item 24 -->
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input
+                    type="checkbox"
+                    name="isDomiciliazione"
+                    label={labels.domiciliazioneMsg}
+                    checked={isDomiciliazione}
+                    onchange={handleDomiciliazioneChange}
+                    data-testid="voltura-domiciliazione-checkbox"
+                ></lightning-input>
+            </div>
+        </div>
+        <template if:true={showIbanBic}>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isDisable} name="AQP_Domiciliazione_bancaria__c" label={labels.ibanLabel} value={ulterioriDettagliRecord.AQP_Domiciliazione_bancaria__c} onchange={changeField} data-testid="voltura-iban-input"></lightning-input>
+            </div>
+            <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-p-around_small">
+                <lightning-input disabled={isDisable} name="AQP_BIC_SWIFT__c" data-testid="voltura-bic-swift-input" label={labels.bicSwiftLabel} value={ulterioriDettagliRecord.AQP_BIC_SWIFT__c} onchange={changeField}></lightning-input>
+            </div>
+        </div>
+        </template>
+        <!-- end Item 24 -->
+    </div>
+</template>

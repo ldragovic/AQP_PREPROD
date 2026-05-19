@@ -1,0 +1,134 @@
+<!--
+ - Created by fabriziocitro on 28/07/25.
+ -->
+
+<!-- AQP PC Modifica Dati Anagrafici -->
+<template>
+    <template if:true={isLoadingPersonal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_large" style="background: transparent; box-shadow: none">
+                    <lightning-spinner alternative-text={labels.loading} size="medium"></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <div class="slds-tabs_card roundedCardTop" data-testid="profile-personal-data-header">
+        <header class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+                <span class="slds-icon_container slds-icon-standard-user" title={labels.personalData}>
+                    <lightning-icon icon-name="standard:user" size="medium" alternative-text={labels.personalData}></lightning-icon>
+                </span>
+            </div>
+            <div class="slds-media__body">
+                <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.personalData}</h2>
+                <p class="slds-text-body_small slds-text-color_weak">{labels.personalDataDesc}</p>
+            </div>
+        </header>
+    </div>
+    <div class="slds-tabs_card roundedCardBottom" data-testid="profile-personal-data-form">
+        <form class="slds-grid slds-wrap slds-gutters_medium" onsubmit={preventSubmit}>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <lightning-input class="slds-m-bottom_small" type="text" label={labels.name} value={firstName} onchange={handleFirstNameChange} autocomplete="given-name" placeholder="" icon-name="standard:visitor" required="true" data-id="firstName" data-testid="profile-first-name-input"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <lightning-input class="slds-m-bottom_small" type="text" label={labels.lastname} value={lastName} onchange={handleLastNameChange} autocomplete="family-name" placeholder="" icon-name="custom:custom53" required="true" data-id="lastName" data-testid="profile-last-name-input"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <!-- Input cellulare occupa quasi tutta la colonna -->
+                <lightning-input class="slds-m-bottom_small" type="tel" data-id="phone" label={labels.phoneNumber} value={phone} onchange={handlePhoneChange} autocomplete="tel" icon-name="utility:call" placeholder="" required="true" data-testid="profile-phone-input"></lightning-input>
+                <template if:true={phoneError}>
+                    <div class="slds-text-color_error slds-m-top_small slds-m-bottom_x-small" aria-live="assertive" data-testid="profile-phone-error-message">{phoneError}</div>
+                </template>
+                <!-- Bottone sotto di default, affianco su large -->
+                <lightning-button label={labels.sendVerificationCode} variant="neutral" onclick={sendPhoneOtp} disabled={isOTPPhoneBTNDisabled} class="slds-m-bottom_small slds-m-top_xx-small slds-large-m-top_none" data-testid="profile-phone-send-otp-button"></lightning-button>
+                <template if:true={phoneOtpSentMsg}>
+                    <div class="slds-text-color_success slds-m-top_small slds-m-bottom_x-small" aria-live="polite" data-testid="profile-phone-otp-sent-message">{phoneOtpSentMsg}</div>
+                </template>
+            </div>
+            <div class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                <template if:true={showPhoneOtpSection}>
+                    <div class="slds-box slds-box_x-small slds-theme_alert-texture slds-m-top_small" data-testid="profile-phone-otp-section">
+                        <lightning-input label={labels.insertVerificationCode} value={phoneOtp} onchange={handlePhoneOtpChange} class="slds-m-bottom_small" autocomplete="one-time-code" icon-name="utility:key" data-testid="profile-phone-otp-input"></lightning-input>
+                        <template if:true={otpPhoneError}>
+                            <div class="slds-text-color_error slds-m-bottom_x-small" aria-live="assertive" data-testid="profile-phone-otp-error-message">{otpPhoneError}</div>
+                        </template>
+                        <lightning-button label={labels.confirm} variant="brand" onclick={verifyPhoneOtp} data-testid="profile-phone-otp-confirm-button"></lightning-button>&nbsp;
+                        <lightning-button label={labels.resendSMS} variant="brand Outline" onclick={reSendPhoneOtp} data-testid="profile-phone-otp-resend-button"></lightning-button>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-col_bump-left slds-col slds-align-middle slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                <template if:true={successPhoneMessage}>
+                    <div class="slds-text-color_success slds-m-top_small slds-m-bottom_small" aria-live="polite" data-testid="profile-phone-success-message">{successPhoneMessage}</div>
+                </template>
+            </div>
+            <template if:true={showRagioneSociale}>
+                <div class="slds-col slds-size_1-of-1">
+                    <!-- Data Richiesta: 20260403 - 20260403_Dettaglio_ISSUE_03042026.md - Item 41 -->
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.companyName} value={ragioneSociale} onchange={handleRagioneSocialeChange} icon-name="standard:account" required="true" disabled data-testid="profile-company-name-input"></lightning-input>
+                </div>
+            </template>
+            <template if:true={isImpresa}>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="number" min="0" label={labels.numberEmployee} value={numeroDipendenti} onchange={handleNumeroDipendentiChange} icon-name="utility:number_input"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.pec} value={pec} placeholder="" onchange={handlePecChange} icon-name="utility:email" data-testid="profile-pec-input"></lightning-input>
+                    <template if:true={pecError}>
+                        <div class="slds-text-color_error slds-m-top_small slds-m-bottom_x-small" aria-live="assertive" data-testid="profile-pec-error-message">{pecError}</div>
+                    </template>
+                </div>
+            </template>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <lightning-input class="slds-m-bottom_small" type="text" label={labels.labNationality} value={nationality} disabled="true" icon-name="custom:custom53"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <lightning-input class="slds-m-bottom_small" type="text" label={labels.taxCode} value={codiceFiscale} disabled="true" icon-name="custom:custom53"></lightning-input>
+            </div>
+            <template if:true={showRagioneSociale}>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.companyTaxCode} value={codiceFiscaleBusiness} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.vatNumber} value={partitaIVA} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+            </template>
+            <template if:true={isImpresa}>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.companyNationality} value={nationalityBusiness} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.as} value={inQualitaDi} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.companyRegNum} value={numeroIscrizioneRegistro} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.rea} value={numeroREA} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.certificateDate} value={dataVisura} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.legalForm} value={formaGiuridica} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input class="slds-m-bottom_small" type="text" label={labels.chamber} value={cameraCommercio} disabled="true" icon-name="custom:custom53"></lightning-input>
+                </div>
+            </template>
+        </form>
+        <div class="slds-text-align_right slds-m-top_medium">
+            <button
+                class="slds-button slds-button_brand slds-m-right_x-small custom-save"
+                type="submit"
+                onclick={handleSave}
+                disabled={isSaveDisabled}
+                data-testid="profile-personal-data-save-button"
+            >
+                {labels.save}
+            </button>
+        </div>
+    </div>
+</template>

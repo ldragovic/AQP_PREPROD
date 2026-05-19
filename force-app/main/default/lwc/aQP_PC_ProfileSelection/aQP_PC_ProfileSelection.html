@@ -1,0 +1,28 @@
+<template>
+  <div class="slds-grid slds-wrap" data-testid="registration-profile-selection">
+    <div
+      class="slds-p-around_medium custom-container slds-text-body_regular slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_x-small"
+    >
+      <!-- Data Richiesta: 20260401 - 20260401_Revisione Testi MyAqp_01042026.md - Item 4 -->
+      <template for:each={profileIntroItems} for:item="item">
+        <p key={item.key} class="slds-m-bottom_x-small">
+          <strong>{item.title}</strong>: {item.description}
+        </p>
+      </template>
+    </div>
+
+    <div class="slds-grid slds-wrap slds-align_absolute-center">
+      <div
+        class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12"
+      >
+        <!-- WCAG 2.1 2.4.3 (Registrazione Nuovo Utente): abilito modalità single-tab-stop solo nel flusso registrazione -->
+        <c-a-q-p_-p-c_-dynamic-boxes-cmp
+          menuvoices={dynamicVoices}
+          single-tab-stop-mode
+          onsceltowidget={handleWidgetSelect}
+          data-testid="registration-profile-options"
+        ></c-a-q-p_-p-c_-dynamic-boxes-cmp>
+      </div>
+    </div>
+  </div>
+</template>

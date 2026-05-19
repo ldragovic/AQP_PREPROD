@@ -1,0 +1,16 @@
+.externalCard {
+  border-radius: 1rem;
+}
+
+.noBorder {
+  border: 0rem;
+}
+
+.custom-icon-email { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}
+
+
+.custom-icon-reset_password { 
+ --slds-c-icon-color-foreground-default: #00609c;
+}

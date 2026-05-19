@@ -1,0 +1,47 @@
+.infoBanner {
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+.errorBanner {
+  background: var(--aqp-triade-2);
+}
+
+.successBanner {
+  background: var(--aqp-analogo-5);
+  color: white !important;
+}
+
+/* Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 */
+.warningBanner {
+  background: #f9b74d;
+  color: #402100 !important;
+}
+
+.neutralBanner {
+  background-color: var(--aqp-mono-4);
+  color: white !important;
+}
+
+.whiteText {
+  color: white !important;
+}
+
+/* Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 5 */
+.warningIcon {
+  --slds-c-icon-color-foreground-default: #402100 !important;
+}
+
+/* Modal: 6/12 su desktop, quasi full-width su mobile */
+.aqp-modal-container {
+  width: 94vw;
+  max-width: 94vw;
+}
+
+@media (min-width: 64rem) {
+  .aqp-modal-container {
+    width: 50vw;
+    max-width: 50vw;
+  }
+}

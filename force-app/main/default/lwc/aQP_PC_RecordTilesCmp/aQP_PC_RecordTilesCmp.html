@@ -1,0 +1,386 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-is-relative slds-p-vertical_large">
+            <lightning-spinner alternative-text={labels.spinnerTitle} size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+    <!-- DESKTOP VIEW -->
+    <template if:true={isDesktop}>
+        <div class="slds-tabs_card roundedCardTop">
+            <header class="slds-media slds-media_center slds-m-bottom_medium">
+                <div class="slds-media__figure">
+                    <!-- WCAG 2.1 1.1.1 (Home): icona decorativa nel titolo sezione con testo alternativo vuoto -->
+                    <lightning-icon icon-name="utility:case" alternative-text="" aria-hidden="true" size="medium" class="icon-style"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <!-- FIX headings: h1 (WCAG 1.3.1 / 1.3.2) -->
+                    <h1 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.myRequests}</h1>
+                    <p class="slds-text-body_small slds-text-color_weak">{labels.myRequestsDesc}</p>
+                </div>
+            </header>
+        </div>
+
+        <div class="slds-tabs_card roundedCardBottom" id="mainContent" tabindex="-1" data-testid="record-tiles-page">
+            <!-- Live region per messaggi stato (WCAG 4.1.3) -->
+            <div class="slds-assistive-text" role="status" aria-live="polite">{a11yResultsMessage}</div>
+
+            <template if:true={showFilter}>
+                <!-- WCAG 2.1 1.4.10 (Mie Pratiche): wrapper filtri con stile responsive dedicato per evitare tagli a zoom elevato -->
+                <div class="filters-wrapper slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small" style="margin-bottom: 45px">
+                    <lightning-button label={labels.buttonFilterLabel} icon-name="utility:filterList" icon-position="left" class="slds-float_right customborder" variant="brand-outline" onclick={toggleFilter} aria-expanded={isFilterOpen} aria-controls="filters-panel" data-testid="record-tiles-filter-toggle-button"> </lightning-button>
+                    <!--START 02/12/2025 AM - U121-->
+                    <!--<lightning-button-icon icon-name="utility:filterList" class="slds-float_right customborder" variant="border-filled" size="medium" alternative-text="Filtri" title="Filtri" onclick={toggleFilter}></lightning-button-icon>-->
+                    <!--END 02/12/2025 AM - U121-->
+                    <!-- WCAG 2.1 2.1.1 (Home): rendering condizionale del pannello filtri per evitare focus su elementi nascosti -->
+                    <template if:true={isFilterOpen}>
+                    <div class={cssFilter} id="filters-panel" data-testid="record-tiles-filter-panel">
+                        <br />
+                        <!-- WCAG 2.1 2.4.7 (Mie Pratiche): superficie filtri con spazio focus e layering coerente -->
+                        <div class="filters-panel-surface">
+                        <h3 class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small">
+                            <span>{labels.supplyFilters} :</span>
+                        </h3>
+                        <div class="slds-grid slds-wrap">
+                            <!-- WCAG 2.1 2.4.7 (Mie Pratiche): contenitore dedicato al campo stato per layering corretto della tendina -->
+                            <div class="status-filter-field slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                <span
+                                    ><!--<lightning-input data-id="statoPratica" label="Stato Pratica" class="slds-text-body_regular slds-p-around_small"></lightning-input>-->
+                                    <lightning-combobox data-id="statoPratica" class="slds-p-around_small slds-form-element" name="progress" label={labels.requestStatus} options={optionsStatus} onchange={handleFilterChange} data-testid="record-tiles-status-filter"></lightning-combobox>
+                                </span>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 my-custom-input">
+                                <lightning-input data-id="ticketIdFilter" label={labels.ticketId} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="record-tiles-ticket-filter"></lightning-input>
+                            </div>
+                            <div class="status-filter-field slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                                <lightning-combobox data-id="tassonomiaFilter" class="slds-p-around_small slds-form-element taxonomy-filter-combobox" name="taxonomy" label="Tassonomia" options={tassonomiaOptions} onchange={handleFilterChange} data-testid="record-tiles-taxonomy-filter"></lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 my-custom-input">
+                                <lightning-input data-id="contrattoFilter" label={labels.contractN} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="record-tiles-contract-filter"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input">
+                                <lightning-input type="date" data-id="dataRichDa" label={labels.fromDate} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="record-tiles-from-date-filter"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input">
+                                <lightning-input type="date" data-id="dataRichA" label={labels.toDate} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange} data-testid="record-tiles-to-date-filter"></lightning-input>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-wrap">
+                            <!--START 03/12/2025 AM - U123-->
+                            <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                <span>
+                                    <lightning-button variant="brand" label={labels.labelRicerca} title={labels.labelRicerca} class="slds-m-left_x-small" onclick={searchPratiche} stretch data-testid="record-tiles-search-button"></lightning-button>
+                                </span>
+                                <button type="button" class="reset-filters-link slds-m-left_small" onclick={resetFilters} data-testid="record-tiles-reset-filters-button">Reset</button>
+                            </div>
+                            <!--END 03/12/2025 AM - U123-->
+                        </div>
+                        <hr />
+                        </div>
+                    </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- WCAG 2.1 1.4.10 (Mie Pratiche): clear del toggle filtri per evitare card ristrette con pannello chiuso -->
+            <div class="tickets-list-wrapper slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small">
+                    <h2 id="pratiche-list-title" class="slds-assistive-text">Elenco pratiche</h2>
+                    <!-- Data Richiesta: 20260401 - 20260401_Dettaglio_ISSUE_01042026.md - Item 12 -->
+                    <ul class="record-tiles-list" aria-labelledby="pratiche-list-title">
+                        <template if:true={showNoResult}>
+                            <div class="slds-grid slds-wrap">
+                                <div class="no-results-state slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small">
+                                    <p class="no-results-text">{labels.noCases}</p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:false={showNoResult}>
+                            <template for:each={recordList} for:item="record">
+                                <li class="record-tile-item roundedTiles" key={record.id} data-testid="record-tile-item">
+                                    <article
+                                        class="slds-tile slds-tile_board record-tile-card"
+                                        data-id={record.id}
+                                        role="link"
+                                        tabindex="0"
+                                        aria-label={record.openTicketLabel}
+                                        onclick={handleTileClick}
+                                        onkeydown={handleTileKeydown}
+                                    >
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_xx-small">
+                                                <!-- WCAG 2.1 2.4.7 (Mie Pratiche): rimosso truncate per evitare clipping del focus sul link ticket -->
+                                                <h3 class="slds-tile__title slds-text-body_regular" title="ticketId">
+                                                    <p>
+                                                        <strong>{labels.ticketId}:&nbsp;</strong>
+
+                                                        <!-- FIX: elemento focusabile e letto da SR (WCAG 2.1.1 / 4.1.2) -->
+                                                        <button type="button" class="slds-button slds-button_reset slds-text-link" onclick={goToRecord} data-id={record.id} aria-label={record.openTicketLabel} data-testid="record-tile-open-button">{record.idTicket}</button>
+                                                    </p>
+                                                </h3>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_xx-small slds-text-align_right">
+                                                <span class="slds-text-body_regular">
+                                                    <p>
+                                                        <strong>{labels.status}:&nbsp;</strong>
+                                                        {record.stato}
+                                                    </p>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="slds-tile__detail">
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_10-of-12 slds-p-around_xx-small">
+                                                    <!-- WCAG 2.1 1.4.4 (Mie Pratiche): badge tassonomia multilinea per leggibilita a zoom 400/500% -->
+                                                    <span class="slds-text-heading_small fancyBadgePill slds-m-top_large slds-m-bottom_large" title={record.tassonomia}>{record.tassonomia}</span>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_6-of-12 slds-large-size_2-of-12 slds-p-around_xx-small slds-text-align_right">
+                                                    <div class="slds-col">
+                                                        <span><br /></span>
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <span>
+                                                            <p class="slds-m-top_small slds-m-bottom_small slds-text-body_regular">
+                                                                <strong>{labels.outcome}:&nbsp;</strong>
+                                                                {record.esito}
+                                                            </p>
+                                                        </span>
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <span><br /></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                    <span class="slds-text-body_regular">
+                                                        <p>
+                                                            <strong>{labels.contractN}:&nbsp;</strong>
+                                                            {record.numeroContratto}
+                                                        </p>
+                                                    </span>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12 slds-p-around_xx-small slds-text-align_center">
+                                                    <span class="slds-text-body_regular">
+                                                        <p>
+                                                            <strong>{labels.requestDate}:&nbsp;</strong>
+                                                            {record.data}
+                                                        </p>
+                                                    </span>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_4-of-12 slds-large-size_4-of-12 slds-p-around_xx-small slds-text-align_right">
+                                                    <span class="slds-text-body_regular">
+                                                        <p>
+                                                            <strong>{labels.originChannel}:&nbsp;</strong>
+                                                            {record.origine}
+                                                        </p>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small">
+                                                    <div class="slds-progress-bar slds-progress-bar_circular slds-text-body_regular" aria-valuemin="0" aria-valuemax="100" aria-valuenow={record.percentuale} aria-label="Avanzamento ticket" role="progressbar">
+                                                        <span class="slds-progress-bar__value" style={record.dynamicStyle}>
+                                                            <span class={record.percentTextClass}> {record.percentuale}% </span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </li>
+                            </template>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+
+            <template if:false={hideViewAll}>
+                <div class="aqp-footer-card-link">
+                    <a onclick={handleNavigation} data-page="myAqp__c" data-tab="pratiche" class="view-all" href="javascript:void(0)" aria-label="Vedi tutte le pratiche"> {labels.viewAll} → </a>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- MOBILE VIEW -->
+    <template if:false={isDesktop}>
+        <div class="slds-tabs_card roundedCardTop">
+            <header class="slds-media slds-media_center slds-m-bottom_medium">
+                <div class="slds-media__figure">
+                    <!-- WCAG 2.1 1.1.1 (Home): icona decorativa nel titolo sezione con testo alternativo vuoto -->
+                    <lightning-icon icon-name="utility:case" alternative-text="" aria-hidden="true" size="medium" class="icon-style"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h1 class="slds-text-heading_medium slds-m-bottom_xx-small">{labels.myRequests}</h1>
+                    <p class="slds-text-body_small slds-text-color_weak">{labels.myRequestsDesc}</p>
+                </div>
+            </header>
+        </div>
+
+        <div class="slds-tabs_card roundedCardBottom" id="mainContentMobile" tabindex="-1">
+            <div class="slds-assistive-text" role="status" aria-live="polite">{a11yResultsMessage}</div>
+
+            <template if:true={showFilter}>
+                <!-- WCAG 2.1 1.4.10 (Mie Pratiche): wrapper filtri con stile responsive dedicato per evitare tagli a zoom elevato -->
+                <div class="filters-wrapper slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small" style="margin-bottom: 45px">
+                    <!--START 02/12/2025 AM - U121-->
+                    <!--<lightning-button-icon icon-name="utility:filterList" class="slds-float_right customborder" variant="border-filled" size="medium" alternative-text="Filtri" title="Filtri" onclick={toggleFilter}></lightning-button-icon>-->
+                    <lightning-button label={labels.buttonFilterLabel} icon-name="utility:filterList" icon-position="left" class="slds-float_right customborder" variant="brand-outline" onclick={toggleFilter} aria-expanded={isFilterOpen} aria-controls="filters-panel-mobile"> </lightning-button>
+
+                    <template if:true={isFilterOpen}>
+                        <!-- WCAG 2.1 2.4.7 (Mie Pratiche): superficie filtri con spazio focus e layering coerente -->
+                        <div id="filters-panel-mobile" class="filters-panel-surface">
+                            <br />
+                            <h2 class="slds-text-heading_x_small slds-p-vertical_xx-small slds-p-left_small">
+                                <span>{labels.supplyFilters} :</span>
+                            </h2>
+
+                            <div class="slds-grid slds-wrap">
+                                <!-- WCAG 2.1 2.4.7 (Mie Pratiche): contenitore dedicato al campo stato per layering corretto della tendina -->
+                                <div class="status-filter-field slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                    <lightning-combobox data-id="statoPratica" class="slds-p-around_small slds-form-element" name="progress" label={labels.requestStatus} options={optionsStatus} onchange={handleFilterChange}></lightning-combobox>
+                                </div>
+
+                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input">
+                                    <lightning-input data-id="ticketIdFilter" label={labels.ticketId} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                </div>
+
+                                <div class="status-filter-field slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                                    <lightning-combobox data-id="tassonomiaFilter" class="slds-p-around_small slds-form-element taxonomy-filter-combobox" name="taxonomy" label="Tassonomia" options={tassonomiaOptions} onchange={handleFilterChange}></lightning-combobox>
+                                </div>
+
+                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input">
+                                    <lightning-input data-id="contrattoFilter" label={labels.contractN} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                </div>
+
+                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input">
+                                    <lightning-input type="date" data-id="dataRichDa" label={labels.fromDate} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                </div>
+
+                                <div class="slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12 my-custom-input my-date-input">
+                                    <lightning-input type="date" data-id="dataRichA" label={labels.toDate} class="slds-text-body_regular slds-p-around_small" onchange={handleFilterChange}></lightning-input>
+                                </div>
+
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col_bump-left slds-col slds-align-bottom slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-p-around_small">
+                                        <lightning-button variant="brand" label={labels.labelRicerca} title={labels.labelRicerca} class="slds-m-left_x-small" onclick={searchPratiche} stretch></lightning-button>
+                                        <button type="button" class="reset-filters-link slds-m-left_small" onclick={resetFilters}>Reset</button>
+                                    </div>
+                                </div>
+
+                                <hr />
+                            </div>
+                            <hr />
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <h2 id="pratiche-list-title-mobile" class="slds-assistive-text">Elenco pratiche</h2>
+            <!-- WCAG 2.1 1.4.10 (Mie Pratiche): clear mobile per evitare sovrapposizione del bottone Filtra alle card -->
+            <ul class="record-tiles-list record-tiles-list_mobile mobile-tickets-list" aria-labelledby="pratiche-list-title-mobile">
+                <template if:true={showNoResult}>
+                    <div class="slds-grid slds-wrap">
+                        <div class="no-results-state slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_small">
+                            <p class="no-results-text">{labels.noCases}</p>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={showNoResult}>
+                    <template for:each={recordList} for:item="record">
+                        <li class="record-tile-item roundedTiles" key={record.id}>
+                            <article
+                                class="slds-tile slds-tile_board record-tile-card"
+                                data-id={record.id}
+                                role="link"
+                                tabindex="0"
+                                aria-label={record.openTicketLabel}
+                                onclick={handleTileClick}
+                                onkeydown={handleTileKeydown}
+                            >
+                                <div class="slds-grid slds-wrap slds-m-top_x-small slds-m-bottom_x-small">
+                                    <div class="slds-col slds-size_6-of-12 slds-p-around_xx-small">
+                                        <span class="slds-text-body_small slds-text-align_left">
+                                            <p>
+                                                {labels.requestDate}:&nbsp;
+                                                <strong>{record.data}</strong>
+                                            </p>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12 slds-p-around_xx-small">
+                                        <div class="slds-grid slds-grid_align-end">
+                                            <span class="slds-text-body_small slds-text-align_right">
+                                                <p>
+                                                    {labels.closeDate}:&nbsp;
+                                                    <strong>{record.dataChiusura}</strong>
+                                                </p>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="slds-grid slds-wrap slds-m-top_x-small slds-m-bottom_x-small">
+                                    <div class="slds-col slds-size_6-of-12 slds-p-around_xx-small">
+                                        <h3 class="slds-tile__title slds-text-body_small slds-align-middle" title="ticketId">
+                                            <!-- WCAG 2.1 2.4.6 (Home): etichetta descrittiva del pulsante con identificativo ticket -->
+                                            <button type="button" class="slds-button slds-button_reset slds-text-link" onclick={goToRecord} data-id={record.id} aria-label={record.openTicketLabel}>
+                                                <strong>{record.idTicket}</strong>
+                                            </button>
+                                        </h3>
+                                    </div>
+
+                                    <div class="slds-col slds-size_6-of-12 slds-p-left_x-small">
+                                        <div class="slds-grid slds-grid_align-end">
+                                            <lightning-icon icon-name={record.iconaStato} size="xx-small" class="slds-m-left_x-small slds-m-right_x-small slds-text-align_right lineheight" alternative-text={record.statoIconAlt}></lightning-icon>
+                                            <span class="slds-text-body_regular slds-align-middle slds-text-align_right">
+                                                <strong>{record.stato}</strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="slds-tile__detail">
+                                    <div class="slds-grid slds-wrap">
+                                        <!-- Data Richiesta: 20260410 - 20260410_Dettaglio_ISSUE_10042026.md - Item ID66 -->
+                                        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-left_x-small slds-p-right_medium slds-text-body_small">
+                                            <span class="fancyBadgePill"><strong>{record.tassonomia}</strong></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-around_xx-small">
+                                            <div class="slds-progress-bar slds-progress-bar_circular" aria-valuemin="0" aria-valuemax="100" aria-valuenow={record.percentuale} aria-label="Avanzamento ticket" role="progressbar">
+                                                <span class="slds-progress-bar__value" style={record.dynamicStyle}>
+                                                    <span class={record.percentTextClass}> {record.percentuale}% </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </li>
+                    </template>
+                </template>
+            </ul>
+
+            <template if:false={hideViewAll}>
+                <div class="aqp-footer-card-link">
+                    <a onclick={handleNavigation} data-page="myAqp__c" data-tab="pratiche" class="view-all" href="javascript:void(0)" aria-label="Vedi tutte le pratiche"> {labels.viewAll} → </a>
+                </div>
+            </template>
+        </div>
+    </template>
+    </template>
+</template>

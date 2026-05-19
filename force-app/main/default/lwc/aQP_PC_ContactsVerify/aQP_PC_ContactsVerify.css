@@ -1,0 +1,20 @@
+:host {
+    z-index: 9999;
+}
+
+.slds-modal__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Scuro e centrato */
+.slds-modal__content {
+    text-align: center;
+}
+
+/* Regolare l'opacità dello sfondo */
+.slds-backdrop_open {
+    background-color: rgba(0, 0, 0, 0.5);
+}

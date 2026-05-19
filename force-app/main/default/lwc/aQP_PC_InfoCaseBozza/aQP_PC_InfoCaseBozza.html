@@ -1,0 +1,19 @@
+<template>
+    <template if:true={hasInfo}>
+        <div class="info-case-bozza">
+            <div class="info-case-bozza__grid">
+                <template for:each={infoItems} for:item="item">
+                    <div
+                        key={item.label}
+                        class="info-case-bozza__item"
+                    >
+                        <p class="slds-text-body_small info-case-bozza__text">
+                            <span class="info-case-bozza__label">{item.label}</span>
+                            <span class="info-case-bozza__value">{item.value}</span>
+                        </p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

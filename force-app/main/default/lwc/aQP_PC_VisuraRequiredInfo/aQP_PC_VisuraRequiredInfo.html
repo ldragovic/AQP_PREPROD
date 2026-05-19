@@ -1,0 +1,68 @@
+<template>
+    <template if:true={isLoadingInfo}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_small spinner-modal">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_large" style="background: transparent; box-shadow: none;">
+                    <lightning-spinner alternative-text={labels.spinnerAlt} size="medium"></lightning-spinner>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <div class="slds-m-top_medium slds-page-header slds-tabs_card roundedTilesTop" style="background-color: white" data-testid="visura-required-info-header">
+        <div class="slds-page-header__row" style="border-bottom: none">
+            <div class="slds-page-header__col-title" style="border-bottom: none">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-opportunity" title={labels.requiredCompanyInfo}>
+                            <span class="slds-assistive-text">{labels.requiredCompanyInfo}</span>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <div>
+                                    <span class="slds-page-header__title slds-truncate slds-text-heading_medium" title={labels.requiredCompanyInfo}>{labels.requiredCompanyInfo}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slds-tabs_card roundedTilesBottom" style="background-color: white" data-testid="visura-required-info-form">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                <legend class="slds-form-element__legend slds-form-element__label slds-align_absolute-center">{labels.companyRegLabel}</legend>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                <span><lightning-input value={formData.iscrizioneRegistro} onchange={handleInputChange} data-id="iscrizioneRegistro" label={labels.regEntryLabel} class="slds-p-around_small slds-text-body_regular" required data-testid="visura-registry-entry-input"></lightning-input></span>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                <span><lightning-input value={formData.numeroREA} onchange={handleInputChange} data-id="numeroREA" label={labels.reaNumberLabel} class="slds-p-around_small slds-text-body_regular" required data-testid="visura-rea-number-input"></lightning-input></span>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                <span><lightning-input value={formData.dataVisura} onchange={handleInputChange} type="date" data-id="dataVisura" label={labels.reportDateLabel} class="slds-p-around_small slds-text-body_regular" required data-testid="visura-report-date-input"></lightning-input></span>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                <span>
+                    <lightning-combobox name="formaGiuridica" data-id="formaGiuridica" label={labels.legalFormLabel} class="slds-p-around_small slds-text-body_regular" placeholder={labels.legalFormPlaceholder} options={legalFormOptions} value={formData.formaGiuridica} onchange={handleInputChange} required data-testid="visura-legal-form-combobox"></lightning-combobox>
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_4-of-12">
+                <span><lightning-input value={formData.cameraCommercio} onchange={handleInputChange} data-id="cameraCommercio" label={labels.competentChamperLabel} class="slds-p-around_small slds-text-body_regular" required data-testid="visura-chamber-input"></lightning-input></span>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-small-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-left_small">
+                <span>
+                    <lightning-input data-id="attestatoDati" type="checkbox" label={labels.informationsAccuracyLabel} onchange={handleDataVerify} data-testid="visura-accuracy-checkbox"></lightning-input>
+                </span>
+            </div>
+        </div>
+        <div class="slds-text-align_right slds-m-top_medium">
+            <lightning-button variant="brand" type="submit" label={labels.confirmDataLabel} onclick={handleConfirm} class="slds-m-right_x-small" disabled={isConfirmDisabled} data-testid="visura-confirm-button"></lightning-button>
+        </div>
+    </div>
+</template>
