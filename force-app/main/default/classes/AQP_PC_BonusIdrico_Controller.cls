@@ -44,7 +44,7 @@ public with sharing class AQP_PC_BonusIdrico_Controller {
                 try {
                     ResponseWrapper parsed = (ResponseWrapper) JSON.deserialize(resBody, ResponseWrapper.class);
 
-                    AQP_ErrorLogUtility.createErrorLog(
+                    /*AQP_ErrorLogUtility.createErrorLog(
                         'AQP_PC_BonusIdrico_Controller',
                         'callBonus [RESPONSE_OK ' + String.valueOf(statusCode) + ' ' + statusText + ']',
                         req.getEndpoint(),
@@ -52,11 +52,11 @@ public with sharing class AQP_PC_BonusIdrico_Controller {
                         '0',
                         'AQP_Log_RT',
                         resBody
-                    );
+                    );*/
                     return parsed;
 
                 } catch (Exception ex) {
-                    AQP_ErrorLogUtility.createErrorLog(
+                    /*AQP_ErrorLogUtility.createErrorLog(
                         'AQP_PC_BonusIdrico_Controller',
                         'callBonus [DESERIALIZE_ERR ' + String.valueOf(statusCode) + ' ' + statusText + ']',
                         req.getEndpoint(),
@@ -64,12 +64,12 @@ public with sharing class AQP_PC_BonusIdrico_Controller {
                         String.valueOf(ex.getLineNumber()),
                         'AQP_Log_RT',
                         resBody
-                    );
+                    );*/
                     return resBody;
                 }
             } else {
                 String errMsg = 'HTTP ' + String.valueOf(statusCode) + ' - ' + statusText;
-                AQP_ErrorLogUtility.createErrorLog(
+                /*AQP_ErrorLogUtility.createErrorLog(
                     'AQP_PC_BonusIdrico_Controller',
                     'callBonus [RESPONSE_KO]',
                     req.getEndpoint(),
@@ -77,11 +77,11 @@ public with sharing class AQP_PC_BonusIdrico_Controller {
                     '0',
                     'AQP_Log_RT',
                     resBody
-                );
+                );*/
                 return errMsg + ' | Body: ' + resBody;
             }
         } catch (Exception e) {
-            AQP_ErrorLogUtility.createErrorLog(
+            /*AQP_ErrorLogUtility.createErrorLog(
                 'AQP_PC_BonusIdrico_Controller',
                 'callBonus [REQUEST_ERROR]',
                 Endpnt,
@@ -89,7 +89,7 @@ public with sharing class AQP_PC_BonusIdrico_Controller {
                 String.valueOf(e.getLineNumber()),
                 'AQP_Log_RT',
                 null
-            );
+            );*/
             throw new AuraHandledException(e.getMessage());
         }
     }

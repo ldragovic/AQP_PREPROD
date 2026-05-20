@@ -323,10 +323,10 @@ public without sharing class AQP_AssociaBPController {
 				try {
 					AQP_BollettaMailBatchUtil.ResponseWrapper bollResp = AQP_PC_BollettaMail_Controller.disattivazioneBollettaMailBatch(contractsToDeactivate);
 					if (!AQP_PC_BollettaMail_Controller.isResponseOk(bollResp)) {
-						AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBPInterface', JSON.serialize(new Map<String, Object>{ 'bpId' => bpId }), 'KO funzionale disattivazione BollettaMail per utente ' + u.Id, '0', 'AQP_Log_RT');
+						//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBPInterface', JSON.serialize(new Map<String, Object>{ 'bpId' => bpId }), 'KO funzionale disattivazione BollettaMail per utente ' + u.Id, '0', 'AQP_Log_RT');
 					}
 				} catch (Exception exBoll) {
-					AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBPInterface', JSON.serialize(new Map<String, Object>{ 'bpId' => bpId }), 'Errore callout disattivazione BollettaMail: ' + exBoll.getMessage(), '0', 'AQP_Log_RT');
+					//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBPInterface', JSON.serialize(new Map<String, Object>{ 'bpId' => bpId }), 'Errore callout disattivazione BollettaMail: ' + exBoll.getMessage(), '0', 'AQP_Log_RT');
 				}
 			}
 			if (!billingAccountsToUpdate.isEmpty()) {
@@ -469,10 +469,10 @@ public without sharing class AQP_AssociaBPController {
 				try {
 					AQP_BollettaMailBatchUtil.ResponseWrapper prevResp = AQP_PC_BollettaMail_Controller.disattivazioneBollettaMailBatch(prevContractsToDeactivate);
 					if (!AQP_PC_BollettaMail_Controller.isResponseOk(prevResp)) {
-						AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(new Map<String, Object>{ 'bpCode' => bpCode }), 'KO funzionale disattivazione BollettaMail per utente ' + prevUser.Id, '0', 'AQP_Log_RT');
+						//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(new Map<String, Object>{ 'bpCode' => bpCode }), 'KO funzionale disattivazione BollettaMail per utente ' + prevUser.Id, '0', 'AQP_Log_RT');
 					}
 				} catch (Exception exBoll) {
-					AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(new Map<String, Object>{ 'bpCode' => bpCode }), 'Errore callout disattivazione BollettaMail: ' + exBoll.getMessage(), '0', 'AQP_Log_RT');
+					//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(new Map<String, Object>{ 'bpCode' => bpCode }), 'Errore callout disattivazione BollettaMail: ' + exBoll.getMessage(), '0', 'AQP_Log_RT');
 				}
 			}
 			if (!prevBillingAccountsToUpdate.isEmpty()) {
@@ -622,13 +622,13 @@ public without sharing class AQP_AssociaBPController {
 				} else {
 					Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => bpCode, 'codice' => codice, 'profilo' => normalizedProfilo, 'qualifica' => qualifica };
 
-					AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), dmlEx.getMessage(), String.valueOf(dmlEx.getLineNumber()), 'AQP_Log_RT');
+					//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), dmlEx.getMessage(), String.valueOf(dmlEx.getLineNumber()), 'AQP_Log_RT');
 					throw new AuraHandledException('C\'è stato un errore nell\'associazione della tua utenza al Codice Cliente');
 				}
 			} catch (Exception e) {
 				Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => bpCode, 'codice' => codice, 'profilo' => normalizedProfilo, 'qualifica' => qualifica };
 
-				AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+				//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'findBusinessPartner', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
 				throw new AuraHandledException('C\'è stato un errore nell\'associazione della tua utenza al Codice Cliente');
 			}
 		}
@@ -695,11 +695,11 @@ public without sharing class AQP_AssociaBPController {
 					update conToUpdate;
 				} catch (DmlException dmlEx) {
 					Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => bpCode, 'profilo' => profilo };
-					AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBp', JSON.serialize(inputMap), dmlEx.getMessage(), String.valueOf(dmlEx.getLineNumber()), 'AQP_Log_RT');
+					//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBp', JSON.serialize(inputMap), dmlEx.getMessage(), String.valueOf(dmlEx.getLineNumber()), 'AQP_Log_RT');
 					return false;
 				} catch (Exception ex) {
 					Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => bpCode, 'profilo' => profilo };
-					AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBP', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
+					//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBP', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
 					return false;
 				}
 			}
@@ -711,7 +711,7 @@ public without sharing class AQP_AssociaBPController {
 				}
 			} catch (Exception ex) {
 				Map<String, Object> inputMap = new Map<String, Object>{ 'bpCode' => bpCode, 'profilo' => profilo };
-				AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBP', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
+				//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'disassociaBP', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
 				return false;
 			}
 
@@ -770,7 +770,7 @@ public without sharing class AQP_AssociaBPController {
 			AQP_PC_AdminOperationsClient.call('send_email', parMap);
 		} catch (Exception ex) {
 			Map<String, Object> inputMap = new Map<String, Object>{ 'userId' => userId, 'contactId' => contactId, 'codiceBP' => codiceBP };
-			AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'sendAssociationConfirmationEmail', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'sendAssociationConfirmationEmail', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
 		}
 	}
 	public static Map<String, String> getCFadProfiloByBP(Id bpId) {
@@ -829,7 +829,7 @@ public without sharing class AQP_AssociaBPController {
 			return ((Id) data.get('accountId'));
 		} catch (Exception ex) {
 			Map<String, Object> inputMap = new Map<String, Object>{ 'user' => u.Id, 'profilo' => profilo };
-			AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'restoreAccountWEB', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'restoreAccountWEB', JSON.serialize(inputMap), ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
 			return null;
 		}
 	}
@@ -968,7 +968,7 @@ public without sharing class AQP_AssociaBPController {
 			return response;
 		} catch (Exception e) {
 			Map<String, Object> inputMap = new Map<String, Object>{ 'profilo' => profilo };
-			AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'requestBPCreation', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'requestBPCreation', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
 			throw new AuraHandledException('Si e verificato un errore');
 		}
 	}
@@ -1089,7 +1089,7 @@ public without sharing class AQP_AssociaBPController {
 			throw ahe;
 		} catch (Exception e) {
 			Map<String, Object> inputMap = new Map<String, Object>{ 'profilo' => profilo, 'billingDifferent' => billingDifferent };
-			AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'insertBPcreationCase', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'insertBPcreationCase', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
 			throw new AuraHandledException('Si e verificato un errore, non e stato possibile creare la richiesta');
 		}
 	}
@@ -1155,7 +1155,7 @@ public without sharing class AQP_AssociaBPController {
 			throw ahe;
 		} catch (Exception e) {
 			Map<String, Object> inputMap = new Map<String, Object>{ 'profilo' => profilo, 'billingDifferent' => billingDifferent };
-			AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'createAndAssignBusinessPartner', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_AssociaBPController', 'createAndAssignBusinessPartner', JSON.serialize(inputMap), e.getMessage(), String.valueOf(e.getLineNumber()), 'AQP_Log_RT');
 			throw new AuraHandledException('Si e verificato un errore');
 		}
 	}

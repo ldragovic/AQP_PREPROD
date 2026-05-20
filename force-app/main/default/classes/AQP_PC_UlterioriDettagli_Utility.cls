@@ -52,7 +52,7 @@ public without sharing class AQP_PC_UlterioriDettagli_Utility {
 						update udRecord;
 					} catch (Exception ex) {
 						udRecord = Database.query(query);
-						AQP_ErrorLogUtility.createErrorLogForCase('AQP_CaseTriggerHandler', 'createUlterioriDettagli', JSON.serialize(c), ex.getMessage(), String.valueOf(ex.getLineNumber()), c.Id, 'AQP_Log_RT');
+						//AQP_ErrorLogUtility.createErrorLogForCase('AQP_CaseTriggerHandler', 'createUlterioriDettagli', JSON.serialize(c), ex.getMessage(), String.valueOf(ex.getLineNumber()), c.Id, 'AQP_Log_RT');
 						udRecord.Name = c.CaseNumber + ' - Ulteriori Dettagli';
 						udRecord.AQP_Stato__c = 'Aperto';
 						if (rti != null) {
@@ -878,7 +878,7 @@ public without sharing class AQP_PC_UlterioriDettagli_Utility {
 				delete toDelete;
 			}
 		} catch (Exception ex) {
-			AQP_ErrorLogUtility.createErrorLog('AQP_PC_UlterioriDettagli_Utility', 'deleteUlterioriDettagli', caseId, ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
+			//AQP_ErrorLogUtility.createErrorLog('AQP_PC_UlterioriDettagli_Utility', 'deleteUlterioriDettagli', caseId, ex.getMessage(), String.valueOf(ex.getLineNumber()), 'AQP_Log_RT');
 			throw new AuraHandledException(ex.getMessage());
 		}
 	}

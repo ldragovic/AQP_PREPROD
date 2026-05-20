@@ -177,13 +177,13 @@ public without sharing class AQP_PC_AutoLettura_Controller {
 
                     if (status == 'OK') {
                         response.esito = 'OK';
-                        AQP_ErrorLogUtility.createErrorLog('AQP_PC_AutoLettura_Controller', 'callAutoLettura [RESPONSE_OK]', requestJson, 'OK', '0', 'AQP_Log_RT', JSON.serialize(resBody));
+                        //AQP_ErrorLogUtility.createErrorLog('AQP_PC_AutoLettura_Controller', 'callAutoLettura [RESPONSE_OK]', requestJson, 'OK', '0', 'AQP_Log_RT', JSON.serialize(resBody));
                     } else {
                         response.esito = 'KO';
                         response.messaggio = String.isNotBlank(errorMessage)
                             ? errorMessage
                             : 'Si è verificato un errore durante l\'elaborazione della risposta al servizio autolettura';
-                        AQP_ErrorLogUtility.createErrorLog('AQP_PC_AutoLettura_Controller', 'callAutoLettura [CALLOUT_OK_ESITO_KO]', requestJson, 'OK', '0', 'AQP_Log_RT', JSON.serialize(resBody));
+                        //AQP_ErrorLogUtility.createErrorLog('AQP_PC_AutoLettura_Controller', 'callAutoLettura [CALLOUT_OK_ESITO_KO]', requestJson, 'OK', '0', 'AQP_Log_RT', JSON.serialize(resBody));
 
                     }
             }else {
@@ -192,7 +192,7 @@ public without sharing class AQP_PC_AutoLettura_Controller {
                 response.esito = 'KO';
                 response.messaggio = 'Si è verificato un errore';
 
-                AQP_ErrorLogUtility.createErrorLog(
+                /*AQP_ErrorLogUtility.createErrorLog(
                     'AQP_PC_AutoLettura_Controller',
                     'callAutoLettura [RESPONSE_KO]',
                     requestJson,
@@ -200,7 +200,7 @@ public without sharing class AQP_PC_AutoLettura_Controller {
                     '0',
                     'AQP_Log_RT',
                     JSON.serialize(resBody)
-                );
+                );*/
             }
 
         } catch (Exception e) {
@@ -208,7 +208,7 @@ public without sharing class AQP_PC_AutoLettura_Controller {
             response.esito = 'KO';
             response.messaggio = e.getMessage();
 
-            AQP_ErrorLogUtility.createErrorLog(
+            /*AQP_ErrorLogUtility.createErrorLog(
                 'AQP_PC_AutoLettura_Controller',
                 'callAutoLettura [REQUEST_ERROR]',
                 requestJson,
@@ -216,7 +216,7 @@ public without sharing class AQP_PC_AutoLettura_Controller {
                 String.valueOf(e.getLineNumber()),
                 'AQP_Log_RT',
                 null
-            );
+            );*/
         }
 
         return response;

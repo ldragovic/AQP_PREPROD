@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <version>64.0</version>
+ <types>
+        <!-- Classi modificate: AQP_ErrorLogUtility.createErrorLog commentata -->
+        <members>AQP_AssociaBPController</members>
+        <members>AQP_PC_AutoLettura_Controller</members>
+        <members>AQP_PC_BonusIdrico_Controller</members>
+        <members>AQP_PC_IdRifCreditore</members>
+        <members>AQP_PC_UlterioriDettagli_Utility</members>
+        <name>ApexClass</name>
+    </types>
+</Package>
