@@ -204,7 +204,7 @@ private class AQP_PC_UserMigrationBatch_Test {
             EmailEncodingKey = 'UTF-8',
             LanguageLocaleKey = 'it',
             ProfileId = profileId,
-            AQP_Iniziali_Operatore__c = 'Migrato da AQPFacile',
+            AQP_Iniziali_Operatore__c = 'Migrato da AQPFacile test',
             AQP_Migrazione_completa__c = false,
             AQP_Migrazione_Password_Errata__c = false,
             AQP_Migrazione_In_Corso__c = false,

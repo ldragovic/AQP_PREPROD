@@ -6,7 +6,7 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
 
     private static final String PROFILE_NAME = 'AQP Portale Cliente Profile';
     private static final String OPERATORE_MIGRATO = 'Migrato da AQPFacile test';
-    private static final String TEMPLATE_DEVELOPER_NAME = 'AQP_PC_Utente_Migrato';
+    private static final String TEMPLATE_DEVELOPER_NAME = 'AQP_PC_Utente_Migrato test';
     private static final String PASSWORD_TOKEN = '{{XXX}}';
     private static final String DEFAULT_SUBJECT = 'AQPFacile - Abbiamo trasferito la tua utenza sul nuovo portale MyAQP';
     private static final String DEFAULT_BODY =
