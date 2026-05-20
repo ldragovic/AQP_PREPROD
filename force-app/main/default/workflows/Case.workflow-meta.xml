@@ -8,7 +8,8 @@
             <recipient>Admin</recipient>
             <type>group</type>
         </recipients>
-        <senderType>CurrentUser</senderType>
+        <senderAddress>no-reply-test@myaqp.it</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/AQP_PC_Segnalazione_Allaccio_Abusivo</template>
     </alerts>
     <alerts>
@@ -18,7 +19,8 @@
         <recipients>
             <type>owner</type>
         </recipients>
-        <senderType>CurrentUser</senderType>
+        <senderAddress>no-reply-test@myaqp.it</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/AQP_AssegnazioneCase</template>
     </alerts>
     <alerts>
@@ -41,7 +43,8 @@
             <recipient>Admin</recipient>
             <type>group</type>
         </recipients>
-        <senderType>CurrentUser</senderType>
+        <senderAddress>no-reply-test@myaqp.it</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/AQP_PC_Sollecito_Case</template>
     </alerts>
     <fieldUpdates>
