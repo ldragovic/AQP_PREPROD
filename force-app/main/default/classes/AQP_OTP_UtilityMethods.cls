@@ -63,7 +63,12 @@ public without sharing class AQP_OTP_UtilityMethods {
         if (Test.isRunningTest()) return;
         if(isSMS){
             string body = 'Il tuo codice di verifica AQP è: '+otpNumber;
-            AQP_PC_ProcessiController.sendSMS(body, recipientAddress, null);
+            //AQP_PC_ProcessiController.sendSMS(body, recipientAddress, null);
+            Map<String, Object> flowInputs = new Map<String, Object>();
+            flowInputs.put('numeroDestinatarioInput', recipientAddress);
+            flowInputs.put('testoDaInviareInput', body);
+            Flow.Interview smsFlow = Flow.Interview.createInterview('AQP_Subflow_InvioSMS', flowInputs);
+            smsFlow.start();
         }else{
             Map<String, Object> parMap = new Map<String, Object>();
             parMap.put('isAlert', true);

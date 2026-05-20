@@ -83,12 +83,14 @@
 }
 
 .no-results-state {
+  grid-column: 1 / -1;
   width: 100%;
   min-height: 8rem;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  justify-self: center;
 }
 
 .no-results-text {

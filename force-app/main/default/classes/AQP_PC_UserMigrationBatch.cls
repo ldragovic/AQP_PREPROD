@@ -5,7 +5,7 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
     public static final Integer PASSWORD_LENGTH = 8;
 
     private static final String PROFILE_NAME = 'AQP Portale Cliente Profile';
-    private static final String OPERATORE_MIGRATO = 'Migrato da AQPFacile';
+    private static final String OPERATORE_MIGRATO = 'Migrato da AQPFacile test';
     private static final String TEMPLATE_DEVELOPER_NAME = 'AQP_PC_Utente_Migrato';
     private static final String PASSWORD_TOKEN = '{{XXX}}';
     private static final String DEFAULT_SUBJECT = 'AQPFacile - Abbiamo trasferito la tua utenza sul nuovo portale MyAQP';
@@ -13,9 +13,9 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
         'Ciao {!Receiving_User.FirstName},\n\n' +
         'abbiamo trasferito la tua utenza dal portale AQPFacile al nuovo portale MyAQP di Acquedotto Pugliese.\n\n' +
         'Il tuo nome utente corrisponde alla tua email.\n' +
-        'la tua password e ' + PASSWORD_TOKEN + '\n\n' +
+        'la tua password è: ' + PASSWORD_TOKEN + '\n\n' +
         'Puoi accedere utilizzando questo link:\n\n' +
-        'https://myaqp-testenv.aqp.it\n\n' +
+        'https://my.aqp.it\n\n' +
         'Ti suggeriamo di modificare la password al primo accesso con una tua personale.\n\n' +
         'Grazie per aver utilizzato i nostri servizi digitali.\n\n' +
         'MyAQP\n\n' +
