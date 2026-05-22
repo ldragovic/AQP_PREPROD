@@ -180,8 +180,8 @@ public without sharing class AQP_PC_RecordDetailController {
         Decimal maxSolleciti = (pcConfig != null && pcConfig.AQP_Solleciti_Max__c != null) ? pcConfig.AQP_Solleciti_Max__c : 0;
         Integer giorniLavorativiMax = (pcConfig != null && pcConfig.AQP_Giorni_Lavorativi_Sollecito__c != null) ? Integer.valueOf(pcConfig.AQP_Giorni_Lavorativi_Sollecito__c) : 0;
 
-        //CONTROLLO SE SONO GIA STATI FATTI IL MAX DI SOLLECITI
-        if (c.AQP_Numero_Solleciti__c != null && c.AQP_Numero_Solleciti__c == maxSolleciti) {
+        //CONTROLLO SE SONO GIA STATI FATTI IL MAX DI SOLLECITI O SE IL CASE è CHIUSO
+        if ((c.AQP_Numero_Solleciti__c != null && c.AQP_Numero_Solleciti__c == maxSolleciti) || c.Status == AQP_Constants.CASE_STATO_CHIUSO) {
             return false;
         }
 

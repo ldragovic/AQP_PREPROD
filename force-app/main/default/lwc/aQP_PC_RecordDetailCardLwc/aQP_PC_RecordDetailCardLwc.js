@@ -102,6 +102,7 @@ export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(Lightnin
     isLoading = false;
     enabledSollecito = false;
     maxNumeroSolleciti = 0;
+    isContractDetailPage = false;
 
     labels = {
         toastTitleError: LABEL_TOAST_TITLE_ERROR,
@@ -119,6 +120,7 @@ export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(Lightnin
     };
 
     async connectedCallback() {
+        this.isContractDetailPage = /\/contract\/800[A-Za-z0-9]+/.test(window.location.pathname);
         if (this.recordId) {
             if (this.recordId.startsWith("800")) {
                 this.getContractLayout();
@@ -258,12 +260,12 @@ export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(Lightnin
                 {
                     sectionName: { label: LABEL_SECTION_OTHER },
                     sectionFields: [
-                        {
+                        ...(!this.isContractDetailPage ? [{
                             label: "",
                             value: LABEL_DISASSOCIA_BP,
                             isButton: true,
                             isDisassocia: true
-                        },
+                        }] : []),
                         {
                             label: LABEL_INDUSTRY_ATECO,
                             value: this.checkIsNullField(contract.AQP_Settore_Industriale__c) ? LABEL_NA : contract.AQP_Settore_Industriale__c

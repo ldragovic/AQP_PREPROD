@@ -38,24 +38,26 @@
               <img src={logoAQP} alt={labels.logoAlt} class="logo" />
             </span>
 
-            <a
-              onclick={handleNavigation}
-              data-page="Home"
-              class="home-link"
-              href="javascript:void(0)"
-              aria-label={labels.homeAria}
-              data-testid="header-home-link"
-            >
-              <lightning-icon
-                icon-name="utility:home"
-                alternative-text={labels.home}
-                size="medium"
-                title={labels.home}
-                variant="inverse"
-                class="homeIcon"
-              ></lightning-icon>
-              <span class="home-label">{labels.home}</span>
-            </a>
+            <template if:false={isLoginPage}>
+              <a
+                onclick={handleNavigation}
+                data-page="Home"
+                class="home-link"
+                href="javascript:void(0)"
+                aria-label={labels.homeAria}
+                data-testid="header-home-link"
+              >
+                <lightning-icon
+                  icon-name="utility:home"
+                  alternative-text={labels.home}
+                  size="medium"
+                  title={labels.home}
+                  variant="inverse"
+                  class="homeIcon"
+                ></lightning-icon>
+                <span class="home-label">{labels.home}</span>
+              </a>
+            </template>
           </div>
         </div>
 
@@ -351,23 +353,25 @@
             >
               <img src={logoAQP} alt={labels.logoAlt} class="small-logo" />
             </a>
-            <a
-              onclick={handleNavigation}
-              data-page="Home"
-              class="home-link"
-              href="javascript:void(0)"
-              aria-label={labels.homeAria}
-              data-testid="header-home-link"
-            >
-              <lightning-icon
-                icon-name="utility:home"
-                alternative-text={labels.home}
-                size="small"
-                title={labels.home}
-                variant="inverse"
-                class="homeIcon"
-              ></lightning-icon>
-            </a>
+            <template if:false={isLoginPage}>
+              <a
+                onclick={handleNavigation}
+                data-page="Home"
+                class="home-link"
+                href="javascript:void(0)"
+                aria-label={labels.homeAria}
+                data-testid="header-home-link"
+              >
+                <lightning-icon
+                  icon-name="utility:home"
+                  alternative-text={labels.home}
+                  size="small"
+                  title={labels.home}
+                  variant="inverse"
+                  class="homeIcon"
+                ></lightning-icon>
+              </a>
+            </template>
           </div>
         </div>
 

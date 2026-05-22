@@ -46,6 +46,7 @@
                 <!--<lightning-input type={passLabel} label="Password" class="slds-text-body_regular slds-m-top_small" value={password} onchange={handlePasswordChange} required></lightning-input>-->
                 <div class="slds-form-element__control">
                     <label class="slds-form-element__label" for="pwd-input"
+                        ><abbr class="slds-required" title="required">*</abbr
                         >{passwordLabel}</label
                     >
                     <div
@@ -86,7 +87,7 @@
                     <a
                         data-testid="forgot-password-link"
                         href="javascript:void(0)"
-                        class="slds-text-link"
+                        class="slds-text-link forgot-password-link"
                         onclick={goToRecoverPassword}
                         >{passDimenticataLabel}</a
                     >

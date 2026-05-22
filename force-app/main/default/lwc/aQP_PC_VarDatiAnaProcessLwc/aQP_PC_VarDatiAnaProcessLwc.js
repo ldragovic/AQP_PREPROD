@@ -362,10 +362,7 @@ export default class AQP_PC_VarDatiAnaProcessLwc extends NavigationMixin(Lightni
     }
 
     get isSubmitDisabled() {
-        return (
-            this.isNextDisabled ||
-            (this.isCreateCaseStep && !this.informativaAperturaCaseChecked)
-        );
+        return this.isNextDisabled || (this.isCreateCaseStep && !this.informativaAperturaCaseChecked);
     }
 
     handleInformativaAperturaCaseChange(event) {
@@ -794,7 +791,7 @@ export default class AQP_PC_VarDatiAnaProcessLwc extends NavigationMixin(Lightni
                         },
                         recordSubTitle: {
                             label: this.labels.name,
-                            value: contract?.Account?.vlocity_cmt__PremisesId__r?.Name
+                            value: contract?.AQP_Asset__r?.vlocity_cmt__ServicePointId__r?.vlocity_cmt__PremisesId__r?.Name || contract?.Account?.vlocity_cmt__PremisesId__r?.Name
                         },
                         /*recordFields: [
                             { label: this.labels.ca, value: contract?.Account?.Name },

@@ -412,10 +412,10 @@ export default class AQP_PC_EstrattoConto extends LightningElement {
                     objTemp.css = "collapsible";
                     var importoDaPagare = parseFloat(fatt.ZBETRH).toFixed(2);
                     var importoFattura = parseFloat(fatt.BETRH).toFixed(2);
-                    if (importoFattura < 0) {
+                    /*if (importoFattura < 0) {
                         importoDaPagare = importoFattura;
                         fatt.ZBETRH = fatt.BETRH;
-                    }
+                    }*/
                     const importoResiduo = parseFloat(fatt.ZBETRH);
                     objTemp.invoiceStatus = this.getInvoiceStatus(importoResiduo);
                     objTemp.isInstallment = hasAbwbl;

@@ -129,6 +129,9 @@ export default class AQP_PC_CustomHeader extends NavigationMixin(LightningElemen
         }
         console.log("connectedCallback");
         this.detectDevice();
+        this._updateIsLoginPage();
+        this._boundUpdateIsLoginPage = () => this._updateIsLoginPage();
+        window.addEventListener('popstate', this._boundUpdateIsLoginPage);
         this.boundCloseOnOutsideClick = (event) => this.closeMenusIfOutside(event);
         this.boundCloseOnOutsideFocus = (event) => this.closeMenusIfOutside(event);
         document.addEventListener("click", this.boundCloseOnOutsideClick);
@@ -142,6 +145,7 @@ export default class AQP_PC_CustomHeader extends NavigationMixin(LightningElemen
     disconnectedCallback() {
         document.removeEventListener("click", this.boundCloseOnOutsideClick);
         document.removeEventListener("focusin", this.boundCloseOnOutsideFocus);
+        window.removeEventListener('popstate', this._boundUpdateIsLoginPage);
         window.clearTimeout(this._menuStatusTimer);
     }
 
@@ -609,4 +613,10 @@ export default class AQP_PC_CustomHeader extends NavigationMixin(LightningElemen
 
     isLanguageMenuOpen = false;
     isLanguageMenuMobileOpen = false;
+
+    isLoginPage = false;
+
+    _updateIsLoginPage() {
+        this.isLoginPage = window.location.pathname.endsWith('/login');
+    }
 }

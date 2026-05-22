@@ -34,6 +34,10 @@
   --slds-c-button-shadow-focus: 0 0 0 0;
 }
 
+.forgot-password-link {
+  font-size: 0.875rem;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
