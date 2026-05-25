@@ -9,6 +9,8 @@
   display: flex;
   flex-direction: column;
   padding: 0;
+  /* iOS/Android safe area: evita sovrapposizione con status bar in Mobile Publisher */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .skip-link-header {

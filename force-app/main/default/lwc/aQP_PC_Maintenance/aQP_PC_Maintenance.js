@@ -1,6 +1,7 @@
 import { LightningElement } from 'lwc';
 import LOGO_IMG from '@salesforce/resourceUrl/AQP_LogoAQP';
 import MAINT_END from '@salesforce/label/c.AQP_PC_Maintenance_Datetime_End';
+import getMaintenanceEndLabel from '@salesforce/apex/AQP_PC_MaintenanceService.getMaintenanceEndLabel';
 
 const TICK_MS = 1000;
 
@@ -16,7 +17,7 @@ export default class AQP_PC_Maintenance extends LightningElement {
     cdSeconds = '00';
 
     connectedCallback() {
-        this.initFromLabel();
+        this.initFromServer();
         this.startTimer();
     }
 
@@ -45,8 +46,25 @@ export default class AQP_PC_Maintenance extends LightningElement {
         return this.targetDate.getTime() > Date.now();
     }
 
-    initFromLabel() {
-        const parsed = this.parseYYYYMMDDHHMMSS(MAINT_END);
+    async initFromServer() {
+        let maintenanceEnd = MAINT_END;
+
+        try {
+            const serverValue = await getMaintenanceEndLabel();
+            if (typeof serverValue === 'string' && serverValue.trim()) {
+                maintenanceEnd = serverValue;
+            }
+        } catch (error) {
+            // fallback al valore statico importato se la lettura server fallisce
+            // eslint-disable-next-line no-console
+            console.warn('Unable to refresh maintenance end label from Apex.', error);
+        }
+
+        this.initFromValue(maintenanceEnd);
+    }
+
+    initFromValue(value) {
+        const parsed = this.parseYYYYMMDDHHMMSS(value);
 
         if (!parsed) {
             this.targetDate = null;

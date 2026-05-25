@@ -19,6 +19,15 @@ private class AQP_PC_MaintenanceService_Test {
     }
 
     @IsTest
+    static void testGetMaintenanceEndLabel_returnsValue() {
+        Test.startTest();
+        String value = AQP_PC_MaintenanceService.getMaintenanceEndLabel();
+        Test.stopTest();
+
+        System.assertNotEquals(null, value);
+    }
+
+    @IsTest
     static void testGetMaintenanceInfo_bypassWhenNotMyAqpProfile() {
         Profile stdProfile = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
         User u = createUser(stdProfile, String.valueOf(DateTime.now().getTime()), 'USR_STD');

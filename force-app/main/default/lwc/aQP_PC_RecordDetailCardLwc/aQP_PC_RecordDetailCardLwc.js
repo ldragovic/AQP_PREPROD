@@ -93,7 +93,7 @@ import LABEL_CONTRACT_NUMBER from "@salesforce/label/c.AQP_PC_BollWeb_Field_Nume
 export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(LightningElement) {
     @api recordId;
     @api recordTitle;
-    @api recordinfo;
+    @api recordinfo = [];
     @api showFooter;
     @api footerLabel;
     isDraft = false;
@@ -352,13 +352,16 @@ export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(Lightnin
                 {
                     label: LABEL_OUTCOME,
                     value: caseInfo.Esito__c
-                },
-                {
+                }
+            ];
+
+            if (this.shouldShowCaseSubject(caseInfo.Origin)) {
+                caseGeneralFields.push({
                     label: LABEL_SUBJECT,
                     value: caseInfo.Description,
                     isDescription: true
-                }
-            ];
+                });
+            }
 
             this.recordTitle = LABEL_CASE_NUMBER_PREFIX + " " + (caseInfo.CaseNumber || "");
 
@@ -531,6 +534,11 @@ export default class AQP_PC_RecordDetailCardLwc extends NavigationMixin(Lightnin
             month: "2-digit",
             year: "numeric"
         });
+    }
+
+    shouldShowCaseSubject(origin) {
+        const normalizedOrigin = (origin || "").trim().toUpperCase();
+        return normalizedOrigin === "WEB" || normalizedOrigin === "APP";
     }
 
     async sendSollecito() {

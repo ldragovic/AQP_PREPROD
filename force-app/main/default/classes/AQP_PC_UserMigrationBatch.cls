@@ -1,19 +1,19 @@
 public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchable<SObject>, Database.Stateful {
     //{01} Costanti funzionali del batch (retry, batch size, lunghezza password).
     public static final Integer DEFAULT_MAX_RETRIES = 3;
-    public static final Integer DEFAULT_BATCH_SIZE = 100;
+    public static final Integer DEFAULT_BATCH_SIZE = 10;
     public static final Integer PASSWORD_LENGTH = 8;
 
     private static final String PROFILE_NAME = 'AQP Portale Cliente Profile';
     private static final String OPERATORE_MIGRATO = 'Migrato da AQPFacile test';
-    private static final String TEMPLATE_DEVELOPER_NAME = 'AQP_PC_Utente_Migrato test';
+    private static final String TEMPLATE_DEVELOPER_NAME = 'AQP_PC_Utente_Migrato';
     private static final String PASSWORD_TOKEN = '{{XXX}}';
     private static final String DEFAULT_SUBJECT = 'AQPFacile - Abbiamo trasferito la tua utenza sul nuovo portale MyAQP';
     private static final String DEFAULT_BODY =
-        'Ciao {!Receiving_User.FirstName},\n\n' +
+        'Ciaox {!Receiving_User.FirstName},\n\n' +
         'abbiamo trasferito la tua utenza dal portale AQPFacile al nuovo portale MyAQP di Acquedotto Pugliese.\n\n' +
         'Il tuo nome utente corrisponde alla tua email.\n' +
-        'la tua password è: ' + PASSWORD_TOKEN + '\n\n' +
+        'la tua password é: ' + PASSWORD_TOKEN + '\n\n' +
         'Puoi accedere utilizzando questo link:\n\n' +
         'https://my.aqp.it\n\n' +
         'Ti suggeriamo di modificare la password al primo accesso con una tua personale.\n\n' +
@@ -134,10 +134,8 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
         update toLock;
         this.totalEligible += toLock.size();
 
-    //{09} Strutture di lavoro: errori per utente + coda email outbound.
+    //{09} Strutture di lavoro: errori per utente.
         Map<Id, String> failureMessageByUser = new Map<Id, String>();
-        List<Messaging.SingleEmailMessage> outbound = new List<Messaging.SingleEmailMessage>();
-        List<Id> outboundUserIds = new List<Id>();
 
         for (User u : toLock) {
     //{10} Validazione minima: email obbligatoria.
@@ -160,40 +158,23 @@ public with sharing class AQP_PC_UserMigrationBatch implements Database.Batchabl
             }
 
             try {
-    //{12} Render template + sostituzione token password + build email singola.
+    //{12} Render template + sostituzione token password + invio tramite flow AQP_PC_Email_Engine.
                 Messaging.SingleEmailMessage rendered = renderMessage(u, tempPassword);
-                Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
-                email.setSaveAsActivity(false);
-                email.setToAddresses(new String[] { u.Email });
-                email.setSubject(rendered.getSubject());
-                email.setPlainTextBody(rendered.getPlainTextBody());
-
-                if (this.orgWideEmailAddressId != null) {
-                    email.setOrgWideEmailAddressId(this.orgWideEmailAddressId);
+                Map<String, Object> sendResult = AQP_PC_AdminOpertaionsEngine.sendMail(
+                    u.Id, rendered.getSubject(), rendered.getPlainTextBody(), u.Email, false, null, null, 'Email'
+                );
+                if (sendResult == null || sendResult.get('operationSuccess') != true) {
+                    String errMsg = (sendResult != null && sendResult.containsKey('errorMessage'))
+                        ? (String) sendResult.get('errorMessage')
+                        : 'Unknown error';
+                    failureMessageByUser.put(u.Id, truncateError('EMAIL_SEND_FAILED: ' + errMsg));
+                    bumpFailureReason('EMAIL_SEND_FAILED');
+                } else {
+                    this.totalEmailSent++;
                 }
-
-                outbound.add(email);
-                outboundUserIds.add(u.Id);
             } catch (Exception ex) {
                 failureMessageByUser.put(u.Id, truncateError('TEMPLATE_RENDER_FAILED: ' + ex.getMessage()));
                 bumpFailureReason('TEMPLATE_RENDER_FAILED');
-            }
-        }
-
-        if (!outbound.isEmpty()) {
-    //{13} Invio bulk email e mapping esito->utente.
-            Messaging.SendEmailResult[] results = Messaging.sendEmail(outbound, false);
-
-            for (Integer i = 0; i < results.size(); i++) {
-                Id userId = outboundUserIds[i];
-                Messaging.SendEmailResult resultItem = results[i];
-                if (resultItem.isSuccess()) {
-                    this.totalEmailSent++;
-                    continue;
-                }
-
-                failureMessageByUser.put(userId, truncateError('EMAIL_SEND_FAILED: ' + flattenEmailErrors(resultItem)));
-                bumpFailureReason('EMAIL_SEND_FAILED');
             }
         }
 

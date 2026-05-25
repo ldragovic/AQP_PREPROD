@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>aQP_PC_AutoLettura</members>
+        <members>aQP_PC_BonusIdrico</members>
+        <members>aQP_PC_CreaAnagraficaBpCa</members>
+        <members>aQP_PC_DomiciliazioneLwc</members>
+        <members>aQP_PC_FormTemplateLwc</members>
+        <members>aQP_PC_Innovazione</members>
+        <members>aQP_PC_NuovoAllaccio</members>
+        <members>aQP_PC_NuovoContratto</members>
+        <members>aQP_PC_QuietanzaPagamento</members>
+        <members>aQP_PC_Recesso</members>
+        <members>aQP_PC_RecordDetailCardLwc</members>
+        <members>aQP_PC_RichiestaRimborso</members>
+        <members>aQP_PC_RipartizioneImporti</members>
+        <members>aQP_PC_StampaPianoRateizzo</members>
+        <members>aQP_PC_VarDatiAnaProcessLwc</members>
+        <members>aQP_PC_VerificaPressione</members>
+        <members>aQP_PC_Voltura</members>
+        <members>aqp_PC_AndamentoConsumi</members>
+        <members>aqp_PC_VerificaContatore</members>
+        <members>aqp_PC_rateizzazione</members>
+        <members>aqp_PC_variazioneNucleoFamiliare</members>
+        <members>aqp_PC_variazioneRecapito</members>
+        <members>aqp_PC_variazioneTipoUsoDomestico</members>
+        <members>aqp_dissociaBP</members>
+        <members>aqp_variazioneRecapito</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>64.0</version>
+</Package>

@@ -2,6 +2,11 @@ public with sharing class AQP_PC_MaintenanceService {
     public AQP_PC_MaintenanceService() {
     }
 
+    @AuraEnabled
+    public static String getMaintenanceEndLabel() {
+        return System.Label.AQP_PC_Maintenance_Datetime_End;
+    }
+
     public class MaintenanceDTO {
         @AuraEnabled
         public Boolean maintenanceEnabled;
@@ -48,7 +53,7 @@ public with sharing class AQP_PC_MaintenanceService {
             return dto;
         }
 
-        dto.bypass = (u.AQP_Utente__c == bypassName);
+        dto.bypass = (u.AQP_Iniziali_Operatore__c == bypassName);
         return dto;
     }
 
